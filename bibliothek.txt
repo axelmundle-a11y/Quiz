@@ -20,9 +20,9 @@
 # ===== Deutschsprachig =====
 Adel Tawil | Top 100 Deutschland, Deutschsprachig, Solo, 2000er, 2010er
 Alexander Klaws | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
-Alexandra | Deutschsprachig, Solo, 60er
+Alexandra | Deutschsprachig, Solo, 60er | de:Alexandra (Sängerin)
 Alle Farben | Deutschsprachig, Solo, 2010er, 2020er
-Alphaville | Deutschsprachig, Bands, 80er
+Alphaville | Deutschsprachig, Bands, 80er | de:Alphaville (Band)
 Andrea Berg | Top 100 Deutschland, Deutschsprachig, Solo, 2000er, 2010er
 Andreas Bourani | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
 Andreas Gabalier | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
@@ -44,7 +44,7 @@ Bushido | Top 100 Deutschland, Deutschsprachig, Solo, 2000er | de:Bushido (Rappe
 C. C. Catch | Top 100 Deutschland, Deutschsprachig, Solo, 80er
 Campino | Top 100 Deutschland, Deutschsprachig, Solo, 80er, 90er | de:Campino
 Capital Bra | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
-Captain Jack | Deutschsprachig, Bands, 90er
+Captain Jack | Deutschsprachig, Bands, 90er | de:Captain Jack (Band)
 Caterina Valente | Deutschsprachig, Solo, 50er
 Christina Stürmer | Deutschsprachig, Solo, 2000er
 Clueso | Top 100 Deutschland, Deutschsprachig, Solo, 2000er, 2010er
@@ -62,7 +62,6 @@ DJ BoBo | Deutschsprachig, Solo, 90er
 DJ Ötzi | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
 Drafi Deutscher | Deutschsprachig, Solo, 60er
 Dschinghis Khan | Deutschsprachig, Bands, 70er
-Echt | Deutschsprachig, Bands, 90er
 Electric Callboy | Deutschsprachig, Bands, 2020er
 Esther & Abi Ofarim | Deutschsprachig, Bands, 60er
 Extrabreit | Deutschsprachig, Bands, 80er
@@ -71,13 +70,12 @@ Farin Urlaub | Top 100 Deutschland, Deutschsprachig, Solo, 90er
 Felix Jaehn | Deutschsprachig, Solo, 2010er, 2020er
 Fettes Brot | Deutschsprachig, Bands, 90er
 Florian Silbereisen | Top 100 Deutschland, Deutschsprachig, Solo, 2010er, 2020er
-Fred Bertelmann | Deutschsprachig, Solo, 50er
 Freddy Quinn | Top 100 Deutschland, Deutschsprachig, Solo, 50er, 60er
-Gerhard Wendland | Deutschsprachig, Solo, 50er
+Gerhard Wendland | Deutschsprachig, Solo, 50er | de:Gerhard Wendland (Schlagersänger)
 Gil Ofarim | Top 100 Deutschland, Deutschsprachig, Solo, 90er
 Giovanni Zarrella | Top 100 Deutschland, Deutschsprachig, Solo, 2010er, 2020er
 Gitte Hænning | Deutschsprachig, Solo, 60er
-Glasperlenspiel | Deutschsprachig, Bands, 2010er
+Glasperlenspiel | Deutschsprachig, Bands, 2010er | de:Glasperlenspiel (Band)
 Guildo Horn | Deutschsprachig, Solo, 90er
 Heidi Brühl | Deutschsprachig, Solo, 50er
 Heino | Top 100 Deutschland, Deutschsprachig, Solo, 70er
@@ -88,16 +86,14 @@ Hildegard Knef | Deutschsprachig, Solo, 60er
 Howard Carpendale | Top 100 Deutschland, Deutschsprachig, Solo, 70er, 80er
 Hubert Kah | Top 100 Deutschland, Deutschsprachig, Solo, 80er
 Ich + Ich | Deutschsprachig, Bands, 2000er
-Ideal | Deutschsprachig, Bands, 80er
 Ina Müller | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
 Jan Delay | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
 Jeanette Biedermann | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
 Joachim Witt | Top 100 Deutschland, Deutschsprachig, Solo, 80er
 Johannes Oerding | Top 100 Deutschland, Deutschsprachig, Solo, 2010er, 2020er
 Joris | Top 100 Deutschland, Deutschsprachig, Solo, 2010er | de:Joris (Musiker)
-Juju | Deutschsprachig, Solo, 2020er
-Juli | Deutschsprachig, Bands, 2000er
-Juliane Werding | Top 100 Deutschland, Deutschsprachig, Solo, 70er
+Juju | Deutschsprachig, Solo, 2020er | de:Juju (Rapperin)
+Juli | Deutschsprachig, Bands, 2000er | de:Juli (Band)
 Jürgen Drews | Top 100 Deutschland, Deutschsprachig, Solo, 70er, 2000er
 Karel Gott | Deutschsprachig, Solo, 60er, 70er
 Katja Ebstein | Top 100 Deutschland, Deutschsprachig, Solo, 70er
@@ -105,19 +101,19 @@ Kerstin Ott | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
 Klaus Lage | Top 100 Deutschland, Deutschsprachig, Solo, 80er
 Kollegah | Deutschsprachig, Solo, 2010er
 Konstantin Wecker | Top 100 Deutschland, Deutschsprachig, Solo, 80er
-Kraftklub | Deutschsprachig, Bands, 2010er, 2020er
-Kraftwerk | Deutschsprachig, Bands, 70er
+Kraftklub | Deutschsprachig, Bands, 2010er, 2020er | en:Kraftklub
+Kraftwerk | Deutschsprachig, Bands, 70er | de:Kraftwerk (Band)
 La Bouche | Deutschsprachig, Bands, 90er
 LaFee | Deutschsprachig, Solo, 2000er
 Laith Al-Deen | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
 Lale Andersen | Deutschsprachig, Solo, 50er
 LEA | Top 100 Deutschland, Deutschsprachig, Solo, 2010er, 2020er | de:Lea (Musikerin)
 Lena Meyer-Landrut | Top 100 Deutschland, Deutschsprachig, Solo, 2010er, 2020er
-Loredana | Deutschsprachig, Solo, 2020er
+Loredana | Deutschsprachig, Solo, 2020er | de:Loredana (Rapperin)
 Lou Bega | Deutschsprachig, Solo, 90er
-Luciano | Deutschsprachig, Solo, 2020er
+Luciano | Deutschsprachig, Solo, 2020er | de:Luciano (Rapper)
 Lys Assia | Deutschsprachig, Solo, 50er
-Manuela | Deutschsprachig, Solo, 60er
+Manuela | Deutschsprachig, Solo, 60er | de:Manuela (Sängerin)
 Margot Eskens | Deutschsprachig, Solo, 50er
 Marianne Rosenberg | Top 100 Deutschland, Deutschsprachig, Solo, 70er
 Marius Müller-Westernhagen | Top 100 Deutschland, Deutschsprachig, Solo, 80er, 90er
@@ -136,7 +132,7 @@ Milli Vanilli | Deutschsprachig, Bands, 80er
 Modern Talking | Deutschsprachig, Bands, 80er
 Monrose | Deutschsprachig, Bands, 2000er
 Mr. President | Deutschsprachig, Bands, 90er
-Münchener Freiheit | Deutschsprachig, Bands, 80er
+Münchener Freiheit | Deutschsprachig, Bands, 80er | de:Münchener Freiheit (Band)
 Namika | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
 Nena | Top 100 Deutschland, Deutschsprachig, Solo, 80er, 2000er
 Nico Santos | Top 100 Deutschland, Deutschsprachig, Solo, 2010er, 2020er
@@ -146,7 +142,7 @@ Nina Hagen | Top 100 Deutschland, Deutschsprachig, Solo, 70er, 80er
 Nino de Angelo | Top 100 Deutschland, Deutschsprachig, Solo, 80er
 No Angels | Deutschsprachig, Bands, 2000er
 Oli.P | Top 100 Deutschland, Deutschsprachig, Solo, 90er | de:Oli.P
-Opus | Deutschsprachig, Bands, 80er
+Opus | Deutschsprachig, Bands, 80er | de:Opus (Band)
 Patricia Kelly | Top 100 Deutschland, Deutschsprachig, Solo, 90er
 Peter Alexander | Top 100 Deutschland, Deutschsprachig, Solo, 50er, 60er, 70er | de:Peter Alexander
 Peter Fox | Top 100 Deutschland, Deutschsprachig, Solo, 2000er, 2020er
@@ -156,21 +152,20 @@ Peter Orloff | Deutschsprachig, Solo, 70er
 Peter Schilling | Top 100 Deutschland, Deutschsprachig, Solo, 80er
 Philipp Poisel | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
 Pietro Lombardi | Top 100 Deutschland, Deutschsprachig, Solo, 2010er | de:Pietro Lombardi (Sänger)
-Provinz | Deutschsprachig, Bands, 2020er
+Provinz | Deutschsprachig, Bands, 2020er | de:Provinz (Band)
 Pur | Deutschsprachig, Bands, 90er
 Purple Disco Machine | Deutschsprachig, Solo, 2020er
 Purple Schulz | Top 100 Deutschland, Deutschsprachig, Solo, 80er
 Rammstein | Deutschsprachig, Bands, 90er, 2000er, 2020er
 Rea Garvey | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
 Reinhard Mey | Top 100 Deutschland, Deutschsprachig, Solo, 60er, 70er
-Revolverheld | Deutschsprachig, Bands, 2000er, 2010er
+Revolverheld | Deutschsprachig, Bands, 2000er, 2010er | de:Revolverheld (Band)
 Rex Gildo | Top 100 Deutschland, Deutschsprachig, Solo, 60er, 70er
 Rio Reiser | Top 100 Deutschland, Deutschsprachig, Solo, 80er
 Roberto Blanco | Deutschsprachig, Solo, 70er
 Robin Schulz | Deutschsprachig, Solo, 2010er, 2020er
 Roger Cicero | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
 Roland Kaiser | Top 100 Deutschland, Deutschsprachig, Solo, 80er, 2010er
-Ronny | Deutschsprachig, Solo, 60er
 Rosenstolz | Deutschsprachig, Bands, 90er, 2000er
 Roy Black | Top 100 Deutschland, Deutschsprachig, Solo, 60er, 70er | de:Roy Black
 Rudi Schuricke | Deutschsprachig, Solo, 50er
@@ -180,14 +175,13 @@ Santiano | Deutschsprachig, Bands, 2010er
 Sarah Connor | Top 100 Deutschland, Deutschsprachig, Solo, 2000er, 2010er, 2020er | de:Sarah Connor
 Sarah Lombardi | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
 Sasha | Top 100 Deutschland, Deutschsprachig, Solo, 90er, 2000er | de:Sasha (Sänger)
-Scooter | Deutschsprachig, Bands, 90er
+Scooter | Deutschsprachig, Bands, 90er | de:Scooter (Band)
 Scorpions | Deutschsprachig, Bands, 70er, 80er
 Seeed | Deutschsprachig, Bands, 2000er
 Semino Rossi | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
 Shirin David | Top 100 Deutschland, Deutschsprachig, Solo, 2020er
 Sido | Top 100 Deutschland, Deutschsprachig, Solo, 2000er, 2010er | de:Sido
 Silbermond | Deutschsprachig, Bands, 2000er, 2010er
-Silver Convention | Deutschsprachig, Bands, 70er
 Siw Malmkvist | Deutschsprachig, Solo, 60er
 Ski Aggu | Deutschsprachig, Solo, 2020er
 Snap! | Deutschsprachig, Bands, 90er
@@ -202,13 +196,13 @@ The Kelly Family | Deutschsprachig, Bands, 90er
 The Lords | Deutschsprachig, Bands, 60er
 The Rattles | Deutschsprachig, Bands, 60er
 Thomas Anders | Top 100 Deutschland, Deutschsprachig, Solo, 80er
-Tic Tac Toe | Deutschsprachig, Bands, 90er
+Tic Tac Toe | Deutschsprachig, Bands, 90er | de:Tic Tac Toe (Band)
 Till Lindemann | Top 100 Deutschland, Deutschsprachig, Solo, 90er, 2000er
 Tim Bendzko | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
 Tokio Hotel | Deutschsprachig, Bands, 2000er
 Tony Marshall | Top 100 Deutschland, Deutschsprachig, Solo, 70er
-Topic | Deutschsprachig, Solo, 2020er
-Trio | Deutschsprachig, Bands, 80er
+Topic | Deutschsprachig, Solo, 2020er | de:Topic (Musiker)
+Trio | Deutschsprachig, Bands, 80er | de:Trio (Band)
 Udo Jürgens | Top 100 Deutschland, Deutschsprachig, Solo, 60er, 70er, 80er
 Udo Lindenberg | Top 100 Deutschland, Deutschsprachig, Solo, 70er, 80er, 2010er
 Unheilig | Deutschsprachig, Bands, 2000er, 2010er
@@ -241,9 +235,9 @@ Amanda Lear | International, Solo, 70er
 Amy Winehouse | Top 100 International, International, Solo, 2000er
 Andrea Bocelli | Top 100 International, International, Solo, 90er
 Andy Williams | International, Solo, 50er
-Anitta | International, Solo, 2020er
+Anitta | International, Solo, 2020er | de:Anitta (Sängerin)
 Annie Lennox | Top 100 International, International, Solo, 80er
-Aqua | International, Bands, 90er
+Aqua | International, Bands, 90er | de:Aqua (Band)
 Arctic Monkeys | International, Bands, 2000er, 2010er
 Aretha Franklin | Top 100 International, International, Solo, 60er, 70er
 Ariana Grande | Top 100 International, International, Solo, 2010er, 2020er
@@ -251,7 +245,7 @@ Avicii | International, Solo, 2010er
 Avril Lavigne | Top 100 International, International, Solo, 2000er, 2010er
 Axl Rose | Top 100 International, International, Solo, 80er, 90er
 B. B. King | International, Solo, 50er
-Baccara | International, Bands, 70er
+Baccara | International, Bands, 70er | de:Baccara (Band)
 Backstreet Boys | International, Bands, 90er
 Bad Bunny | International, Solo, 2020er
 Bananarama | International, Bands, 80er
@@ -273,7 +267,7 @@ Bing Crosby | International, Solo, 50er
 Black Eyed Peas | International, Bands, 2000er
 Black Sabbath | International, Bands, 70er
 Blackpink | International, Bands, 2010er, 2020er
-Blondie | International, Bands, 70er
+Blondie | International, Bands, 70er | de:Blondie (Band)
 Blur | International, Bands, 90er
 Bo Diddley | International, Solo, 50er
 Bob Dylan | Top 100 International, International, Solo, 60er, 70er
@@ -293,12 +287,12 @@ Bruce Springsteen | Top 100 International, International, Solo, 70er, 80er
 Bruno Mars | Top 100 International, International, Solo, 2010er
 Bryan Adams | Top 100 International, International, Solo, 80er, 90er
 Bryan Ferry | International, Solo, 70er
-BTS | International, Bands, 2010er, 2020er
+BTS | International, Bands, 2010er, 2020er | de:BTS (Band)
 Buddy Holly | International, Solo, 50er
 Calvin Harris | International, Solo, 2010er, 2020er
 Camila Cabello | International, Solo, 2010er
 Cardi B | International, Solo, 2010er
-Carl Perkins | International, Solo, 50er
+Carl Perkins | International, Solo, 50er | en:Carl Perkins
 Carole King | International, Solo, 70er
 Cat Stevens | International, Solo, 70er
 Céline Dion | Top 100 International, International, Solo, 90er
@@ -308,7 +302,7 @@ Charles Aznavour | International, Solo, 50er, 60er
 Cher | Top 100 International, International, Solo, 60er, 70er, 80er, 90er
 Chet Baker | International, Solo, 50er
 Chic | International, Bands, 70er
-Chicago | International, Bands, 70er
+Chicago | International, Bands, 70er | de:Chicago (Band)
 Chris de Burgh | International, Solo, 80er
 Chris Norman | International, Solo, 70er
 Christina Aguilera | Top 100 International, International, Solo, 90er, 2000er
@@ -328,14 +322,14 @@ Dalida | International, Solo, 50er
 David Bowie | Top 100 International, International, Solo, 70er, 80er
 David Guetta | International, Solo, 2000er, 2010er, 2020er
 Dean Martin | International, Solo, 50er, 60er
-Debbie Reynolds | International, Solo, 50er
+Debbie Reynolds | International, Solo, 50er | en:Debbie Reynolds
 Deep Purple | International, Bands, 70er
 Def Leppard | International, Bands, 80er
 Demis Roussos | International, Solo, 70er
 Depeche Mode | International, Bands, 80er
 Destiny’s Child | International, Bands, 90er, 2000er
 Diana Ross | Top 100 International, International, Solo, 60er, 70er, 80er
-Dinah Washington | International, Solo, 50er
+Dinah Washington | International, Solo, 50er | en:Dinah Washington
 Dion DiMucci | International, Solo, 50er
 Dionne Warwick | International, Solo, 60er
 Dire Straits | International, Bands, 80er
@@ -343,7 +337,7 @@ Doja Cat | International, Solo, 2020er
 Dolly Parton | Top 100 International, International, Solo, 70er, 80er
 Domenico Modugno | International, Solo, 50er
 Donna Summer | International, Solo, 70er
-Donovan | International, Solo, 60er
+Donovan | International, Solo, 60er | de:Donovan (Musiker)
 Doris Day | International, Solo, 50er
 Dr. Alban | International, Solo, 90er
 Dr. Dre | International, Solo, 90er
@@ -356,7 +350,7 @@ Earth, Wind & Fire | International, Bands, 70er
 Eartha Kitt | International, Solo, 50er
 Ed Sheeran | Top 100 International, International, Solo, 2010er, 2020er
 Eddie Cochran | International, Solo, 50er
-Eddie Fisher | International, Solo, 50er
+Eddie Fisher | International, Solo, 50er | en:Eddie Fisher
 Édith Piaf | International, Solo, 50er
 Electric Light Orchestra | International, Bands, 70er
 Ella Fitzgerald | International, Solo, 50er
@@ -369,7 +363,7 @@ Enrique Iglesias | Top 100 International, International, Solo, 90er, 2000er
 Enya | International, Solo, 80er
 Eros Ramazzotti | Top 100 International, International, Solo, 80er, 90er
 Etta James | International, Solo, 50er
-Europe | International, Bands, 80er
+Europe | International, Bands, 80er | de:Europe (Band)
 Eurythmics | International, Bands, 80er
 Evanescence | International, Bands, 2000er
 Fats Domino | International, Solo, 50er
@@ -381,12 +375,12 @@ Françoise Hardy | International, Solo, 60er
 Frank Sinatra | Top 100 International, International, Solo, 50er, 60er
 Frankie Avalon | International, Solo, 50er
 Frankie Laine | International, Solo, 50er
-Franz Ferdinand | International, Bands, 2000er
-Fred again.. | International, Solo, 2020er
+Franz Ferdinand | International, Bands, 2000er | de:Franz Ferdinand (Band)
+Fred again.. | International, Solo, 2020er | en:Fred Again
 Freddie Mercury | Top 100 International, International, Solo, 70er, 80er
 Fugees | International, Bands, 90er
 Gene Vincent | International, Solo, 50er
-Genesis | International, Bands, 70er, 80er
+Genesis | International, Bands, 70er, 80er | de:Genesis (Band)
 George Michael | Top 100 International, International, Solo, 80er, 90er
 Gianna Nannini | International, Solo, 80er
 Gilbert Bécaud | International, Solo, 60er
@@ -399,9 +393,9 @@ Guns N’ Roses | International, Bands, 80er
 Guy Mitchell | International, Solo, 50er
 Gwen Stefani | Top 100 International, International, Solo, 90er, 2000er
 Haddaway | International, Solo, 90er
-Halsey | International, Solo, 2010er
-Hank Williams | International, Solo, 50er
-Hanson | International, Bands, 90er
+Halsey | International, Solo, 2010er | de:Halsey (Sängerin)
+Hank Williams | International, Solo, 50er | en:Hank Williams
+Hanson | International, Bands, 90er | de:Hanson (Band)
 Harry Belafonte | International, Solo, 50er
 Harry Styles | Top 100 International, International, Solo, 2010er, 2020er
 Herman’s Hermits | International, Bands, 60er
@@ -420,14 +414,14 @@ Jackie Wilson | International, Solo, 50er
 James Blunt | International, Solo, 2000er
 James Brown | International, Solo, 60er
 James Taylor | International, Solo, 70er
-Jamiroquai | International, Bands, 90er
+Jamiroquai | International, Bands, 90er | en:Jamiroquai
 Janet Jackson | International, Solo, 90er
 Janis Joplin | Top 100 International, International, Solo, 60er
 Jason Derulo | International, Solo, 2010er
 Jason Donovan | International, Solo, 80er
 Jay-Z | Top 100 International, International, Solo, 2000er
 Jefferson Airplane | International, Bands, 60er
-Jennie | International, Solo, 2020er
+Jennie | International, Solo, 2020er | de:Jennie Kim
 Jennifer Lopez | Top 100 International, International, Solo, 2000er
 Jerry Lee Lewis | International, Solo, 50er
 Jessie J | International, Solo, 2010er
@@ -444,11 +438,11 @@ John Lennon | Top 100 International, International, Solo, 60er, 70er
 Johnnie Ray | International, Solo, 50er
 Johnny Cash | Top 100 International, International, Solo, 50er, 60er, 70er
 Johnny Hallyday | International, Solo, 60er
-Johnny Mathis | International, Solo, 50er
+Johnny Mathis | International, Solo, 50er | de:Johnny Mathis (Popsänger)
 Jon Bon Jovi | Top 100 International, International, Solo, 80er, 90er
 Joni Mitchell | International, Solo, 70er
-Journey | International, Bands, 80er
-Judy Garland | International, Solo, 50er
+Journey | International, Bands, 80er | de:Journey (Band)
+Judy Garland | International, Solo, 50er | en:Judy Garland
 Julio Iglesias | Top 100 International, International, Solo, 70er, 80er
 Jung Kook | International, Solo, 2020er
 Justin Bieber | Top 100 International, International, Solo, 2010er, 2020er
@@ -466,7 +460,7 @@ Khalid | International, Solo, 2010er
 Kim Petras | International, Solo, 2020er
 Kim Wilde | Top 100 International, International, Solo, 80er
 Kings of Leon | International, Bands, 2000er
-Kiss | International, Bands, 70er
+Kiss | International, Bands, 70er | de:Kiss (Band)
 Kurt Cobain | Top 100 International, International, Solo, 90er
 Kygo | International, Solo, 2010er
 Kylie Minogue | Top 100 International, International, Solo, 80er, 2000er, 2020er
@@ -487,7 +481,7 @@ Limahl | International, Solo, 80er
 Limp Bizkit | International, Bands, 90er
 Linkin Park | International, Bands, 2000er
 Lionel Richie | Top 100 International, International, Solo, 80er
-Lisa | International, Solo, 2020er
+Lisa | International, Solo, 2020er | de:Lalisa Manobal
 Little Mix | International, Bands, 2010er
 Little Richard | International, Solo, 50er
 Lizzo | International, Solo, 2020er
@@ -506,7 +500,7 @@ Måneskin | International, Bands, 2020er
 Manfred Mann | International, Bands, 60er
 Maria Callas | International, Solo, 50er
 Mariah Carey | Top 100 International, International, Solo, 90er
-Mario Lanza | International, Solo, 50er
+Mario Lanza | International, Solo, 50er | en:Mario Lanza
 Mark Ambor | International, Solo, 2020er
 Maroon 5 | International, Bands, 2000er, 2010er
 Martha and the Vandellas | International, Bands, 60er
@@ -522,7 +516,7 @@ Michael Bublé | Top 100 International, International, Solo, 2000er
 Michael Jackson | Top 100 International, International, Solo, 80er, 90er
 Mick Jagger | Top 100 International, International, Solo, 60er, 70er
 Middle of the Road | International, Bands, 70er
-Mika | International, Solo, 2000er
+Mika | International, Solo, 2000er | de:Mika (Musiker)
 Miles Davis | International, Solo, 50er
 Miley Cyrus | Top 100 International, International, Solo, 2010er, 2020er
 Mireille Mathieu | International, Solo, 60er, 70er
@@ -531,22 +525,22 @@ Moby | International, Solo, 90er
 Morgan Wallen | International, Solo, 2020er
 Muddy Waters | International, Solo, 50er
 Mumford & Sons | International, Bands, 2010er
-Muse | International, Bands, 2000er
+Muse | International, Bands, 2000er | de:Muse (Band)
 Myles Smith | International, Solo, 2020er
 Nana Mouskouri | International, Solo, 60er, 70er
-Nancy Sinatra | International, Solo, 60er
+Nancy Sinatra | International, Solo, 60er | en:Nancy Sinatra
 Nat King Cole | International, Solo, 50er
 Natalie Imbruglia | International, Solo, 90er
 Neil Diamond | International, Solo, 60er, 70er
 Neil Sedaka | International, Solo, 50er
 Neil Young | International, Solo, 70er
-Nelly | International, Solo, 2000er
+Nelly | International, Solo, 2000er | de:Nelly (Rapper)
 Nelly Furtado | Top 100 International, International, Solo, 2000er
 NewJeans | International, Bands, 2020er
 Nickelback | International, Bands, 2000er
 Nicki Minaj | International, Solo, 2010er
 Nik Kershaw | International, Solo, 80er
-Nirvana | International, Bands, 90er
+Nirvana | International, Bands, 90er | de:Nirvana (US-amerikanische Band)
 No Doubt | International, Bands, 90er
 Noah Kahan | International, Solo, 2020er
 Norah Jones | International, Solo, 2000er
@@ -561,14 +555,14 @@ Outkast | International, Bands, 2000er
 Ozzy Osbourne | Top 100 International, International, Solo, 70er, 80er
 Pat Boone | International, Solo, 50er
 Patsy Cline | International, Solo, 50er
-Patti Page | International, Solo, 50er
+Patti Page | International, Solo, 50er | en:Patti Page
 Patti Smith | International, Solo, 70er
 Paul Anka | International, Solo, 50er
 Paul McCartney | Top 100 International, International, Solo, 60er, 70er
 Paul Simon | International, Solo, 70er
 Paul Young | International, Solo, 80er
 Pearl Jam | International, Bands, 90er
-Peggy Lee | International, Solo, 50er
+Peggy Lee | International, Solo, 50er | de:Peggy Lee (Sängerin)
 Peggy March | International, Solo, 60er
 Perry Como | International, Solo, 50er
 Peso Pluma | International, Solo, 2020er
@@ -579,18 +573,18 @@ Pharrell Williams | International, Solo, 2000er, 2010er
 Phil Collins | Top 100 International, International, Solo, 80er
 Pink | Top 100 International, International, Solo, 2000er, 2010er | de:Pink (Musikerin)
 Pink Floyd | International, Bands, 60er, 70er
-Pitbull | International, Solo, 2010er
+Pitbull | International, Solo, 2010er | de:Pitbull (Rapper)
 Post Malone | International, Solo, 2010er, 2020er
 Prince | Top 100 International, International, Solo, 80er | de:Prince
 Procol Harum | International, Bands, 60er
-Psy | International, Solo, 2010er
-Queen | International, Bands, 70er, 80er
+Psy | International, Solo, 2010er | de:Psy (Sänger)
+Queen | International, Bands, 70er, 80er | de:Queen (Band)
 R.E.M. | International, Bands, 90er
 Radiohead | International, Bands, 90er
 Ramones | International, Bands, 70er
 Rauw Alejandro | International, Solo, 2020er
 Ray Charles | Top 100 International, International, Solo, 50er, 60er
-Raye | International, Solo, 2020er
+Raye | International, Solo, 2020er | de:Raye (Sängerin)
 Red Hot Chili Peppers | International, Bands, 90er
 Rick Astley | Top 100 International, International, Solo, 80er
 Ricky Martin | Top 100 International, International, Solo, 90er
@@ -602,8 +596,8 @@ Ritchie Valens | International, Solo, 50er
 Robbie Williams | Top 100 International, International, Solo, 90er, 2000er
 Rod Stewart | Top 100 International, International, Solo, 70er, 80er
 Ronan Keating | Top 100 International, International, Solo, 90er, 2000er
-Rosalía | International, Solo, 2020er
-Rosé | International, Solo, 2020er
+Rosalía | International, Solo, 2020er | de:Rosalía (Sängerin)
+Rosé | International, Solo, 2020er | de:Rosé (Sängerin)
 Rosemary Clooney | International, Solo, 50er
 Roxette | International, Bands, 80er, 90er
 Roxy Music | International, Bands, 70er
@@ -611,8 +605,7 @@ Roy Orbison | International, Solo, 60er
 Run-DMC | International, Bands, 80er
 Ruth Brown | International, Solo, 50er
 Sabrina Carpenter | International, Solo, 2020er
-Sade | International, Solo, 80er
-Sailor | International, Bands, 70er
+Sade | International, Solo, 80er | de:Sade Adu
 Sam Cooke | International, Solo, 50er, 60er
 Sam Fender | International, Solo, 2020er
 Sam Smith | Top 100 International, International, Solo, 2010er, 2020er | de:Sam Smith (Sänger)
@@ -620,7 +613,6 @@ Sammy Davis Jr. | International, Solo, 60er
 Sandie Shaw | International, Solo, 60er
 Sarah Vaughan | International, Solo, 50er
 Savage Garden | International, Bands, 90er
-Scott McKenzie | International, Solo, 60er
 Seal | Top 100 International, International, Solo, 90er | de:Seal
 Sean Paul | International, Solo, 2000er
 Selena Gomez | Top 100 International, International, Solo, 2010er
@@ -652,11 +644,11 @@ Sting | Top 100 International, International, Solo, 80er | de:Sting
 Stray Kids | International, Bands, 2020er
 Sugababes | International, Bands, 2000er
 Supertramp | International, Bands, 70er
-Survivor | International, Bands, 80er
+Survivor | International, Bands, 80er | de:Survivor (Band)
 Suzi Quatro | International, Solo, 70er
 Sylvie Vartan | International, Solo, 60er
 System of a Down | International, Bands, 2000er
-SZA | International, Solo, 2020er
+SZA | International, Solo, 2020er | de:SZA (Sängerin)
 T. Rex | International, Bands, 70er
 Take That | International, Bands, 90er
 Tate McRae | International, Solo, 2020er
@@ -687,15 +679,13 @@ The Kinks | International, Bands, 60er
 The Mamas and the Papas | International, Bands, 60er
 The Monkees | International, Bands, 60er
 The Moody Blues | International, Bands, 60er
-The Notorious B.I.G. | International, Solo, 90er
 The Offspring | International, Bands, 90er
-The Penguins | International, Bands, 50er
 The Platters | International, Bands, 50er
 The Police | International, Bands, 80er
 The Prodigy | International, Bands, 90er
 The Pussycat Dolls | International, Bands, 2000er
 The Rolling Stones | International, Bands, 60er, 70er
-The Ronettes | International, Bands, 60er
+The Ronettes | International, Bands, 60er | en:The Ronettes
 The Shadows | International, Bands, 60er
 The Shirelles | International, Bands, 60er
 The Strokes | International, Bands, 2000er
@@ -708,23 +698,23 @@ The Weeknd | Top 100 International, International, Solo, 2010er, 2020er
 The White Stripes | International, Bands, 2000er
 The Who | International, Bands, 60er
 The Yardbirds | International, Bands, 60er
-Tiësto | International, Solo, 2020er
+Tiësto | International, Solo, 2020er | en:Tiësto
 Timbaland | International, Solo, 2000er
 Tina Turner | Top 100 International, International, Solo, 80er
-TLC | International, Bands, 90er
+TLC | International, Bands, 90er | de:TLC (Band)
 Tom Jones | Top 100 International, International, Solo, 60er | de:Tom Jones
 Tom Odell | International, Solo, 2020er
 Tommy Steele | International, Solo, 50er
 Toni Braxton | International, Solo, 90er
 Tony Bennett | International, Solo, 50er
-Toto | International, Bands, 70er, 80er
+Toto | International, Bands, 70er, 80er | de:Toto (Band)
 Tracy Chapman | International, Solo, 80er
-Travis Scott | International, Solo, 2010er, 2020er
+Travis Scott | International, Solo, 2010er, 2020er | de:Travis Scott (Rapper)
 Tupac Shakur | Top 100 International, International, Solo, 90er
 Twenty One Pilots | International, Bands, 2010er
 Twice | International, Bands, 2020er
 Tyla | International, Solo, 2020er
-U2 | International, Bands, 80er, 90er
+U2 | International, Bands, 80er, 90er | de:U2 (Band)
 Usher | Top 100 International, International, Solo, 2000er | de:Usher
 Van Halen | International, Bands, 70er, 80er
 Van Morrison | International, Solo, 60er
