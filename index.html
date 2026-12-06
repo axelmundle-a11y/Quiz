@@ -152,6 +152,12 @@ label{font-weight:700;display:block;margin-bottom:6px}
 
 .libgrid .tools2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .libgrid a.alt{display:grid;place-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:12px;font-weight:700}
+
+#libCats{display:block}
+.cgroup{border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px;background:var(--card)}
+.cgroup summary{cursor:pointer;font-size:17px;min-height:34px;display:flex;align-items:center;gap:8px}
+.cgroup .chips{margin-top:8px}
+.mini{min-height:34px;padding:2px 12px;font-size:14px;box-shadow:2px 2px 0 var(--line)}
 </style>
 </head>
 <body>
@@ -332,6 +338,19 @@ window.FIREBASE_CONFIG = {
       <ul class="libgrid" id="libGrid"></ul>
       <button id="libMore" hidden>Mehr anzeigen</button>
       <p class="note">Tippe auf ein Bild, um es ins Quiz zu nehmen oder wieder herauszunehmen. Jede Person kommt nur einmal ins Quiz, auch wenn sie in mehreren gewählten Kategorien steht. Personen pflegst du in GitHub in der Datei „bibliothek.txt“, eigene Fotos im Ordner „bilder“.</p>
+    </div>
+    <div class="card">
+      <h2>Fußball-Saisons</h2>
+      <p class="muted" style="margin:0 0 10px">Lädt die Spieler, die in der gewählten Saison bei einem Verein der Liga unter Vertrag waren (Daten: Wikidata). Startelfen gibt es nicht frei abrufbar. Die geladenen Saisons erscheinen oben als Kategorien unter „Fußball-Saisons“.</p>
+      <p style="margin:0 0 6px;font-weight:700">Ligen</p>
+      <div class="chips" id="seasonLeagues"></div>
+      <p style="margin:12px 0 6px;font-weight:700">Saisons</p>
+      <div class="chips" id="seasonYears"></div>
+      <div class="row" style="margin-top:12px">
+        <label class="chk"><input type="checkbox" id="seasonKnown" checked> Nur bekannte Spieler (mit deutschem Wikipedia-Artikel)</label>
+        <button id="seasonLoad" class="pri">Spieler laden</button>
+      </div>
+      <p class="note" id="seasonNote" aria-live="polite" style="font-weight:700"></p>
     </div>
     <div class="card">
       <h2>Bilder für das Quiz</h2>
@@ -1029,7 +1048,14 @@ function renderLib(){
   const cats = {}; for (const e of LIB) for (const c of e.cats) cats[c] = (cats[c] || 0) + 1;
   const names = Object.keys(cats).sort((a, b) => a.localeCompare(b, 'de', {numeric: true}));
   if (!selCats) { const saved = ls.get('wbi-libcats', null); selCats = new Set(Array.isArray(saved) ? saved.filter(c => cats[c]) : []); }
-  $('#libCats').innerHTML = names.map(c => `<label class="chip"><input type="checkbox" data-c="${esc(c)}" ${selCats.has(c) ? 'checked' : ''}> ${esc(c)} <span class="muted">${cats[c]}</span></label>`).join('');
+  const groups = {}; for (const c of names) { const i = c.indexOf('/'), g = i > 0 ? c.slice(0, i) : 'Weitere'; (groups[g] = groups[g] || []).push(c); }
+  const gord = g => { const i = ['Musik', 'Geschichte', 'Fußball', 'Fußball-Saisons', 'Handball'].indexOf(g); return i < 0 ? 50 : i; };
+  $('#libCats').innerHTML = Object.keys(groups).sort((a, b) => gord(a) - gord(b) || a.localeCompare(b, 'de')).map(g => {
+    const n = groups[g].filter(c => selCats.has(c)).length;
+    return `<details class="cgroup" data-g="${esc(g)}" ${openGroups.has(g) ? 'open' : ''}><summary><b>${esc(g)}</b><span class="muted">${groups[g].length} Kategorien${n ? ' · ' + n + ' gewählt' : ''}</span></summary>` +
+      `<div class="chips">${groups[g].map(c => `<label class="chip"><input type="checkbox" data-c="${esc(c)}" ${selCats.has(c) ? 'checked' : ''}> ${esc(c.includes('/') ? c.slice(c.indexOf('/') + 1) : c)} <span class="muted">${cats[c]}</span></label>`).join('')}</div>` +
+      `<div class="row" style="margin-top:8px"><button class="mini" data-gall="${esc(g)}">Alle</button><button class="mini" data-gnone="${esc(g)}">Keine</button></div></details>`;
+  }).join('');
   const noImg = LIB.filter(e => !e.src).length;
   $('#libStatus').textContent = LIB.length ? `${LIB.length} Personen in ${names.length} Kategorien` + (noImg ? ` · ${noImg} ohne Bild` : '') + (selCats.size ? '' : ' · Wähle oben eine oder mehrere Kategorien.') : 'Noch keine Bibliothek gefunden (bibliothek.txt oder Ordner „bilder“).';
   const have = inQuizKeys(), pool = libPool();
@@ -1173,6 +1199,114 @@ ownInput.addEventListener('change', async () => {
     setPick(e, 'own:' + k);
     $('#libNote').textContent = `Eigenes Bild für ${e.name} gespeichert. Es gilt jetzt in allen Quizzen.`;
   } catch (err) { $('#libNote').textContent = 'Hochladen fehlgeschlagen: ' + (err && err.message || err) + '. Sind die neuen Firebase-Regeln veröffentlicht?'; }
+});
+
+
+/* ---------- Kategorie-Gruppen auf- und zuklappen ---------- */
+const openGroups = new Set(ls.get('wbi-opengroups', []));
+$('#libCats').addEventListener('toggle', ev => { const d = ev.target; if (!d.dataset || !d.dataset.g) return; d.open ? openGroups.add(d.dataset.g) : openGroups.delete(d.dataset.g); ls.set('wbi-opengroups', [...openGroups]); }, true);
+$('#libCats').addEventListener('click', ev => {
+  const b = ev.target.closest('button[data-gall],button[data-gnone]'); if (!b) return;
+  ev.preventDefault();
+  const g = b.dataset.gall || b.dataset.gnone, on = !!b.dataset.gall;
+  for (const e of LIB) for (const c of e.cats) if (c.startsWith(g + '/') || (g === 'Weitere' && !c.includes('/'))) on ? selCats.add(c) : selCats.delete(c);
+  ls.set('wbi-libcats', [...selCats]); libShow = 60; renderLib();
+});
+
+/* ---------- Fußball-Saisons aus Wikidata ---------- */
+function md5(str){
+  const k = [], s = [7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
+  for (let i = 0; i < 64; i++) k[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) | 0;
+  const bytes = new TextEncoder().encode(str), len = bytes.length, nb = ((len + 8) >> 6) + 1, w = new Array(nb * 16).fill(0);
+  for (let i = 0; i < len; i++) w[i >> 2] |= bytes[i] << ((i % 4) * 8);
+  w[len >> 2] |= 0x80 << ((len % 4) * 8); w[nb * 16 - 2] = len * 8;
+  let a0 = 0x67452301, b0 = 0xefcdab89 | 0, c0 = 0x98badcfe | 0, d0 = 0x10325476;
+  for (let j = 0; j < w.length; j += 16) {
+    let a = a0, b = b0, c = c0, d = d0;
+    for (let i = 0; i < 64; i++) {
+      let f, g;
+      if (i < 16) { f = (b & c) | (~b & d); g = i; } else if (i < 32) { f = (d & b) | (~d & c); g = (5 * i + 1) % 16; } else if (i < 48) { f = b ^ c ^ d; g = (3 * i + 5) % 16; } else { f = c ^ (b | ~d); g = (7 * i) % 16; }
+      const t = d; d = c; c = b;
+      const x = (a + f + k[i] + w[j + g]) | 0;
+      b = (b + ((x << s[i]) | (x >>> (32 - s[i])))) | 0; a = t;
+    }
+    a0 = (a0 + a) | 0; b0 = (b0 + b) | 0; c0 = (c0 + c) | 0; d0 = (d0 + d) | 0;
+  }
+  return [a0, b0, c0, d0].map(v => { let h = ''; for (let i = 0; i < 4; i++) h += ((v >>> (i * 8)) & 255).toString(16).padStart(2, '0'); return h; }).join('');
+}
+function commonsUrl(fileUrl, w){
+  const f = decodeURIComponent(String(fileUrl).split('/').pop()).replace(/ /g, '_');
+  if (!/\.(jpe?g|png|webp)$/i.test(f) || LOGO_RE.test(f)) return '';
+  const h = md5(f), enc = encodeURIComponent(f).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29');
+  return `https://upload.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h.slice(0, 2)}/${enc}/${w}px-${enc}`;
+}
+const LEAGUES = [['Bundesliga', 'Q82595'], ['Premier League', 'Q9448'], ['La Liga', 'Q324867'], ['Serie A', 'Q15804'], ['Ligue 1', 'Q13394']];
+const NOW_Y = (() => { const d = new Date(); return d.getMonth() >= 6 ? d.getFullYear() : d.getFullYear() - 1; })();
+const SEASONS = Array.from({length: 20}, (_, i) => NOW_Y - i);
+const sz = y => `${String(y).slice(2)}/${String(y + 1).slice(2)}`;
+const selLg = new Set(ls.get('wbi-slg', ['Bundesliga'])), selY = new Set(ls.get('wbi-sy', [NOW_Y]));
+function renderSeasonUI(){
+  $('#seasonLeagues').innerHTML = LEAGUES.map(([n]) => `<label class="chip"><input type="checkbox" data-lg="${esc(n)}" ${selLg.has(n) ? 'checked' : ''}> ${esc(n)}</label>`).join('');
+  $('#seasonYears').innerHTML = SEASONS.map(y => `<label class="chip"><input type="checkbox" data-y="${y}" ${selY.has(y) ? 'checked' : ''}> ${sz(y)}</label>`).join('');
+}
+renderSeasonUI();
+$('#seasonLeagues').addEventListener('change', e => { const n = e.target.dataset.lg; if (!n) return; e.target.checked ? selLg.add(n) : selLg.delete(n); ls.set('wbi-slg', [...selLg]); });
+$('#seasonYears').addEventListener('change', e => { const y = Number(e.target.dataset.y); if (!y) return; e.target.checked ? selY.add(y) : selY.delete(y); ls.set('wbi-sy', [...selY]); });
+async function sparql(q){
+  for (let t = 0; t < 2; t++) {
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 55000);
+    try {
+      const r = await fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q), {signal: ctl.signal});
+      if (r.status === 429) { await new Promise(x => setTimeout(x, 6000)); continue; }
+      if (!r.ok) throw new Error('Wikidata antwortet nicht (' + r.status + ')');
+      return (await r.json()).results.bindings;
+    } catch (e) { if (t) throw e.name === 'AbortError' ? new Error('Zeitüberschreitung bei Wikidata') : e; }
+    finally { clearTimeout(tm); }
+  }
+  throw new Error('Wikidata ist gerade überlastet');
+}
+async function seasonPlayers(lq, y, known){
+  const de = `?a schema:about ?p ; schema:isPartOf <https://de.wikipedia.org/> ; schema:name ?title .`;
+  return sparql(`SELECT DISTINCT ?p ?pLabel ?img ?title WHERE {
+    ?season wdt:P3450 wd:${lq} ; wdt:P580 ?st . FILTER(YEAR(?st) = ${y})
+    ?season wdt:P1923 ?team .
+    ?p p:P54 ?m . ?m ps:P54 ?team ; pq:P580 ?s . OPTIONAL { ?m pq:P582 ?e }
+    FILTER(?s <= "${y + 1}-06-30T00:00:00Z"^^xsd:dateTime && (!BOUND(?e) || ?e >= "${y}-08-01T00:00:00Z"^^xsd:dateTime))
+    ?p wdt:P106 wd:Q937857 ; wdt:P18 ?img .
+    ${known ? de : 'OPTIONAL { ' + de + ' }'}
+    SERVICE wikibase:label { bd:serviceParam wikibase:language "de,en". }
+  }`);
+}
+$('#seasonLoad').addEventListener('click', async () => {
+  const lgs = LEAGUES.filter(([n]) => selLg.has(n)), ys = SEASONS.filter(y => selY.has(y)), known = $('#seasonKnown').checked;
+  if (!lgs.length || !ys.length) { $('#seasonNote').textContent = 'Wähle mindestens eine Liga und eine Saison.'; return; }
+  if (!LIB.length) await loadLib();
+  const btn = $('#seasonLoad'); btn.disabled = true;
+  const idx = new Map(LIB.map(e => [e.key, e])), report = [];
+  let done = 0, total = lgs.length * ys.length, added = 0;
+  for (const [ln, lq] of lgs) for (const y of ys) {
+    done++; $('#seasonNote').textContent = `Lade ${ln} ${sz(y)} … (${done}/${total})`;
+    const cat = `Fußball-Saisons/${ln} ${sz(y)}`;
+    try {
+      const rows = await seasonPlayers(lq, y, known);
+      let n = 0;
+      for (const b of rows) {
+        const img = commonsUrl(b.img.value, 960); if (!img) continue;
+        const title = b.title ? b.title.value : '', name = (title || b.pLabel.value).replace(/\s*\([^)]*\)$/, '').trim();
+        if (!name || /^Q\d+$/.test(name)) continue;
+        const k = normA(name); let e = idx.get(k);
+        if (!e) { e = {key: k, name, cats: [], src: img, wiki: title ? 'de:' + title : '', page: title ? ['de', title] : null}; LIB.push(e); idx.set(k, e); added++; }
+        if (!e.cats.includes(cat)) { e.cats.push(cat); n++; }
+        if (!e.src) e.src = img;
+      }
+      if (n) selCats.add(cat);
+      report.push(`${ln} ${sz(y)}: ${n}`);
+    } catch (err) { report.push(`${ln} ${sz(y)}: Fehler (${err.message})`); }
+    await new Promise(x => setTimeout(x, 800));
+  }
+  ls.set('wbi-libcats', [...selCats]); openGroups.add('Fußball-Saisons'); ls.set('wbi-opengroups', [...openGroups]);
+  btn.disabled = false; libShow = 60; renderLib();
+  $('#seasonNote').textContent = 'Geladen: ' + report.join(' · ') + '. Die Saisons sind oben unter „Fußball-Saisons“ angehakt.';
 });
 
 }

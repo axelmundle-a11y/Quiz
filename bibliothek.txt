@@ -737,7 +737,7 @@ Agatha Christie | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musi
 Agrippina die Jüngere | Geschichte/Antike, Geschichte/Herrscher & Feldherren
 Aischylos | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
 Akbar | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren | de:Akbar I.
-Al-Chwarizmi | Geschichte/Mittelalter, Geschichte/Wissenschaft & Erfindungen
+Al-Chwarizmi | Geschichte/Mittelalter, Geschichte/Wissenschaft & Erfindungen | en:Al-Khwarizmi
 Alan Turing | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
 Albert Einstein | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
 Albert Schweitzer | Geschichte/20. Jahrhundert, Geschichte/Religion & Philosophie
@@ -750,7 +750,7 @@ Alexander Newski | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
 Alexander von Humboldt | Geschichte/19. Jahrhundert, Geschichte/Entdecker & Abenteurer, Geschichte/Wissenschaft & Erfindungen
 Alfred der Große | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
 Alfred Krupp | Geschichte/19. Jahrhundert, Geschichte/Politik & Gesellschaft
-Alfred Nobel | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Alfred Nobel | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen | en:Alfred Nobel
 Amelia Earhart | Geschichte/20. Jahrhundert, Geschichte/Entdecker & Abenteurer
 Amerigo Vespucci | Geschichte/Frühe Neuzeit, Geschichte/Entdecker & Abenteurer
 Andy Warhol | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
@@ -800,7 +800,7 @@ Carl Benz | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
 Carl Friedrich Gauß | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
 Carl von Linné | Geschichte/Frühe Neuzeit, Geschichte/Wissenschaft & Erfindungen
 Caspar David Friedrich | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
-Cato der Ältere | Geschichte/Antike, Geschichte/Politik & Gesellschaft | de:Marcus Porcius Cato der Ältere
+Cato der Ältere | Geschichte/Antike, Geschichte/Politik & Gesellschaft | en:Cato the Elder
 Cesare Borgia | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren
 Charles Babbage | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
 Charles Darwin | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
@@ -829,7 +829,7 @@ Diego Velázquez | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musi
 Dietrich Bonhoeffer | Geschichte/20. Jahrhundert, Geschichte/Religion & Philosophie
 Diogenes | Geschichte/Antike, Geschichte/Religion & Philosophie | de:Diogenes von Sinope
 Diokletian | Geschichte/Antike, Geschichte/Herrscher & Feldherren
-Donatello | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik
+Donatello | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik | en:Donatello
 Dschingis Khan | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
 Dwight D. Eisenhower | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft, Geschichte/Herrscher & Feldherren
 Echnaton | Geschichte/Antike, Geschichte/Herrscher & Feldherren
@@ -848,7 +848,7 @@ Emmeline Pankhurst | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellscha
 Enrico Fermi | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
 Epikur | Geschichte/Antike, Geschichte/Religion & Philosophie
 Erasmus von Rotterdam | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie
-Eratosthenes | Geschichte/Antike, Geschichte/Wissenschaft & Erfindungen
+Eratosthenes | Geschichte/Antike, Geschichte/Wissenschaft & Erfindungen | en:Eratosthenes
 Erich Honecker | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
 Erich Kästner | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
 Erik der Rote | Geschichte/Mittelalter, Geschichte/Entdecker & Abenteurer
@@ -894,8 +894,8 @@ George Orwell | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
 George Washington | Geschichte/Frühe Neuzeit, Geschichte/Politik & Gesellschaft, Geschichte/Herrscher & Feldherren
 Geronimo | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren
 Giacomo Casanova | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
-Giotto | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik | de:Giotto di Bondone
-Giovanni Boccaccio | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik
+Giotto | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik | en:Giotto
+Giovanni Boccaccio | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik | en:Giovanni Boccaccio
 Giuseppe Garibaldi | Geschichte/19. Jahrhundert, Geschichte/Politik & Gesellschaft
 Giuseppe Verdi | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
 Golda Meir | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
@@ -910,9 +910,9 @@ Grigori Rasputin | Geschichte/20. Jahrhundert, Geschichte/Religion & Philosophie
 Gustav II. Adolf | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren
 Gustav Klimt | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
 Gustav Stresemann | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
-Hadrian | Geschichte/Antike, Geschichte/Herrscher & Feldherren
-Hamilkar Barkas | Geschichte/Antike, Geschichte/Herrscher & Feldherren
-Hammurapi I. | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Hadrian | Geschichte/Antike, Geschichte/Herrscher & Feldherren | en:Hadrian
+Hamilkar Barkas | Geschichte/Antike, Geschichte/Herrscher & Feldherren | en:Hamilcar Barca
+Hammurapi I. | Geschichte/Antike, Geschichte/Herrscher & Feldherren | en:Hammurabi
 Hannah Arendt | Geschichte/20. Jahrhundert, Geschichte/Religion & Philosophie
 Hannibal | Geschichte/Antike, Geschichte/Herrscher & Feldherren
 Hans Christian Andersen | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
@@ -937,7 +937,7 @@ Hermann Hesse | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
 Hernán Cortés | Geschichte/Frühe Neuzeit, Geschichte/Entdecker & Abenteurer
 Herodes der Große | Geschichte/Antike, Geschichte/Herrscher & Feldherren
 Herodot | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
-Hieronymus Bosch | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik
+Hieronymus Bosch | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik | en:Hieronymus Bosch
 Hildegard von Bingen | Geschichte/Mittelalter, Geschichte/Religion & Philosophie, Geschichte/Wissenschaft & Erfindungen
 Hippokrates | Geschichte/Antike, Geschichte/Wissenschaft & Erfindungen | de:Hippokrates von Kos
 Ho Chi Minh | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
@@ -993,21 +993,21 @@ Kaiser Friedrich III. | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldh
 Kaiser Meiji | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren | de:Meiji
 Kaiser Wilhelm I. | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren | de:Wilhelm I. (Deutsches Reich)
 Kaiser Wilhelm II. | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren, Geschichte/20. Jahrhundert | de:Wilhelm II. (Deutsches Reich)
-Kaiserin Theophanu | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Theophanu
+Kaiserin Theophanu | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | en:Theophanu
 Kardinal Richelieu | Geschichte/Frühe Neuzeit, Geschichte/Politik & Gesellschaft | de:Armand-Jean du Plessis, duc de Richelieu
 Karl der Große | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
 Karl IV. | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Karl IV. (HRR)
 Karl Martell | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
 Karl Marx | Geschichte/19. Jahrhundert, Geschichte/Religion & Philosophie, Geschichte/Politik & Gesellschaft
 Karl May | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
-Karl V. | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren | de:Karl V. (HRR)
+Karl V. | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren | en:Charles V, Holy Roman Emperor
 Katharina die Große | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren | de:Katharina II. (Russland)
 Klaus Störtebeker | Geschichte/Mittelalter, Geschichte/Entdecker & Abenteurer
 Klemens von Metternich | Geschichte/19. Jahrhundert, Geschichte/Politik & Gesellschaft
 Kleopatra | Geschichte/Antike, Geschichte/Herrscher & Feldherren | de:Kleopatra VII.
 Knut der Große | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
 Konfuzius | Geschichte/Antike, Geschichte/Religion & Philosophie
-König David | Geschichte/Antike, Geschichte/Herrscher & Feldherren | de:David (Israel)
+König David | Geschichte/Antike, Geschichte/Herrscher & Feldherren | en:David
 König Ludwig II. | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren | de:Ludwig II. (Bayern)
 König Salomo | Geschichte/Antike, Geschichte/Herrscher & Feldherren | de:Salomo
 Konrad Adenauer | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
@@ -1071,7 +1071,7 @@ Molière | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
 Montesquieu | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie
 Mose | Geschichte/Antike, Geschichte/Religion & Philosophie
 Mutter Teresa | Geschichte/20. Jahrhundert, Geschichte/Religion & Philosophie
-Napoleon Bonaparte | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren, Geschichte/19. Jahrhundert
+Napoleon Bonaparte | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren, Geschichte/19. Jahrhundert | en:Napoleon
 Napoleon III. | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren
 Nebukadnezar II. | Geschichte/Antike, Geschichte/Herrscher & Feldherren
 Neil Armstrong | Geschichte/20. Jahrhundert, Geschichte/Entdecker & Abenteurer
@@ -1083,7 +1083,7 @@ Nikola Tesla | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
 Nikolaus Kopernikus | Geschichte/Frühe Neuzeit, Geschichte/Wissenschaft & Erfindungen
 Nofretete | Geschichte/Antike, Geschichte/Herrscher & Feldherren
 Oda Nobunaga | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren
-Olga von Kiew | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Olga von Kiew | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | en:Olga of Kiev
 Oliver Cromwell | Geschichte/Frühe Neuzeit, Geschichte/Politik & Gesellschaft
 Orville Wright | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
 Oscar Wilde | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
@@ -1120,7 +1120,7 @@ Pierre-Auguste Renoir | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur 
 Pippin der Jüngere | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
 Pjotr Tschaikowski | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik | de:Pjotr Iljitsch Tschaikowski
 Platon | Geschichte/Antike, Geschichte/Religion & Philosophie
-Plutarch | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
+Plutarch | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik | en:Plutarch
 Pocahontas | Geschichte/Frühe Neuzeit, Geschichte/Politik & Gesellschaft
 Pompeius | Geschichte/Antike, Geschichte/Politik & Gesellschaft | de:Gnaeus Pompeius Magnus
 Pontius Pilatus | Geschichte/Antike, Geschichte/Politik & Gesellschaft
@@ -1141,7 +1141,7 @@ Richard Löwenherz | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
 Richard Nixon | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
 Richard Wagner | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
 Roald Amundsen | Geschichte/19. Jahrhundert, Geschichte/Entdecker & Abenteurer, Geschichte/20. Jahrhundert
-Robert E. Lee | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren
+Robert E. Lee | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren | en:Robert E. Lee
 Robert Koch | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
 Robert Oppenheimer | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen | de:J. Robert Oppenheimer
 Robert Schumann | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
@@ -1153,7 +1153,7 @@ Rosa Luxemburg | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
 Rosa Parks | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
 Rudolf Diesel | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
 Rudolf von Habsburg | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Rudolf I. (HRR)
-Rurik | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Rurik | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | en:Rurik
 Søren Kierkegaard | Geschichte/19. Jahrhundert, Geschichte/Religion & Philosophie
 Saladin | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
 Salvador Dalí | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
@@ -1175,11 +1175,11 @@ Spartacus | Geschichte/Antike, Geschichte/Politik & Gesellschaft
 Stephen Hawking | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
 Süleyman der Prächtige | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren | de:Süleyman I.
 Sulla | Geschichte/Antike, Geschichte/Politik & Gesellschaft | de:Lucius Cornelius Sulla Felix
-Sundiata Keita | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Sundiata Keita | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | en:Sundiata Keita
 Sunzi | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
 Tacitus | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
 Thales | Geschichte/Antike, Geschichte/Wissenschaft & Erfindungen, Geschichte/Religion & Philosophie | de:Thales von Milet
-Themistokles | Geschichte/Antike, Geschichte/Politik & Gesellschaft
+Themistokles | Geschichte/Antike, Geschichte/Politik & Gesellschaft | en:Themistocles
 Theoderich der Große | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
 Theodor Fontane | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
 Theodora | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Theodora I.
@@ -1261,7 +1261,7 @@ Alexis Sánchez | Fußball/Premier League, Fußball/Rest der Welt
 Alfredo Di Stéfano | Fußball/La Liga, Fußball/Rest der Welt
 Ali Daei | Fußball/Rest der Welt
 Alisson Becker | Fußball/Premier League
-Allan Simonsen | Fußball/Bundesliga
+Allan Simonsen | Fußball/Bundesliga | de:Allan Simonsen (Fußballspieler)
 Alphonso Davies | Fußball/Bundesliga
 Andoni Zubizarreta | Fußball/La Liga
 André-Pierre Gignac | Fußball/Ligue 1
@@ -1272,7 +1272,7 @@ Andrés Iniesta | Fußball/La Liga
 Andrij Schewtschenko | Fußball/Serie A, Fußball/Rest der Welt
 Andy Cole | Fußball/Premier League
 Ángel Di María | Fußball/La Liga, Fußball/Ligue 1
-Anthony Yeboah | Fußball/Bundesliga
+Anthony Yeboah | Fußball/Bundesliga | en:Tony Yeboah
 Antoine Griezmann | Fußball/La Liga
 Antonio Cassano | Fußball/Serie A
 Antonio Conte | Fußball/Serie A
@@ -1290,7 +1290,7 @@ Bebeto | Fußball/Rest der Welt
 Benedikt Höwedes | Fußball/Bundesliga
 Bernardo Silva | Fußball/Premier League, Fußball/Ligue 1
 Bernd Hölzenbein | Fußball/Bundesliga
-Bernd Schneider | Fußball/Bundesliga
+Bernd Schneider | Fußball/Bundesliga | de:Bernd Schneider (Fußballspieler, 1973)
 Berti Vogts | Fußball/Bundesliga
 Bixente Lizarazu | Fußball/Bundesliga, Fußball/Ligue 1
 Blaise Matuidi | Fußball/Ligue 1
@@ -1300,7 +1300,7 @@ Bodo Illgner | Fußball/Bundesliga
 Bradley Barcola | Fußball/Ligue 1
 Brian Laudrup | Fußball/Rest der Welt
 Bruno Conti | Fußball/Serie A
-Bruno Fernandes | Fußball/Premier League
+Bruno Fernandes | Fußball/Premier League | de:Bruno Fernandes (Fußballspieler, 1994)
 Bruno Guimarães | Fußball/Premier League
 Bryan Robson | Fußball/Premier League
 Bukayo Saka | Fußball/Premier League
@@ -1331,7 +1331,7 @@ Cuauhtémoc Blanco | Fußball/Rest der Welt
 Dani Alves | Fußball/La Liga
 Dani Carvajal | Fußball/La Liga
 Dani Olmo | Fußball/La Liga
-Daniel Passarella | Fußball/Rest der Welt
+Daniel Passarella | Fußball/Rest der Welt | en:Daniel Passarella
 Daniele De Rossi | Fußball/Serie A
 David Alaba | Fußball/Bundesliga
 David Beckham | Fußball/Premier League, Fußball/La Liga, Fußball/Ligue 1, Fußball/Rest der Welt
@@ -1362,12 +1362,12 @@ Dries Mertens | Fußball/Serie A
 Dušan Vlahović | Fußball/Serie A
 Dwight Yorke | Fußball/Premier League
 Eden Hazard | Fußball/Premier League, Fußball/Ligue 1
-Ederson | Fußball/Premier League
+Ederson | Fußball/Premier League | de:Ederson (Fußballspieler, 1993)
 Edgar Davids | Fußball/Serie A, Fußball/Rest der Welt
 Edin Džeko | Fußball/Bundesliga, Fußball/Serie A
 Edinson Cavani | Fußball/Serie A, Fußball/Ligue 1, Fußball/Rest der Welt
 Edwin van der Sar | Fußball/Premier League
-Elías Figueroa | Fußball/Rest der Welt
+Elías Figueroa | Fußball/Rest der Welt | de:Elías Figueroa (Fußballspieler, 1946)
 Emilio Butragueño | Fußball/La Liga
 Emmanuel Adebayor | Fußball/Ligue 1
 Emmanuel Petit | Fußball/Ligue 1
@@ -1386,7 +1386,7 @@ Federico Chiesa | Fußball/Serie A
 Federico Valverde | Fußball/La Liga
 Felix Magath | Fußball/Bundesliga
 Ferenc Puskás | Fußball/La Liga, Fußball/Rest der Welt
-Fernandinho | Fußball/Premier League
+Fernandinho | Fußball/Premier League | de:Fernandinho (Fußballspieler, Mai 1985)
 Fernando Hierro | Fußball/La Liga
 Fernando Morientes | Fußball/La Liga
 Fernando Redondo | Fußball/La Liga
@@ -1406,12 +1406,12 @@ Fredi Bobic | Fußball/Bundesliga
 Frenkie de Jong | Fußball/La Liga
 Fritz Walter | Fußball/Bundesliga
 Gabriel Batistuta | Fußball/Serie A, Fußball/Rest der Welt
-Gaetano Scirea | Fußball/Serie A
+Gaetano Scirea | Fußball/Serie A | en:Gaetano Scirea
 Gareth Bale | Fußball/Premier League, Fußball/La Liga
 Garrincha | Fußball/Rest der Welt
 Gary Lineker | Fußball/Premier League
 Gary Neville | Fußball/Premier League
-Gavi | Fußball/La Liga
+Gavi | Fußball/La Liga | de:Gavi (Fußballspieler)
 Gennaro Gattuso | Fußball/Serie A
 George Best | Fußball/Premier League
 George Weah | Fußball/Serie A, Fußball/Ligue 1, Fußball/Rest der Welt
@@ -1438,7 +1438,7 @@ Grzegorz Lato | Fußball/Rest der Welt
 Guido Buchwald | Fußball/Bundesliga
 Gunnar Nordahl | Fußball/Rest der Welt
 Günter Netzer | Fußball/Bundesliga
-Guti | Fußball/La Liga
+Guti | Fußball/La Liga | de:Guti (Fußballspieler)
 Hakan Şükür | Fußball/Rest der Welt
 Harry Kane | Fußball/Bundesliga, Fußball/Premier League
 Harry Kewell | Fußball/Rest der Welt
@@ -1447,17 +1447,17 @@ Hatem Ben Arfa | Fußball/Ligue 1
 Helmut Rahn | Fußball/Bundesliga
 Henrik Larsson | Fußball/Rest der Welt
 Hernán Crespo | Fußball/Serie A
-Heung-min Son | Fußball/Bundesliga, Fußball/Premier League
+Heung-min Son | Fußball/Bundesliga, Fußball/Premier League | de:Son Heung-min
 Hidetoshi Nakata | Fußball/Serie A, Fußball/Rest der Welt
 Horst Hrubesch | Fußball/Bundesliga
-Hristo Stoitschkow | Fußball/La Liga, Fußball/Rest der Welt
+Hristo Stoitschkow | Fußball/La Liga, Fußball/Rest der Welt | de:Christo Stoitschkow
 Hugo Ekitiké | Fußball/Ligue 1
 Hugo Lloris | Fußball/Ligue 1
 Hugo Sánchez | Fußball/La Liga
-Hulk | Fußball/Rest der Welt
+Hulk | Fußball/Rest der Welt | de:Hulk (Fußballspieler)
 Iago Aspas | Fußball/La Liga
 Ian Rush | Fußball/Premier League
-Ian Wright | Fußball/Premier League
+Ian Wright | Fußball/Premier League | de:Ian Wright (Fußballspieler)
 Iker Casillas | Fußball/La Liga
 İlkay Gündoğan | Fußball/Bundesliga
 Isco | Fußball/La Liga
@@ -1484,7 +1484,7 @@ Jermain Defoe | Fußball/Premier League
 Jérôme Boateng | Fußball/Bundesliga
 Jesús Navas | Fußball/La Liga
 Jimmy Floyd Hasselbaink | Fußball/Premier League
-Joaquín | Fußball/La Liga
+Joaquín | Fußball/La Liga | de:Joaquín (Fußballspieler, 1981)
 Johan Cruyff | Fußball/La Liga, Fußball/Rest der Welt
 Johan Micoud | Fußball/Ligue 1
 John Stones | Fußball/Premier League
@@ -1503,7 +1503,7 @@ Juanito | Fußball/La Liga
 Jude Bellingham | Fußball/Bundesliga, Fußball/La Liga
 Julen Guerrero | Fußball/La Liga
 Julian Draxler | Fußball/Bundesliga
-Júlio César | Fußball/Serie A
+Júlio César | Fußball/Serie A | de:Júlio César (Fußballspieler, 1963)
 Juninho Pernambucano | Fußball/Ligue 1
 Jupp Heynckes | Fußball/Bundesliga
 Jürgen Grabowski | Fußball/Bundesliga
@@ -1526,8 +1526,8 @@ Kevin Trapp | Fußball/Bundesliga
 Khvicha Kvaratskhelia | Fußball/Serie A, Fußball/Ligue 1
 Kingsley Coman | Fußball/Bundesliga, Fußball/Ligue 1
 Klaas-Jan Huntelaar | Fußball/Bundesliga
-Klaus Fischer | Fußball/Bundesliga
-Koke | Fußball/La Liga
+Klaus Fischer | Fußball/Bundesliga | de:Klaus Fischer (Fußballspieler)
+Koke | Fußball/La Liga | de:Koke (Fußballspieler, 1992)
 Krassimir Balakow | Fußball/Bundesliga
 Kyle Walker | Fußball/Premier League
 Kylian Mbappé | Fußball/La Liga, Fußball/Ligue 1
@@ -1549,10 +1549,10 @@ Lothar Matthäus | Fußball/Bundesliga, Fußball/Serie A
 Luca Toni | Fußball/Bundesliga, Fußball/Serie A
 Lúcio | Fußball/Bundesliga
 Ludovic Giuly | Fußball/Ligue 1
-Luigi Riva | Fußball/Serie A
+Luigi Riva | Fußball/Serie A | en:Gigi Riva
 Luís Figo | Fußball/La Liga, Fußball/Rest der Welt
-Luis Suárez | Fußball/Premier League, Fußball/La Liga, Fußball/Rest der Welt
-Luis Suárez Miramontes | Fußball/La Liga
+Luis Suárez | Fußball/Premier League, Fußball/La Liga, Fußball/Rest der Welt | de:Luis Suárez (Fußballspieler, 1987)
+Luis Suárez Miramontes | Fußball/La Liga | en:Luis Suárez (Spanish footballer)
 Luka Jović | Fußball/Bundesliga
 Luka Modrić | Fußball/Premier League, Fußball/La Liga, Fußball/Rest der Welt
 Lukas Podolski | Fußball/Bundesliga
@@ -1561,7 +1561,7 @@ Manfred Kaltz | Fußball/Bundesliga
 Manuel Neuer | Fußball/Bundesliga
 Marc-André ter Stegen | Fußball/La Liga
 Marcel Desailly | Fußball/Ligue 1
-Marcelo | Fußball/La Liga
+Marcelo | Fußball/La Liga | de:Marcelo (Fußballspieler, 1988)
 Marcelo Salas | Fußball/Rest der Welt
 Marco Reus | Fußball/Bundesliga
 Marco Tardelli | Fußball/Serie A
@@ -1578,7 +1578,7 @@ Mario Kempes | Fußball/Rest der Welt
 Mario Mandžukić | Fußball/Bundesliga, Fußball/Serie A
 Mark Viduka | Fußball/Rest der Welt
 Marouane Chamakh | Fußball/Ligue 1
-Marquinhos | Fußball/Ligue 1
+Marquinhos | Fußball/Ligue 1 | de:Marquinhos (Fußballspieler, 1994)
 Martin Ødegaard | Fußball/Premier League
 Martín Palermo | Fußball/Rest der Welt
 Mason Mount | Fußball/Premier League
@@ -1586,7 +1586,7 @@ Mathieu Valbuena | Fußball/Ligue 1
 Mats Hummels | Fußball/Bundesliga
 Matt Le Tissier | Fußball/Premier League
 Matthias Sammer | Fußball/Bundesliga
-Max Kruse | Fußball/Bundesliga
+Max Kruse | Fußball/Bundesliga | de:Max Kruse (Fußballspieler)
 Mehmet Scholl | Fußball/Bundesliga
 Memphis Depay | Fußball/Ligue 1
 Mesut Özil | Fußball/Premier League, Fußball/La Liga
@@ -1618,7 +1618,7 @@ Olivier Giroud | Fußball/Ligue 1
 Ousmane Dembélé | Fußball/La Liga, Fußball/Ligue 1
 Paolo Guerrero | Fußball/Rest der Welt
 Paolo Maldini | Fußball/Serie A
-Paolo Rossi | Fußball/Serie A
+Paolo Rossi | Fußball/Serie A | de:Paolo Rossi (Fußballspieler)
 Park Ji-sung | Fußball/Premier League, Fußball/Rest der Welt
 Patrice Evra | Fußball/Ligue 1
 Patrick Kluivert | Fußball/Rest der Welt
@@ -1650,7 +1650,7 @@ Rafael van der Vaart | Fußball/Bundesliga
 Raheem Sterling | Fußball/Premier League
 Raí | Fußball/Ligue 1
 Raphinha | Fußball/La Liga
-Raúl | Fußball/Bundesliga, Fußball/La Liga
+Raúl | Fußball/Bundesliga, Fußball/La Liga | de:Raúl (Fußballspieler)
 Raymond Kopa | Fußball/Ligue 1
 René Higuita | Fußball/Rest der Welt
 Rio Ferdinand | Fußball/Premier League
@@ -1672,12 +1672,12 @@ Romário | Fußball/La Liga
 Romelu Lukaku | Fußball/Premier League, Fußball/Serie A
 Ronald Koeman | Fußball/La Liga
 Ronaldinho | Fußball/La Liga, Fußball/Serie A, Fußball/Ligue 1, Fußball/Rest der Welt
-Ronaldo | Fußball/La Liga, Fußball/Serie A
+Ronaldo | Fußball/La Liga, Fußball/Serie A | de:Ronaldo (Fußballspieler, 1976)
 Roque Santa Cruz | Fußball/Rest der Welt
 Roy Keane | Fußball/Premier League
 Roy Makaay | Fußball/Bundesliga
 Rudi Völler | Fußball/Bundesliga, Fußball/Serie A, Fußball/Ligue 1
-Rui Costa | Fußball/Serie A
+Rui Costa | Fußball/Serie A | de:Rui Costa (Fußballspieler)
 Ruud Gullit | Fußball/Serie A
 Ruud van Nistelrooy | Fußball/La Liga
 Ryan Giggs | Fußball/Premier League
@@ -1697,10 +1697,10 @@ Serhou Guirassy | Fußball/Bundesliga
 Shinji Kagawa | Fußball/Bundesliga
 Sidney Govou | Fußball/Ligue 1
 Siniša Mihajlović | Fußball/Serie A
-Sócrates | Fußball/Rest der Welt
+Sócrates | Fußball/Rest der Welt | de:Sócrates (Fußballspieler)
 Sol Campbell | Fußball/Premier League
 Sonny Anderson | Fußball/Ligue 1
-Stefan Effenberg | Fußball/Bundesliga
+Stefan Effenberg | Fußball/Bundesliga | en:Stefan Effenberg
 Stéphane Chapuisat | Fußball/Bundesliga
 Steve Mandanda | Fußball/Ligue 1
 Steven Gerrard | Fußball/Premier League
@@ -1718,7 +1718,7 @@ Tim Cahill | Fußball/Rest der Welt
 Timo Werner | Fußball/Bundesliga
 Tomas Brolin | Fußball/Rest der Welt
 Toni Kroos | Fußball/Bundesliga, Fußball/La Liga
-Toni Schumacher | Fußball/Bundesliga
+Toni Schumacher | Fußball/Bundesliga | de:Toni Schumacher (Fußballspieler, 1954)
 Tony Adams | Fußball/Premier League
 Torsten Frings | Fußball/Bundesliga
 Trent Alexander-Arnold | Fußball/Premier League
@@ -1731,7 +1731,7 @@ Vincent Kompany | Fußball/Premier League
 Vincenzo Montella | Fußball/Serie A
 Vinícius Júnior | Fußball/La Liga
 Virgil van Dijk | Fußball/Premier League
-Vitinha | Fußball/Ligue 1
+Vitinha | Fußball/Ligue 1 | de:Vitinha (Fußballspieler, Februar 2000)
 Warren Zaïre-Emery | Fußball/Ligue 1
 Wayne Rooney | Fußball/Premier League
 Wesley Sneijder | Fußball/La Liga, Fußball/Serie A
@@ -1755,11 +1755,11 @@ Zvonimir Boban | Fußball/Rest der Welt
 Adrià Figueras | Handball/Spanien
 Adrián Sipos | Handball/Ungarn
 Adrien Dipanda | Handball/Frankreich
-Agustín Casado | Handball/Spanien
+Agustín Casado | Handball/Spanien | en:Agustín Casado
 Ahmed El-Ahmar | Handball/Rest der Welt
 Albert Rocas | Handball/Spanien
 Alberto Entrerríos | Handball/Spanien
-Aleix Gómez | Handball/Spanien
+Aleix Gómez | Handball/Spanien | en:Aleix Gómez
 Alex Dujshebaev | Handball/Bundesliga, Handball/Spanien
 Alexander Petersson | Handball/Bundesliga
 Alexandra Lacrabère | Handball/Frauen
@@ -1771,7 +1771,7 @@ Anders Eggert | Handball/Bundesliga, Handball/Dänemark
 Andrea Lekić | Handball/Frauen
 Andreas Nilsson | Handball/Ungarn
 Andreas Palicka | Handball/Bundesliga
-Andreas Thiel | Handball/Bundesliga
+Andreas Thiel | Handball/Bundesliga | de:Andreas Thiel (Handballspieler)
 Andreas Wolff | Handball/Bundesliga | de:Andreas Wolff (Handballspieler)
 Andrei Lawrow | Handball/Frankreich, Handball/Rest der Welt | de:Andrei Iwanowitsch Lawrow
 Andy Schmid | Handball/Dänemark, Handball/Rest der Welt
@@ -1782,8 +1782,7 @@ Anna Loerper | Handball/Frauen
 Anna Wjachirewa | Handball/Frauen | de:Anna Wiktorowna Wjachirewa
 Anne Mette Hansen | Handball/Frauen
 Antje Lauenroth | Handball/Frauen
-Antonio Ugalde | Handball/Spanien
-Arno Ehret | Handball/Bundesliga
+Arno Ehret | Handball/Bundesliga | en:Arno Ehret
 Arnór Atlason | Handball/Bundesliga
 Aron Pálmarsson | Handball/Bundesliga, Handball/Spanien, Handball/Ungarn, Handball/Rest der Welt
 Arpad Šterbik | Handball/Spanien, Handball/Ungarn
@@ -1833,7 +1832,7 @@ Dika Mem | Handball/Frankreich, Handball/Spanien
 Dinah Eckerle | Handball/Frauen
 Domagoj Duvnjak | Handball/Bundesliga, Handball/Rest der Welt
 Dominik Klein | Handball/Bundesliga
-Dominik Máthé | Handball/Ungarn
+Dominik Máthé | Handball/Ungarn | en:Dominik Máthé
 Dragan Gajič | Handball/Ungarn
 Drago Vuković | Handball/Bundesliga
 Dylan Nahi | Handball/Frankreich
@@ -1876,8 +1875,8 @@ Henrik Møllgaard Jensen | Handball/Frankreich, Handball/Dänemark
 Henrik Toft Hansen | Handball/Bundesliga, Handball/Dänemark
 Holger Glandorf | Handball/Bundesliga
 Hugo Descat | Handball/Frankreich, Handball/Ungarn
-Hussein Zaky | Handball/Rest der Welt
-Ian Tarrafeta | Handball/Spanien
+Hussein Zaky | Handball/Rest der Welt | en:Hussein Zaky
+Ian Tarrafeta | Handball/Spanien | en:Ian Tarrafeta
 Igor Anic | Handball/Frankreich
 Igor Vori | Handball/Bundesliga, Handball/Rest der Welt
 Iker Romero | Handball/Bundesliga, Handball/Spanien
@@ -1903,18 +1902,17 @@ Joan Cañellas | Handball/Spanien
 Jochen Fraatz | Handball/Bundesliga
 Joël Abati | Handball/Frankreich
 Jóhan á Plógv Hansen | Handball/Dänemark
-Johan Hansen | Handball/Dänemark | de:Johan Hansen (Handballspieler)
 Johan Sjöstrand | Handball/Bundesliga, Handball/Dänemark
 Johannes Bitter | Handball/Bundesliga
 Johannes Golla | Handball/Bundesliga
-Jorge Maqueda | Handball/Spanien, Handball/Rest der Welt
+Jorge Maqueda | Handball/Spanien, Handball/Rest der Welt | en:Jorge Maqueda
 José Javier Hombrados | Handball/Spanien
 Jovanka Radičević | Handball/Frauen
 Juanín García | Handball/Spanien
 Julen Aguinagalde | Handball/Spanien, Handball/Rest der Welt
 Julia Behnke | Handball/Frauen
 Julian Köster | Handball/Bundesliga
-Julius Kühn | Handball/Bundesliga
+Julius Kühn | Handball/Bundesliga | de:Julius Kühn (Handballspieler)
 Juri Knorr | Handball/Bundesliga, Handball/Spanien
 Kai Häfner | Handball/Bundesliga
 Kalidiatou Niakaté | Handball/Frauen
@@ -1933,7 +1931,7 @@ Kevin Møller | Handball/Dänemark
 Kim Andersson | Handball/Bundesliga, Handball/Dänemark
 Kim Ekdahl Du Rietz | Handball/Frankreich
 Kiril Lazarov | Handball/Frankreich, Handball/Spanien, Handball/Ungarn, Handball/Rest der Welt
-Klavs Bruun Jørgensen | Handball/Dänemark
+Klavs Bruun Jørgensen | Handball/Dänemark | en:Klavs Bruun Jørgensen
 Kristian Bjørnsen | Handball/Dänemark
 Kristian Kjelling | Handball/Dänemark
 Kristina Kristiansen | Handball/Frauen
@@ -1975,7 +1973,7 @@ Marta Mangué | Handball/Frauen
 Martin Schwalb | Handball/Bundesliga
 Martin Strobel | Handball/Bundesliga
 Máté Lékai | Handball/Ungarn
-Mateo Garralda | Handball/Spanien
+Mateo Garralda | Handball/Spanien | en:Mateo Garralda
 Mathias Gidsel | Handball/Bundesliga, Handball/Dänemark
 Mathieu Grébille | Handball/Frankreich
 Melvyn Richardson | Handball/Frankreich, Handball/Spanien
@@ -2017,7 +2015,7 @@ Paul Drux | Handball/Bundesliga
 Pauletta Foppa | Handball/Frauen
 Petar Nenadić | Handball/Ungarn, Handball/Rest der Welt
 Péter Gulyás | Handball/Ungarn
-Péter Kovács | Handball/Ungarn | de:Péter Kovács (Handballspieler)
+Péter Kovács | Handball/Ungarn | en:Péter Kovács (handballer)
 Philippe Gardent | Handball/Frankreich
 Polina Kusnezowa | Handball/Frauen | de:Polina Wiktorowna Kusnezowa
 Rasmus Lauge Schmidt | Handball/Bundesliga, Handball/Dänemark, Handball/Ungarn
@@ -2033,7 +2031,7 @@ Romain Lagarde | Handball/Frankreich
 Rubén Garabaya | Handball/Spanien, Handball/Rest der Welt
 Rune Dahmke | Handball/Bundesliga
 Sławomir Szmal | Handball/Rest der Welt
-Søren Stryger | Handball/Dänemark
+Søren Stryger | Handball/Dänemark | en:Søren Stryger
 Samuel Honrubia | Handball/Frankreich
 Sander Sagosen | Handball/Bundesliga, Handball/Frankreich, Handball/Dänemark, Handball/Rest der Welt
 Sandra Toft | Handball/Frauen
