@@ -1027,7 +1027,7 @@ async function resolveWiki(entries, force){
 }
 async function loadLib(force){
   const st = $('#libStatus');
-  if (!force) { const c = ls.get('wbi-lib8', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
+  if (!force) { const c = ls.get('wbi-lib9', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
   if (libLoading) return; libLoading = true; st.textContent = 'Lade Bibliothek …';
   try {
     const [list, paths] = await Promise.all([fetchList(), fetchTree().catch(e => { st.textContent = e.message; return []; })]);
@@ -1049,7 +1049,7 @@ async function loadLib(force){
     await resolveWiki(LIB, force);
     try { const ps = await db.ref('libpicks').once('value'); const pk = vals(ps.val()); for (const e of LIB) { const s = pk[e.key.replace(/[.#$\[\]\/]/g, '_')]; if (typeof s === 'string' && (WIKI_RE.test(s) || OWN_RE.test(s))) e.src = s; } } catch (err) {}
     LIB.sort((a, b) => a.name.localeCompare(b.name, 'de'));
-    ls.set('wbi-lib8', {t: Date.now(), list: LIB});
+    ls.set('wbi-lib9', {t: Date.now(), list: LIB});
     renderLib();
   } catch (e) { st.textContent = 'Bibliothek konnte nicht geladen werden: ' + e.message; }
   libLoading = false;
@@ -1155,7 +1155,7 @@ function setPick(e, s){
   e.src = s;
   if (db) db.ref('libpicks/' + pickKey(e.key)).set(s).catch(() => {});
   if (OWN_RE.test(s)) loadOwn(s.slice(4));
-  ls.set('wbi-lib8', {t: Date.now(), list: LIB});
+  ls.set('wbi-lib9', {t: Date.now(), list: LIB});
   const id = Q.order.find(i => normA(Q.ans[i]) === e.key);
   if (id) {
     const nid = 'L' + rid(9), ix = Q.order.indexOf(id);

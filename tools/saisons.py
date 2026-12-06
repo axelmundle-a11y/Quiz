@@ -126,10 +126,10 @@ def main():
             for t, ps in by_team.items():
                 for b in sorted(ps.values(), key=lambda b: -int(b['sl']['value']))[:PER_TEAM]:
                     q = b['p']['value'].rsplit('/', 1)[-1]
-                    src = commons_url(b['img']['value'])
-                    if not src:
-                        continue
+                    if not commons_url(b['img']['value']):
+                        continue  # nur Spieler mit brauchbarem Foto
                     title = b['title']['value']
+                    src = 'de:' + title
                     name = re.sub(r'\s*\([^)]*\)$', '', title).strip()
                     e = people.setdefault(q, {'name': name, 'cats': [], 'src': src, 'clubs': {}})
                     cat = f'Fußball-Saisons/{ln} {label}'
@@ -142,7 +142,7 @@ def main():
             report.append(f'{ln} {label}: {n}')
             print(report[-1], flush=True)
             time.sleep(2)
-    lines = ['# Automatisch erzeugt von tools/saisons.py (Daten: Wikidata, Fotos: Wikimedia Commons).',
+    lines = ['# Automatisch erzeugt von tools/saisons.py (Daten: Wikidata). Fotos sucht das Quiz beim Laden auf Wikipedia.',
              f'# Stand: {today.isoformat()} · pro Verein die {PER_TEAM} bekanntesten Spieler der Saison.',
              '# Nicht von Hand bearbeiten – Änderungen werden beim nächsten Lauf überschrieben.', '']
     for e in sorted(people.values(), key=lambda e: e['name'].lower()):
