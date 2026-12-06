@@ -1268,9 +1268,9 @@ async function sparql(q){
   throw new Error('Wikidata ist gerade überlastet');
 }
 async function seasonPlayers(lq, y, known){
-  const teams = await sparql(`SELECT DISTINCT ?team WHERE { ?season wdt:P3450 wd:${lq} ; wdt:P580 ?st . FILTER(YEAR(?st) = ${y}) ?season wdt:P1923 ?team . }`);
+  const teams = await sparql(`SELECT DISTINCT ?team ?club WHERE { ?season wdt:P3450 wd:${lq} ; wdt:P580 ?st . FILTER(YEAR(?st) = ${y}) ?season wdt:P1923 ?team . OPTIONAL { ?team wdt:P31 wd:Q103229495 ; wdt:P361 ?club . } }`);
   if (!teams.length) return [];
-  const vals = teams.map(b => 'wd:' + b.team.value.split('/').pop()).join(' ');
+  const vals = [...new Set(teams.flatMap(b => [b.team.value, b.club ? b.club.value : null]).filter(Boolean).map(v => 'wd:' + v.split('/').pop()))].join(' ');
   const de = `?a schema:about ?p ; schema:isPartOf <https://de.wikipedia.org/> ; schema:name ?title .`;
   return sparql(`SELECT DISTINCT ?p ?pLabel ?img ?title ?team ?sl WHERE {
     VALUES ?team { ${vals} }
