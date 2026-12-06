@@ -86,7 +86,7 @@ def season_players(lq, y):
     return names, sparql(f'''SELECT DISTINCT ?p ?img ?title ?team ?sl WHERE {{
       VALUES ?team {{ {vals} }}
       ?p p:P54 ?m . ?m ps:P54 ?team ; pq:P580 ?s . OPTIONAL {{ ?m pq:P582 ?e }}
-      FILTER(?s <= "{y + 1}-06-30T00:00:00Z"^^xsd:dateTime && ((BOUND(?e) && ?e >= "{y}-08-01T00:00:00Z"^^xsd:dateTime) || (!BOUND(?e) && ?s >= "{y - 4}-07-01T00:00:00Z"^^xsd:dateTime)))
+      FILTER(?s <= "{y + 1}-02-15T00:00:00Z"^^xsd:dateTime && ((BOUND(?e) && ?e >= "{y}-10-01T00:00:00Z"^^xsd:dateTime) || (!BOUND(?e) && ?s >= "{y - 4}-07-01T00:00:00Z"^^xsd:dateTime)))
       ?p wdt:P106 wd:Q937857 ; wdt:P21 wd:Q6581097 ; wdt:P18 ?img ; wikibase:sitelinks ?sl .
       ?a schema:about ?p ; schema:isPartOf <https://de.wikipedia.org/> ; schema:name ?title .
     }}''')
