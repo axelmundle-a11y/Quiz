@@ -1,0 +1,222 @@
+# Bibliothek für das „Wer bin ich?“-Quiz
+#
+# Eine Zeile pro Person:   Name | Kategorie, Kategorie, … | (optional) Bildquelle
+#
+# - Der Name ist die Lösung im Quiz.
+# - Kategorien mit Komma trennen. Eine Person kann beliebig viele Kategorien haben,
+#   kommt im Quiz aber trotzdem nur einmal vor.
+# - Ohne Bildquelle sucht das Quiz das Foto automatisch auf Wikipedia (erst deutsch, dann englisch).
+# - Bildquelle kann sein:
+#     de:Wikipedia-Titel          z. B. de:Pink (Sängerin)   (wenn der Name mehrdeutig ist)
+#     en:Wikipedia-Titel          z. B. en:Seal (musician)
+#     mehrere mit ;               z. B. de:Seal (Sänger);en:Seal (musician)
+#     bilder/Ordner/Datei.jpg     ein eigenes Foto aus dem Ordner „bilder“ in GitHub
+#     https://upload.wikimedia.org/…  direkter Link zu einem Wikimedia-Bild
+# - Zeilen mit # am Anfang werden ignoriert.
+
+# ===== Sänger Deutschland (inkl. bekannte deutschsprachige Stars aus Österreich/Schweiz) =====
+Helene Fischer | Sänger Deutschland, 2000er, 2010er, 2020er
+Herbert Grönemeyer | Sänger Deutschland, 80er, 90er, 2000er
+Udo Lindenberg | Sänger Deutschland, 70er, 80er, 2010er
+Nena | Sänger Deutschland, 80er, 2000er
+Peter Maffay | Sänger Deutschland, 70er, 80er, 90er
+Marius Müller-Westernhagen | Sänger Deutschland, 80er, 90er
+Andrea Berg | Sänger Deutschland, 2000er, 2010er
+Roland Kaiser | Sänger Deutschland, 80er, 2010er
+Udo Jürgens | Sänger Deutschland, 60er, 70er, 80er
+Nicole | Sänger Deutschland, 80er | de:Nicole (Sängerin)
+Xavier Naidoo | Sänger Deutschland, 2000er
+Sarah Connor | Sänger Deutschland, 2000er, 2010er | de:Sarah Connor (Sängerin)
+Lena Meyer-Landrut | Sänger Deutschland, 2010er
+Mark Forster | Sänger Deutschland, 2010er | de:Mark Forster (Sänger)
+Max Giesinger | Sänger Deutschland, 2010er
+Tim Bendzko | Sänger Deutschland, 2010er
+Andreas Bourani | Sänger Deutschland, 2010er
+Clueso | Sänger Deutschland, 2000er, 2010er
+Philipp Poisel | Sänger Deutschland, 2010er
+Wincent Weiss | Sänger Deutschland, 2010er
+Johannes Oerding | Sänger Deutschland, 2010er
+Wolfgang Petry | Sänger Deutschland, 80er, 90er
+Matthias Reim | Sänger Deutschland, 90er
+Falco | Sänger Deutschland, 80er | de:Falco (Musiker)
+DJ Ötzi | Sänger Deutschland, 2000er
+Andreas Gabalier | Sänger Deutschland, 2010er
+Vanessa Mai | Sänger Deutschland, 2010er
+Beatrice Egli | Sänger Deutschland, 2010er
+Florian Silbereisen | Sänger Deutschland, 2010er, 2020er
+Howard Carpendale | Sänger Deutschland, 70er, 80er
+Heino | Sänger Deutschland, 70er
+Roy Black | Sänger Deutschland, 60er, 70er | de:Roy Black (Sänger)
+Rex Gildo | Sänger Deutschland, 70er
+Jürgen Drews | Sänger Deutschland, 70er, 2000er
+Michael Wendler | Sänger Deutschland, 2010er
+Semino Rossi | Sänger Deutschland, 2000er
+Vicky Leandros | Sänger Deutschland, 70er
+Katja Ebstein | Sänger Deutschland, 70er
+Marianne Rosenberg | Sänger Deutschland, 70er
+Juliane Werding | Sänger Deutschland, 70er
+Rio Reiser | Sänger Deutschland, 80er
+Konstantin Wecker | Sänger Deutschland, 80er
+Reinhard Mey | Sänger Deutschland, 70er
+Klaus Lage | Sänger Deutschland, 80er
+Purple Schulz | Sänger Deutschland, 80er
+Joachim Witt | Sänger Deutschland, 80er
+Markus | Sänger Deutschland, 80er | de:Markus (Sänger)
+Hubert Kah | Sänger Deutschland, 80er
+Nino de Angelo | Sänger Deutschland, 80er
+Peter Schilling | Sänger Deutschland, 80er
+Sandra | Sänger Deutschland, 80er | de:Sandra (Sängerin)
+C. C. Catch | Sänger Deutschland, 80er
+Thomas Anders | Sänger Deutschland, 80er
+Dieter Bohlen | Sänger Deutschland, 80er, 2000er
+Blümchen | Sänger Deutschland, 90er | de:Blümchen (Sängerin)
+Yvonne Catterfeld | Sänger Deutschland, 2000er
+Jeanette Biedermann | Sänger Deutschland, 2000er
+Sasha | Sänger Deutschland, 90er, 2000er | de:Sasha (Sänger)
+Laith Al-Deen | Sänger Deutschland, 2000er
+Rea Garvey | Sänger Deutschland, 2010er
+Sido | Sänger Deutschland, 2000er, 2010er | de:Sido (Rapper)
+Bushido | Sänger Deutschland, 2000er | de:Bushido (Rapper)
+Cro | Sänger Deutschland, 2010er | de:Cro (Rapper)
+Capital Bra | Sänger Deutschland, 2010er
+Apache 207 | Sänger Deutschland, 2020er
+Shirin David | Sänger Deutschland, 2020er
+Peter Fox | Sänger Deutschland, 2000er, 2020er
+Jan Delay | Sänger Deutschland, 2000er
+Campino | Sänger Deutschland, 80er, 90er | de:Campino (Sänger);en:Campino (singer)
+Farin Urlaub | Sänger Deutschland, 90er
+Till Lindemann | Sänger Deutschland, 90er, 2000er
+Max Raabe | Sänger Deutschland, 2000er
+Roger Cicero | Sänger Deutschland, 2000er
+Stefanie Heinzmann | Sänger Deutschland, 2000er
+LEA | Sänger Deutschland, 2010er | de:Lea (Sängerin);de:LEA (Sängerin)
+Namika | Sänger Deutschland, 2010er
+Kerstin Ott | Sänger Deutschland, 2010er
+Giovanni Zarrella | Sänger Deutschland, 2010er, 2020er
+Ben Zucker | Sänger Deutschland, 2010er
+Patricia Kelly | Sänger Deutschland, 90er
+Angelo Kelly | Sänger Deutschland, 90er
+Nina Hagen | Sänger Deutschland, 70er, 80er
+Ina Müller | Sänger Deutschland, 2000er
+Annett Louisan | Sänger Deutschland, 2000er
+Stefanie Kloß | Sänger Deutschland, 2000er
+Peter Alexander | Sänger Deutschland, 60er, 70er | de:Peter Alexander
+Freddy Quinn | Sänger Deutschland, 50er, 60er
+Heintje | Sänger Deutschland, 60er, 70er | de:Heintje;de:Hein Simons
+Wolfgang Niedecken | Sänger Deutschland, 80er
+Adel Tawil | Sänger Deutschland, 2000er, 2010er
+Michelle | Sänger Deutschland, 90er, 2000er | de:Michelle (Sängerin)
+Costa Cordalis | Sänger Deutschland, 70er
+Bernhard Brink | Sänger Deutschland, 80er
+Gil Ofarim | Sänger Deutschland, 90er
+Oli.P | Sänger Deutschland, 90er | de:Oli.P
+Bill Kaulitz | Sänger Deutschland, 2000er
+Nico Santos | Sänger Deutschland, 2010er
+Pietro Lombardi | Sänger Deutschland, 2010er
+Sarah Lombardi | Sänger Deutschland, 2010er
+Alexander Klaws | Sänger Deutschland, 2000er
+Joris | Sänger Deutschland, 2010er | de:Joris (Sänger)
+Bosse | Sänger Deutschland, 2000er, 2010er | de:Bosse (Musiker)
+Tony Marshall | Sänger Deutschland, 70er
+
+# ===== Sänger International =====
+Michael Jackson | Sänger International, 80er, 90er
+Madonna | Sänger International, 80er, 90er | de:Madonna (Künstlerin)
+Elvis Presley | Sänger International, 50er, 60er, 70er
+Freddie Mercury | Sänger International, 70er, 80er
+Whitney Houston | Sänger International, 80er, 90er
+Prince | Sänger International, 80er | de:Prince (Musiker)
+David Bowie | Sänger International, 70er, 80er
+Elton John | Sänger International, 70er, 80er, 90er
+Tina Turner | Sänger International, 80er
+Céline Dion | Sänger International, 90er
+Mariah Carey | Sänger International, 90er
+Britney Spears | Sänger International, 2000er
+Beyoncé | Sänger International, 2000er, 2010er
+Rihanna | Sänger International, 2000er, 2010er
+Lady Gaga | Sänger International, 2010er
+Taylor Swift | Sänger International, 2010er, 2020er
+Adele | Sänger International, 2010er | de:Adele (Sängerin)
+Ed Sheeran | Sänger International, 2010er
+Justin Bieber | Sänger International, 2010er
+Justin Timberlake | Sänger International, 2000er
+Bruno Mars | Sänger International, 2010er
+Billie Eilish | Sänger International, 2020er
+Ariana Grande | Sänger International, 2010er
+Katy Perry | Sänger International, 2010er
+Shakira | Sänger International, 2000er
+Jennifer Lopez | Sänger International, 2000er
+Christina Aguilera | Sänger International, 2000er
+Pink | Sänger International, 2000er | de:Pink (Sängerin)
+Robbie Williams | Sänger International, 90er, 2000er
+George Michael | Sänger International, 80er, 90er
+Phil Collins | Sänger International, 80er
+Sting | Sänger International, 80er | de:Sting (Musiker)
+Bono | Sänger International, 80er, 90er
+Jon Bon Jovi | Sänger International, 80er, 90er
+Bruce Springsteen | Sänger International, 80er
+Bob Dylan | Sänger International, 60er, 70er
+John Lennon | Sänger International, 60er, 70er
+Paul McCartney | Sänger International, 60er, 70er
+Mick Jagger | Sänger International, 60er, 70er
+Frank Sinatra | Sänger International, 50er, 60er
+Ray Charles | Sänger International, 60er
+Stevie Wonder | Sänger International, 70er, 80er
+Lionel Richie | Sänger International, 80er
+Diana Ross | Sänger International, 70er, 80er
+Cher | Sänger International, 70er, 90er
+Rod Stewart | Sänger International, 70er, 80er
+Tom Jones | Sänger International, 60er | de:Tom Jones (Sänger)
+Cyndi Lauper | Sänger International, 80er
+Kylie Minogue | Sänger International, 80er, 2000er
+Bryan Adams | Sänger International, 80er, 90er
+Bonnie Tyler | Sänger International, 80er
+Kim Wilde | Sänger International, 80er
+Annie Lennox | Sänger International, 80er
+Boy George | Sänger International, 80er
+Rick Astley | Sänger International, 80er
+Kurt Cobain | Sänger International, 90er
+Axl Rose | Sänger International, 80er, 90er
+Ozzy Osbourne | Sänger International, 70er, 80er
+Amy Winehouse | Sänger International, 2000er
+Eminem | Sänger International, 2000er
+Snoop Dogg | Sänger International, 90er, 2000er
+50 Cent | Sänger International, 2000er
+Drake | Sänger International, 2010er | de:Drake (Rapper)
+Kanye West | Sänger International, 2000er, 2010er
+Jay-Z | Sänger International, 2000er
+Usher | Sänger International, 2000er | de:Usher (Sänger)
+Alicia Keys | Sänger International, 2000er
+Nelly Furtado | Sänger International, 2000er
+Avril Lavigne | Sänger International, 2000er
+Gwen Stefani | Sänger International, 2000er
+Shania Twain | Sänger International, 90er
+Alanis Morissette | Sänger International, 90er
+Enrique Iglesias | Sänger International, 2000er
+Ricky Martin | Sänger International, 90er
+Julio Iglesias | Sänger International, 70er, 80er
+Eros Ramazzotti | Sänger International, 80er, 90er
+Andrea Bocelli | Sänger International, 90er
+Luciano Pavarotti | Sänger International, 90er
+Dua Lipa | Sänger International, 2010er, 2020er
+The Weeknd | Sänger International, 2010er, 2020er
+Harry Styles | Sänger International, 2020er
+Shawn Mendes | Sänger International, 2010er
+Sam Smith | Sänger International, 2010er | de:Sam Smith (Sänger)
+Lewis Capaldi | Sänger International, 2010er
+Miley Cyrus | Sänger International, 2010er
+Selena Gomez | Sänger International, 2010er
+Sia | Sänger International, 2010er | de:Sia (Sängerin)
+Lenny Kravitz | Sänger International, 90er
+Bob Marley | Sänger International, 70er
+Janis Joplin | Sänger International, 60er
+Johnny Cash | Sänger International, 50er, 60er
+Dolly Parton | Sänger International, 70er, 80er
+Aretha Franklin | Sänger International, 60er, 70er
+Joe Cocker | Sänger International, 70er, 80er
+Meat Loaf | Sänger International, 70er, 90er
+Seal | Sänger International, 90er | de:Seal (Sänger);en:Seal (musician)
+Lana Del Rey | Sänger International, 2010er
+Ronan Keating | Sänger International, 90er, 2000er
+Tupac Shakur | Sänger International, 90er
+Michael Bublé | Sänger International, 2000er
