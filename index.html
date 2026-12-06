@@ -149,6 +149,9 @@ label{font-weight:700;display:block;margin-bottom:6px}
 .libgrid li{display:grid;gap:5px;align-content:start}
 .libgrid img,.pick .pi img{object-fit:contain !important;object-position:center !important;background:#0d0a05}
 .libgrid .alt{min-height:34px;padding:2px 6px;font-size:13px;box-shadow:2px 2px 0 var(--line);width:100%;aspect-ratio:auto}
+
+.libgrid .tools2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.libgrid a.alt{display:grid;place-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:12px;font-weight:700}
 </style>
 </head>
 <body>
@@ -442,7 +445,10 @@ function watchBuzz(){
 }
 function loadImg(id, src){
   if (!id || imgCache[id]) return;
-  if (src) { if (okSrc(src)) imgCache[id] = libUrl(src); return; }
+  if (src) {
+    if (OWN_RE.test(src)) { imgCache[id] = null; loadOwn(src.slice(4)).then(d => { if (d) { imgCache[id] = d; render(); if (role === 'host') { renderThumbs(); } } }); return; }
+    if (okSrc(src)) imgCache[id] = libUrl(src); return;
+  }
   if (imgCache[id] !== undefined) return;
   imgCache[id] = null;
   R('imgs/' + id).once('value').then(s => { const v = s.val(); if (typeof v === 'string' && v.startsWith('data:image/')) { imgCache[id] = v; render(); if (role === 'host') renderThumbs(); } }).catch(() => { delete imgCache[id]; });
@@ -859,9 +865,12 @@ setInterval(() => {
 const IMG_RE = /\.(jpe?g|png|webp|gif)$/i;
 const WIKI_RE = /^https:\/\/(upload|thumb)\.wikimedia\.org\/[^\s"'<>\\?#]+$/;
 const wm = u => String(u || '').split('?')[0].split('#')[0];
-const okSrc = s => typeof s === 'string' && s.length < 700 && (WIKI_RE.test(s) || (/^bilder\//i.test(s) && !s.includes('..') && !/[?#\\]/.test(s)));
+const OWN_RE = /^own:[a-z0-9 _-]{1,80}$/;
+const LOGO_RE = /\.svg|logo|schriftzug|signatur|signature|wordmark|unterschrift|cover|album|single|emblem|flag/i;
+const ownCache = {};
+const okSrc = s => typeof s === 'string' && s.length < 700 && (OWN_RE.test(s) || WIKI_RE.test(s) || (/^bilder\//i.test(s) && !s.includes('..') && !/[?#\\]/.test(s)));
 const stdThumb = (u, w) => String(u).replace(/\/thumb\/(.+)\/\d+px-([^/]+)$/, (m, a, c) => `/thumb/${a}/${w}px-${c}`);
-const libUrl = p => WIKI_RE.test(p) ? stdThumb(p, 960) : p.split('/').map(encodeURIComponent).join('/');
+const libUrl = p => OWN_RE.test(p) ? (ownCache[p.slice(4)] || '') : WIKI_RE.test(p) ? stdThumb(p, 960) : p.split('/').map(encodeURIComponent).join('/');
 const gridUrl = p => WIKI_RE.test(p) ? stdThumb(p, 330) : libUrl(p);
 let LIB = [], selCats = null, libShow = 60, libLoading = false;
 function repoInfo(){
@@ -924,11 +933,11 @@ async function restSummary(lang, title){
     if (j.type === 'disambiguation') return null;
     const o = j.originalimage, t = j.thumbnail;
     let s = o && o.source ? (o.width > 1100 ? commonsThumb(wm(o.source), 960) : wm(o.source)) : wm(t && t.source);
-    return WIKI_RE.test(s) ? {s, t: j.title || title} : null;
+    return WIKI_RE.test(s) && !LOGO_RE.test(decodeURIComponent(s.split('/').pop())) ? {s, t: j.title || title} : null;
   } catch (e) { return null; }
 }
 async function resolveWiki(entries, force){
-  const cache = ls.get('wbi-wiki3', {});
+  const cache = ls.get('wbi-wiki4', {});
   if (force) for (const k of Object.keys(cache)) if (!cache[k]) delete cache[k];
   const open = entries.filter(e => !e.src);
   for (let pass = 0; pass < 6; pass++) {
@@ -955,7 +964,7 @@ async function resolveWiki(entries, force){
           for (const p of Object.values(q.pages)) img[p.title] = wm(p.thumbnail && p.thumbnail.source);
           for (const t of batch) {
             let tt = t; for (let k = 0; k < 3 && fwd[tt]; k++) tt = fwd[tt];
-            const s = WIKI_RE.test(img[tt] || '') ? img[tt] : '';
+            const s = WIKI_RE.test(img[tt] || '') && !LOGO_RE.test(decodeURIComponent(img[tt].split('/').pop())) ? img[tt] : '';
             cache[lang + ':' + t] = s ? {s, t: tt} : '';
             if (s) for (const e of groups[lang].get(t)) if (!e.src) { e.src = s; e.page = [lang, tt]; }
           }
@@ -974,11 +983,16 @@ async function resolveWiki(entries, force){
       }
     }));
   }
-  ls.set('wbi-wiki3', cache);
+  const rest2 = open.filter(e => !e.src);
+  for (let i = 0; i < rest2.length; i += 4) {
+    $('#libStatus').textContent = `Suche Fotos in Artikeln … (${Math.min(i + 4, rest2.length)}/${rest2.length})`;
+    await Promise.all(rest2.slice(i, i + 4).map(async e => { const a = await fetchAlts(e); const s = a.find(x => !LOGO_RE.test(decodeURIComponent(x.split('/').pop()))); if (s) e.src = s; }));
+  }
+  ls.set('wbi-wiki4', cache);
 }
 async function loadLib(force){
   const st = $('#libStatus');
-  if (!force) { const c = ls.get('wbi-lib5', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
+  if (!force) { const c = ls.get('wbi-lib6', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
   if (libLoading) return; libLoading = true; st.textContent = 'Lade Bibliothek …';
   try {
     const [list, paths] = await Promise.all([fetchList(), fetchTree().catch(e => { st.textContent = e.message; return []; })]);
@@ -997,9 +1011,9 @@ async function loadLib(force){
     }
     LIB = [...map.values()];
     await resolveWiki(LIB, force);
-    try { const ps = await db.ref('libpicks').once('value'); const pk = vals(ps.val()); for (const e of LIB) { const s = pk[e.key.replace(/[.#$\[\]\/]/g, '_')]; if (typeof s === 'string' && WIKI_RE.test(s)) e.src = s; } } catch (err) {}
+    try { const ps = await db.ref('libpicks').once('value'); const pk = vals(ps.val()); for (const e of LIB) { const s = pk[e.key.replace(/[.#$\[\]\/]/g, '_')]; if (typeof s === 'string' && (WIKI_RE.test(s) || OWN_RE.test(s))) e.src = s; } } catch (err) {}
     LIB.sort((a, b) => a.name.localeCompare(b.name, 'de'));
-    ls.set('wbi-lib5', {t: Date.now(), list: LIB});
+    ls.set('wbi-lib6', {t: Date.now(), list: LIB});
     renderLib();
   } catch (e) { st.textContent = 'Bibliothek konnte nicht geladen werden: ' + e.message; }
   libLoading = false;
@@ -1021,7 +1035,8 @@ function renderLib(){
   const avail = pool.filter(e => e.src && !isIn(e, have)).length;
   $('#libAvail').textContent = selCats.size ? `${pool.length} Personen in der Auswahl, davon ${avail} mit Bild und noch nicht im Quiz.` : '';
   $('#libGrid').innerHTML = pool.slice(0, libShow).map(e => { const on = isIn(e, have);
-    return `<li class="${on ? 'in' : ''}"><button data-k="${esc(e.key)}" aria-pressed="${on}" aria-label="${esc(e.name)}" ${e.src ? '' : 'disabled'}>${e.src ? `<img src="${esc(gridUrl(e.src))}" alt="" loading="lazy">` : ''}<span class="st">${on ? 'Im Quiz' : (e.src ? '+' : 'kein Bild')}</span><span class="lb">${esc(e.name)}</span></button><button class="alt" data-alt="${esc(e.key)}">${e.src ? 'Anderes Bild' : 'Bild suchen'}</button></li>`; }).join('');
+    return `<li class="${on ? 'in' : ''}"><button data-k="${esc(e.key)}" aria-pressed="${on}" aria-label="${esc(e.name)}" ${e.src ? '' : 'disabled'}>${e.src ? (OWN_RE.test(e.src) ? `<img src="${esc(ownCache[e.src.slice(4)] || '')}" data-own="${esc(e.src.slice(4))}" alt="">` : `<img src="${esc(gridUrl(e.src))}" alt="" loading="lazy">`) : ''}<span class="st">${on ? 'Im Quiz' : (e.src ? '+' : 'kein Bild')}</span><span class="lb">${esc(e.name)}</span></button><button class="alt" data-alt="${esc(e.key)}">${e.src ? 'Anderes Bild' : 'Bild suchen'}</button><div class="tools2"><a class="alt" href="https://www.google.com/search?tbm=isch&amp;q=${encodeURIComponent(e.name)}" target="_blank" rel="noopener">Google</a><button class="alt" data-own="${esc(e.key)}">Eigenes Bild</button></div></li>`; }).join('');
+  for (const im of $('#libGrid').querySelectorAll('img[data-own]')) loadOwn(im.dataset.own).then(d => { if (d) im.src = d; });
   $('#libMore').hidden = pool.length <= libShow;
 }
 function addLib(items){
@@ -1081,7 +1096,7 @@ async function fetchAlts(e){
         if (!/^image\/(jpeg|png|webp)$/.test(ii.mime || '')) continue;
         if ((ii.width || 0) < 250 || (ii.height || 0) < 250) continue;
         if (/logo|signatur|signature|flag|flagge|wappen|icon|karte|map|symbol|cover|album|stern|star_|award|preis|plakat|poster|ticket|stadion|stadium|hall|bühne|stage|crowd/i.test(p.title || '')) continue;
-        const s = wm(ii.thumburl || ii.url);
+        const s = wm(ii.thumburl || ii.url); if (LOGO_RE.test(p.title || '')) continue;
         if (WIKI_RE.test(s) && !out.includes(s)) out.push(s);
       }
     } catch (err) {}
@@ -1094,11 +1109,12 @@ async function fetchAlts(e){
 function setPick(e, s){
   e.src = s;
   if (db) db.ref('libpicks/' + pickKey(e.key)).set(s).catch(() => {});
-  ls.set('wbi-lib5', {t: Date.now(), list: LIB});
+  if (OWN_RE.test(s)) loadOwn(s.slice(4));
+  ls.set('wbi-lib6', {t: Date.now(), list: LIB});
   const id = Q.order.find(i => normA(Q.ans[i]) === e.key);
   if (id) {
     const nid = 'L' + rid(9), ix = Q.order.indexOf(id);
-    Q.order[ix] = nid; Q.ans[nid] = Q.ans[id]; Q.src[nid] = s; imgCache[nid] = s; delete Q.ans[id]; delete Q.src[id];
+    Q.order[ix] = nid; Q.ans[nid] = Q.ans[id]; Q.src[nid] = s; imgCache[nid] = libUrl(s); delete Q.ans[id]; delete Q.src[id];
     saveQ();
     if (started() && ST.img === id) setState({img: nid, src: s});
     else if (started() && ST.next === id) setState({next: nid, nextSrc: s});
@@ -1118,6 +1134,44 @@ $('#libGrid').addEventListener('click', async ev => {
     setPick(e, e.alts[e.altI]);
     $('#libNote').textContent = `${e.name}: Bild ${e.altI + 1} von ${e.alts.length}. Nochmal tippen für das nächste.`;
   } catch (err) { renderLib(); }
+});
+
+
+/* ---------- Eigene Bilder für die Bibliothek (in Firebase gespeichert) ---------- */
+const ownLoading = {};
+function loadOwn(k){
+  if (ownCache[k]) return Promise.resolve(ownCache[k]);
+  if (!ownLoading[k]) ownLoading[k] = db.ref('libimgs/' + k).once('value').then(s => { const v = s.val(); if (typeof v === 'string' && v.startsWith('data:image/jpeg;base64,')) ownCache[k] = v; return ownCache[k] || ''; }).catch(() => '');
+  return ownLoading[k];
+}
+async function shrinkSmall(f){
+  const url = URL.createObjectURL(f);
+  try {
+    const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const w = im.naturalWidth, h = im.naturalHeight, r = Math.min(1, 900 / Math.max(w, h));
+    const c = document.createElement('canvas'); c.width = Math.round(w * r); c.height = Math.round(h * r);
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', .8);
+  } finally { URL.revokeObjectURL(url); }
+}
+const ownInput = document.createElement('input'); ownInput.type = 'file'; ownInput.accept = 'image/*'; ownInput.hidden = true; document.body.appendChild(ownInput);
+let ownTarget = null;
+$('#libGrid').addEventListener('click', ev => {
+  const b = ev.target.closest('button[data-own]'); if (!b) return;
+  ownTarget = LIB.find(x => x.key === b.dataset.own); if (!ownTarget) return;
+  ownInput.value = ''; ownInput.click();
+});
+ownInput.addEventListener('change', async () => {
+  const f = ownInput.files && ownInput.files[0], e = ownTarget; if (!f || !e) return;
+  $('#libNote').textContent = `Lade Bild für ${e.name} hoch …`;
+  try {
+    const data = await shrinkSmall(f), k = pickKey(e.key);
+    if (data.length > 390000) throw new Error('Bild zu groß');
+    await db.ref('libimgs/' + k).set(data);
+    ownCache[k] = data;
+    setPick(e, 'own:' + k);
+    $('#libNote').textContent = `Eigenes Bild für ${e.name} gespeichert. Es gilt jetzt in allen Quizzen.`;
+  } catch (err) { $('#libNote').textContent = 'Hochladen fehlgeschlagen: ' + (err && err.message || err) + '. Sind die neuen Firebase-Regeln veröffentlicht?'; }
 });
 
 }
