@@ -859,7 +859,9 @@ setInterval(() => {
 const IMG_RE = /\.(jpe?g|png|webp|gif)$/i;
 const WIKI_RE = /^https:\/\/upload\.wikimedia\.org\/[^\s"'<>\\]+$/;
 const okSrc = s => typeof s === 'string' && s.length < 700 && (WIKI_RE.test(s) || (/^bilder\//i.test(s) && !s.includes('..') && !/[?#\\]/.test(s)));
-const libUrl = p => WIKI_RE.test(p) ? p : p.split('/').map(encodeURIComponent).join('/');
+const stdThumb = (u, w) => String(u).replace(/\/thumb\/(.+)\/\d+px-([^/]+)$/, (m, a, c) => `/thumb/${a}/${w}px-${c}`);
+const libUrl = p => WIKI_RE.test(p) ? stdThumb(p, 960) : p.split('/').map(encodeURIComponent).join('/');
+const gridUrl = p => WIKI_RE.test(p) ? stdThumb(p, 330) : libUrl(p);
 let LIB = [], selCats = null, libShow = 60, libLoading = false;
 function repoInfo(){
   const conf = String(window.LIB_REPO || '').trim();
@@ -920,7 +922,7 @@ async function restSummary(lang, title){
     if (!r.ok) return null; const j = await r.json();
     if (j.type === 'disambiguation') return null;
     const o = j.originalimage, t = j.thumbnail;
-    let s = o && o.source ? (o.width > 900 ? commonsThumb(o.source, 800) : o.source) : (t && t.source || '');
+    let s = o && o.source ? (o.width > 1100 ? commonsThumb(o.source, 960) : o.source) : (t && t.source || '');
     return WIKI_RE.test(s) ? {s, t: j.title || title} : null;
   } catch (e) { return null; }
 }
@@ -945,7 +947,7 @@ async function resolveWiki(entries, force){
         const batch = titles.slice(i, i + 20);
         $('#libStatus').textContent = `Suche Bilder bei Wikipedia … (${lang}, ${Math.min(i + 20, titles.length)}/${titles.length})`;
         try {
-          const q = await wikiQuery(lang, {redirects: '1', prop: 'pageimages', piprop: 'thumbnail', pithumbsize: '800', pilimit: '50', titles: batch.join('|')});
+          const q = await wikiQuery(lang, {redirects: '1', prop: 'pageimages', piprop: 'thumbnail', pithumbsize: '960', pilimit: '50', titles: batch.join('|')});
           const fwd = {}, img = {};
           for (const n of q.normalized) fwd[n.from] = n.to;
           for (const n of q.redirects) fwd[n.from] = n.to;
@@ -975,7 +977,7 @@ async function resolveWiki(entries, force){
 }
 async function loadLib(force){
   const st = $('#libStatus');
-  if (!force) { const c = ls.get('wbi-lib3', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
+  if (!force) { const c = ls.get('wbi-lib4', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
   if (libLoading) return; libLoading = true; st.textContent = 'Lade Bibliothek …';
   try {
     const [list, paths] = await Promise.all([fetchList(), fetchTree().catch(e => { st.textContent = e.message; return []; })]);
@@ -996,7 +998,7 @@ async function loadLib(force){
     await resolveWiki(LIB, force);
     try { const ps = await db.ref('libpicks').once('value'); const pk = vals(ps.val()); for (const e of LIB) { const s = pk[e.key.replace(/[.#$\[\]\/]/g, '_')]; if (typeof s === 'string' && WIKI_RE.test(s)) e.src = s; } } catch (err) {}
     LIB.sort((a, b) => a.name.localeCompare(b.name, 'de'));
-    ls.set('wbi-lib3', {t: Date.now(), list: LIB});
+    ls.set('wbi-lib4', {t: Date.now(), list: LIB});
     renderLib();
   } catch (e) { st.textContent = 'Bibliothek konnte nicht geladen werden: ' + e.message; }
   libLoading = false;
@@ -1018,7 +1020,7 @@ function renderLib(){
   const avail = pool.filter(e => e.src && !isIn(e, have)).length;
   $('#libAvail').textContent = selCats.size ? `${pool.length} Personen in der Auswahl, davon ${avail} mit Bild und noch nicht im Quiz.` : '';
   $('#libGrid').innerHTML = pool.slice(0, libShow).map(e => { const on = isIn(e, have);
-    return `<li class="${on ? 'in' : ''}"><button data-k="${esc(e.key)}" aria-pressed="${on}" aria-label="${esc(e.name)}" ${e.src ? '' : 'disabled'}>${e.src ? `<img src="${esc(libUrl(e.src))}" alt="" loading="lazy">` : ''}<span class="st">${on ? 'Im Quiz' : (e.src ? '+' : 'kein Bild')}</span><span class="lb">${esc(e.name)}</span></button><button class="alt" data-alt="${esc(e.key)}">${e.src ? 'Anderes Bild' : 'Bild suchen'}</button></li>`; }).join('');
+    return `<li class="${on ? 'in' : ''}"><button data-k="${esc(e.key)}" aria-pressed="${on}" aria-label="${esc(e.name)}" ${e.src ? '' : 'disabled'}>${e.src ? `<img src="${esc(gridUrl(e.src))}" alt="" loading="lazy">` : ''}<span class="st">${on ? 'Im Quiz' : (e.src ? '+' : 'kein Bild')}</span><span class="lb">${esc(e.name)}</span></button><button class="alt" data-alt="${esc(e.key)}">${e.src ? 'Anderes Bild' : 'Bild suchen'}</button></li>`; }).join('');
   $('#libMore').hidden = pool.length <= libShow;
 }
 function addLib(items){
@@ -1072,7 +1074,7 @@ async function fetchAlts(e){
   const pages = e.page ? [e.page] : candidates(e).slice(0, 2), out = [];
   for (const [lang, title] of pages) {
     try {
-      const q = await wikiQuery(lang, {redirects: '1', generator: 'images', gimlimit: '50', titles: title, prop: 'imageinfo', iiprop: 'url|size|mime', iiurlwidth: '800'});
+      const q = await wikiQuery(lang, {redirects: '1', generator: 'images', gimlimit: '50', titles: title, prop: 'imageinfo', iiprop: 'url|size|mime', iiurlwidth: '960'});
       for (const p of Object.values(q.pages)) {
         const ii = (p.imageinfo || [])[0]; if (!ii) continue;
         if (!/^image\/(jpeg|png|webp)$/.test(ii.mime || '')) continue;
@@ -1091,7 +1093,7 @@ async function fetchAlts(e){
 function setPick(e, s){
   e.src = s;
   if (db) db.ref('libpicks/' + pickKey(e.key)).set(s).catch(() => {});
-  ls.set('wbi-lib3', {t: Date.now(), list: LIB});
+  ls.set('wbi-lib4', {t: Date.now(), list: LIB});
   const id = Q.order.find(i => normA(Q.ans[i]) === e.key);
   if (id) {
     const nid = 'L' + rid(9), ix = Q.order.indexOf(id);
