@@ -145,6 +145,10 @@ label{font-weight:700;display:block;margin-bottom:6px}
 .libgrid .lb{position:absolute;left:4px;right:4px;bottom:4px;font-size:12px;line-height:1.25;font-weight:900;background:var(--bg);color:var(--ink);border-radius:6px;padding:1px 5px;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .libgrid .st{position:absolute;right:4px;top:4px;font-size:12px;font-weight:900;border-radius:999px;padding:0 8px;color:#fff;background:#000a}
 .libgrid li.in button{outline:4px solid var(--ok);outline-offset:-4px}.libgrid li.in .st{background:var(--ok)}
+
+.libgrid li{display:grid;gap:5px;align-content:start}
+.libgrid img,.pick .pi img{object-fit:contain !important;object-position:center !important;background:#0d0a05}
+.libgrid .alt{min-height:34px;padding:2px 6px;font-size:13px;box-shadow:2px 2px 0 var(--line);width:100%;aspect-ratio:auto}
 </style>
 </head>
 <body>
@@ -893,8 +897,35 @@ function candidates(e){
   for (const s of src) { const m = s.match(/^(de|en):(.+)$/i); if (m) out.push([m[1].toLowerCase(), m[2].trim()]); else out.push(['de', s], ['en', s]); }
   return out.slice(0, 6);
 }
+function cacheGet(cache, ck){ const v = cache[ck]; return v && typeof v === 'object' ? v : (v === '' ? '' : undefined); }
+async function wikiQuery(lang, params){
+  let all = {pages: {}, normalized: [], redirects: []}, cont = {};
+  for (let k = 0; k < 10; k++) {
+    const qs = new URLSearchParams(Object.assign({action: 'query', format: 'json', origin: '*'}, params, cont));
+    const j = await (await fetch(`https://${lang}.wikipedia.org/w/api.php?` + qs.toString())).json();
+    const q = j.query || {};
+    for (const [id, p] of Object.entries(q.pages || {})) all.pages[id] = Object.assign(all.pages[id] || {}, p, p.thumbnail ? {} : (all.pages[id] && all.pages[id].thumbnail ? {thumbnail: all.pages[id].thumbnail} : {}));
+    all.normalized.push(...(q.normalized || [])); all.redirects.push(...(q.redirects || []));
+    if (!j.continue) break; cont = j.continue;
+  }
+  return all;
+}
+function commonsThumb(u, w){
+  const m = String(u).match(/^https:\/\/upload\.wikimedia\.org\/wikipedia\/([a-z]+)\/([0-9a-f])\/([0-9a-f]{2})\/([^/]+)$/);
+  return m ? `https://upload.wikimedia.org/wikipedia/${m[1]}/thumb/${m[2]}/${m[3]}/${m[4]}/${w}px-${m[4]}` : u;
+}
+async function restSummary(lang, title){
+  try {
+    const r = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/` + encodeURIComponent(title.replace(/ /g, '_')));
+    if (!r.ok) return null; const j = await r.json();
+    if (j.type === 'disambiguation') return null;
+    const o = j.originalimage, t = j.thumbnail;
+    let s = o && o.source ? (o.width > 900 ? commonsThumb(o.source, 800) : o.source) : (t && t.source || '');
+    return WIKI_RE.test(s) ? {s, t: j.title || title} : null;
+  } catch (e) { return null; }
+}
 async function resolveWiki(entries, force){
-  const cache = ls.get('wbi-wiki', {});
+  const cache = ls.get('wbi-wiki2', {});
   if (force) for (const k of Object.keys(cache)) if (!cache[k]) delete cache[k];
   const open = entries.filter(e => !e.src);
   for (let pass = 0; pass < 6; pass++) {
@@ -902,38 +933,49 @@ async function resolveWiki(entries, force){
     for (const e of open) {
       if (e.src) continue;
       const c = candidates(e)[pass]; if (!c) continue;
-      const ck = c[0] + ':' + c[1];
-      if (cache[ck]) { e.src = cache[ck]; continue; }
-      if (cache[ck] === '') continue;
+      const ck = c[0] + ':' + c[1], hit = cacheGet(cache, ck);
+      if (hit) { e.src = hit.s; e.page = [c[0], hit.t]; continue; }
+      if (hit === '') continue;
       if (!groups[c[0]].has(c[1])) groups[c[0]].set(c[1], []);
       groups[c[0]].get(c[1]).push(e);
     }
     for (const lang of ['de', 'en']) {
       const titles = [...groups[lang].keys()];
-      for (let i = 0; i < titles.length; i += 50) {
-        const batch = titles.slice(i, i + 50);
-        $('#libStatus').textContent = `Suche Bilder bei Wikipedia … (${lang}, ${Math.min(i + 50, titles.length)}/${titles.length})`;
+      for (let i = 0; i < titles.length; i += 20) {
+        const batch = titles.slice(i, i + 20);
+        $('#libStatus').textContent = `Suche Bilder bei Wikipedia … (${lang}, ${Math.min(i + 20, titles.length)}/${titles.length})`;
         try {
-          const u = `https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=800&titles=` + encodeURIComponent(batch.join('|'));
-          const j = await (await fetch(u)).json(), q = j.query || {}, fwd = {}, img = {};
-          for (const n of (q.normalized || [])) fwd[n.from] = n.to;
-          for (const n of (q.redirects || [])) fwd[n.from] = n.to;
-          for (const p of Object.values(q.pages || {})) img[p.title] = p.thumbnail && p.thumbnail.source || '';
+          const q = await wikiQuery(lang, {redirects: '1', prop: 'pageimages', piprop: 'thumbnail', pithumbsize: '800', pilimit: '50', titles: batch.join('|')});
+          const fwd = {}, img = {};
+          for (const n of q.normalized) fwd[n.from] = n.to;
+          for (const n of q.redirects) fwd[n.from] = n.to;
+          for (const p of Object.values(q.pages)) img[p.title] = p.thumbnail && p.thumbnail.source || '';
           for (const t of batch) {
             let tt = t; for (let k = 0; k < 3 && fwd[tt]; k++) tt = fwd[tt];
             const s = WIKI_RE.test(img[tt] || '') ? img[tt] : '';
-            cache[lang + ':' + t] = s;
-            if (s) for (const e of groups[lang].get(t)) if (!e.src) e.src = s;
+            cache[lang + ':' + t] = s ? {s, t: tt} : '';
+            if (s) for (const e of groups[lang].get(t)) if (!e.src) { e.src = s; e.page = [lang, tt]; }
           }
         } catch (err) {}
       }
     }
   }
-  ls.set('wbi-wiki', cache);
+  /* Rückfall: Einzelabfrage pro Person (findet Bilder, die die Sammelabfrage auslässt) */
+  const rest = open.filter(e => !e.src);
+  for (let i = 0; i < rest.length; i += 6) {
+    $('#libStatus').textContent = `Suche fehlende Bilder einzeln … (${Math.min(i + 6, rest.length)}/${rest.length})`;
+    await Promise.all(rest.slice(i, i + 6).map(async e => {
+      for (const [lang, title] of candidates(e)) {
+        const r = await restSummary(lang, title);
+        if (r) { e.src = r.s; e.page = [lang, r.t]; cache[lang + ':' + title] = r; return; }
+      }
+    }));
+  }
+  ls.set('wbi-wiki2', cache);
 }
 async function loadLib(force){
   const st = $('#libStatus');
-  if (!force) { const c = ls.get('wbi-lib2', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
+  if (!force) { const c = ls.get('wbi-lib3', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
   if (libLoading) return; libLoading = true; st.textContent = 'Lade Bibliothek …';
   try {
     const [list, paths] = await Promise.all([fetchList(), fetchTree().catch(e => { st.textContent = e.message; return []; })]);
@@ -952,8 +994,9 @@ async function loadLib(force){
     }
     LIB = [...map.values()];
     await resolveWiki(LIB, force);
+    try { const ps = await db.ref('libpicks').once('value'); const pk = vals(ps.val()); for (const e of LIB) { const s = pk[e.key.replace(/[.#$\[\]\/]/g, '_')]; if (typeof s === 'string' && WIKI_RE.test(s)) e.src = s; } } catch (err) {}
     LIB.sort((a, b) => a.name.localeCompare(b.name, 'de'));
-    ls.set('wbi-lib2', {t: Date.now(), list: LIB});
+    ls.set('wbi-lib3', {t: Date.now(), list: LIB});
     renderLib();
   } catch (e) { st.textContent = 'Bibliothek konnte nicht geladen werden: ' + e.message; }
   libLoading = false;
@@ -975,7 +1018,7 @@ function renderLib(){
   const avail = pool.filter(e => e.src && !isIn(e, have)).length;
   $('#libAvail').textContent = selCats.size ? `${pool.length} Personen in der Auswahl, davon ${avail} mit Bild und noch nicht im Quiz.` : '';
   $('#libGrid').innerHTML = pool.slice(0, libShow).map(e => { const on = isIn(e, have);
-    return `<li class="${on ? 'in' : ''}"><button data-k="${esc(e.key)}" aria-pressed="${on}" aria-label="${esc(e.name)}" ${e.src ? '' : 'disabled'}>${e.src ? `<img src="${esc(libUrl(e.src))}" alt="" loading="lazy">` : ''}<span class="st">${on ? 'Im Quiz' : (e.src ? '+' : 'kein Bild')}</span><span class="lb">${esc(e.name)}</span></button></li>`; }).join('');
+    return `<li class="${on ? 'in' : ''}"><button data-k="${esc(e.key)}" aria-pressed="${on}" aria-label="${esc(e.name)}" ${e.src ? '' : 'disabled'}>${e.src ? `<img src="${esc(libUrl(e.src))}" alt="" loading="lazy">` : ''}<span class="st">${on ? 'Im Quiz' : (e.src ? '+' : 'kein Bild')}</span><span class="lb">${esc(e.name)}</span></button><button class="alt" data-alt="${esc(e.key)}">${e.src ? 'Anderes Bild' : 'Bild suchen'}</button></li>`; }).join('');
   $('#libMore').hidden = pool.length <= libShow;
 }
 function addLib(items){
@@ -1020,6 +1063,58 @@ $('#clearQuiz').addEventListener('click', e => {
   Q.order = []; Q.src = {}; Q.ans = {}; saveQ();
   setState({idx: -1, total: 0, img: null, src: null, next: null, nextSrc: null, key: 'none', open: false, rev: false, end: false, results: null, answer: null, winner: null, locked: null});
   renderLib(); renderThumbs();
+});
+
+
+/* ---------- Anderes Bild wählen ---------- */
+const pickKey = k => k.replace(/[.#$\[\]\/]/g, '_');
+async function fetchAlts(e){
+  const pages = e.page ? [e.page] : candidates(e).slice(0, 2), out = [];
+  for (const [lang, title] of pages) {
+    try {
+      const q = await wikiQuery(lang, {redirects: '1', generator: 'images', gimlimit: '50', titles: title, prop: 'imageinfo', iiprop: 'url|size|mime', iiurlwidth: '800'});
+      for (const p of Object.values(q.pages)) {
+        const ii = (p.imageinfo || [])[0]; if (!ii) continue;
+        if (!/^image\/(jpeg|png|webp)$/.test(ii.mime || '')) continue;
+        if ((ii.width || 0) < 250 || (ii.height || 0) < 250) continue;
+        if (/logo|signatur|signature|flag|flagge|wappen|icon|karte|map|symbol|cover|album|stern|star_|award|preis|plakat|poster|ticket|stadion|stadium|hall|bühne|stage|crowd/i.test(p.title || '')) continue;
+        const s = ii.thumburl || ii.url;
+        if (WIKI_RE.test(s) && !out.includes(s)) out.push(s);
+      }
+    } catch (err) {}
+    if (out.length) break;
+  }
+  if (!out.length && !e.src) { for (const [lang, title] of candidates(e)) { const r = await restSummary(lang, title); if (r) { out.push(r.s); e.page = [lang, r.t]; break; } } }
+  if (e.src && !out.includes(e.src)) out.unshift(e.src);
+  return out;
+}
+function setPick(e, s){
+  e.src = s;
+  if (db) db.ref('libpicks/' + pickKey(e.key)).set(s).catch(() => {});
+  ls.set('wbi-lib3', {t: Date.now(), list: LIB});
+  const id = Q.order.find(i => normA(Q.ans[i]) === e.key);
+  if (id) {
+    const nid = 'L' + rid(9), ix = Q.order.indexOf(id);
+    Q.order[ix] = nid; Q.ans[nid] = Q.ans[id]; Q.src[nid] = s; imgCache[nid] = s; delete Q.ans[id]; delete Q.src[id];
+    saveQ();
+    if (started() && ST.img === id) setState({img: nid, src: s});
+    else if (started() && ST.next === id) setState({next: nid, nextSrc: s});
+  }
+  renderLib(); renderThumbs(); renderHost();
+}
+$('#libGrid').addEventListener('click', async ev => {
+  const b = ev.target.closest('button[data-alt]'); if (!b) return;
+  ev.stopPropagation();
+  const e = LIB.find(x => x.key === b.dataset.alt); if (!e) return;
+  b.disabled = true; b.textContent = 'Suche …';
+  try {
+    if (!e.alts) { e.alts = await fetchAlts(e); e.altI = Math.max(0, e.alts.indexOf(e.src)); }
+    if (e.alts.length < (e.src ? 2 : 1)) { $('#libNote').textContent = `Für ${e.name} gibt es auf Wikipedia kein weiteres Bild. Trag in bibliothek.txt einen anderen Titel oder ein eigenes Foto ein.`; renderLib(); return; }
+    e.altI = (e.altI + 1) % e.alts.length;
+    if (e.alts[e.altI] === e.src && e.alts.length > 1) e.altI = (e.altI + 1) % e.alts.length;
+    setPick(e, e.alts[e.altI]);
+    $('#libNote').textContent = `${e.name}: Bild ${e.altI + 1} von ${e.alts.length}. Nochmal tippen für das nächste.`;
+  } catch (err) { renderLib(); }
 });
 
 }
