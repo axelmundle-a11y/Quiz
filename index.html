@@ -341,13 +341,15 @@ window.FIREBASE_CONFIG = {
     </div>
     <div class="card">
       <h2>Fußball-Saisons</h2>
-      <p class="muted" style="margin:0 0 10px">Lädt die Spieler, die in der gewählten Saison bei einem Verein der Liga unter Vertrag waren (Daten: Wikidata). Startelfen gibt es nicht frei abrufbar. Die geladenen Saisons erscheinen oben als Kategorien unter „Fußball-Saisons“.</p>
+      <p class="muted" style="margin:0 0 10px">Lädt die Spieler, die in der gewählten Saison bei einem Verein der Liga unter Vertrag waren (Daten: Wikidata). Startelfen gibt es nicht frei abrufbar, deshalb nimmt die Seite pro Verein die bekanntesten Spieler (gemessen an Wikipedia-Artikeln in vielen Sprachen). Die geladenen Saisons erscheinen oben als Kategorien unter „Fußball-Saisons“.</p>
       <p style="margin:0 0 6px;font-weight:700">Ligen</p>
       <div class="chips" id="seasonLeagues"></div>
       <p style="margin:12px 0 6px;font-weight:700">Saisons</p>
       <div class="chips" id="seasonYears"></div>
       <div class="row" style="margin-top:12px">
-        <label class="chk"><input type="checkbox" id="seasonKnown" checked> Nur bekannte Spieler (mit deutschem Wikipedia-Artikel)</label>
+        <label for="seasonPer" style="margin:0">Pro Verein</label>
+        <select id="seasonPer" style="width:auto"><option value="11">die 11 bekanntesten (≈ Startelf)</option><option value="18">die 18 bekanntesten (≈ Spieltagskader)</option><option value="0">alle</option></select>
+        <label class="chk"><input type="checkbox" id="seasonKnown" checked> nur mit deutschem Wikipedia-Artikel</label>
         <button id="seasonLoad" class="pri">Spieler laden</button>
       </div>
       <p class="note" id="seasonNote" aria-live="polite" style="font-weight:700"></p>
@@ -1266,6 +1268,26 @@ async function sparql(q){
   throw new Error('Wikidata ist gerade überlastet');
 }
 async function seasonPlayers(lq, y, known){
+  const teams = await sparql(`SELECT DISTINCT ?team WHERE { ?season wdt:P3450 wd:${lq} ; wdt:P580 ?st . FILTER(YEAR(?st) = ${y}) ?season wdt:P1923 ?team . }`);
+  if (!teams.length) return [];
+  const vals = teams.map(b => 'wd:' + b.team.value.split('/').pop()).join(' ');
+  const de = `?a schema:about ?p ; schema:isPartOf <https://de.wikipedia.org/> ; schema:name ?title .`;
+  return sparql(`SELECT DISTINCT ?p ?pLabel ?img ?title ?team ?sl WHERE {
+    VALUES ?team { ${vals} }
+    ?p p:P54 ?m . ?m ps:P54 ?team ; pq:P580 ?s . OPTIONAL { ?m pq:P582 ?e }
+    FILTER(?s <= "${y + 1}-06-30T00:00:00Z"^^xsd:dateTime && ((BOUND(?e) && ?e >= "${y}-08-01T00:00:00Z"^^xsd:dateTime) || (!BOUND(?e) && ?s >= "${y - 4}-07-01T00:00:00Z"^^xsd:dateTime)))
+    ?p wdt:P106 wd:Q937857 ; wdt:P21 wd:Q6581097 ; wdt:P18 ?img ; wikibase:sitelinks ?sl .
+    ${known ? de : 'OPTIONAL { ' + de + ' }'}
+    SERVICE wikibase:label { bd:serviceParam wikibase:language "de,en". }
+  }`);
+}
+function topPerTeam(rows, n){
+  if (!n) return rows;
+  const by = {};
+  for (const b of rows) { const t = b.team.value; const k = b.p.value; (by[t] = by[t] || new Map()); if (!by[t].has(k)) by[t].set(k, b); }
+  return Object.values(by).flatMap(m => [...m.values()].sort((a, b) => Number(b.sl.value) - Number(a.sl.value)).slice(0, n));
+}
+async function _unusedOldSeasonPlayers(lq, y, known){
   const de = `?a schema:about ?p ; schema:isPartOf <https://de.wikipedia.org/> ; schema:name ?title .`;
   return sparql(`SELECT DISTINCT ?p ?pLabel ?img ?title WHERE {
     ?season wdt:P3450 wd:${lq} ; wdt:P580 ?st . FILTER(YEAR(?st) = ${y})
@@ -1278,7 +1300,7 @@ async function seasonPlayers(lq, y, known){
   }`);
 }
 $('#seasonLoad').addEventListener('click', async () => {
-  const lgs = LEAGUES.filter(([n]) => selLg.has(n)), ys = SEASONS.filter(y => selY.has(y)), known = $('#seasonKnown').checked;
+  const lgs = LEAGUES.filter(([n]) => selLg.has(n)), ys = SEASONS.filter(y => selY.has(y)), known = $('#seasonKnown').checked, perTeam = Number($('#seasonPer').value) || 0;
   if (!lgs.length || !ys.length) { $('#seasonNote').textContent = 'Wähle mindestens eine Liga und eine Saison.'; return; }
   if (!LIB.length) await loadLib();
   const btn = $('#seasonLoad'); btn.disabled = true;
@@ -1288,7 +1310,7 @@ $('#seasonLoad').addEventListener('click', async () => {
     done++; $('#seasonNote').textContent = `Lade ${ln} ${sz(y)} … (${done}/${total})`;
     const cat = `Fußball-Saisons/${ln} ${sz(y)}`;
     try {
-      const rows = await seasonPlayers(lq, y, known);
+      const rows = topPerTeam(await seasonPlayers(lq, y, known), perTeam);
       let n = 0;
       for (const b of rows) {
         const img = commonsUrl(b.img.value, 960); if (!img) continue;
