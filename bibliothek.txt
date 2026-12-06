@@ -1,735 +1,2093 @@
 # Bibliothek für das „Wer bin ich?“-Quiz
 #
-# Eine Zeile pro Person:   Name | Kategorie, Kategorie, … | (optional) Bildquelle
+# Eine Zeile pro Person:   Name | Oberkategorie/Kategorie, … | (optional) Bildquelle
 #
 # - Der Name ist die Lösung im Quiz.
-# - Kategorien mit Komma trennen. Eine Person kann beliebig viele Kategorien haben,
-#   kommt im Quiz aber trotzdem nur einmal vor.
+# - Kategorien mit Komma trennen, jeweils als Oberkategorie/Kategorie (z. B. Musik/80er, Fußball/Bundesliga).
+#   Eine Person kann beliebig viele Kategorien haben, kommt im Quiz aber trotzdem nur einmal vor.
 # - Ohne Bildquelle sucht das Quiz das Foto automatisch auf Wikipedia (erst deutsch, dann englisch).
 # - Bildquelle kann sein:
-#     de:Wikipedia-Titel          z. B. de:Pink (Sängerin)   (wenn der Name mehrdeutig ist)
+#     de:Wikipedia-Titel          z. B. de:Pink (Musikerin)   (wenn der Name mehrdeutig ist)
 #     en:Wikipedia-Titel          z. B. en:Seal (musician)
 #     mehrere mit ;               z. B. de:Seal (Sänger);en:Seal (musician)
 #     bilder/Ordner/Datei.jpg     ein eigenes Foto aus dem Ordner „bilder“ in GitHub
-#     https://upload.wikimedia.org/…  direkter Link zu einem Wikimedia-Bild
 #     -                           kein automatisches Bild (dann im Quiz „Eigenes Bild“ hochladen)
 # - Zeilen mit # am Anfang werden ignoriert.
-#
-# Kategorien: Top 100 Deutschland, Top 100 International, Deutschsprachig, International,
-#             Solo, Bands, 50er, 60er, 70er, 80er, 90er, 2000er, 2010er, 2020er
 
-# ===== Deutschsprachig =====
-Adel Tawil | Top 100 Deutschland, Deutschsprachig, Solo, 2000er, 2010er
-Alexander Klaws | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
-Alexandra | Deutschsprachig, Solo, 60er | de:Alexandra (Sängerin)
-Alle Farben | Deutschsprachig, Solo, 2010er, 2020er
-Alphaville | Deutschsprachig, Bands, 80er | de:Alphaville (Band)
-Andrea Berg | Top 100 Deutschland, Deutschsprachig, Solo, 2000er, 2010er
-Andreas Bourani | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
-Andreas Gabalier | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
-Angelo Kelly | Top 100 Deutschland, Deutschsprachig, Solo, 90er
-AnnenMayKantereit | Deutschsprachig, Bands, 2010er, 2020er
-Annett Louisan | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
-Apache 207 | Top 100 Deutschland, Deutschsprachig, Solo, 2020er
-Ayliva | Deutschsprachig, Solo, 2020er
-BAP | Deutschsprachig, Bands, 80er
-Beatrice Egli | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
-Ben Zucker | Top 100 Deutschland, Deutschsprachig, Solo, 2010er, 2020er
-Bernhard Brink | Top 100 Deutschland, Deutschsprachig, Solo, 80er
-Bill Kaulitz | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
-Bill Ramsey | Deutschsprachig, Solo, 50er
-Blümchen | Top 100 Deutschland, Deutschsprachig, Solo, 90er | de:Jasmin Wagner
-Bosse | Top 100 Deutschland, Deutschsprachig, Solo, 2000er, 2010er | de:Bosse (Musiker)
-Bully Buhlan | Deutschsprachig, Solo, 50er
-Bushido | Top 100 Deutschland, Deutschsprachig, Solo, 2000er | de:Bushido (Rapper)
-C. C. Catch | Top 100 Deutschland, Deutschsprachig, Solo, 80er
-Campino | Top 100 Deutschland, Deutschsprachig, Solo, 80er, 90er | de:Campino
-Capital Bra | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
-Captain Jack | Deutschsprachig, Bands, 90er | de:Captain Jack (Band)
-Caterina Valente | Deutschsprachig, Solo, 50er
-Christina Stürmer | Deutschsprachig, Solo, 2000er
-Clueso | Top 100 Deutschland, Deutschsprachig, Solo, 2000er, 2010er
-Conny Froboess | Deutschsprachig, Solo, 50er
-Costa Cordalis | Top 100 Deutschland, Deutschsprachig, Solo, 70er
-Cro | Top 100 Deutschland, Deutschsprachig, Solo, 2010er | de:Cro (Rapper)
-Culcha Candela | Deutschsprachig, Bands, 2000er
-Culture Beat | Deutschsprachig, Bands, 90er
-Die Ärzte | Deutschsprachig, Bands, 80er, 90er
-Die Fantastischen Vier | Deutschsprachig, Bands, 90er, 2000er
-Die Prinzen | Deutschsprachig, Bands, 90er
-Die Toten Hosen | Deutschsprachig, Bands, 80er, 90er
-Dieter Bohlen | Top 100 Deutschland, Deutschsprachig, Solo, 80er, 2000er
-DJ BoBo | Deutschsprachig, Solo, 90er
-DJ Ötzi | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
-Drafi Deutscher | Deutschsprachig, Solo, 60er
-Dschinghis Khan | Deutschsprachig, Bands, 70er
-Electric Callboy | Deutschsprachig, Bands, 2020er
-Esther & Abi Ofarim | Deutschsprachig, Bands, 60er
-Extrabreit | Deutschsprachig, Bands, 80er
-Falco | Top 100 Deutschland, Deutschsprachig, Solo, 80er | de:Falco
-Farin Urlaub | Top 100 Deutschland, Deutschsprachig, Solo, 90er
-Felix Jaehn | Deutschsprachig, Solo, 2010er, 2020er
-Fettes Brot | Deutschsprachig, Bands, 90er
-Florian Silbereisen | Top 100 Deutschland, Deutschsprachig, Solo, 2010er, 2020er
-Freddy Quinn | Top 100 Deutschland, Deutschsprachig, Solo, 50er, 60er
-Gerhard Wendland | Deutschsprachig, Solo, 50er | de:Gerhard Wendland (Schlagersänger)
-Gil Ofarim | Top 100 Deutschland, Deutschsprachig, Solo, 90er
-Giovanni Zarrella | Top 100 Deutschland, Deutschsprachig, Solo, 2010er, 2020er
-Gitte Hænning | Deutschsprachig, Solo, 60er
-Glasperlenspiel | Deutschsprachig, Bands, 2010er | de:Glasperlenspiel (Band)
-Guildo Horn | Deutschsprachig, Solo, 90er
-Heidi Brühl | Deutschsprachig, Solo, 50er
-Heino | Top 100 Deutschland, Deutschsprachig, Solo, 70er
-Heintje | Top 100 Deutschland, Deutschsprachig, Solo, 60er, 70er | de:Heintje;de:Hein Simons
-Helene Fischer | Top 100 Deutschland, Deutschsprachig, Solo, 2000er, 2010er, 2020er
-Herbert Grönemeyer | Top 100 Deutschland, Deutschsprachig, Solo, 80er, 90er, 2000er
-Hildegard Knef | Deutschsprachig, Solo, 60er
-Howard Carpendale | Top 100 Deutschland, Deutschsprachig, Solo, 70er, 80er
-Hubert Kah | Top 100 Deutschland, Deutschsprachig, Solo, 80er
-Ich + Ich | Deutschsprachig, Bands, 2000er
-Ina Müller | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
-Jan Delay | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
-Jeanette Biedermann | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
-Joachim Witt | Top 100 Deutschland, Deutschsprachig, Solo, 80er
-Johannes Oerding | Top 100 Deutschland, Deutschsprachig, Solo, 2010er, 2020er
-Joris | Top 100 Deutschland, Deutschsprachig, Solo, 2010er | de:Joris (Musiker)
-Juju | Deutschsprachig, Solo, 2020er | de:Juju (Rapperin)
-Juli | Deutschsprachig, Bands, 2000er | de:Juli (Band)
-Jürgen Drews | Top 100 Deutschland, Deutschsprachig, Solo, 70er, 2000er
-Karel Gott | Deutschsprachig, Solo, 60er, 70er
-Katja Ebstein | Top 100 Deutschland, Deutschsprachig, Solo, 70er
-Kerstin Ott | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
-Klaus Lage | Top 100 Deutschland, Deutschsprachig, Solo, 80er
-Kollegah | Deutschsprachig, Solo, 2010er
-Konstantin Wecker | Top 100 Deutschland, Deutschsprachig, Solo, 80er
-Kraftklub | Deutschsprachig, Bands, 2010er, 2020er | en:Kraftklub
-Kraftwerk | Deutschsprachig, Bands, 70er | de:Kraftwerk (Band)
-La Bouche | Deutschsprachig, Bands, 90er
-LaFee | Deutschsprachig, Solo, 2000er
-Laith Al-Deen | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
-Lale Andersen | Deutschsprachig, Solo, 50er
-LEA | Top 100 Deutschland, Deutschsprachig, Solo, 2010er, 2020er | de:Lea (Musikerin)
-Lena Meyer-Landrut | Top 100 Deutschland, Deutschsprachig, Solo, 2010er, 2020er
-Loredana | Deutschsprachig, Solo, 2020er | de:Loredana (Rapperin)
-Lou Bega | Deutschsprachig, Solo, 90er
-Luciano | Deutschsprachig, Solo, 2020er | de:Luciano (Rapper)
-Lys Assia | Deutschsprachig, Solo, 50er
-Manuela | Deutschsprachig, Solo, 60er | de:Manuela (Sängerin)
-Margot Eskens | Deutschsprachig, Solo, 50er
-Marianne Rosenberg | Top 100 Deutschland, Deutschsprachig, Solo, 70er
-Marius Müller-Westernhagen | Top 100 Deutschland, Deutschsprachig, Solo, 80er, 90er
-Mark Forster | Top 100 Deutschland, Deutschsprachig, Solo, 2010er, 2020er | de:Mark Forster
-Mark Medlock | Deutschsprachig, Solo, 2000er
-Markus | Top 100 Deutschland, Deutschsprachig, Solo, 80er | de:Markus (Musiker)
-Mary Roos | Deutschsprachig, Solo, 70er
-Matthias Reim | Top 100 Deutschland, Deutschsprachig, Solo, 90er
-Max Giesinger | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
-Max Raabe | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
-Michael Patrick Kelly | Deutschsprachig, Solo, 2020er
-Michael Wendler | Top 100 Deutschland, Deutschsprachig, Solo, 2010er | de:Michael Wendler (Sänger)
-Michelle | Top 100 Deutschland, Deutschsprachig, Solo, 90er, 2000er | de:Michelle (Sängerin)
-Milky Chance | Deutschsprachig, Bands, 2010er
-Milli Vanilli | Deutschsprachig, Bands, 80er
-Modern Talking | Deutschsprachig, Bands, 80er
-Monrose | Deutschsprachig, Bands, 2000er
-Mr. President | Deutschsprachig, Bands, 90er
-Münchener Freiheit | Deutschsprachig, Bands, 80er | de:Münchener Freiheit (Band)
-Namika | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
-Nena | Top 100 Deutschland, Deutschsprachig, Solo, 80er, 2000er
-Nico Santos | Top 100 Deutschland, Deutschsprachig, Solo, 2010er, 2020er
-Nicole | Top 100 Deutschland, Deutschsprachig, Solo, 80er | de:Nicole (Sängerin, 1964)
-Nina Chuba | Deutschsprachig, Solo, 2020er
-Nina Hagen | Top 100 Deutschland, Deutschsprachig, Solo, 70er, 80er
-Nino de Angelo | Top 100 Deutschland, Deutschsprachig, Solo, 80er
-No Angels | Deutschsprachig, Bands, 2000er
-Oli.P | Top 100 Deutschland, Deutschsprachig, Solo, 90er | de:Oli.P
-Opus | Deutschsprachig, Bands, 80er | de:Opus (Band)
-Patricia Kelly | Top 100 Deutschland, Deutschsprachig, Solo, 90er
-Peter Alexander | Top 100 Deutschland, Deutschsprachig, Solo, 50er, 60er, 70er | de:Peter Alexander
-Peter Fox | Top 100 Deutschland, Deutschsprachig, Solo, 2000er, 2020er
-Peter Kraus | Deutschsprachig, Solo, 50er
-Peter Maffay | Top 100 Deutschland, Deutschsprachig, Solo, 70er, 80er, 90er
-Peter Orloff | Deutschsprachig, Solo, 70er
-Peter Schilling | Top 100 Deutschland, Deutschsprachig, Solo, 80er
-Philipp Poisel | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
-Pietro Lombardi | Top 100 Deutschland, Deutschsprachig, Solo, 2010er | de:Pietro Lombardi (Sänger)
-Provinz | Deutschsprachig, Bands, 2020er | de:Provinz (Band)
-Pur | Deutschsprachig, Bands, 90er
-Purple Disco Machine | Deutschsprachig, Solo, 2020er
-Purple Schulz | Top 100 Deutschland, Deutschsprachig, Solo, 80er
-Rammstein | Deutschsprachig, Bands, 90er, 2000er, 2020er
-Rea Garvey | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
-Reinhard Mey | Top 100 Deutschland, Deutschsprachig, Solo, 60er, 70er
-Revolverheld | Deutschsprachig, Bands, 2000er, 2010er | de:Revolverheld (Band)
-Rex Gildo | Top 100 Deutschland, Deutschsprachig, Solo, 60er, 70er
-Rio Reiser | Top 100 Deutschland, Deutschsprachig, Solo, 80er
-Roberto Blanco | Deutschsprachig, Solo, 70er
-Robin Schulz | Deutschsprachig, Solo, 2010er, 2020er
-Roger Cicero | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
-Roland Kaiser | Top 100 Deutschland, Deutschsprachig, Solo, 80er, 2010er
-Rosenstolz | Deutschsprachig, Bands, 90er, 2000er
-Roy Black | Top 100 Deutschland, Deutschsprachig, Solo, 60er, 70er | de:Roy Black
-Rudi Schuricke | Deutschsprachig, Solo, 50er
-Sabrina Setlur | Deutschsprachig, Solo, 90er
-Sandra | Top 100 Deutschland, Deutschsprachig, Solo, 80er | de:Sandra (Sängerin)
-Santiano | Deutschsprachig, Bands, 2010er
-Sarah Connor | Top 100 Deutschland, Deutschsprachig, Solo, 2000er, 2010er, 2020er | de:Sarah Connor
-Sarah Lombardi | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
-Sasha | Top 100 Deutschland, Deutschsprachig, Solo, 90er, 2000er | de:Sasha (Sänger)
-Scooter | Deutschsprachig, Bands, 90er | de:Scooter (Band)
-Scorpions | Deutschsprachig, Bands, 70er, 80er
-Seeed | Deutschsprachig, Bands, 2000er
-Semino Rossi | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
-Shirin David | Top 100 Deutschland, Deutschsprachig, Solo, 2020er
-Sido | Top 100 Deutschland, Deutschsprachig, Solo, 2000er, 2010er | de:Sido
-Silbermond | Deutschsprachig, Bands, 2000er, 2010er
-Siw Malmkvist | Deutschsprachig, Solo, 60er
-Ski Aggu | Deutschsprachig, Solo, 2020er
-Snap! | Deutschsprachig, Bands, 90er
-Söhne Mannheims | Deutschsprachig, Bands, 2000er
-Spider Murphy Gang | Deutschsprachig, Bands, 80er
-Sportfreunde Stiller | Deutschsprachig, Bands, 2000er
-Stefan Raab | Deutschsprachig, Solo, 90er
-Stefanie Heinzmann | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
-Stefanie Kloß | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
-Ted Herold | Deutschsprachig, Solo, 50er
-The Kelly Family | Deutschsprachig, Bands, 90er
-The Lords | Deutschsprachig, Bands, 60er
-The Rattles | Deutschsprachig, Bands, 60er
-Thomas Anders | Top 100 Deutschland, Deutschsprachig, Solo, 80er
-Tic Tac Toe | Deutschsprachig, Bands, 90er | de:Tic Tac Toe (Band)
-Till Lindemann | Top 100 Deutschland, Deutschsprachig, Solo, 90er, 2000er
-Tim Bendzko | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
-Tokio Hotel | Deutschsprachig, Bands, 2000er
-Tony Marshall | Top 100 Deutschland, Deutschsprachig, Solo, 70er
-Topic | Deutschsprachig, Solo, 2020er | de:Topic (Musiker)
-Trio | Deutschsprachig, Bands, 80er | de:Trio (Band)
-Udo Jürgens | Top 100 Deutschland, Deutschsprachig, Solo, 60er, 70er, 80er
-Udo Lindenberg | Top 100 Deutschland, Deutschsprachig, Solo, 70er, 80er, 2010er
-Unheilig | Deutschsprachig, Bands, 2000er, 2010er
-Vanessa Mai | Top 100 Deutschland, Deutschsprachig, Solo, 2010er
-Vicky Leandros | Top 100 Deutschland, Deutschsprachig, Solo, 70er
-Vico Torriani | Deutschsprachig, Solo, 50er
-Wencke Myhre | Deutschsprachig, Solo, 60er
-Wincent Weiss | Top 100 Deutschland, Deutschsprachig, Solo, 2010er, 2020er
-Wir sind Helden | Deutschsprachig, Bands, 2000er
-Wolfgang Niedecken | Top 100 Deutschland, Deutschsprachig, Solo, 80er
-Wolfgang Petry | Top 100 Deutschland, Deutschsprachig, Solo, 80er, 90er | -
-Xavier Naidoo | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
-Yvonne Catterfeld | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
 
-# ===== International =====
-50 Cent | Top 100 International, International, Solo, 2000er
-a-ha | International, Bands, 80er
-ABBA | International, Bands, 70er
-AC/DC | International, Bands, 70er
-Ace of Base | International, Bands, 90er
-Adele | Top 100 International, International, Solo, 2010er, 2020er | de:Adele (Sängerin)
-Adriano Celentano | International, Solo, 60er
-Aerosmith | International, Bands, 70er
-Akon | International, Solo, 2000er
-Alanis Morissette | Top 100 International, International, Solo, 90er
-Alice Cooper | International, Solo, 70er
-Alicia Keys | Top 100 International, International, Solo, 2000er
-Alvaro Soler | International, Solo, 2010er
-Amanda Lear | International, Solo, 70er
-Amy Winehouse | Top 100 International, International, Solo, 2000er
-Andrea Bocelli | Top 100 International, International, Solo, 90er
-Andy Williams | International, Solo, 50er
-Anitta | International, Solo, 2020er | de:Anitta (Sängerin)
-Annie Lennox | Top 100 International, International, Solo, 80er
-Aqua | International, Bands, 90er | de:Aqua (Band)
-Arctic Monkeys | International, Bands, 2000er, 2010er
-Aretha Franklin | Top 100 International, International, Solo, 60er, 70er
-Ariana Grande | Top 100 International, International, Solo, 2010er, 2020er
-Avicii | International, Solo, 2010er
-Avril Lavigne | Top 100 International, International, Solo, 2000er, 2010er
-Axl Rose | Top 100 International, International, Solo, 80er, 90er
-B. B. King | International, Solo, 50er
-Baccara | International, Bands, 70er | de:Baccara (Band)
-Backstreet Boys | International, Bands, 90er
-Bad Bunny | International, Solo, 2020er
-Bananarama | International, Bands, 80er
-Barbra Streisand | International, Solo, 60er, 70er
-Barry White | International, Solo, 70er
-Beastie Boys | International, Bands, 80er
-Bee Gees | International, Bands, 60er, 70er
-Belinda Carlisle | International, Solo, 80er
-Ben E. King | International, Solo, 60er
-Benson Boone | International, Solo, 2020er
-Beyoncé | Top 100 International, International, Solo, 2000er, 2010er, 2020er
-Bill Haley | International, Solo, 50er
-Billie Eilish | Top 100 International, International, Solo, 2010er, 2020er
-Billie Holiday | International, Solo, 50er
-Billy Idol | International, Solo, 80er
-Billy Joel | International, Solo, 70er, 80er
-Bing Crosby | International, Solo, 50er
-Black Eyed Peas | International, Bands, 2000er
-Black Sabbath | International, Bands, 70er
-Blackpink | International, Bands, 2010er, 2020er
-Blondie | International, Bands, 70er | de:Blondie (Band)
-Blur | International, Bands, 90er
-Bo Diddley | International, Solo, 50er
-Bob Dylan | Top 100 International, International, Solo, 60er, 70er
-Bob Marley | Top 100 International, International, Solo, 70er
-Bobby Darin | International, Solo, 50er
-Bobby Helms | International, Solo, 50er
-Bon Jovi | International, Bands, 80er, 90er
-Boney M. | International, Bands, 70er
-Bonnie Tyler | Top 100 International, International, Solo, 70er, 80er
-Bono | Top 100 International, International, Solo, 80er, 90er
-Boy George | Top 100 International, International, Solo, 80er
-Boyz II Men | International, Bands, 90er
-Boyzone | International, Bands, 90er
-Brenda Lee | International, Solo, 50er
-Britney Spears | Top 100 International, International, Solo, 90er, 2000er
-Bruce Springsteen | Top 100 International, International, Solo, 70er, 80er
-Bruno Mars | Top 100 International, International, Solo, 2010er
-Bryan Adams | Top 100 International, International, Solo, 80er, 90er
-Bryan Ferry | International, Solo, 70er
-BTS | International, Bands, 2010er, 2020er | de:BTS (Band)
-Buddy Holly | International, Solo, 50er
-Calvin Harris | International, Solo, 2010er, 2020er
-Camila Cabello | International, Solo, 2010er
-Cardi B | International, Solo, 2010er
-Carl Perkins | International, Solo, 50er | en:Carl Perkins
-Carole King | International, Solo, 70er
-Cat Stevens | International, Solo, 70er
-Céline Dion | Top 100 International, International, Solo, 90er
-Central Cee | International, Solo, 2020er
-Chappell Roan | International, Solo, 2020er
-Charles Aznavour | International, Solo, 50er, 60er
-Cher | Top 100 International, International, Solo, 60er, 70er, 80er, 90er
-Chet Baker | International, Solo, 50er
-Chic | International, Bands, 70er
-Chicago | International, Bands, 70er | de:Chicago (Band)
-Chris de Burgh | International, Solo, 80er
-Chris Norman | International, Solo, 70er
-Christina Aguilera | Top 100 International, International, Solo, 90er, 2000er
-Chuck Berry | International, Solo, 50er
-Cilla Black | International, Solo, 60er
-Cliff Richard | International, Solo, 50er, 60er
-Coldplay | International, Bands, 2000er, 2010er, 2020er
-Connie Francis | International, Solo, 50er, 60er
-Coolio | International, Solo, 90er
-Cream | International, Bands, 60er
-Creedence Clearwater Revival | International, Bands, 60er
-Culture Club | International, Bands, 80er
-Cyndi Lauper | Top 100 International, International, Solo, 80er
-Daddy Yankee | International, Solo, 2010er
-Daft Punk | International, Bands, 2000er
-Dalida | International, Solo, 50er
-David Bowie | Top 100 International, International, Solo, 70er, 80er
-David Guetta | International, Solo, 2000er, 2010er, 2020er
-Dean Martin | International, Solo, 50er, 60er
-Debbie Reynolds | International, Solo, 50er | en:Debbie Reynolds
-Deep Purple | International, Bands, 70er
-Def Leppard | International, Bands, 80er
-Demis Roussos | International, Solo, 70er
-Depeche Mode | International, Bands, 80er
-Destiny’s Child | International, Bands, 90er, 2000er
-Diana Ross | Top 100 International, International, Solo, 60er, 70er, 80er
-Dinah Washington | International, Solo, 50er | en:Dinah Washington
-Dion DiMucci | International, Solo, 50er
-Dionne Warwick | International, Solo, 60er
-Dire Straits | International, Bands, 80er
-Doja Cat | International, Solo, 2020er
-Dolly Parton | Top 100 International, International, Solo, 70er, 80er
-Domenico Modugno | International, Solo, 50er
-Donna Summer | International, Solo, 70er
-Donovan | International, Solo, 60er | de:Donovan (Musiker)
-Doris Day | International, Solo, 50er
-Dr. Alban | International, Solo, 90er
-Dr. Dre | International, Solo, 90er
-Drake | Top 100 International, International, Solo, 2010er, 2020er | de:Drake (Rapper)
-Dua Lipa | Top 100 International, International, Solo, 2010er, 2020er
-Duran Duran | International, Bands, 80er
-Dusty Springfield | International, Solo, 60er
-Eagles | International, Bands, 70er
-Earth, Wind & Fire | International, Bands, 70er
-Eartha Kitt | International, Solo, 50er
-Ed Sheeran | Top 100 International, International, Solo, 2010er, 2020er
-Eddie Cochran | International, Solo, 50er
-Eddie Fisher | International, Solo, 50er | en:Eddie Fisher
-Édith Piaf | International, Solo, 50er
-Electric Light Orchestra | International, Bands, 70er
-Ella Fitzgerald | International, Solo, 50er
-Ellie Goulding | International, Solo, 2010er
-Elton John | Top 100 International, International, Solo, 70er, 80er, 90er, 2020er
-Elvis Presley | Top 100 International, International, Solo, 50er, 60er, 70er
-Eminem | Top 100 International, International, Solo, 2000er
-Engelbert Humperdinck | International, Solo, 60er
-Enrique Iglesias | Top 100 International, International, Solo, 90er, 2000er
-Enya | International, Solo, 80er
-Eros Ramazzotti | Top 100 International, International, Solo, 80er, 90er
-Etta James | International, Solo, 50er
-Europe | International, Bands, 80er | de:Europe (Band)
-Eurythmics | International, Bands, 80er
-Evanescence | International, Bands, 2000er
-Fats Domino | International, Solo, 50er
-Fleetwood Mac | International, Bands, 70er
-Foo Fighters | International, Bands, 2000er
-Foreigner | International, Bands, 80er
-Four Tops | International, Bands, 60er
-Françoise Hardy | International, Solo, 60er
-Frank Sinatra | Top 100 International, International, Solo, 50er, 60er
-Frankie Avalon | International, Solo, 50er
-Frankie Laine | International, Solo, 50er
-Franz Ferdinand | International, Bands, 2000er | de:Franz Ferdinand (Band)
-Fred again.. | International, Solo, 2020er | en:Fred Again
-Freddie Mercury | Top 100 International, International, Solo, 70er, 80er
-Fugees | International, Bands, 90er
-Gene Vincent | International, Solo, 50er
-Genesis | International, Bands, 70er, 80er | de:Genesis (Band)
-George Michael | Top 100 International, International, Solo, 80er, 90er
-Gianna Nannini | International, Solo, 80er
-Gilbert Bécaud | International, Solo, 60er
-Girls Aloud | International, Bands, 2000er
-Glen Campbell | International, Solo, 60er
-Gloria Gaynor | International, Solo, 70er
-Gracie Abrams | International, Solo, 2020er
-Green Day | International, Bands, 90er, 2000er
-Guns N’ Roses | International, Bands, 80er
-Guy Mitchell | International, Solo, 50er
-Gwen Stefani | Top 100 International, International, Solo, 90er, 2000er
-Haddaway | International, Solo, 90er
-Halsey | International, Solo, 2010er | de:Halsey (Sängerin)
-Hank Williams | International, Solo, 50er | en:Hank Williams
-Hanson | International, Bands, 90er | de:Hanson (Band)
-Harry Belafonte | International, Solo, 50er
-Harry Styles | Top 100 International, International, Solo, 2010er, 2020er
-Herman’s Hermits | International, Bands, 60er
-Hozier | International, Solo, 2010er, 2020er
-Huey Lewis & the News | International, Bands, 80er
-Ice Spice | International, Solo, 2020er
-Iggy Pop | International, Solo, 70er
-Ike & Tina Turner | International, Bands, 60er
-Imagine Dragons | International, Bands, 2010er, 2020er
-INXS | International, Bands, 80er
-Irene Cara | International, Solo, 80er
-Iron Maiden | International, Bands, 80er
-J Balvin | International, Solo, 2010er
-Jack Harlow | International, Solo, 2020er
-Jackie Wilson | International, Solo, 50er
-James Blunt | International, Solo, 2000er
-James Brown | International, Solo, 60er
-James Taylor | International, Solo, 70er
-Jamiroquai | International, Bands, 90er | en:Jamiroquai
-Janet Jackson | International, Solo, 90er
-Janis Joplin | Top 100 International, International, Solo, 60er
-Jason Derulo | International, Solo, 2010er
-Jason Donovan | International, Solo, 80er
-Jay-Z | Top 100 International, International, Solo, 2000er
-Jefferson Airplane | International, Bands, 60er
-Jennie | International, Solo, 2020er | de:Jennie Kim
-Jennifer Lopez | Top 100 International, International, Solo, 2000er
-Jerry Lee Lewis | International, Solo, 50er
-Jessie J | International, Solo, 2010er
-Jessie Murph | International, Solo, 2020er
-Jim Morrison | International, Solo, 60er
-Jim Reeves | International, Solo, 50er
-Jimi Hendrix | International, Solo, 60er
-Jo Stafford | International, Solo, 50er
-Joan Baez | International, Solo, 60er
-Joe Cocker | Top 100 International, International, Solo, 60er, 70er, 80er
-Joe Dassin | International, Solo, 70er
-John Legend | International, Solo, 2010er
-John Lennon | Top 100 International, International, Solo, 60er, 70er
-Johnnie Ray | International, Solo, 50er
-Johnny Cash | Top 100 International, International, Solo, 50er, 60er, 70er
-Johnny Hallyday | International, Solo, 60er
-Johnny Mathis | International, Solo, 50er | de:Johnny Mathis (Popsänger)
-Jon Bon Jovi | Top 100 International, International, Solo, 80er, 90er
-Joni Mitchell | International, Solo, 70er
-Journey | International, Bands, 80er | de:Journey (Band)
-Judy Garland | International, Solo, 50er | en:Judy Garland
-Julio Iglesias | Top 100 International, International, Solo, 70er, 80er
-Jung Kook | International, Solo, 2020er
-Justin Bieber | Top 100 International, International, Solo, 2010er, 2020er
-Justin Timberlake | Top 100 International, International, Solo, 2000er
-Kanye West | Top 100 International, International, Solo, 2000er, 2010er
-Karol G | International, Solo, 2020er
-Kate Bush | International, Solo, 80er
-Katie Melua | International, Solo, 2000er
-Katy Perry | Top 100 International, International, Solo, 2000er, 2010er
-Kay Starr | International, Solo, 50er
-Kelly Clarkson | International, Solo, 2000er
-Kendrick Lamar | International, Solo, 2010er, 2020er
-Kenny Rogers | International, Solo, 70er
-Khalid | International, Solo, 2010er
-Kim Petras | International, Solo, 2020er
-Kim Wilde | Top 100 International, International, Solo, 80er
-Kings of Leon | International, Bands, 2000er
-Kiss | International, Bands, 70er | de:Kiss (Band)
-Kurt Cobain | Top 100 International, International, Solo, 90er
-Kygo | International, Solo, 2010er
-Kylie Minogue | Top 100 International, International, Solo, 80er, 2000er, 2020er
-Lady Gaga | Top 100 International, International, Solo, 2000er, 2010er
-Lana Del Rey | Top 100 International, International, Solo, 2010er
-Laura Branigan | International, Solo, 80er
-Lauryn Hill | International, Solo, 90er
-Led Zeppelin | International, Bands, 60er, 70er
-Lenny Kravitz | Top 100 International, International, Solo, 90er
-Leo Sayer | International, Solo, 70er
-Leona Lewis | International, Solo, 2000er
-Leonard Cohen | International, Solo, 60er
-Les Paul | International, Solo, 50er
-Lewis Capaldi | Top 100 International, International, Solo, 2010er, 2020er
-Lil Nas X | International, Solo, 2020er
-Lily Allen | International, Solo, 2000er
-Limahl | International, Solo, 80er
-Limp Bizkit | International, Bands, 90er
-Linkin Park | International, Bands, 2000er
-Lionel Richie | Top 100 International, International, Solo, 80er
-Lisa | International, Solo, 2020er | de:Lalisa Manobal
-Little Mix | International, Bands, 2010er
-Little Richard | International, Solo, 50er
-Lizzo | International, Solo, 2020er
-Lonnie Donegan | International, Solo, 50er
-Lorde | International, Solo, 2010er
-Lou Reed | International, Solo, 70er
-Louis Armstrong | International, Solo, 50er
-Luciano Pavarotti | Top 100 International, International, Solo, 90er
-Luis Fonsi | International, Solo, 2010er
-Lukas Graham | International, Bands, 2010er
-Lynyrd Skynyrd | International, Bands, 70er
-Macklemore | International, Solo, 2010er
-Madonna | Top 100 International, International, Solo, 80er, 90er | de:Madonna (Künstlerin)
-Mahalia Jackson | International, Solo, 50er
-Måneskin | International, Bands, 2020er
-Manfred Mann | International, Bands, 60er
-Maria Callas | International, Solo, 50er
-Mariah Carey | Top 100 International, International, Solo, 90er
-Mario Lanza | International, Solo, 50er | en:Mario Lanza
-Mark Ambor | International, Solo, 2020er
-Maroon 5 | International, Bands, 2000er, 2010er
-Martha and the Vandellas | International, Bands, 60er
-Martin Garrix | International, Solo, 2010er
-Marty Robbins | International, Solo, 50er
-Marvin Gaye | International, Solo, 60er, 70er
-MC Hammer | International, Solo, 90er
-Meat Loaf | Top 100 International, International, Solo, 70er, 90er
-Megan Thee Stallion | International, Solo, 2020er
-Meghan Trainor | International, Solo, 2010er
-Metallica | International, Bands, 80er, 90er
-Michael Bublé | Top 100 International, International, Solo, 2000er
-Michael Jackson | Top 100 International, International, Solo, 80er, 90er
-Mick Jagger | Top 100 International, International, Solo, 60er, 70er
-Middle of the Road | International, Bands, 70er
-Mika | International, Solo, 2000er | de:Mika (Musiker)
-Miles Davis | International, Solo, 50er
-Miley Cyrus | Top 100 International, International, Solo, 2010er, 2020er
-Mireille Mathieu | International, Solo, 60er, 70er
-Mitch Miller | International, Solo, 50er
-Moby | International, Solo, 90er
-Morgan Wallen | International, Solo, 2020er
-Muddy Waters | International, Solo, 50er
-Mumford & Sons | International, Bands, 2010er
-Muse | International, Bands, 2000er | de:Muse (Band)
-Myles Smith | International, Solo, 2020er
-Nana Mouskouri | International, Solo, 60er, 70er
-Nancy Sinatra | International, Solo, 60er | en:Nancy Sinatra
-Nat King Cole | International, Solo, 50er
-Natalie Imbruglia | International, Solo, 90er
-Neil Diamond | International, Solo, 60er, 70er
-Neil Sedaka | International, Solo, 50er
-Neil Young | International, Solo, 70er
-Nelly | International, Solo, 2000er | de:Nelly (Rapper)
-Nelly Furtado | Top 100 International, International, Solo, 2000er
-NewJeans | International, Bands, 2020er
-Nickelback | International, Bands, 2000er
-Nicki Minaj | International, Solo, 2010er
-Nik Kershaw | International, Solo, 80er
-Nirvana | International, Bands, 90er | de:Nirvana (US-amerikanische Band)
-No Doubt | International, Bands, 90er
-Noah Kahan | International, Solo, 2020er
-Norah Jones | International, Solo, 2000er
-NSYNC | International, Bands, 90er
-Oasis | International, Bands, 90er
-Olivia Newton-John | International, Solo, 70er
-Olivia Rodrigo | International, Solo, 2020er
-One Direction | International, Bands, 2010er
-OneRepublic | International, Bands, 2010er
-Otis Redding | International, Solo, 60er
-Outkast | International, Bands, 2000er
-Ozzy Osbourne | Top 100 International, International, Solo, 70er, 80er
-Pat Boone | International, Solo, 50er
-Patsy Cline | International, Solo, 50er
-Patti Page | International, Solo, 50er | en:Patti Page
-Patti Smith | International, Solo, 70er
-Paul Anka | International, Solo, 50er
-Paul McCartney | Top 100 International, International, Solo, 60er, 70er
-Paul Simon | International, Solo, 70er
-Paul Young | International, Solo, 80er
-Pearl Jam | International, Bands, 90er
-Peggy Lee | International, Solo, 50er | de:Peggy Lee (Sängerin)
-Peggy March | International, Solo, 60er
-Perry Como | International, Solo, 50er
-Peso Pluma | International, Solo, 2020er
-Pet Shop Boys | International, Bands, 80er
-Peter Frampton | International, Solo, 70er
-Petula Clark | International, Solo, 60er
-Pharrell Williams | International, Solo, 2000er, 2010er
-Phil Collins | Top 100 International, International, Solo, 80er
-Pink | Top 100 International, International, Solo, 2000er, 2010er | de:Pink (Musikerin)
-Pink Floyd | International, Bands, 60er, 70er
-Pitbull | International, Solo, 2010er | de:Pitbull (Rapper)
-Post Malone | International, Solo, 2010er, 2020er
-Prince | Top 100 International, International, Solo, 80er | de:Prince
-Procol Harum | International, Bands, 60er
-Psy | International, Solo, 2010er | de:Psy (Sänger)
-Queen | International, Bands, 70er, 80er | de:Queen (Band)
-R.E.M. | International, Bands, 90er
-Radiohead | International, Bands, 90er
-Ramones | International, Bands, 70er
-Rauw Alejandro | International, Solo, 2020er
-Ray Charles | Top 100 International, International, Solo, 50er, 60er
-Raye | International, Solo, 2020er | de:Raye (Sängerin)
-Red Hot Chili Peppers | International, Bands, 90er
-Rick Astley | Top 100 International, International, Solo, 80er
-Ricky Martin | Top 100 International, International, Solo, 90er
-Ricky Nelson | International, Solo, 50er
-Rihanna | Top 100 International, International, Solo, 2000er, 2010er
-Rita Ora | International, Solo, 2010er
-Rita Pavone | International, Solo, 60er
-Ritchie Valens | International, Solo, 50er
-Robbie Williams | Top 100 International, International, Solo, 90er, 2000er
-Rod Stewart | Top 100 International, International, Solo, 70er, 80er
-Ronan Keating | Top 100 International, International, Solo, 90er, 2000er
-Rosalía | International, Solo, 2020er | de:Rosalía (Sängerin)
-Rosé | International, Solo, 2020er | de:Rosé (Sängerin)
-Rosemary Clooney | International, Solo, 50er
-Roxette | International, Bands, 80er, 90er
-Roxy Music | International, Bands, 70er
-Roy Orbison | International, Solo, 60er
-Run-DMC | International, Bands, 80er
-Ruth Brown | International, Solo, 50er
-Sabrina Carpenter | International, Solo, 2020er
-Sade | International, Solo, 80er | de:Sade Adu
-Sam Cooke | International, Solo, 50er, 60er
-Sam Fender | International, Solo, 2020er
-Sam Smith | Top 100 International, International, Solo, 2010er, 2020er | de:Sam Smith (Sänger)
-Sammy Davis Jr. | International, Solo, 60er
-Sandie Shaw | International, Solo, 60er
-Sarah Vaughan | International, Solo, 50er
-Savage Garden | International, Bands, 90er
-Seal | Top 100 International, International, Solo, 90er | de:Seal
-Sean Paul | International, Solo, 2000er
-Selena Gomez | Top 100 International, International, Solo, 2010er
-Serge Gainsbourg | International, Solo, 60er
-Sex Pistols | International, Bands, 70er
-Shaggy | International, Solo, 2000er
-Shakira | Top 100 International, International, Solo, 2000er, 2010er, 2020er
-Shania Twain | Top 100 International, International, Solo, 90er
-Shawn Mendes | Top 100 International, International, Solo, 2010er
-Sheryl Crow | International, Solo, 90er
-Shirley Bassey | International, Solo, 60er
-Sia | Top 100 International, International, Solo, 2010er | de:Sia (Sängerin)
-Simon & Garfunkel | International, Bands, 60er
-Simple Minds | International, Bands, 80er
-Simply Red | International, Bands, 80er
-Sinéad O’Connor | International, Solo, 90er
-Slade | International, Bands, 70er
-Sly and the Family Stone | International, Bands, 60er
-Small Faces | International, Bands, 60er
-Smokey Robinson | International, Solo, 60er
-Smokie | International, Bands, 70er
-Snoop Dogg | Top 100 International, International, Solo, 90er, 2000er
-Sonny & Cher | International, Bands, 60er
-Spandau Ballet | International, Bands, 80er
-Spice Girls | International, Bands, 90er
-Status Quo | International, Bands, 70er, 80er
-Stevie Wonder | Top 100 International, International, Solo, 60er, 70er, 80er
-Sting | Top 100 International, International, Solo, 80er | de:Sting
-Stray Kids | International, Bands, 2020er
-Sugababes | International, Bands, 2000er
-Supertramp | International, Bands, 70er
-Survivor | International, Bands, 80er | de:Survivor (Band)
-Suzi Quatro | International, Solo, 70er
-Sylvie Vartan | International, Solo, 60er
-System of a Down | International, Bands, 2000er
-SZA | International, Solo, 2020er | de:SZA (Sängerin)
-T. Rex | International, Bands, 70er
-Take That | International, Bands, 90er
-Tate McRae | International, Solo, 2020er
-Taylor Swift | Top 100 International, International, Solo, 2000er, 2010er, 2020er
-Tears for Fears | International, Bands, 80er
-Teddy Swims | International, Solo, 2020er
-Teresa Brewer | International, Solo, 50er
-The Animals | International, Bands, 60er
-The Beach Boys | International, Bands, 60er
-The Beatles | International, Bands, 60er
-The Big Bopper | International, Solo, 50er
-The Byrds | International, Bands, 60er
-The Carpenters | International, Bands, 70er
-The Chordettes | International, Bands, 50er
-The Clash | International, Bands, 70er
-The Coasters | International, Bands, 50er
-The Cranberries | International, Bands, 90er
-The Cure | International, Bands, 80er
-The Doors | International, Bands, 60er
-The Drifters | International, Bands, 50er
-The Everly Brothers | International, Bands, 50er
-The Four Seasons | International, Bands, 60er
-The Hollies | International, Bands, 60er
-The Jackson 5 | International, Bands, 60er, 70er
-The Killers | International, Bands, 2000er
-The Kingston Trio | International, Bands, 50er
-The Kinks | International, Bands, 60er
-The Mamas and the Papas | International, Bands, 60er
-The Monkees | International, Bands, 60er
-The Moody Blues | International, Bands, 60er
-The Offspring | International, Bands, 90er
-The Platters | International, Bands, 50er
-The Police | International, Bands, 80er
-The Prodigy | International, Bands, 90er
-The Pussycat Dolls | International, Bands, 2000er
-The Rolling Stones | International, Bands, 60er, 70er
-The Ronettes | International, Bands, 60er | en:The Ronettes
-The Shadows | International, Bands, 60er
-The Shirelles | International, Bands, 60er
-The Strokes | International, Bands, 2000er
-The Supremes | International, Bands, 60er
-The Sweet | International, Bands, 70er
-The Temptations | International, Bands, 60er
-The Turtles | International, Bands, 60er
-The Velvet Underground | International, Bands, 60er
-The Weeknd | Top 100 International, International, Solo, 2010er, 2020er
-The White Stripes | International, Bands, 2000er
-The Who | International, Bands, 60er
-The Yardbirds | International, Bands, 60er
-Tiësto | International, Solo, 2020er | en:Tiësto
-Timbaland | International, Solo, 2000er
-Tina Turner | Top 100 International, International, Solo, 80er
-TLC | International, Bands, 90er | de:TLC (Band)
-Tom Jones | Top 100 International, International, Solo, 60er | de:Tom Jones
-Tom Odell | International, Solo, 2020er
-Tommy Steele | International, Solo, 50er
-Toni Braxton | International, Solo, 90er
-Tony Bennett | International, Solo, 50er
-Toto | International, Bands, 70er, 80er | de:Toto (Band)
-Tracy Chapman | International, Solo, 80er
-Travis Scott | International, Solo, 2010er, 2020er | de:Travis Scott (Rapper)
-Tupac Shakur | Top 100 International, International, Solo, 90er
-Twenty One Pilots | International, Bands, 2010er
-Twice | International, Bands, 2020er
-Tyla | International, Solo, 2020er
-U2 | International, Bands, 80er, 90er | de:U2 (Band)
-Usher | Top 100 International, International, Solo, 2000er | de:Usher
-Van Halen | International, Bands, 70er, 80er
-Van Morrison | International, Solo, 60er
-Vanilla Ice | International, Solo, 90er
-Vengaboys | International, Bands, 90er
-Vera Lynn | International, Solo, 50er
-Village People | International, Bands, 70er
-Wanda Jackson | International, Solo, 50er
-Westlife | International, Bands, 90er, 2000er
-Wham! | International, Bands, 80er
-Whigfield | International, Solo, 90er
-Whitney Houston | Top 100 International, International, Solo, 80er, 90er
-Will Smith | International, Solo, 90er
-Wilson Pickett | International, Solo, 60er
-Wings | International, Bands, 70er
-Yves Montand | International, Solo, 50er
-Zach Bryan | International, Solo, 2020er
-Zayn Malik | International, Solo, 2010er
+# ===== Musik =====
+50 Cent | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2000er
+a-ha | Musik/International, Musik/Bands, Musik/80er
+ABBA | Musik/International, Musik/Bands, Musik/70er
+AC/DC | Musik/International, Musik/Bands, Musik/70er
+Ace of Base | Musik/International, Musik/Bands, Musik/90er
+Adel Tawil | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er, Musik/2010er
+Adele | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2010er, Musik/2020er | de:Adele (Sängerin)
+Adriano Celentano | Musik/International, Musik/Solo, Musik/60er
+Aerosmith | Musik/International, Musik/Bands, Musik/70er
+Akon | Musik/International, Musik/Solo, Musik/2000er
+Alanis Morissette | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/90er
+Alexander Klaws | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er
+Alexandra | Musik/Deutschsprachig, Musik/Solo, Musik/60er | de:Alexandra (Sängerin)
+Alice Cooper | Musik/International, Musik/Solo, Musik/70er
+Alicia Keys | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2000er
+Alle Farben | Musik/Deutschsprachig, Musik/Solo, Musik/2010er, Musik/2020er
+Alphaville | Musik/Deutschsprachig, Musik/Bands, Musik/80er | de:Alphaville (Band)
+Alvaro Soler | Musik/International, Musik/Solo, Musik/2010er
+Amanda Lear | Musik/International, Musik/Solo, Musik/70er
+Amy Winehouse | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2000er
+Andrea Berg | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er, Musik/2010er
+Andrea Bocelli | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/90er
+Andreas Bourani | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er
+Andreas Gabalier | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er
+Andy Williams | Musik/International, Musik/Solo, Musik/50er
+Angelo Kelly | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/90er
+Anitta | Musik/International, Musik/Solo, Musik/2020er | de:Anitta (Sängerin)
+AnnenMayKantereit | Musik/Deutschsprachig, Musik/Bands, Musik/2010er, Musik/2020er
+Annett Louisan | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er
+Annie Lennox | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er
+Apache 207 | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2020er
+Aqua | Musik/International, Musik/Bands, Musik/90er | de:Aqua (Band)
+Arctic Monkeys | Musik/International, Musik/Bands, Musik/2000er, Musik/2010er
+Aretha Franklin | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/60er, Musik/70er
+Ariana Grande | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2010er, Musik/2020er
+Avicii | Musik/International, Musik/Solo, Musik/2010er
+Avril Lavigne | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2000er, Musik/2010er
+Axl Rose | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er, Musik/90er
+Ayliva | Musik/Deutschsprachig, Musik/Solo, Musik/2020er
+B. B. King | Musik/International, Musik/Solo, Musik/50er
+Baccara | Musik/International, Musik/Bands, Musik/70er | de:Baccara (Band)
+Backstreet Boys | Musik/International, Musik/Bands, Musik/90er
+Bad Bunny | Musik/International, Musik/Solo, Musik/2020er
+Bananarama | Musik/International, Musik/Bands, Musik/80er
+BAP | Musik/Deutschsprachig, Musik/Bands, Musik/80er
+Barbra Streisand | Musik/International, Musik/Solo, Musik/60er, Musik/70er
+Barry White | Musik/International, Musik/Solo, Musik/70er
+Beastie Boys | Musik/International, Musik/Bands, Musik/80er
+Beatrice Egli | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er
+Bee Gees | Musik/International, Musik/Bands, Musik/60er, Musik/70er
+Belinda Carlisle | Musik/International, Musik/Solo, Musik/80er
+Ben E. King | Musik/International, Musik/Solo, Musik/60er
+Ben Zucker | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er, Musik/2020er
+Benson Boone | Musik/International, Musik/Solo, Musik/2020er
+Bernhard Brink | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er
+Beyoncé | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2000er, Musik/2010er, Musik/2020er
+Bill Haley | Musik/International, Musik/Solo, Musik/50er
+Bill Kaulitz | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er
+Bill Ramsey | Musik/Deutschsprachig, Musik/Solo, Musik/50er
+Billie Eilish | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2010er, Musik/2020er
+Billie Holiday | Musik/International, Musik/Solo, Musik/50er
+Billy Idol | Musik/International, Musik/Solo, Musik/80er
+Billy Joel | Musik/International, Musik/Solo, Musik/70er, Musik/80er
+Bing Crosby | Musik/International, Musik/Solo, Musik/50er
+Black Eyed Peas | Musik/International, Musik/Bands, Musik/2000er
+Black Sabbath | Musik/International, Musik/Bands, Musik/70er
+Blackpink | Musik/International, Musik/Bands, Musik/2010er, Musik/2020er
+Blondie | Musik/International, Musik/Bands, Musik/70er | de:Blondie (Band)
+Blümchen | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/90er | de:Jasmin Wagner
+Blur | Musik/International, Musik/Bands, Musik/90er
+Bo Diddley | Musik/International, Musik/Solo, Musik/50er
+Bob Dylan | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/60er, Musik/70er
+Bob Marley | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/70er
+Bobby Darin | Musik/International, Musik/Solo, Musik/50er
+Bobby Helms | Musik/International, Musik/Solo, Musik/50er
+Bon Jovi | Musik/International, Musik/Bands, Musik/80er, Musik/90er
+Boney M. | Musik/International, Musik/Bands, Musik/70er
+Bonnie Tyler | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/70er, Musik/80er
+Bono | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er, Musik/90er
+Bosse | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er, Musik/2010er | de:Bosse (Musiker)
+Boy George | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er
+Boyz II Men | Musik/International, Musik/Bands, Musik/90er
+Boyzone | Musik/International, Musik/Bands, Musik/90er
+Brenda Lee | Musik/International, Musik/Solo, Musik/50er
+Britney Spears | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/90er, Musik/2000er
+Bruce Springsteen | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/70er, Musik/80er
+Bruno Mars | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2010er
+Bryan Adams | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er, Musik/90er
+Bryan Ferry | Musik/International, Musik/Solo, Musik/70er
+BTS | Musik/International, Musik/Bands, Musik/2010er, Musik/2020er | de:BTS (Band)
+Buddy Holly | Musik/International, Musik/Solo, Musik/50er
+Bully Buhlan | Musik/Deutschsprachig, Musik/Solo, Musik/50er
+Bushido | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er | de:Bushido (Rapper)
+C. C. Catch | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er
+Calvin Harris | Musik/International, Musik/Solo, Musik/2010er, Musik/2020er
+Camila Cabello | Musik/International, Musik/Solo, Musik/2010er
+Campino | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er, Musik/90er | de:Campino
+Capital Bra | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er
+Captain Jack | Musik/Deutschsprachig, Musik/Bands, Musik/90er | de:Captain Jack (Band)
+Cardi B | Musik/International, Musik/Solo, Musik/2010er
+Carl Perkins | Musik/International, Musik/Solo, Musik/50er | en:Carl Perkins
+Carole King | Musik/International, Musik/Solo, Musik/70er
+Cat Stevens | Musik/International, Musik/Solo, Musik/70er
+Caterina Valente | Musik/Deutschsprachig, Musik/Solo, Musik/50er
+Céline Dion | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/90er
+Central Cee | Musik/International, Musik/Solo, Musik/2020er
+Chappell Roan | Musik/International, Musik/Solo, Musik/2020er
+Charles Aznavour | Musik/International, Musik/Solo, Musik/50er, Musik/60er
+Cher | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/60er, Musik/70er, Musik/80er, Musik/90er
+Chet Baker | Musik/International, Musik/Solo, Musik/50er
+Chic | Musik/International, Musik/Bands, Musik/70er
+Chicago | Musik/International, Musik/Bands, Musik/70er | de:Chicago (Band)
+Chris de Burgh | Musik/International, Musik/Solo, Musik/80er
+Chris Norman | Musik/International, Musik/Solo, Musik/70er
+Christina Aguilera | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/90er, Musik/2000er
+Christina Stürmer | Musik/Deutschsprachig, Musik/Solo, Musik/2000er
+Chuck Berry | Musik/International, Musik/Solo, Musik/50er
+Cilla Black | Musik/International, Musik/Solo, Musik/60er
+Cliff Richard | Musik/International, Musik/Solo, Musik/50er, Musik/60er
+Clueso | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er, Musik/2010er
+Coldplay | Musik/International, Musik/Bands, Musik/2000er, Musik/2010er, Musik/2020er
+Connie Francis | Musik/International, Musik/Solo, Musik/50er, Musik/60er
+Conny Froboess | Musik/Deutschsprachig, Musik/Solo, Musik/50er
+Coolio | Musik/International, Musik/Solo, Musik/90er
+Costa Cordalis | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/70er
+Cream | Musik/International, Musik/Bands, Musik/60er
+Creedence Clearwater Revival | Musik/International, Musik/Bands, Musik/60er
+Cro | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er | de:Cro (Rapper)
+Culcha Candela | Musik/Deutschsprachig, Musik/Bands, Musik/2000er
+Culture Beat | Musik/Deutschsprachig, Musik/Bands, Musik/90er
+Culture Club | Musik/International, Musik/Bands, Musik/80er
+Cyndi Lauper | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er
+Daddy Yankee | Musik/International, Musik/Solo, Musik/2010er
+Daft Punk | Musik/International, Musik/Bands, Musik/2000er
+Dalida | Musik/International, Musik/Solo, Musik/50er
+David Bowie | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/70er, Musik/80er
+David Guetta | Musik/International, Musik/Solo, Musik/2000er, Musik/2010er, Musik/2020er
+Dean Martin | Musik/International, Musik/Solo, Musik/50er, Musik/60er
+Debbie Reynolds | Musik/International, Musik/Solo, Musik/50er | en:Debbie Reynolds
+Deep Purple | Musik/International, Musik/Bands, Musik/70er
+Def Leppard | Musik/International, Musik/Bands, Musik/80er
+Demis Roussos | Musik/International, Musik/Solo, Musik/70er
+Depeche Mode | Musik/International, Musik/Bands, Musik/80er
+Destiny’s Child | Musik/International, Musik/Bands, Musik/90er, Musik/2000er
+Diana Ross | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/60er, Musik/70er, Musik/80er
+Die Ärzte | Musik/Deutschsprachig, Musik/Bands, Musik/80er, Musik/90er
+Die Fantastischen Vier | Musik/Deutschsprachig, Musik/Bands, Musik/90er, Musik/2000er
+Die Prinzen | Musik/Deutschsprachig, Musik/Bands, Musik/90er
+Die Toten Hosen | Musik/Deutschsprachig, Musik/Bands, Musik/80er, Musik/90er
+Dieter Bohlen | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er, Musik/2000er
+Dinah Washington | Musik/International, Musik/Solo, Musik/50er | en:Dinah Washington
+Dion DiMucci | Musik/International, Musik/Solo, Musik/50er
+Dionne Warwick | Musik/International, Musik/Solo, Musik/60er
+Dire Straits | Musik/International, Musik/Bands, Musik/80er
+DJ BoBo | Musik/Deutschsprachig, Musik/Solo, Musik/90er
+DJ Ötzi | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er
+Doja Cat | Musik/International, Musik/Solo, Musik/2020er
+Dolly Parton | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/70er, Musik/80er
+Domenico Modugno | Musik/International, Musik/Solo, Musik/50er
+Donna Summer | Musik/International, Musik/Solo, Musik/70er
+Donovan | Musik/International, Musik/Solo, Musik/60er | de:Donovan (Musiker)
+Doris Day | Musik/International, Musik/Solo, Musik/50er
+Dr. Alban | Musik/International, Musik/Solo, Musik/90er
+Dr. Dre | Musik/International, Musik/Solo, Musik/90er
+Drafi Deutscher | Musik/Deutschsprachig, Musik/Solo, Musik/60er
+Drake | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2010er, Musik/2020er | de:Drake (Rapper)
+Dschinghis Khan | Musik/Deutschsprachig, Musik/Bands, Musik/70er
+Dua Lipa | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2010er, Musik/2020er
+Duran Duran | Musik/International, Musik/Bands, Musik/80er
+Dusty Springfield | Musik/International, Musik/Solo, Musik/60er
+Eagles | Musik/International, Musik/Bands, Musik/70er
+Earth, Wind & Fire | Musik/International, Musik/Bands, Musik/70er
+Eartha Kitt | Musik/International, Musik/Solo, Musik/50er
+Ed Sheeran | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2010er, Musik/2020er
+Eddie Cochran | Musik/International, Musik/Solo, Musik/50er
+Eddie Fisher | Musik/International, Musik/Solo, Musik/50er | en:Eddie Fisher
+Édith Piaf | Musik/International, Musik/Solo, Musik/50er
+Electric Callboy | Musik/Deutschsprachig, Musik/Bands, Musik/2020er
+Electric Light Orchestra | Musik/International, Musik/Bands, Musik/70er
+Ella Fitzgerald | Musik/International, Musik/Solo, Musik/50er
+Ellie Goulding | Musik/International, Musik/Solo, Musik/2010er
+Elton John | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/70er, Musik/80er, Musik/90er, Musik/2020er
+Elvis Presley | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/50er, Musik/60er, Musik/70er
+Eminem | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2000er
+Engelbert Humperdinck | Musik/International, Musik/Solo, Musik/60er
+Enrique Iglesias | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/90er, Musik/2000er
+Enya | Musik/International, Musik/Solo, Musik/80er
+Eros Ramazzotti | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er, Musik/90er
+Esther & Abi Ofarim | Musik/Deutschsprachig, Musik/Bands, Musik/60er
+Etta James | Musik/International, Musik/Solo, Musik/50er
+Europe | Musik/International, Musik/Bands, Musik/80er | de:Europe (Band)
+Eurythmics | Musik/International, Musik/Bands, Musik/80er
+Evanescence | Musik/International, Musik/Bands, Musik/2000er
+Extrabreit | Musik/Deutschsprachig, Musik/Bands, Musik/80er
+Falco | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er | de:Falco
+Farin Urlaub | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/90er
+Fats Domino | Musik/International, Musik/Solo, Musik/50er
+Felix Jaehn | Musik/Deutschsprachig, Musik/Solo, Musik/2010er, Musik/2020er
+Fettes Brot | Musik/Deutschsprachig, Musik/Bands, Musik/90er
+Fleetwood Mac | Musik/International, Musik/Bands, Musik/70er
+Florian Silbereisen | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er, Musik/2020er
+Foo Fighters | Musik/International, Musik/Bands, Musik/2000er
+Foreigner | Musik/International, Musik/Bands, Musik/80er
+Four Tops | Musik/International, Musik/Bands, Musik/60er
+Françoise Hardy | Musik/International, Musik/Solo, Musik/60er
+Frank Sinatra | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/50er, Musik/60er
+Frankie Avalon | Musik/International, Musik/Solo, Musik/50er
+Frankie Laine | Musik/International, Musik/Solo, Musik/50er
+Franz Ferdinand | Musik/International, Musik/Bands, Musik/2000er | de:Franz Ferdinand (Band)
+Fred again.. | Musik/International, Musik/Solo, Musik/2020er | en:Fred Again
+Freddie Mercury | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/70er, Musik/80er
+Freddy Quinn | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/50er, Musik/60er
+Fugees | Musik/International, Musik/Bands, Musik/90er
+Gene Vincent | Musik/International, Musik/Solo, Musik/50er
+Genesis | Musik/International, Musik/Bands, Musik/70er, Musik/80er | de:Genesis (Band)
+George Michael | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er, Musik/90er
+Gerhard Wendland | Musik/Deutschsprachig, Musik/Solo, Musik/50er | de:Gerhard Wendland (Schlagersänger)
+Gianna Nannini | Musik/International, Musik/Solo, Musik/80er
+Gil Ofarim | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/90er
+Gilbert Bécaud | Musik/International, Musik/Solo, Musik/60er
+Giovanni Zarrella | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er, Musik/2020er
+Girls Aloud | Musik/International, Musik/Bands, Musik/2000er
+Gitte Hænning | Musik/Deutschsprachig, Musik/Solo, Musik/60er
+Glasperlenspiel | Musik/Deutschsprachig, Musik/Bands, Musik/2010er | de:Glasperlenspiel (Band)
+Glen Campbell | Musik/International, Musik/Solo, Musik/60er
+Gloria Gaynor | Musik/International, Musik/Solo, Musik/70er
+Gracie Abrams | Musik/International, Musik/Solo, Musik/2020er
+Green Day | Musik/International, Musik/Bands, Musik/90er, Musik/2000er
+Guildo Horn | Musik/Deutschsprachig, Musik/Solo, Musik/90er
+Guns N’ Roses | Musik/International, Musik/Bands, Musik/80er
+Guy Mitchell | Musik/International, Musik/Solo, Musik/50er
+Gwen Stefani | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/90er, Musik/2000er
+Haddaway | Musik/International, Musik/Solo, Musik/90er
+Halsey | Musik/International, Musik/Solo, Musik/2010er | de:Halsey (Sängerin)
+Hank Williams | Musik/International, Musik/Solo, Musik/50er | en:Hank Williams
+Hanson | Musik/International, Musik/Bands, Musik/90er | de:Hanson (Band)
+Harry Belafonte | Musik/International, Musik/Solo, Musik/50er
+Harry Styles | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2010er, Musik/2020er
+Heidi Brühl | Musik/Deutschsprachig, Musik/Solo, Musik/50er
+Heino | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/70er
+Heintje | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/60er, Musik/70er | de:Heintje;de:Hein Simons
+Helene Fischer | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er, Musik/2010er, Musik/2020er
+Herbert Grönemeyer | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er, Musik/90er, Musik/2000er
+Herman’s Hermits | Musik/International, Musik/Bands, Musik/60er
+Hildegard Knef | Musik/Deutschsprachig, Musik/Solo, Musik/60er
+Howard Carpendale | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/70er, Musik/80er
+Hozier | Musik/International, Musik/Solo, Musik/2010er, Musik/2020er
+Hubert Kah | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er
+Huey Lewis & the News | Musik/International, Musik/Bands, Musik/80er
+Ice Spice | Musik/International, Musik/Solo, Musik/2020er
+Ich + Ich | Musik/Deutschsprachig, Musik/Bands, Musik/2000er
+Iggy Pop | Musik/International, Musik/Solo, Musik/70er
+Ike & Tina Turner | Musik/International, Musik/Bands, Musik/60er
+Imagine Dragons | Musik/International, Musik/Bands, Musik/2010er, Musik/2020er
+Ina Müller | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er
+INXS | Musik/International, Musik/Bands, Musik/80er
+Irene Cara | Musik/International, Musik/Solo, Musik/80er
+Iron Maiden | Musik/International, Musik/Bands, Musik/80er
+J Balvin | Musik/International, Musik/Solo, Musik/2010er
+Jack Harlow | Musik/International, Musik/Solo, Musik/2020er
+Jackie Wilson | Musik/International, Musik/Solo, Musik/50er
+James Blunt | Musik/International, Musik/Solo, Musik/2000er
+James Brown | Musik/International, Musik/Solo, Musik/60er
+James Taylor | Musik/International, Musik/Solo, Musik/70er
+Jamiroquai | Musik/International, Musik/Bands, Musik/90er | en:Jamiroquai
+Jan Delay | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er
+Janet Jackson | Musik/International, Musik/Solo, Musik/90er
+Janis Joplin | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/60er
+Jason Derulo | Musik/International, Musik/Solo, Musik/2010er
+Jason Donovan | Musik/International, Musik/Solo, Musik/80er
+Jay-Z | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2000er
+Jeanette Biedermann | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er
+Jefferson Airplane | Musik/International, Musik/Bands, Musik/60er
+Jennie | Musik/International, Musik/Solo, Musik/2020er | de:Jennie Kim
+Jennifer Lopez | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2000er
+Jerry Lee Lewis | Musik/International, Musik/Solo, Musik/50er
+Jessie J | Musik/International, Musik/Solo, Musik/2010er
+Jessie Murph | Musik/International, Musik/Solo, Musik/2020er
+Jim Morrison | Musik/International, Musik/Solo, Musik/60er
+Jim Reeves | Musik/International, Musik/Solo, Musik/50er
+Jimi Hendrix | Musik/International, Musik/Solo, Musik/60er
+Jo Stafford | Musik/International, Musik/Solo, Musik/50er
+Joachim Witt | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er
+Joan Baez | Musik/International, Musik/Solo, Musik/60er
+Joe Cocker | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/60er, Musik/70er, Musik/80er
+Joe Dassin | Musik/International, Musik/Solo, Musik/70er
+Johannes Oerding | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er, Musik/2020er
+John Legend | Musik/International, Musik/Solo, Musik/2010er
+John Lennon | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/60er, Musik/70er
+Johnnie Ray | Musik/International, Musik/Solo, Musik/50er
+Johnny Cash | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/50er, Musik/60er, Musik/70er
+Johnny Hallyday | Musik/International, Musik/Solo, Musik/60er
+Johnny Mathis | Musik/International, Musik/Solo, Musik/50er | de:Johnny Mathis (Popsänger)
+Jon Bon Jovi | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er, Musik/90er
+Joni Mitchell | Musik/International, Musik/Solo, Musik/70er
+Joris | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er | de:Joris (Musiker)
+Journey | Musik/International, Musik/Bands, Musik/80er | de:Journey (Band)
+Judy Garland | Musik/International, Musik/Solo, Musik/50er | en:Judy Garland
+Juju | Musik/Deutschsprachig, Musik/Solo, Musik/2020er | de:Juju (Rapperin)
+Juli | Musik/Deutschsprachig, Musik/Bands, Musik/2000er | de:Juli (Band)
+Julio Iglesias | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/70er, Musik/80er
+Jung Kook | Musik/International, Musik/Solo, Musik/2020er
+Jürgen Drews | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/70er, Musik/2000er
+Justin Bieber | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2010er, Musik/2020er
+Justin Timberlake | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2000er
+Kanye West | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2000er, Musik/2010er
+Karel Gott | Musik/Deutschsprachig, Musik/Solo, Musik/60er, Musik/70er
+Karol G | Musik/International, Musik/Solo, Musik/2020er
+Kate Bush | Musik/International, Musik/Solo, Musik/80er
+Katie Melua | Musik/International, Musik/Solo, Musik/2000er
+Katja Ebstein | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/70er
+Katy Perry | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2000er, Musik/2010er
+Kay Starr | Musik/International, Musik/Solo, Musik/50er
+Kelly Clarkson | Musik/International, Musik/Solo, Musik/2000er
+Kendrick Lamar | Musik/International, Musik/Solo, Musik/2010er, Musik/2020er
+Kenny Rogers | Musik/International, Musik/Solo, Musik/70er
+Kerstin Ott | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er
+Khalid | Musik/International, Musik/Solo, Musik/2010er
+Kim Petras | Musik/International, Musik/Solo, Musik/2020er
+Kim Wilde | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er
+Kings of Leon | Musik/International, Musik/Bands, Musik/2000er
+Kiss | Musik/International, Musik/Bands, Musik/70er | de:Kiss (Band)
+Klaus Lage | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er
+Kollegah | Musik/Deutschsprachig, Musik/Solo, Musik/2010er
+Konstantin Wecker | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er
+Kraftklub | Musik/Deutschsprachig, Musik/Bands, Musik/2010er, Musik/2020er | en:Kraftklub
+Kraftwerk | Musik/Deutschsprachig, Musik/Bands, Musik/70er | de:Kraftwerk (Band)
+Kurt Cobain | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/90er
+Kygo | Musik/International, Musik/Solo, Musik/2010er
+Kylie Minogue | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er, Musik/2000er, Musik/2020er
+La Bouche | Musik/Deutschsprachig, Musik/Bands, Musik/90er
+Lady Gaga | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2000er, Musik/2010er
+LaFee | Musik/Deutschsprachig, Musik/Solo, Musik/2000er
+Laith Al-Deen | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er
+Lale Andersen | Musik/Deutschsprachig, Musik/Solo, Musik/50er
+Lana Del Rey | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2010er
+Laura Branigan | Musik/International, Musik/Solo, Musik/80er
+Lauryn Hill | Musik/International, Musik/Solo, Musik/90er
+LEA | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er, Musik/2020er | de:Lea (Musikerin)
+Led Zeppelin | Musik/International, Musik/Bands, Musik/60er, Musik/70er
+Lena Meyer-Landrut | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er, Musik/2020er
+Lenny Kravitz | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/90er
+Leo Sayer | Musik/International, Musik/Solo, Musik/70er
+Leona Lewis | Musik/International, Musik/Solo, Musik/2000er
+Leonard Cohen | Musik/International, Musik/Solo, Musik/60er
+Les Paul | Musik/International, Musik/Solo, Musik/50er
+Lewis Capaldi | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2010er, Musik/2020er
+Lil Nas X | Musik/International, Musik/Solo, Musik/2020er
+Lily Allen | Musik/International, Musik/Solo, Musik/2000er
+Limahl | Musik/International, Musik/Solo, Musik/80er
+Limp Bizkit | Musik/International, Musik/Bands, Musik/90er
+Linkin Park | Musik/International, Musik/Bands, Musik/2000er
+Lionel Richie | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er
+Lisa | Musik/International, Musik/Solo, Musik/2020er | de:Lalisa Manobal
+Little Mix | Musik/International, Musik/Bands, Musik/2010er
+Little Richard | Musik/International, Musik/Solo, Musik/50er
+Lizzo | Musik/International, Musik/Solo, Musik/2020er
+Lonnie Donegan | Musik/International, Musik/Solo, Musik/50er
+Lorde | Musik/International, Musik/Solo, Musik/2010er
+Loredana | Musik/Deutschsprachig, Musik/Solo, Musik/2020er | de:Loredana (Rapperin)
+Lou Bega | Musik/Deutschsprachig, Musik/Solo, Musik/90er
+Lou Reed | Musik/International, Musik/Solo, Musik/70er
+Louis Armstrong | Musik/International, Musik/Solo, Musik/50er
+Luciano | Musik/Deutschsprachig, Musik/Solo, Musik/2020er | de:Luciano (Rapper)
+Luciano Pavarotti | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/90er
+Luis Fonsi | Musik/International, Musik/Solo, Musik/2010er
+Lukas Graham | Musik/International, Musik/Bands, Musik/2010er
+Lynyrd Skynyrd | Musik/International, Musik/Bands, Musik/70er
+Lys Assia | Musik/Deutschsprachig, Musik/Solo, Musik/50er
+Macklemore | Musik/International, Musik/Solo, Musik/2010er
+Madonna | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er, Musik/90er | de:Madonna (Künstlerin)
+Mahalia Jackson | Musik/International, Musik/Solo, Musik/50er
+Måneskin | Musik/International, Musik/Bands, Musik/2020er
+Manfred Mann | Musik/International, Musik/Bands, Musik/60er
+Manuela | Musik/Deutschsprachig, Musik/Solo, Musik/60er | de:Manuela (Sängerin)
+Margot Eskens | Musik/Deutschsprachig, Musik/Solo, Musik/50er
+Maria Callas | Musik/International, Musik/Solo, Musik/50er
+Mariah Carey | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/90er
+Marianne Rosenberg | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/70er
+Mario Lanza | Musik/International, Musik/Solo, Musik/50er | en:Mario Lanza
+Marius Müller-Westernhagen | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er, Musik/90er
+Mark Ambor | Musik/International, Musik/Solo, Musik/2020er
+Mark Forster | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er, Musik/2020er | de:Mark Forster
+Mark Medlock | Musik/Deutschsprachig, Musik/Solo, Musik/2000er
+Markus | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er | de:Markus (Musiker)
+Maroon 5 | Musik/International, Musik/Bands, Musik/2000er, Musik/2010er
+Martha and the Vandellas | Musik/International, Musik/Bands, Musik/60er
+Martin Garrix | Musik/International, Musik/Solo, Musik/2010er
+Marty Robbins | Musik/International, Musik/Solo, Musik/50er
+Marvin Gaye | Musik/International, Musik/Solo, Musik/60er, Musik/70er
+Mary Roos | Musik/Deutschsprachig, Musik/Solo, Musik/70er
+Matthias Reim | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/90er
+Max Giesinger | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er
+Max Raabe | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er
+MC Hammer | Musik/International, Musik/Solo, Musik/90er
+Meat Loaf | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/70er, Musik/90er
+Megan Thee Stallion | Musik/International, Musik/Solo, Musik/2020er
+Meghan Trainor | Musik/International, Musik/Solo, Musik/2010er
+Metallica | Musik/International, Musik/Bands, Musik/80er, Musik/90er
+Michael Bublé | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2000er
+Michael Jackson | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er, Musik/90er
+Michael Patrick Kelly | Musik/Deutschsprachig, Musik/Solo, Musik/2020er
+Michael Wendler | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er | de:Michael Wendler (Sänger)
+Michelle | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/90er, Musik/2000er | de:Michelle (Sängerin)
+Mick Jagger | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/60er, Musik/70er
+Middle of the Road | Musik/International, Musik/Bands, Musik/70er
+Mika | Musik/International, Musik/Solo, Musik/2000er | de:Mika (Musiker)
+Miles Davis | Musik/International, Musik/Solo, Musik/50er
+Miley Cyrus | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2010er, Musik/2020er
+Milky Chance | Musik/Deutschsprachig, Musik/Bands, Musik/2010er
+Milli Vanilli | Musik/Deutschsprachig, Musik/Bands, Musik/80er
+Mireille Mathieu | Musik/International, Musik/Solo, Musik/60er, Musik/70er
+Mitch Miller | Musik/International, Musik/Solo, Musik/50er
+Moby | Musik/International, Musik/Solo, Musik/90er
+Modern Talking | Musik/Deutschsprachig, Musik/Bands, Musik/80er
+Monrose | Musik/Deutschsprachig, Musik/Bands, Musik/2000er
+Morgan Wallen | Musik/International, Musik/Solo, Musik/2020er
+Mr. President | Musik/Deutschsprachig, Musik/Bands, Musik/90er
+Muddy Waters | Musik/International, Musik/Solo, Musik/50er
+Mumford & Sons | Musik/International, Musik/Bands, Musik/2010er
+Münchener Freiheit | Musik/Deutschsprachig, Musik/Bands, Musik/80er | de:Münchener Freiheit (Band)
+Muse | Musik/International, Musik/Bands, Musik/2000er | de:Muse (Band)
+Myles Smith | Musik/International, Musik/Solo, Musik/2020er
+Namika | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er
+Nana Mouskouri | Musik/International, Musik/Solo, Musik/60er, Musik/70er
+Nancy Sinatra | Musik/International, Musik/Solo, Musik/60er | en:Nancy Sinatra
+Nat King Cole | Musik/International, Musik/Solo, Musik/50er
+Natalie Imbruglia | Musik/International, Musik/Solo, Musik/90er
+Neil Diamond | Musik/International, Musik/Solo, Musik/60er, Musik/70er
+Neil Sedaka | Musik/International, Musik/Solo, Musik/50er
+Neil Young | Musik/International, Musik/Solo, Musik/70er
+Nelly | Musik/International, Musik/Solo, Musik/2000er | de:Nelly (Rapper)
+Nelly Furtado | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2000er
+Nena | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er, Musik/2000er
+NewJeans | Musik/International, Musik/Bands, Musik/2020er
+Nickelback | Musik/International, Musik/Bands, Musik/2000er
+Nicki Minaj | Musik/International, Musik/Solo, Musik/2010er
+Nico Santos | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er, Musik/2020er
+Nicole | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er | de:Nicole (Sängerin, 1964)
+Nik Kershaw | Musik/International, Musik/Solo, Musik/80er
+Nina Chuba | Musik/Deutschsprachig, Musik/Solo, Musik/2020er
+Nina Hagen | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/70er, Musik/80er
+Nino de Angelo | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er
+Nirvana | Musik/International, Musik/Bands, Musik/90er | de:Nirvana (US-amerikanische Band)
+No Angels | Musik/Deutschsprachig, Musik/Bands, Musik/2000er
+No Doubt | Musik/International, Musik/Bands, Musik/90er
+Noah Kahan | Musik/International, Musik/Solo, Musik/2020er
+Norah Jones | Musik/International, Musik/Solo, Musik/2000er
+NSYNC | Musik/International, Musik/Bands, Musik/90er
+Oasis | Musik/International, Musik/Bands, Musik/90er
+Oli.P | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/90er | de:Oli.P
+Olivia Newton-John | Musik/International, Musik/Solo, Musik/70er
+Olivia Rodrigo | Musik/International, Musik/Solo, Musik/2020er
+One Direction | Musik/International, Musik/Bands, Musik/2010er
+OneRepublic | Musik/International, Musik/Bands, Musik/2010er
+Opus | Musik/Deutschsprachig, Musik/Bands, Musik/80er | de:Opus (Band)
+Otis Redding | Musik/International, Musik/Solo, Musik/60er
+Outkast | Musik/International, Musik/Bands, Musik/2000er
+Ozzy Osbourne | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/70er, Musik/80er
+Pat Boone | Musik/International, Musik/Solo, Musik/50er
+Patricia Kelly | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/90er
+Patsy Cline | Musik/International, Musik/Solo, Musik/50er
+Patti Page | Musik/International, Musik/Solo, Musik/50er | en:Patti Page
+Patti Smith | Musik/International, Musik/Solo, Musik/70er
+Paul Anka | Musik/International, Musik/Solo, Musik/50er
+Paul McCartney | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/60er, Musik/70er
+Paul Simon | Musik/International, Musik/Solo, Musik/70er
+Paul Young | Musik/International, Musik/Solo, Musik/80er
+Pearl Jam | Musik/International, Musik/Bands, Musik/90er
+Peggy Lee | Musik/International, Musik/Solo, Musik/50er | de:Peggy Lee (Sängerin)
+Peggy March | Musik/International, Musik/Solo, Musik/60er
+Perry Como | Musik/International, Musik/Solo, Musik/50er
+Peso Pluma | Musik/International, Musik/Solo, Musik/2020er
+Pet Shop Boys | Musik/International, Musik/Bands, Musik/80er
+Peter Alexander | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/50er, Musik/60er, Musik/70er | de:Peter Alexander
+Peter Fox | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er, Musik/2020er
+Peter Frampton | Musik/International, Musik/Solo, Musik/70er
+Peter Kraus | Musik/Deutschsprachig, Musik/Solo, Musik/50er
+Peter Maffay | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/70er, Musik/80er, Musik/90er
+Peter Orloff | Musik/Deutschsprachig, Musik/Solo, Musik/70er
+Peter Schilling | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er
+Petula Clark | Musik/International, Musik/Solo, Musik/60er
+Pharrell Williams | Musik/International, Musik/Solo, Musik/2000er, Musik/2010er
+Phil Collins | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er
+Philipp Poisel | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er
+Pietro Lombardi | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er | de:Pietro Lombardi (Sänger)
+Pink | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2000er, Musik/2010er | de:Pink (Musikerin)
+Pink Floyd | Musik/International, Musik/Bands, Musik/60er, Musik/70er
+Pitbull | Musik/International, Musik/Solo, Musik/2010er | de:Pitbull (Rapper)
+Post Malone | Musik/International, Musik/Solo, Musik/2010er, Musik/2020er
+Prince | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er | de:Prince
+Procol Harum | Musik/International, Musik/Bands, Musik/60er
+Provinz | Musik/Deutschsprachig, Musik/Bands, Musik/2020er | de:Provinz (Band)
+Psy | Musik/International, Musik/Solo, Musik/2010er | de:Psy (Sänger)
+Pur | Musik/Deutschsprachig, Musik/Bands, Musik/90er
+Purple Disco Machine | Musik/Deutschsprachig, Musik/Solo, Musik/2020er
+Purple Schulz | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er
+Queen | Musik/International, Musik/Bands, Musik/70er, Musik/80er | de:Queen (Band)
+R.E.M. | Musik/International, Musik/Bands, Musik/90er
+Radiohead | Musik/International, Musik/Bands, Musik/90er
+Rammstein | Musik/Deutschsprachig, Musik/Bands, Musik/90er, Musik/2000er, Musik/2020er
+Ramones | Musik/International, Musik/Bands, Musik/70er
+Rauw Alejandro | Musik/International, Musik/Solo, Musik/2020er
+Ray Charles | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/50er, Musik/60er
+Raye | Musik/International, Musik/Solo, Musik/2020er | de:Raye (Sängerin)
+Rea Garvey | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er
+Red Hot Chili Peppers | Musik/International, Musik/Bands, Musik/90er
+Reinhard Mey | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/60er, Musik/70er
+Revolverheld | Musik/Deutschsprachig, Musik/Bands, Musik/2000er, Musik/2010er | de:Revolverheld (Band)
+Rex Gildo | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/60er, Musik/70er
+Rick Astley | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er
+Ricky Martin | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/90er
+Ricky Nelson | Musik/International, Musik/Solo, Musik/50er
+Rihanna | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2000er, Musik/2010er
+Rio Reiser | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er
+Rita Ora | Musik/International, Musik/Solo, Musik/2010er
+Rita Pavone | Musik/International, Musik/Solo, Musik/60er
+Ritchie Valens | Musik/International, Musik/Solo, Musik/50er
+Robbie Williams | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/90er, Musik/2000er
+Roberto Blanco | Musik/Deutschsprachig, Musik/Solo, Musik/70er
+Robin Schulz | Musik/Deutschsprachig, Musik/Solo, Musik/2010er, Musik/2020er
+Rod Stewart | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/70er, Musik/80er
+Roger Cicero | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er
+Roland Kaiser | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er, Musik/2010er
+Ronan Keating | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/90er, Musik/2000er
+Rosalía | Musik/International, Musik/Solo, Musik/2020er | de:Rosalía (Sängerin)
+Rosé | Musik/International, Musik/Solo, Musik/2020er | de:Rosé (Sängerin)
+Rosemary Clooney | Musik/International, Musik/Solo, Musik/50er
+Rosenstolz | Musik/Deutschsprachig, Musik/Bands, Musik/90er, Musik/2000er
+Roxette | Musik/International, Musik/Bands, Musik/80er, Musik/90er
+Roxy Music | Musik/International, Musik/Bands, Musik/70er
+Roy Black | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/60er, Musik/70er | de:Roy Black
+Roy Orbison | Musik/International, Musik/Solo, Musik/60er
+Rudi Schuricke | Musik/Deutschsprachig, Musik/Solo, Musik/50er
+Run-DMC | Musik/International, Musik/Bands, Musik/80er
+Ruth Brown | Musik/International, Musik/Solo, Musik/50er
+Sabrina Carpenter | Musik/International, Musik/Solo, Musik/2020er
+Sabrina Setlur | Musik/Deutschsprachig, Musik/Solo, Musik/90er
+Sade | Musik/International, Musik/Solo, Musik/80er | de:Sade Adu
+Sam Cooke | Musik/International, Musik/Solo, Musik/50er, Musik/60er
+Sam Fender | Musik/International, Musik/Solo, Musik/2020er
+Sam Smith | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2010er, Musik/2020er | de:Sam Smith (Sänger)
+Sammy Davis Jr. | Musik/International, Musik/Solo, Musik/60er
+Sandie Shaw | Musik/International, Musik/Solo, Musik/60er
+Sandra | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er | de:Sandra (Sängerin)
+Santiano | Musik/Deutschsprachig, Musik/Bands, Musik/2010er
+Sarah Connor | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er, Musik/2010er, Musik/2020er | de:Sarah Connor
+Sarah Lombardi | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er
+Sarah Vaughan | Musik/International, Musik/Solo, Musik/50er
+Sasha | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/90er, Musik/2000er | de:Sasha (Sänger)
+Savage Garden | Musik/International, Musik/Bands, Musik/90er
+Scooter | Musik/Deutschsprachig, Musik/Bands, Musik/90er | de:Scooter (Band)
+Scorpions | Musik/Deutschsprachig, Musik/Bands, Musik/70er, Musik/80er
+Seal | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/90er | de:Seal
+Sean Paul | Musik/International, Musik/Solo, Musik/2000er
+Seeed | Musik/Deutschsprachig, Musik/Bands, Musik/2000er
+Selena Gomez | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2010er
+Semino Rossi | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er
+Serge Gainsbourg | Musik/International, Musik/Solo, Musik/60er
+Sex Pistols | Musik/International, Musik/Bands, Musik/70er
+Shaggy | Musik/International, Musik/Solo, Musik/2000er
+Shakira | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2000er, Musik/2010er, Musik/2020er
+Shania Twain | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/90er
+Shawn Mendes | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2010er
+Sheryl Crow | Musik/International, Musik/Solo, Musik/90er
+Shirin David | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2020er
+Shirley Bassey | Musik/International, Musik/Solo, Musik/60er
+Sia | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2010er | de:Sia (Sängerin)
+Sido | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er, Musik/2010er | de:Sido
+Silbermond | Musik/Deutschsprachig, Musik/Bands, Musik/2000er, Musik/2010er
+Simon & Garfunkel | Musik/International, Musik/Bands, Musik/60er
+Simple Minds | Musik/International, Musik/Bands, Musik/80er
+Simply Red | Musik/International, Musik/Bands, Musik/80er
+Sinéad O’Connor | Musik/International, Musik/Solo, Musik/90er
+Siw Malmkvist | Musik/Deutschsprachig, Musik/Solo, Musik/60er
+Ski Aggu | Musik/Deutschsprachig, Musik/Solo, Musik/2020er
+Slade | Musik/International, Musik/Bands, Musik/70er
+Sly and the Family Stone | Musik/International, Musik/Bands, Musik/60er
+Small Faces | Musik/International, Musik/Bands, Musik/60er
+Smokey Robinson | Musik/International, Musik/Solo, Musik/60er
+Smokie | Musik/International, Musik/Bands, Musik/70er
+Snap! | Musik/Deutschsprachig, Musik/Bands, Musik/90er
+Snoop Dogg | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/90er, Musik/2000er
+Söhne Mannheims | Musik/Deutschsprachig, Musik/Bands, Musik/2000er
+Sonny & Cher | Musik/International, Musik/Bands, Musik/60er
+Spandau Ballet | Musik/International, Musik/Bands, Musik/80er
+Spice Girls | Musik/International, Musik/Bands, Musik/90er
+Spider Murphy Gang | Musik/Deutschsprachig, Musik/Bands, Musik/80er
+Sportfreunde Stiller | Musik/Deutschsprachig, Musik/Bands, Musik/2000er
+Status Quo | Musik/International, Musik/Bands, Musik/70er, Musik/80er
+Stefan Raab | Musik/Deutschsprachig, Musik/Solo, Musik/90er
+Stefanie Heinzmann | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er
+Stefanie Kloß | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er
+Stevie Wonder | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/60er, Musik/70er, Musik/80er
+Sting | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er | de:Sting
+Stray Kids | Musik/International, Musik/Bands, Musik/2020er
+Sugababes | Musik/International, Musik/Bands, Musik/2000er
+Supertramp | Musik/International, Musik/Bands, Musik/70er
+Survivor | Musik/International, Musik/Bands, Musik/80er | de:Survivor (Band)
+Suzi Quatro | Musik/International, Musik/Solo, Musik/70er
+Sylvie Vartan | Musik/International, Musik/Solo, Musik/60er
+System of a Down | Musik/International, Musik/Bands, Musik/2000er
+SZA | Musik/International, Musik/Solo, Musik/2020er | de:SZA (Sängerin)
+T. Rex | Musik/International, Musik/Bands, Musik/70er
+Take That | Musik/International, Musik/Bands, Musik/90er
+Tate McRae | Musik/International, Musik/Solo, Musik/2020er
+Taylor Swift | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2000er, Musik/2010er, Musik/2020er
+Tears for Fears | Musik/International, Musik/Bands, Musik/80er
+Ted Herold | Musik/Deutschsprachig, Musik/Solo, Musik/50er
+Teddy Swims | Musik/International, Musik/Solo, Musik/2020er
+Teresa Brewer | Musik/International, Musik/Solo, Musik/50er
+The Animals | Musik/International, Musik/Bands, Musik/60er
+The Beach Boys | Musik/International, Musik/Bands, Musik/60er
+The Beatles | Musik/International, Musik/Bands, Musik/60er
+The Big Bopper | Musik/International, Musik/Solo, Musik/50er
+The Byrds | Musik/International, Musik/Bands, Musik/60er
+The Carpenters | Musik/International, Musik/Bands, Musik/70er
+The Chordettes | Musik/International, Musik/Bands, Musik/50er
+The Clash | Musik/International, Musik/Bands, Musik/70er
+The Coasters | Musik/International, Musik/Bands, Musik/50er
+The Cranberries | Musik/International, Musik/Bands, Musik/90er
+The Cure | Musik/International, Musik/Bands, Musik/80er
+The Doors | Musik/International, Musik/Bands, Musik/60er
+The Drifters | Musik/International, Musik/Bands, Musik/50er
+The Everly Brothers | Musik/International, Musik/Bands, Musik/50er
+The Four Seasons | Musik/International, Musik/Bands, Musik/60er
+The Hollies | Musik/International, Musik/Bands, Musik/60er
+The Jackson 5 | Musik/International, Musik/Bands, Musik/60er, Musik/70er
+The Kelly Family | Musik/Deutschsprachig, Musik/Bands, Musik/90er
+The Killers | Musik/International, Musik/Bands, Musik/2000er
+The Kingston Trio | Musik/International, Musik/Bands, Musik/50er
+The Kinks | Musik/International, Musik/Bands, Musik/60er
+The Lords | Musik/Deutschsprachig, Musik/Bands, Musik/60er
+The Mamas and the Papas | Musik/International, Musik/Bands, Musik/60er
+The Monkees | Musik/International, Musik/Bands, Musik/60er
+The Moody Blues | Musik/International, Musik/Bands, Musik/60er
+The Offspring | Musik/International, Musik/Bands, Musik/90er
+The Platters | Musik/International, Musik/Bands, Musik/50er
+The Police | Musik/International, Musik/Bands, Musik/80er
+The Prodigy | Musik/International, Musik/Bands, Musik/90er
+The Pussycat Dolls | Musik/International, Musik/Bands, Musik/2000er
+The Rattles | Musik/Deutschsprachig, Musik/Bands, Musik/60er
+The Rolling Stones | Musik/International, Musik/Bands, Musik/60er, Musik/70er
+The Ronettes | Musik/International, Musik/Bands, Musik/60er | en:The Ronettes
+The Shadows | Musik/International, Musik/Bands, Musik/60er
+The Shirelles | Musik/International, Musik/Bands, Musik/60er
+The Strokes | Musik/International, Musik/Bands, Musik/2000er
+The Supremes | Musik/International, Musik/Bands, Musik/60er
+The Sweet | Musik/International, Musik/Bands, Musik/70er
+The Temptations | Musik/International, Musik/Bands, Musik/60er
+The Turtles | Musik/International, Musik/Bands, Musik/60er
+The Velvet Underground | Musik/International, Musik/Bands, Musik/60er
+The Weeknd | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2010er, Musik/2020er
+The White Stripes | Musik/International, Musik/Bands, Musik/2000er
+The Who | Musik/International, Musik/Bands, Musik/60er
+The Yardbirds | Musik/International, Musik/Bands, Musik/60er
+Thomas Anders | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er
+Tic Tac Toe | Musik/Deutschsprachig, Musik/Bands, Musik/90er | de:Tic Tac Toe (Band)
+Tiësto | Musik/International, Musik/Solo, Musik/2020er | en:Tiësto
+Till Lindemann | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/90er, Musik/2000er
+Tim Bendzko | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er
+Timbaland | Musik/International, Musik/Solo, Musik/2000er
+Tina Turner | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er
+TLC | Musik/International, Musik/Bands, Musik/90er | de:TLC (Band)
+Tokio Hotel | Musik/Deutschsprachig, Musik/Bands, Musik/2000er
+Tom Jones | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/60er | de:Tom Jones
+Tom Odell | Musik/International, Musik/Solo, Musik/2020er
+Tommy Steele | Musik/International, Musik/Solo, Musik/50er
+Toni Braxton | Musik/International, Musik/Solo, Musik/90er
+Tony Bennett | Musik/International, Musik/Solo, Musik/50er
+Tony Marshall | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/70er
+Topic | Musik/Deutschsprachig, Musik/Solo, Musik/2020er | de:Topic (Musiker)
+Toto | Musik/International, Musik/Bands, Musik/70er, Musik/80er | de:Toto (Band)
+Tracy Chapman | Musik/International, Musik/Solo, Musik/80er
+Travis Scott | Musik/International, Musik/Solo, Musik/2010er, Musik/2020er | de:Travis Scott (Rapper)
+Trio | Musik/Deutschsprachig, Musik/Bands, Musik/80er | de:Trio (Band)
+Tupac Shakur | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/90er
+Twenty One Pilots | Musik/International, Musik/Bands, Musik/2010er
+Twice | Musik/International, Musik/Bands, Musik/2020er
+Tyla | Musik/International, Musik/Solo, Musik/2020er
+U2 | Musik/International, Musik/Bands, Musik/80er, Musik/90er | de:U2 (Band)
+Udo Jürgens | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/60er, Musik/70er, Musik/80er
+Udo Lindenberg | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/70er, Musik/80er, Musik/2010er
+Unheilig | Musik/Deutschsprachig, Musik/Bands, Musik/2000er, Musik/2010er
+Usher | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/2000er | de:Usher
+Van Halen | Musik/International, Musik/Bands, Musik/70er, Musik/80er
+Van Morrison | Musik/International, Musik/Solo, Musik/60er
+Vanessa Mai | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er
+Vanilla Ice | Musik/International, Musik/Solo, Musik/90er
+Vengaboys | Musik/International, Musik/Bands, Musik/90er
+Vera Lynn | Musik/International, Musik/Solo, Musik/50er
+Vicky Leandros | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/70er
+Vico Torriani | Musik/Deutschsprachig, Musik/Solo, Musik/50er
+Village People | Musik/International, Musik/Bands, Musik/70er
+Wanda Jackson | Musik/International, Musik/Solo, Musik/50er
+Wencke Myhre | Musik/Deutschsprachig, Musik/Solo, Musik/60er
+Westlife | Musik/International, Musik/Bands, Musik/90er, Musik/2000er
+Wham! | Musik/International, Musik/Bands, Musik/80er
+Whigfield | Musik/International, Musik/Solo, Musik/90er
+Whitney Houston | Musik/Top 100 International, Musik/International, Musik/Solo, Musik/80er, Musik/90er
+Will Smith | Musik/International, Musik/Solo, Musik/90er
+Wilson Pickett | Musik/International, Musik/Solo, Musik/60er
+Wincent Weiss | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2010er, Musik/2020er
+Wings | Musik/International, Musik/Bands, Musik/70er
+Wir sind Helden | Musik/Deutschsprachig, Musik/Bands, Musik/2000er
+Wolfgang Niedecken | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er
+Wolfgang Petry | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/80er, Musik/90er | -
+Xavier Naidoo | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er
+Yves Montand | Musik/International, Musik/Solo, Musik/50er
+Yvonne Catterfeld | Musik/Top 100 Deutschland, Musik/Deutschsprachig, Musik/Solo, Musik/2000er
+Zach Bryan | Musik/International, Musik/Solo, Musik/2020er
+Zayn Malik | Musik/International, Musik/Solo, Musik/2010er
+
+# ===== Geschichte =====
+Abel Tasman | Geschichte/Frühe Neuzeit, Geschichte/Entdecker & Abenteurer
+Abraham Lincoln | Geschichte/19. Jahrhundert, Geschichte/Politik & Gesellschaft
+Ada Lovelace | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Agatha Christie | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Agrippina die Jüngere | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Aischylos | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
+Akbar | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren | de:Akbar I.
+Al-Chwarizmi | Geschichte/Mittelalter, Geschichte/Wissenschaft & Erfindungen
+Alan Turing | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Albert Einstein | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Albert Schweitzer | Geschichte/20. Jahrhundert, Geschichte/Religion & Philosophie
+Albertus Magnus | Geschichte/Mittelalter, Geschichte/Religion & Philosophie, Geschichte/Wissenschaft & Erfindungen
+Albrecht Dürer | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Alexander der Große | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Alexander Fleming | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Alexander Graham Bell | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Alexander Newski | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Alexander von Humboldt | Geschichte/19. Jahrhundert, Geschichte/Entdecker & Abenteurer, Geschichte/Wissenschaft & Erfindungen
+Alfred der Große | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Alfred Krupp | Geschichte/19. Jahrhundert, Geschichte/Politik & Gesellschaft
+Alfred Nobel | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Amelia Earhart | Geschichte/20. Jahrhundert, Geschichte/Entdecker & Abenteurer
+Amerigo Vespucci | Geschichte/Frühe Neuzeit, Geschichte/Entdecker & Abenteurer
+Andy Warhol | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Anne Frank | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Annette von Droste-Hülshoff | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Antoine Lavoisier | Geschichte/Frühe Neuzeit, Geschichte/Wissenschaft & Erfindungen | de:Antoine Laurent de Lavoisier
+Antoni van Leeuwenhoek | Geschichte/Frühe Neuzeit, Geschichte/Wissenschaft & Erfindungen
+Antonín Dvořák | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Antonio Vivaldi | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Anwar as-Sadat | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Archimedes | Geschichte/Antike, Geschichte/Wissenschaft & Erfindungen
+Aristophanes | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
+Aristoteles | Geschichte/Antike, Geschichte/Religion & Philosophie, Geschichte/Wissenschaft & Erfindungen
+Arminius | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Arthur Schopenhauer | Geschichte/19. Jahrhundert, Geschichte/Religion & Philosophie
+Ashoka | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Äsop | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
+Astrid Lindgren | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Atahualpa | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren
+Attila | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Auguste Rodin | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Augustinus von Hippo | Geschichte/Antike, Geschichte/Religion & Philosophie
+Augustus | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Averroes | Geschichte/Mittelalter, Geschichte/Religion & Philosophie
+Avicenna | Geschichte/Mittelalter, Geschichte/Wissenschaft & Erfindungen, Geschichte/Religion & Philosophie
+Baruch de Spinoza | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie
+Benedikt von Nursia | Geschichte/Mittelalter, Geschichte/Religion & Philosophie
+Benjamin Disraeli | Geschichte/19. Jahrhundert, Geschichte/Politik & Gesellschaft
+Benjamin Franklin | Geschichte/Frühe Neuzeit, Geschichte/Politik & Gesellschaft, Geschichte/Wissenschaft & Erfindungen
+Bernhard von Clairvaux | Geschichte/Mittelalter, Geschichte/Religion & Philosophie
+Bertha von Suttner | Geschichte/19. Jahrhundert, Geschichte/Politik & Gesellschaft
+Bertolt Brecht | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Billy the Kid | Geschichte/19. Jahrhundert
+Blackbeard | Geschichte/Frühe Neuzeit, Geschichte/Entdecker & Abenteurer
+Blaise Pascal | Geschichte/Frühe Neuzeit, Geschichte/Wissenschaft & Erfindungen
+Bonifatius | Geschichte/Mittelalter, Geschichte/Religion & Philosophie
+Boudicca | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Brian Boru | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Brutus | Geschichte/Antike, Geschichte/Politik & Gesellschaft | de:Marcus Iunius Brutus
+Buddha | Geschichte/Antike, Geschichte/Religion & Philosophie | de:Siddhartha Gautama
+Buffalo Bill | Geschichte/19. Jahrhundert, Geschichte/Entdecker & Abenteurer
+Buzz Aldrin | Geschichte/20. Jahrhundert, Geschichte/Entdecker & Abenteurer
+Caesarion | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Caligula | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Caravaggio | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Carl Benz | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Carl Friedrich Gauß | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Carl von Linné | Geschichte/Frühe Neuzeit, Geschichte/Wissenschaft & Erfindungen
+Caspar David Friedrich | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Cato der Ältere | Geschichte/Antike, Geschichte/Politik & Gesellschaft | de:Marcus Porcius Cato der Ältere
+Cesare Borgia | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren
+Charles Babbage | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Charles Darwin | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Charles de Gaulle | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Charles Dickens | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Charles Lindbergh | Geschichte/20. Jahrhundert, Geschichte/Entdecker & Abenteurer
+Charlie Chaplin | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Che Guevara | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Cheops | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Chlodwig I. | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Christoph Kolumbus | Geschichte/Frühe Neuzeit, Geschichte/Entdecker & Abenteurer
+Cicero | Geschichte/Antike, Geschichte/Politik & Gesellschaft, Geschichte/Kunst, Literatur & Musik | de:Marcus Tullius Cicero
+Clara Schumann | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Claude Monet | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Claudius | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Claus Schenk Graf von Stauffenberg | Geschichte/20. Jahrhundert, Geschichte/Herrscher & Feldherren
+Coco Chanel | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Cosimo de’ Medici | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Crassus | Geschichte/Antike, Geschichte/Politik & Gesellschaft | de:Marcus Licinius Crassus
+Dalai Lama | Geschichte/20. Jahrhundert, Geschichte/Religion & Philosophie | de:Tendzin Gyatsho
+Dante Alighieri | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik
+Dareios I. | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+David Livingstone | Geschichte/19. Jahrhundert, Geschichte/Entdecker & Abenteurer
+Demokrit | Geschichte/Antike, Geschichte/Religion & Philosophie
+Diego Velázquez | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Dietrich Bonhoeffer | Geschichte/20. Jahrhundert, Geschichte/Religion & Philosophie
+Diogenes | Geschichte/Antike, Geschichte/Religion & Philosophie | de:Diogenes von Sinope
+Diokletian | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Donatello | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik
+Dschingis Khan | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Dwight D. Eisenhower | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft, Geschichte/Herrscher & Feldherren
+Echnaton | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Edgar Allan Poe | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Edgar Degas | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Edmund Hillary | Geschichte/20. Jahrhundert, Geschichte/Entdecker & Abenteurer
+Eduard I. (England) | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Eduard III. (England) | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+El Cid | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Rodrigo Díaz de Vivar
+El Greco | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Eleonore von Aquitanien | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Elisabeth Báthory | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren
+Elisabeth I. | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren | de:Elisabeth I.
+Elisabeth von Thüringen | Geschichte/Mittelalter, Geschichte/Religion & Philosophie
+Emmeline Pankhurst | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Enrico Fermi | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Epikur | Geschichte/Antike, Geschichte/Religion & Philosophie
+Erasmus von Rotterdam | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie
+Eratosthenes | Geschichte/Antike, Geschichte/Wissenschaft & Erfindungen
+Erich Honecker | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Erich Kästner | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Erik der Rote | Geschichte/Mittelalter, Geschichte/Entdecker & Abenteurer
+Ernest Hemingway | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Erwin Rommel | Geschichte/20. Jahrhundert, Geschichte/Herrscher & Feldherren
+Euklid | Geschichte/Antike, Geschichte/Wissenschaft & Erfindungen
+Euripides | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
+Felix Mendelssohn Bartholdy | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Ferdinand II. von Aragón | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Ferdinand II. (Aragón)
+Ferdinand Magellan | Geschichte/Frühe Neuzeit, Geschichte/Entdecker & Abenteurer
+Ferdinand von Zeppelin | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Fibonacci | Geschichte/Mittelalter, Geschichte/Wissenschaft & Erfindungen | de:Leonardo Fibonacci
+Fidel Castro | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Filippo Brunelleschi | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik
+Fjodor Dostojewski | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Florence Nightingale | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Fra Angelico | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik
+Francesco Petrarca | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik
+Francis Drake | Geschichte/Frühe Neuzeit, Geschichte/Entdecker & Abenteurer
+Francisco Pizarro | Geschichte/Frühe Neuzeit, Geschichte/Entdecker & Abenteurer
+Franklin D. Roosevelt | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Franz Kafka | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Franz Liszt | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Franz Schubert | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Franz von Assisi | Geschichte/Mittelalter, Geschichte/Religion & Philosophie
+Frédéric Chopin | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Frederick Douglass | Geschichte/19. Jahrhundert, Geschichte/Politik & Gesellschaft
+Frida Kahlo | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Fridtjof Nansen | Geschichte/19. Jahrhundert, Geschichte/Entdecker & Abenteurer
+Friedrich Barbarossa | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Friedrich I. (HRR)
+Friedrich der Große | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren | de:Friedrich II. (Preußen)
+Friedrich Ebert | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Friedrich Engels | Geschichte/19. Jahrhundert, Geschichte/Religion & Philosophie
+Friedrich II. (Staufer) | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Friedrich II. (HRR)
+Friedrich Nietzsche | Geschichte/19. Jahrhundert, Geschichte/Religion & Philosophie
+Friedrich Schiller | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik, Geschichte/19. Jahrhundert
+Galenos | Geschichte/Antike, Geschichte/Wissenschaft & Erfindungen | de:Galenos von Pergamon
+Galileo Galilei | Geschichte/Frühe Neuzeit, Geschichte/Wissenschaft & Erfindungen
+Geoffrey Chaucer | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik
+Georg Friedrich Händel | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Georg Wilhelm Friedrich Hegel | Geschichte/19. Jahrhundert, Geschichte/Religion & Philosophie
+George Orwell | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+George Washington | Geschichte/Frühe Neuzeit, Geschichte/Politik & Gesellschaft, Geschichte/Herrscher & Feldherren
+Geronimo | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren
+Giacomo Casanova | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Giotto | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik | de:Giotto di Bondone
+Giovanni Boccaccio | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik
+Giuseppe Garibaldi | Geschichte/19. Jahrhundert, Geschichte/Politik & Gesellschaft
+Giuseppe Verdi | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Golda Meir | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Gottfried von Bouillon | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Gottfried Wilhelm Leibniz | Geschichte/Frühe Neuzeit, Geschichte/Wissenschaft & Erfindungen, Geschichte/Religion & Philosophie
+Gotthold Ephraim Lessing | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Gottlieb Daimler | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Götz von Berlichingen | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren
+Gregor der Große | Geschichte/Mittelalter, Geschichte/Religion & Philosophie | de:Gregor der Große
+Gregor Mendel | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Grigori Rasputin | Geschichte/20. Jahrhundert, Geschichte/Religion & Philosophie
+Gustav II. Adolf | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren
+Gustav Klimt | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Gustav Stresemann | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Hadrian | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Hamilkar Barkas | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Hammurapi I. | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Hannah Arendt | Geschichte/20. Jahrhundert, Geschichte/Religion & Philosophie
+Hannibal | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Hans Christian Andersen | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Hans Holbein der Jüngere | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Harald Blauzahn | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Harriet Tubman | Geschichte/19. Jahrhundert, Geschichte/Politik & Gesellschaft
+Harry S. Truman | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Harun ar-Raschid | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Hatschepsut | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Heinrich der Löwe | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Heinrich Heine | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Heinrich IV. (Canossa) | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Heinrich IV. (HRR)
+Heinrich V. (England) | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Heinrich VIII. | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren | de:Heinrich VIII. (England)
+Helmut Kohl | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Helmut Schmidt | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Henri Dunant | Geschichte/19. Jahrhundert, Geschichte/Politik & Gesellschaft
+Henry Ford | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Henry Morton Stanley | Geschichte/19. Jahrhundert, Geschichte/Entdecker & Abenteurer
+Heraklit | Geschichte/Antike, Geschichte/Religion & Philosophie
+Hermann Hesse | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Hernán Cortés | Geschichte/Frühe Neuzeit, Geschichte/Entdecker & Abenteurer
+Herodes der Große | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Herodot | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
+Hieronymus Bosch | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik
+Hildegard von Bingen | Geschichte/Mittelalter, Geschichte/Religion & Philosophie, Geschichte/Wissenschaft & Erfindungen
+Hippokrates | Geschichte/Antike, Geschichte/Wissenschaft & Erfindungen | de:Hippokrates von Kos
+Ho Chi Minh | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Homer | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
+Horaz | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
+Hypatia | Geschichte/Antike, Geschichte/Wissenschaft & Erfindungen
+Ibn Battuta | Geschichte/Mittelalter, Geschichte/Entdecker & Abenteurer
+Ibn Chaldun | Geschichte/Mittelalter, Geschichte/Wissenschaft & Erfindungen
+Ignatius von Loyola | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie
+Immanuel Kant | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie
+Indira Gandhi | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Isaac Newton | Geschichte/Frühe Neuzeit, Geschichte/Wissenschaft & Erfindungen
+Isabella I. von Kastilien | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Isabella I. (Kastilien)
+Iwan der Große | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Iwan III.
+Iwan der Schreckliche | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren | de:Iwan IV. (Russland)
+Jacob Grimm | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Jacques de Molay | Geschichte/Mittelalter, Geschichte/Religion & Philosophie
+Jacques-Yves Cousteau | Geschichte/20. Jahrhundert, Geschichte/Entdecker & Abenteurer
+Jakob Fugger | Geschichte/Frühe Neuzeit, Geschichte/Politik & Gesellschaft
+James Clerk Maxwell | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+James Cook | Geschichte/Frühe Neuzeit, Geschichte/Entdecker & Abenteurer
+James Watt | Geschichte/Frühe Neuzeit, Geschichte/Wissenschaft & Erfindungen
+Jan Hus | Geschichte/Mittelalter, Geschichte/Religion & Philosophie
+Jan van Eyck | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik
+Jan Vermeer | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Jane Austen | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Jassir Arafat | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Jean-Jacques Rousseau | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie
+Jean-Paul Sartre | Geschichte/20. Jahrhundert, Geschichte/Religion & Philosophie
+Jeanne d’Arc | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren, Geschichte/Religion & Philosophie
+Jesus von Nazaret | Geschichte/Antike, Geschichte/Religion & Philosophie
+Johann Ohneland | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Johann Sebastian Bach | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Johann Strauss (Sohn) | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Johann Wolfgang von Goethe | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik, Geschichte/19. Jahrhundert
+Johannes Brahms | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Johannes Calvin | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie
+Johannes der Täufer | Geschichte/Antike, Geschichte/Religion & Philosophie
+Johannes Gutenberg | Geschichte/Mittelalter, Geschichte/Wissenschaft & Erfindungen
+Johannes Kepler | Geschichte/Frühe Neuzeit, Geschichte/Wissenschaft & Erfindungen
+John F. Kennedy | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+John Locke | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie
+John Wyclif | Geschichte/Mittelalter, Geschichte/Religion & Philosophie
+Josef Stalin | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Joseph Haydn | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Joseph II. | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren | de:Joseph II.
+Jules Verne | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Julius Caesar | Geschichte/Antike, Geschichte/Herrscher & Feldherren, Geschichte/Politik & Gesellschaft
+Juri Gagarin | Geschichte/20. Jahrhundert, Geschichte/Entdecker & Abenteurer
+Justinian I. | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Kaiser Franz Joseph I. | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren | de:Franz Joseph I.
+Kaiser Friedrich III. | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren | de:Friedrich III. (Deutsches Reich)
+Kaiser Meiji | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren | de:Meiji
+Kaiser Wilhelm I. | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren | de:Wilhelm I. (Deutsches Reich)
+Kaiser Wilhelm II. | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren, Geschichte/20. Jahrhundert | de:Wilhelm II. (Deutsches Reich)
+Kaiserin Theophanu | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Theophanu
+Kardinal Richelieu | Geschichte/Frühe Neuzeit, Geschichte/Politik & Gesellschaft | de:Armand-Jean du Plessis, duc de Richelieu
+Karl der Große | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Karl IV. | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Karl IV. (HRR)
+Karl Martell | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Karl Marx | Geschichte/19. Jahrhundert, Geschichte/Religion & Philosophie, Geschichte/Politik & Gesellschaft
+Karl May | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Karl V. | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren | de:Karl V. (HRR)
+Katharina die Große | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren | de:Katharina II. (Russland)
+Klaus Störtebeker | Geschichte/Mittelalter, Geschichte/Entdecker & Abenteurer
+Klemens von Metternich | Geschichte/19. Jahrhundert, Geschichte/Politik & Gesellschaft
+Kleopatra | Geschichte/Antike, Geschichte/Herrscher & Feldherren | de:Kleopatra VII.
+Knut der Große | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Konfuzius | Geschichte/Antike, Geschichte/Religion & Philosophie
+König David | Geschichte/Antike, Geschichte/Herrscher & Feldherren | de:David (Israel)
+König Ludwig II. | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren | de:Ludwig II. (Bayern)
+König Salomo | Geschichte/Antike, Geschichte/Herrscher & Feldherren | de:Salomo
+Konrad Adenauer | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Konrad Zuse | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Konstantin der Große | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Kublai Khan | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Kyros II. | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Laozi | Geschichte/Antike, Geschichte/Religion & Philosophie
+Lawrence von Arabien | Geschichte/20. Jahrhundert, Geschichte/Herrscher & Feldherren | de:T. E. Lawrence
+Lech Wałęsa | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Leif Eriksson | Geschichte/Mittelalter, Geschichte/Entdecker & Abenteurer
+Lenin | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft | de:Wladimir Iljitsch Lenin
+Leo Tolstoi | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik | de:Lew Tolstoi
+Leonardo da Vinci | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik, Geschichte/Wissenschaft & Erfindungen
+Leonhard Euler | Geschichte/Frühe Neuzeit, Geschichte/Wissenschaft & Erfindungen
+Leonidas I. | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Lise Meitner | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Livia | Geschichte/Antike, Geschichte/Herrscher & Feldherren | de:Livia Drusilla
+Lorenzo de’ Medici | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Louis Pasteur | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Lucas Cranach der Ältere | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Lucrezia Borgia | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren
+Ludwig der Fromme | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Ludwig der Heilige | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren, Geschichte/Religion & Philosophie | de:Ludwig IX. (Frankreich)
+Ludwig van Beethoven | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik, Geschichte/19. Jahrhundert
+Ludwig XIV. | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren
+Ludwig XVI. | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren
+Macbeth | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Macbeth (Schottland)
+Mahatma Gandhi | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft, Geschichte/Religion & Philosophie
+Malcolm X | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Mansa Musa | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Mao Zedong | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Marco Polo | Geschichte/Mittelalter, Geschichte/Entdecker & Abenteurer
+Marcus Antonius | Geschichte/Antike, Geschichte/Politik & Gesellschaft
+Margaret Thatcher | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Maria, Mutter Jesu | Geschichte/Antike, Geschichte/Religion & Philosophie | de:Maria (Mutter Jesu)
+Maria Stuart | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren
+Maria Theresia | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren
+Marie Antoinette | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren
+Marie Curie | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen, Geschichte/20. Jahrhundert
+Marilyn Monroe | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Mark Aurel | Geschichte/Antike, Geschichte/Herrscher & Feldherren, Geschichte/Religion & Philosophie
+Mark Twain | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Marlene Dietrich | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Martin Luther | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie
+Martin Luther King | Geschichte/20. Jahrhundert, Geschichte/Religion & Philosophie, Geschichte/Politik & Gesellschaft
+Mata Hari | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Mathilde von Tuszien | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Max Planck | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Mehmed II. | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Meister Eckhart | Geschichte/Mittelalter, Geschichte/Religion & Philosophie
+Michael Faraday | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Michail Gorbatschow | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Michelangelo | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Miguel de Cervantes | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Minamoto no Yoritomo | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Mithridates VI. | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Moctezuma II. | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren
+Mohammed | Geschichte/Mittelalter, Geschichte/Religion & Philosophie
+Molière | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Montesquieu | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie
+Mose | Geschichte/Antike, Geschichte/Religion & Philosophie
+Mutter Teresa | Geschichte/20. Jahrhundert, Geschichte/Religion & Philosophie
+Napoleon Bonaparte | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren, Geschichte/19. Jahrhundert
+Napoleon III. | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren
+Nebukadnezar II. | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Neil Armstrong | Geschichte/20. Jahrhundert, Geschichte/Entdecker & Abenteurer
+Nelson Mandela | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Nero | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Niccolò Machiavelli | Geschichte/Frühe Neuzeit, Geschichte/Politik & Gesellschaft
+Niels Bohr | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Nikola Tesla | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Nikolaus Kopernikus | Geschichte/Frühe Neuzeit, Geschichte/Wissenschaft & Erfindungen
+Nofretete | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Oda Nobunaga | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren
+Olga von Kiew | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Oliver Cromwell | Geschichte/Frühe Neuzeit, Geschichte/Politik & Gesellschaft
+Orville Wright | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Oscar Wilde | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Oskar Schindler | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Osman I. | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Otto der Große | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Otto I. (HRR)
+Otto Hahn | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Otto III. | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Otto III. (HRR)
+Otto Lilienthal | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Otto von Bismarck | Geschichte/19. Jahrhundert, Geschichte/Politik & Gesellschaft
+Ovid | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
+Pablo Picasso | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Papst Alexander VI. | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie | de:Alexander VI.
+Papst Innozenz III. | Geschichte/Mittelalter, Geschichte/Religion & Philosophie | de:Innozenz III.
+Papst Johannes Paul II. | Geschichte/20. Jahrhundert, Geschichte/Religion & Philosophie | de:Johannes Paul II.
+Papst Julius II. | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie | de:Julius II.
+Papst Leo XIII. | Geschichte/19. Jahrhundert, Geschichte/Religion & Philosophie | de:Leo XIII.
+Papst Urban II. | Geschichte/Mittelalter, Geschichte/Religion & Philosophie | de:Urban II.
+Paracelsus | Geschichte/Frühe Neuzeit, Geschichte/Wissenschaft & Erfindungen
+Paul Cézanne | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Paul Gauguin | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Paul von Hindenburg | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft, Geschichte/Herrscher & Feldherren
+Paulus von Tarsus | Geschichte/Antike, Geschichte/Religion & Philosophie
+Perikles | Geschichte/Antike, Geschichte/Politik & Gesellschaft
+Peter der Große | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren | de:Peter I. (Russland)
+Peter Paul Rubens | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Petrus | Geschichte/Antike, Geschichte/Religion & Philosophie | de:Simon Petrus
+Petrus Abaelardus | Geschichte/Mittelalter, Geschichte/Religion & Philosophie
+Phidias | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
+Philipp II. von Makedonien | Geschichte/Antike, Geschichte/Herrscher & Feldherren | de:Philipp II. (Makedonien)
+Philipp II. von Spanien | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren | de:Philipp II. (Spanien)
+Philipp Melanchthon | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie
+Pierre-Auguste Renoir | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Pippin der Jüngere | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Pjotr Tschaikowski | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik | de:Pjotr Iljitsch Tschaikowski
+Platon | Geschichte/Antike, Geschichte/Religion & Philosophie
+Plutarch | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
+Pocahontas | Geschichte/Frühe Neuzeit, Geschichte/Politik & Gesellschaft
+Pompeius | Geschichte/Antike, Geschichte/Politik & Gesellschaft | de:Gnaeus Pompeius Magnus
+Pontius Pilatus | Geschichte/Antike, Geschichte/Politik & Gesellschaft
+Prinzessin Diana | Geschichte/20. Jahrhundert, Geschichte/Herrscher & Feldherren | de:Diana, Princess of Wales
+Ptolemaios I. | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Ptolemäus | Geschichte/Antike, Geschichte/Wissenschaft & Erfindungen | de:Claudius Ptolemäus
+Pyrrhos I. | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Pythagoras | Geschichte/Antike, Geschichte/Wissenschaft & Erfindungen, Geschichte/Religion & Philosophie | de:Pythagoras von Samos
+Qin Shihuangdi | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Queen Elizabeth II. | Geschichte/20. Jahrhundert, Geschichte/Herrscher & Feldherren | de:Elisabeth II.
+Queen Victoria | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren | de:Victoria (Vereinigtes Königreich)
+Raffael | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Ramses II. | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Rembrandt | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik | de:Rembrandt van Rijn
+René Descartes | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie, Geschichte/Wissenschaft & Erfindungen
+Richard III. | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Richard III. (England)
+Richard Löwenherz | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Richard Nixon | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Richard Wagner | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Roald Amundsen | Geschichte/19. Jahrhundert, Geschichte/Entdecker & Abenteurer, Geschichte/20. Jahrhundert
+Robert E. Lee | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren
+Robert Koch | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Robert Oppenheimer | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen | de:J. Robert Oppenheimer
+Robert Schumann | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Robert the Bruce | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Robert I. (Schottland)
+Roger Bacon | Geschichte/Mittelalter, Geschichte/Wissenschaft & Erfindungen
+Romulus Augustulus | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Ronald Reagan | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Rosa Luxemburg | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Rosa Parks | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Rudolf Diesel | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Rudolf von Habsburg | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Rudolf I. (HRR)
+Rurik | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Søren Kierkegaard | Geschichte/19. Jahrhundert, Geschichte/Religion & Philosophie
+Saladin | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Salvador Dalí | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Sandro Botticelli | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Sappho | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
+Scipio Africanus | Geschichte/Antike, Geschichte/Herrscher & Feldherren | de:Publius Cornelius Scipio Africanus
+Seneca | Geschichte/Antike, Geschichte/Religion & Philosophie, Geschichte/Kunst, Literatur & Musik | de:Seneca
+Shah Jahan | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren
+Sigmund Freud | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Simón Bolívar | Geschichte/19. Jahrhundert, Geschichte/Politik & Gesellschaft
+Simone de Beauvoir | Geschichte/20. Jahrhundert, Geschichte/Religion & Philosophie
+Sisi | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren | de:Elisabeth von Österreich-Ungarn
+Sitting Bull | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren
+Sokrates | Geschichte/Antike, Geschichte/Religion & Philosophie
+Solon | Geschichte/Antike, Geschichte/Politik & Gesellschaft
+Sophie Scholl | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Sophokles | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
+Spartacus | Geschichte/Antike, Geschichte/Politik & Gesellschaft
+Stephen Hawking | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Süleyman der Prächtige | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren | de:Süleyman I.
+Sulla | Geschichte/Antike, Geschichte/Politik & Gesellschaft | de:Lucius Cornelius Sulla Felix
+Sundiata Keita | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Sunzi | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
+Tacitus | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
+Thales | Geschichte/Antike, Geschichte/Wissenschaft & Erfindungen, Geschichte/Religion & Philosophie | de:Thales von Milet
+Themistokles | Geschichte/Antike, Geschichte/Politik & Gesellschaft
+Theoderich der Große | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Theodor Fontane | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Theodora | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Theodora I.
+Theodore Roosevelt | Geschichte/19. Jahrhundert, Geschichte/Politik & Gesellschaft, Geschichte/20. Jahrhundert
+Theodosius I. | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Thomas Edison | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen | de:Thomas Alva Edison
+Thomas Hobbes | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie
+Thomas Jefferson | Geschichte/Frühe Neuzeit, Geschichte/Politik & Gesellschaft
+Thomas Mann | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Thomas Morus | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie
+Thomas Müntzer | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie
+Thomas von Aquin | Geschichte/Mittelalter, Geschichte/Religion & Philosophie
+Thukydides | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
+Tiberius | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Timur | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Tizian | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Tokugawa Ieyasu | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren
+Trajan | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Tutanchamun | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Tycho Brahe | Geschichte/Frühe Neuzeit, Geschichte/Wissenschaft & Erfindungen
+Ulrich Zwingli | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie
+Ulysses S. Grant | Geschichte/19. Jahrhundert, Geschichte/Politik & Gesellschaft, Geschichte/Herrscher & Feldherren
+Václav Havel | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Vasco da Gama | Geschichte/Frühe Neuzeit, Geschichte/Entdecker & Abenteurer
+Vercingetorix | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Vergil | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
+Vespasian | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Victor Hugo | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Vincent van Gogh | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Vitus Bering | Geschichte/Frühe Neuzeit, Geschichte/Entdecker & Abenteurer
+Vlad III. Drăculea | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Voltaire | Geschichte/Frühe Neuzeit, Geschichte/Religion & Philosophie, Geschichte/Kunst, Literatur & Musik
+Wallenstein | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren | de:Albrecht von Wallenstein
+Walt Disney | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Walter Raleigh | Geschichte/Frühe Neuzeit, Geschichte/Entdecker & Abenteurer
+Walter Ulbricht | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Walther von der Vogelweide | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik
+Wassily Kandinsky | Geschichte/20. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Werner Heisenberg | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Werner von Siemens | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Wernher von Braun | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Wilhelm Busch | Geschichte/19. Jahrhundert, Geschichte/Kunst, Literatur & Musik
+Wilhelm Conrad Röntgen | Geschichte/19. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
+Wilhelm der Eroberer | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Wilhelm von Ockham | Geschichte/Mittelalter, Geschichte/Religion & Philosophie
+William Ewart Gladstone | Geschichte/19. Jahrhundert, Geschichte/Politik & Gesellschaft
+William Shakespeare | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+William Wallace | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Willy Brandt | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Winston Churchill | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Wladimir der Große | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | de:Wladimir I.
+Wolfgang Amadeus Mozart | Geschichte/Frühe Neuzeit, Geschichte/Kunst, Literatur & Musik
+Wolfram von Eschenbach | Geschichte/Mittelalter, Geschichte/Kunst, Literatur & Musik
+Woodrow Wilson | Geschichte/20. Jahrhundert, Geschichte/Politik & Gesellschaft
+Wu Zetian | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren
+Xerxes I. | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Zar Alexander II. | Geschichte/19. Jahrhundert, Geschichte/Herrscher & Feldherren | de:Alexander II. (Russland)
+Zar Nikolaus II. | Geschichte/20. Jahrhundert, Geschichte/Herrscher & Feldherren | de:Nikolaus II. (Russland)
+Zarathustra | Geschichte/Antike, Geschichte/Religion & Philosophie
+Zenobia | Geschichte/Antike, Geschichte/Herrscher & Feldherren
+Zheng He | Geschichte/Mittelalter, Geschichte/Entdecker & Abenteurer
+
+# ===== Fußball =====
+Abédi Pelé | Fußball/Ligue 1, Fußball/Rest der Welt
+Achraf Hakimi | Fußball/Ligue 1, Fußball/Rest der Welt
+Adrien Rabiot | Fußball/Ligue 1
+Aílton | Fußball/Bundesliga
+Alain Giresse | Fußball/Ligue 1
+Alan Shearer | Fußball/Premier League
+Aldair | Fußball/Serie A
+Alessandro Altobelli | Fußball/Serie A
+Alessandro Costacurta | Fußball/Serie A
+Alessandro Del Piero | Fußball/Serie A
+Alessandro Nesta | Fußball/Serie A
+Alexander Isak | Fußball/Premier League
+Alexander Meier | Fußball/Bundesliga
+Alexandre Lacazette | Fußball/Ligue 1
+Alexis Sánchez | Fußball/Premier League, Fußball/Rest der Welt
+Alfredo Di Stéfano | Fußball/La Liga, Fußball/Rest der Welt
+Ali Daei | Fußball/Rest der Welt
+Alisson Becker | Fußball/Premier League
+Allan Simonsen | Fußball/Bundesliga
+Alphonso Davies | Fußball/Bundesliga
+Andoni Zubizarreta | Fußball/La Liga
+André-Pierre Gignac | Fußball/Ligue 1
+Andrea Pirlo | Fußball/Serie A
+Andreas Brehme | Fußball/Bundesliga, Fußball/Serie A
+Andreas Möller | Fußball/Bundesliga
+Andrés Iniesta | Fußball/La Liga
+Andrij Schewtschenko | Fußball/Serie A, Fußball/Rest der Welt
+Andy Cole | Fußball/Premier League
+Ángel Di María | Fußball/La Liga, Fußball/Ligue 1
+Anthony Yeboah | Fußball/Bundesliga
+Antoine Griezmann | Fußball/La Liga
+Antonio Cassano | Fußball/Serie A
+Antonio Conte | Fußball/Serie A
+Aritz Aduriz | Fußball/La Liga
+Arjen Robben | Fußball/Bundesliga, Fußball/La Liga
+Arne Friedrich | Fußball/Bundesliga
+Arturo Vidal | Fußball/Serie A, Fußball/Rest der Welt
+Ashley Cole | Fußball/Premier League
+Ashley Young | Fußball/Premier League
+Aurélien Tchouaméni | Fußball/La Liga, Fußball/Ligue 1
+Bafétimbi Gomis | Fußball/Ligue 1
+Basile Boli | Fußball/Ligue 1
+Bastian Schweinsteiger | Fußball/Bundesliga
+Bebeto | Fußball/Rest der Welt
+Benedikt Höwedes | Fußball/Bundesliga
+Bernardo Silva | Fußball/Premier League, Fußball/Ligue 1
+Bernd Hölzenbein | Fußball/Bundesliga
+Bernd Schneider | Fußball/Bundesliga
+Berti Vogts | Fußball/Bundesliga
+Bixente Lizarazu | Fußball/Bundesliga, Fußball/Ligue 1
+Blaise Matuidi | Fußball/Ligue 1
+Bobby Charlton | Fußball/Premier League
+Bobby Moore | Fußball/Premier League
+Bodo Illgner | Fußball/Bundesliga
+Bradley Barcola | Fußball/Ligue 1
+Brian Laudrup | Fußball/Rest der Welt
+Bruno Conti | Fußball/Serie A
+Bruno Fernandes | Fußball/Premier League
+Bruno Guimarães | Fußball/Premier League
+Bryan Robson | Fußball/Premier League
+Bukayo Saka | Fußball/Premier League
+Cacau | Fußball/Bundesliga
+Cafu | Fußball/Serie A, Fußball/Rest der Welt
+Careca | Fußball/Serie A
+Carles Puyol | Fußball/La Liga
+Carlos Santillana | Fußball/La Liga
+Carlos Tevez | Fußball/Premier League, Fußball/Serie A
+Carlos Valderrama | Fußball/Rest der Welt
+Casemiro | Fußball/La Liga
+Cesc Fàbregas | Fußball/Premier League
+Chris Waddle | Fußball/Ligue 1
+Christian Pulisic | Fußball/Rest der Welt
+Christian Vieri | Fußball/Serie A
+Christophe Dugarry | Fußball/Ligue 1
+Christopher Nkunku | Fußball/Bundesliga
+Ciro Ferrara | Fußball/Serie A
+Ciro Immobile | Fußball/Serie A
+Clarence Seedorf | Fußball/La Liga, Fußball/Serie A
+Claude Makélélé | Fußball/Premier League
+Claudio Marchisio | Fußball/Serie A
+Claudio Pizarro | Fußball/Bundesliga, Fußball/Rest der Welt
+Clint Dempsey | Fußball/Rest der Welt
+Cole Palmer | Fußball/Premier League
+Cristiano Ronaldo | Fußball/Premier League, Fußball/La Liga, Fußball/Serie A, Fußball/Rest der Welt
+Cuauhtémoc Blanco | Fußball/Rest der Welt
+Dani Alves | Fußball/La Liga
+Dani Carvajal | Fußball/La Liga
+Dani Olmo | Fußball/La Liga
+Daniel Passarella | Fußball/Rest der Welt
+Daniele De Rossi | Fußball/Serie A
+David Alaba | Fußball/Bundesliga
+David Beckham | Fußball/Premier League, Fußball/La Liga, Fußball/Ligue 1, Fußball/Rest der Welt
+David Seaman | Fußball/Premier League
+David Silva | Fußball/Premier League, Fußball/La Liga
+David Trezeguet | Fußball/Serie A, Fußball/Ligue 1
+David Villa | Fußball/La Liga
+Davor Šuker | Fußball/La Liga, Fußball/Rest der Welt
+Declan Rice | Fußball/Premier League
+Dejan Savićević | Fußball/Rest der Welt
+Dennis Bergkamp | Fußball/Premier League, Fußball/Rest der Welt
+Désiré Doué | Fußball/Ligue 1
+Didier Deschamps | Fußball/Ligue 1
+Didier Drogba | Fußball/Premier League, Fußball/Ligue 1, Fußball/Rest der Welt
+Diego Costa | Fußball/La Liga
+Diego Forlán | Fußball/La Liga, Fußball/Rest der Welt
+Diego Godín | Fußball/La Liga
+Diego Maradona | Fußball/La Liga, Fußball/Serie A, Fußball/Rest der Welt
+Diego Milito | Fußball/Serie A
+Diego Ribas da Cunha | Fußball/Bundesliga
+Diego Simeone | Fußball/La Liga
+Dimitar Berbatov | Fußball/Premier League
+Dimitri Payet | Fußball/Ligue 1
+Dino Zoff | Fußball/Serie A
+Dominique Rocheteau | Fußball/Ligue 1
+Dragan Stojković | Fußball/Rest der Welt
+Dries Mertens | Fußball/Serie A
+Dušan Vlahović | Fußball/Serie A
+Dwight Yorke | Fußball/Premier League
+Eden Hazard | Fußball/Premier League, Fußball/Ligue 1
+Ederson | Fußball/Premier League
+Edgar Davids | Fußball/Serie A, Fußball/Rest der Welt
+Edin Džeko | Fußball/Bundesliga, Fußball/Serie A
+Edinson Cavani | Fußball/Serie A, Fußball/Ligue 1, Fußball/Rest der Welt
+Edwin van der Sar | Fußball/Premier League
+Elías Figueroa | Fußball/Rest der Welt
+Emilio Butragueño | Fußball/La Liga
+Emmanuel Adebayor | Fußball/Ligue 1
+Emmanuel Petit | Fußball/Ligue 1
+Enzo Francescoli | Fußball/Rest der Welt
+Enzo Scifo | Fußball/Rest der Welt
+Eric Cantona | Fußball/Premier League, Fußball/Ligue 1
+Erling Haaland | Fußball/Bundesliga, Fußball/Premier League
+Esteban Cambiasso | Fußball/Serie A
+Eusébio | Fußball/Rest der Welt
+Fabien Barthez | Fußball/Ligue 1
+Fabinho | Fußball/Ligue 1
+Fabio Cannavaro | Fußball/La Liga, Fußball/Serie A
+Fabrizio Ravanelli | Fußball/Serie A
+Faustino Asprilla | Fußball/Rest der Welt
+Federico Chiesa | Fußball/Serie A
+Federico Valverde | Fußball/La Liga
+Felix Magath | Fußball/Bundesliga
+Ferenc Puskás | Fußball/La Liga, Fußball/Rest der Welt
+Fernandinho | Fußball/Premier League
+Fernando Hierro | Fußball/La Liga
+Fernando Morientes | Fußball/La Liga
+Fernando Redondo | Fußball/La Liga
+Fernando Torres | Fußball/Premier League, Fußball/La Liga
+Filippo Inzaghi | Fußball/Serie A
+Florent Malouda | Fußball/Ligue 1
+Florian Thauvin | Fußball/Ligue 1
+Florian Wirtz | Fußball/Bundesliga
+Francesco Totti | Fußball/Serie A
+Francisco Gento | Fußball/La Liga
+Franck Ribéry | Fußball/Bundesliga, Fußball/Ligue 1
+Franco Baresi | Fußball/Serie A
+Frank Lampard | Fußball/Premier League
+Frank Rijkaard | Fußball/Serie A, Fußball/Rest der Welt
+Franz Beckenbauer | Fußball/Bundesliga
+Fredi Bobic | Fußball/Bundesliga
+Frenkie de Jong | Fußball/La Liga
+Fritz Walter | Fußball/Bundesliga
+Gabriel Batistuta | Fußball/Serie A, Fußball/Rest der Welt
+Gaetano Scirea | Fußball/Serie A
+Gareth Bale | Fußball/Premier League, Fußball/La Liga
+Garrincha | Fußball/Rest der Welt
+Gary Lineker | Fußball/Premier League
+Gary Neville | Fußball/Premier League
+Gavi | Fußball/La Liga
+Gennaro Gattuso | Fußball/Serie A
+George Best | Fußball/Premier League
+George Weah | Fußball/Serie A, Fußball/Ligue 1, Fußball/Rest der Welt
+Gerard Piqué | Fußball/La Liga
+Gerd Müller | Fußball/Bundesliga
+Gervinho | Fußball/Ligue 1
+Gheorghe Hagi | Fußball/Rest der Welt
+Giacinto Facchetti | Fußball/Serie A
+Gianfranco Zola | Fußball/Premier League, Fußball/Serie A
+Gianluca Vialli | Fußball/Serie A
+Gianluigi Buffon | Fußball/Serie A
+Gianluigi Donnarumma | Fußball/Serie A, Fußball/Ligue 1
+Gianni Rivera | Fußball/Serie A
+Giorgio Chiellini | Fußball/Serie A
+Giovane Élber | Fußball/Bundesliga
+Giuseppe Bergomi | Fußball/Serie A
+Giuseppe Meazza | Fußball/Serie A
+Gonzalo Higuaín | Fußball/La Liga, Fußball/Serie A
+Grafite | Fußball/Bundesliga
+Granit Xhaka | Fußball/Bundesliga
+Gregor Kobel | Fußball/Bundesliga
+Grégory Coupet | Fußball/Ligue 1
+Grzegorz Lato | Fußball/Rest der Welt
+Guido Buchwald | Fußball/Bundesliga
+Gunnar Nordahl | Fußball/Rest der Welt
+Günter Netzer | Fußball/Bundesliga
+Guti | Fußball/La Liga
+Hakan Şükür | Fußball/Rest der Welt
+Harry Kane | Fußball/Bundesliga, Fußball/Premier League
+Harry Kewell | Fußball/Rest der Welt
+Hasan Salihamidžić | Fußball/Bundesliga
+Hatem Ben Arfa | Fußball/Ligue 1
+Helmut Rahn | Fußball/Bundesliga
+Henrik Larsson | Fußball/Rest der Welt
+Hernán Crespo | Fußball/Serie A
+Heung-min Son | Fußball/Bundesliga, Fußball/Premier League
+Hidetoshi Nakata | Fußball/Serie A, Fußball/Rest der Welt
+Horst Hrubesch | Fußball/Bundesliga
+Hristo Stoitschkow | Fußball/La Liga, Fußball/Rest der Welt
+Hugo Ekitiké | Fußball/Ligue 1
+Hugo Lloris | Fußball/Ligue 1
+Hugo Sánchez | Fußball/La Liga
+Hulk | Fußball/Rest der Welt
+Iago Aspas | Fußball/La Liga
+Ian Rush | Fußball/Premier League
+Ian Wright | Fußball/Premier League
+Iker Casillas | Fußball/La Liga
+İlkay Gündoğan | Fußball/Bundesliga
+Isco | Fußball/La Liga
+Ivan Rakitić | Fußball/La Liga
+Iván Zamorano | Fußball/La Liga, Fußball/Rest der Welt
+Jack Grealish | Fußball/Premier League
+Jadon Sancho | Fußball/Bundesliga
+Jakub Błaszczykowski | Fußball/Bundesliga
+Jamal Musiala | Fußball/Bundesliga
+James Rodríguez | Fußball/Ligue 1, Fußball/Rest der Welt
+Jamie Carragher | Fußball/Premier League
+Jamie Vardy | Fußball/Premier League
+Jan Ceulemans | Fußball/Rest der Welt
+Jan Oblak | Fußball/La Liga
+Javier Hernández | Fußball/Rest der Welt
+Javier Mascherano | Fußball/La Liga
+Javier Pastore | Fußball/Ligue 1
+Javier Zanetti | Fußball/Serie A
+Jay-Jay Okocha | Fußball/Rest der Welt
+Jean-Pierre Papin | Fußball/Ligue 1
+Jean Tigana | Fußball/Ligue 1
+Jens Lehmann | Fußball/Bundesliga
+Jermain Defoe | Fußball/Premier League
+Jérôme Boateng | Fußball/Bundesliga
+Jesús Navas | Fußball/La Liga
+Jimmy Floyd Hasselbaink | Fußball/Premier League
+Joaquín | Fußball/La Liga
+Johan Cruyff | Fußball/La Liga, Fußball/Rest der Welt
+Johan Micoud | Fußball/Ligue 1
+John Stones | Fußball/Premier League
+John Terry | Fußball/Premier League
+Jonathan David | Fußball/Ligue 1
+Jonathan Tah | Fußball/Bundesliga
+Jordan Henderson | Fußball/Premier League
+Jordi Alba | Fußball/La Liga
+José Luis Chilavert | Fußball/Rest der Welt
+Josef Bican | Fußball/Rest der Welt
+Joshua Kimmich | Fußball/Bundesliga
+Juan Mata | Fußball/La Liga
+Juan Román Riquelme | Fußball/Rest der Welt
+Juan Sebastián Verón | Fußball/Serie A
+Juanito | Fußball/La Liga
+Jude Bellingham | Fußball/Bundesliga, Fußball/La Liga
+Julen Guerrero | Fußball/La Liga
+Julian Draxler | Fußball/Bundesliga
+Júlio César | Fußball/Serie A
+Juninho Pernambucano | Fußball/Ligue 1
+Jupp Heynckes | Fußball/Bundesliga
+Jürgen Grabowski | Fußball/Bundesliga
+Jürgen Klinsmann | Fußball/Bundesliga, Fußball/Serie A
+Jürgen Kohler | Fußball/Bundesliga
+Just Fontaine | Fußball/Ligue 1
+Kai Havertz | Fußball/Bundesliga
+Kaká | Fußball/La Liga, Fußball/Serie A, Fußball/Rest der Welt
+Karim Benzema | Fußball/La Liga, Fußball/Ligue 1, Fußball/Rest der Welt
+Karl-Heinz Riedle | Fußball/Bundesliga
+Karl-Heinz Rummenigge | Fußball/Bundesliga, Fußball/Serie A
+Kazuyoshi Miura | Fußball/Rest der Welt
+Keisuke Honda | Fußball/Rest der Welt
+Kenny Dalglish | Fußball/Premier League
+Kevin De Bruyne | Fußball/Bundesliga, Fußball/Premier League
+Kevin Gameiro | Fußball/Ligue 1
+Kevin Keegan | Fußball/Bundesliga, Fußball/Premier League
+Kevin Kurányi | Fußball/Bundesliga
+Kevin Trapp | Fußball/Bundesliga
+Khvicha Kvaratskhelia | Fußball/Serie A, Fußball/Ligue 1
+Kingsley Coman | Fußball/Bundesliga, Fußball/Ligue 1
+Klaas-Jan Huntelaar | Fußball/Bundesliga
+Klaus Fischer | Fußball/Bundesliga
+Koke | Fußball/La Liga
+Krassimir Balakow | Fußball/Bundesliga
+Kyle Walker | Fußball/Premier League
+Kylian Mbappé | Fußball/La Liga, Fußball/Ligue 1
+Lamine Yamal | Fußball/La Liga
+Landon Donovan | Fußball/Rest der Welt
+László Kubala | Fußball/La Liga
+Laurent Blanc | Fußball/Ligue 1
+Lautaro Martínez | Fußball/Serie A
+Leon Goretzka | Fußball/Bundesliga
+Leonardo Bonucci | Fußball/Serie A
+Leroy Sané | Fußball/Bundesliga
+Les Ferdinand | Fußball/Premier League
+Lew Jaschin | Fußball/Rest der Welt
+Lilian Thuram | Fußball/Serie A, Fußball/Ligue 1
+Lionel Messi | Fußball/La Liga, Fußball/Ligue 1, Fußball/Rest der Welt
+Loïc Rémy | Fußball/Ligue 1
+Lorenzo Insigne | Fußball/Serie A
+Lothar Matthäus | Fußball/Bundesliga, Fußball/Serie A
+Luca Toni | Fußball/Bundesliga, Fußball/Serie A
+Lúcio | Fußball/Bundesliga
+Ludovic Giuly | Fußball/Ligue 1
+Luigi Riva | Fußball/Serie A
+Luís Figo | Fußball/La Liga, Fußball/Rest der Welt
+Luis Suárez | Fußball/Premier League, Fußball/La Liga, Fußball/Rest der Welt
+Luis Suárez Miramontes | Fußball/La Liga
+Luka Jović | Fußball/Bundesliga
+Luka Modrić | Fußball/Premier League, Fußball/La Liga, Fußball/Rest der Welt
+Lukas Podolski | Fußball/Bundesliga
+Mamadou Sakho | Fußball/Ligue 1
+Manfred Kaltz | Fußball/Bundesliga
+Manuel Neuer | Fußball/Bundesliga
+Marc-André ter Stegen | Fußball/La Liga
+Marcel Desailly | Fußball/Ligue 1
+Marcelo | Fußball/La Liga
+Marcelo Salas | Fußball/Rest der Welt
+Marco Reus | Fußball/Bundesliga
+Marco Tardelli | Fußball/Serie A
+Marco van Basten | Fußball/Serie A, Fußball/Rest der Welt
+Marco Verratti | Fußball/Ligue 1
+Marcus Rashford | Fußball/Premier League
+Marcus Thuram | Fußball/Ligue 1
+Marek Hamšík | Fußball/Serie A
+Mario Balotelli | Fußball/Serie A, Fußball/Ligue 1
+Mario Basler | Fußball/Bundesliga
+Mario Gómez | Fußball/Bundesliga
+Mario Götze | Fußball/Bundesliga
+Mario Kempes | Fußball/Rest der Welt
+Mario Mandžukić | Fußball/Bundesliga, Fußball/Serie A
+Mark Viduka | Fußball/Rest der Welt
+Marouane Chamakh | Fußball/Ligue 1
+Marquinhos | Fußball/Ligue 1
+Martin Ødegaard | Fußball/Premier League
+Martín Palermo | Fußball/Rest der Welt
+Mason Mount | Fußball/Premier League
+Mathieu Valbuena | Fußball/Ligue 1
+Mats Hummels | Fußball/Bundesliga
+Matt Le Tissier | Fußball/Premier League
+Matthias Sammer | Fußball/Bundesliga
+Max Kruse | Fußball/Bundesliga
+Mehmet Scholl | Fußball/Bundesliga
+Memphis Depay | Fußball/Ligue 1
+Mesut Özil | Fußball/Premier League, Fußball/La Liga
+Michael Ballack | Fußball/Bundesliga
+Michael Carrick | Fußball/Premier League
+Michael Essien | Fußball/Premier League, Fußball/Ligue 1
+Michael Laudrup | Fußball/La Liga, Fußball/Rest der Welt
+Michael Owen | Fußball/Premier League
+Michel Platini | Fußball/Serie A, Fußball/Ligue 1
+Michel Salgado | Fußball/La Liga
+Mike Maignan | Fußball/Serie A, Fußball/Ligue 1
+Miroslav Klose | Fußball/Bundesliga, Fußball/Serie A
+Mohamed Salah | Fußball/Premier League, Fußball/Rest der Welt
+N’Golo Kanté | Fußball/Premier League
+Nabil Fekir | Fußball/Ligue 1
+Nemanja Vidić | Fußball/Premier League
+Neymar | Fußball/La Liga, Fußball/Ligue 1, Fußball/Rest der Welt
+Niclas Füllkrug | Fußball/Bundesliga
+Nico Williams | Fußball/La Liga
+Nicolas Pépé | Fußball/Ligue 1
+Nicolò Barella | Fußball/Serie A
+Nwankwo Kanu | Fußball/Rest der Welt
+Olaf Thon | Fußball/Bundesliga
+Ole Gunnar Solskjær | Fußball/Premier League
+Oleh Blochin | Fußball/Rest der Welt
+Oliver Bierhoff | Fußball/Serie A
+Oliver Kahn | Fußball/Bundesliga
+Olivier Giroud | Fußball/Ligue 1
+Ousmane Dembélé | Fußball/La Liga, Fußball/Ligue 1
+Paolo Guerrero | Fußball/Rest der Welt
+Paolo Maldini | Fußball/Serie A
+Paolo Rossi | Fußball/Serie A
+Park Ji-sung | Fußball/Premier League, Fußball/Rest der Welt
+Patrice Evra | Fußball/Ligue 1
+Patrick Kluivert | Fußball/Rest der Welt
+Patrick Vieira | Fußball/Premier League
+Paul Breitner | Fußball/Bundesliga
+Paul Gascoigne | Fußball/Premier League
+Paul Pogba | Fußball/Premier League, Fußball/Serie A
+Paul Scholes | Fußball/Premier League
+Pauleta | Fußball/Ligue 1
+Paulo Dybala | Fußball/Serie A
+Pavel Nedvěd | Fußball/Serie A
+Pedri | Fußball/La Liga
+Pelé | Fußball/Rest der Welt
+Pep Guardiola | Fußball/La Liga
+Per Mertesacker | Fußball/Bundesliga
+Peter Crouch | Fußball/Premier League
+Peter Schmeichel | Fußball/Premier League, Fußball/Rest der Welt
+Petr Čech | Fußball/Premier League
+Phil Foden | Fußball/Premier League
+Philipp Lahm | Fußball/Bundesliga
+Pierre-Emerick Aubameyang | Fußball/Bundesliga
+Pierre Littbarski | Fußball/Bundesliga
+Predrag Mijatović | Fußball/La Liga
+Presnel Kimpembe | Fußball/Ligue 1
+Radamel Falcao | Fußball/Ligue 1, Fußball/Rest der Welt
+Rafael Leão | Fußball/Serie A, Fußball/Ligue 1
+Rafael Márquez | Fußball/Rest der Welt
+Rafael van der Vaart | Fußball/Bundesliga
+Raheem Sterling | Fußball/Premier League
+Raí | Fußball/Ligue 1
+Raphinha | Fußball/La Liga
+Raúl | Fußball/Bundesliga, Fußball/La Liga
+Raymond Kopa | Fußball/Ligue 1
+René Higuita | Fußball/Rest der Welt
+Rio Ferdinand | Fußball/Premier League
+Rivaldo | Fußball/La Liga, Fußball/Rest der Welt
+Riyad Mahrez | Fußball/Premier League, Fußball/Rest der Welt
+Robbie Fowler | Fußball/Premier League
+Robert Lewandowski | Fußball/Bundesliga, Fußball/La Liga
+Robert Pirès | Fußball/Premier League, Fußball/Ligue 1
+Roberto Baggio | Fußball/Serie A
+Roberto Carlos | Fußball/La Liga, Fußball/Rest der Welt
+Roberto Firmino | Fußball/Premier League
+Roberto Mancini | Fußball/Serie A
+Robin van Persie | Fußball/Premier League
+Rodri | Fußball/Premier League, Fußball/La Liga
+Rodrygo | Fußball/La Liga
+Roger Milla | Fußball/Rest der Welt
+Roman Weidenfeller | Fußball/Bundesliga
+Romário | Fußball/La Liga
+Romelu Lukaku | Fußball/Premier League, Fußball/Serie A
+Ronald Koeman | Fußball/La Liga
+Ronaldinho | Fußball/La Liga, Fußball/Serie A, Fußball/Ligue 1, Fußball/Rest der Welt
+Ronaldo | Fußball/La Liga, Fußball/Serie A
+Roque Santa Cruz | Fußball/Rest der Welt
+Roy Keane | Fußball/Premier League
+Roy Makaay | Fußball/Bundesliga
+Rudi Völler | Fußball/Bundesliga, Fußball/Serie A, Fußball/Ligue 1
+Rui Costa | Fußball/Serie A
+Ruud Gullit | Fußball/Serie A
+Ruud van Nistelrooy | Fußball/La Liga
+Ryan Giggs | Fußball/Premier League
+Sadio Mané | Fußball/Premier League, Fußball/Rest der Welt
+Sami Khedira | Fußball/Serie A
+Samuel Eto’o | Fußball/La Liga, Fußball/Serie A, Fußball/Rest der Welt
+Sandro Mazzola | Fußball/Serie A
+Santi Cazorla | Fußball/La Liga
+Sebastian Kehl | Fußball/Bundesliga
+Sepp Herberger | Fußball/Bundesliga
+Sepp Maier | Fußball/Bundesliga
+Serge Gnabry | Fußball/Bundesliga
+Sergio Agüero | Fußball/Premier League, Fußball/La Liga
+Sergio Busquets | Fußball/La Liga
+Sergio Ramos | Fußball/La Liga
+Serhou Guirassy | Fußball/Bundesliga
+Shinji Kagawa | Fußball/Bundesliga
+Sidney Govou | Fußball/Ligue 1
+Siniša Mihajlović | Fußball/Serie A
+Sócrates | Fußball/Rest der Welt
+Sol Campbell | Fußball/Premier League
+Sonny Anderson | Fußball/Ligue 1
+Stefan Effenberg | Fußball/Bundesliga
+Stéphane Chapuisat | Fußball/Bundesliga
+Steve Mandanda | Fußball/Ligue 1
+Steven Gerrard | Fußball/Premier League
+Stuart Pearce | Fußball/Premier League
+Teddy Sheringham | Fußball/Premier League
+Teófilo Cubillas | Fußball/Rest der Welt
+Theo Hernández | Fußball/Serie A
+Thiago Silva | Fußball/Ligue 1
+Thibaut Courtois | Fußball/La Liga
+Thierry Henry | Fußball/Premier League, Fußball/La Liga, Fußball/Ligue 1
+Thomas Häßler | Fußball/Bundesliga
+Thomas Lemar | Fußball/Ligue 1
+Thomas Müller | Fußball/Bundesliga
+Tim Cahill | Fußball/Rest der Welt
+Timo Werner | Fußball/Bundesliga
+Tomas Brolin | Fußball/Rest der Welt
+Toni Kroos | Fußball/Bundesliga, Fußball/La Liga
+Toni Schumacher | Fußball/Bundesliga
+Tony Adams | Fußball/Premier League
+Torsten Frings | Fußball/Bundesliga
+Trent Alexander-Arnold | Fußball/Premier League
+Łukasz Piszczek | Fußball/Bundesliga
+Ulf Kirsten | Fußball/Bundesliga
+Uli Hoeneß | Fußball/Bundesliga
+Uwe Seeler | Fußball/Bundesliga
+Victor Osimhen | Fußball/Serie A, Fußball/Ligue 1
+Vincent Kompany | Fußball/Premier League
+Vincenzo Montella | Fußball/Serie A
+Vinícius Júnior | Fußball/La Liga
+Virgil van Dijk | Fußball/Premier League
+Vitinha | Fußball/Ligue 1
+Warren Zaïre-Emery | Fußball/Ligue 1
+Wayne Rooney | Fußball/Premier League
+Wesley Sneijder | Fußball/La Liga, Fußball/Serie A
+Wissam Ben Yedder | Fußball/Ligue 1
+Wolfgang Overath | Fußball/Bundesliga
+Xabi Alonso | Fußball/Bundesliga, Fußball/La Liga
+Xavi | Fußball/La Liga
+Yann Sommer | Fußball/Bundesliga
+Yaya Touré | Fußball/Premier League, Fußball/Rest der Welt
+Yoann Gourcuff | Fußball/Ligue 1
+Yohan Cabaye | Fußball/Ligue 1
+Youri Djorkaeff | Fußball/Ligue 1
+Zbigniew Boniek | Fußball/Rest der Welt
+Zé Roberto | Fußball/Bundesliga
+Zico | Fußball/Rest der Welt
+Zinédine Zidane | Fußball/La Liga, Fußball/Serie A, Fußball/Ligue 1
+Zlatan Ibrahimović | Fußball/Serie A, Fußball/Ligue 1
+Zvonimir Boban | Fußball/Rest der Welt
+
+# ===== Handball =====
+Adrià Figueras | Handball/Spanien
+Adrián Sipos | Handball/Ungarn
+Adrien Dipanda | Handball/Frankreich
+Agustín Casado | Handball/Spanien
+Ahmed El-Ahmar | Handball/Rest der Welt
+Albert Rocas | Handball/Spanien
+Alberto Entrerríos | Handball/Spanien
+Aleix Gómez | Handball/Spanien
+Alex Dujshebaev | Handball/Bundesliga, Handball/Spanien
+Alexander Petersson | Handball/Bundesliga
+Alexandra Lacrabère | Handball/Frauen
+Alexandru Buligan | Handball/Rest der Welt
+Alina Grijseels | Handball/Frauen
+Allison Pineau | Handball/Frauen
+Amandine Leynaud | Handball/Frauen
+Anders Eggert | Handball/Bundesliga, Handball/Dänemark
+Andrea Lekić | Handball/Frauen
+Andreas Nilsson | Handball/Ungarn
+Andreas Palicka | Handball/Bundesliga
+Andreas Thiel | Handball/Bundesliga
+Andreas Wolff | Handball/Bundesliga | de:Andreas Wolff (Handballspieler)
+Andrei Lawrow | Handball/Frankreich, Handball/Rest der Welt | de:Andrei Iwanowitsch Lawrow
+Andy Schmid | Handball/Dänemark, Handball/Rest der Welt
+Ángel Fernández Pérez | Handball/Spanien
+Anita Görbicz | Handball/Frauen
+Anja Andersen | Handball/Frauen
+Anna Loerper | Handball/Frauen
+Anna Wjachirewa | Handball/Frauen | de:Anna Wiktorowna Wjachirewa
+Anne Mette Hansen | Handball/Frauen
+Antje Lauenroth | Handball/Frauen
+Antonio Ugalde | Handball/Spanien
+Arno Ehret | Handball/Bundesliga
+Arnór Atlason | Handball/Bundesliga
+Aron Pálmarsson | Handball/Bundesliga, Handball/Spanien, Handball/Ungarn, Handball/Rest der Welt
+Arpad Šterbik | Handball/Spanien, Handball/Ungarn
+Aymeric Minne | Handball/Frankreich
+Balázs Laluska | Handball/Ungarn
+Béatrice Edwige | Handball/Frauen
+Bence Bánhidi | Handball/Ungarn
+Bence Imre | Handball/Ungarn
+Benjamin Gille | Handball/Frankreich
+Bennet Wiegert | Handball/Bundesliga
+Bertrand Gille | Handball/Frankreich
+Blaženko Lacković | Handball/Bundesliga
+Bo Spellerberg | Handball/Dänemark
+Božidar Jović | Handball/Rest der Welt
+Camilla Herrem | Handball/Frauen
+Carlos Pérez | Handball/Ungarn | de:Carlos Pérez (Handballspieler)
+Carlos Ruesga | Handball/Spanien
+Carmen Martín | Handball/Frauen | de:Carmen Martín (Handballspielerin)
+Casper Ulrich Mortensen | Handball/Bundesliga, Handball/Dänemark
+Cecilie Leganger | Handball/Frauen
+Cédric Paty | Handball/Frankreich
+Cédric Sorhaindo | Handball/Frankreich, Handball/Spanien
+Chema Rodríguez | Handball/Spanien, Handball/Ungarn
+Christian Berge | Handball/Dänemark
+Christian Schwarzer | Handball/Bundesliga
+Christian Zeitz | Handball/Bundesliga
+Christoph Steinert | Handball/Bundesliga
+Christophe Kempé | Handball/Frankreich
+Claude Onesta | Handball/Frankreich
+Cléopâtre Darleux | Handball/Frauen
+Cristian Ugalde | Handball/Spanien
+Cristina Neagu | Handball/Frauen
+Cyril Dumoulin | Handball/Frankreich
+Daniel Dujshebaev | Handball/Spanien
+Daniel Narcisse | Handball/Bundesliga, Handball/Frankreich
+Daniel Sarmiento | Handball/Spanien
+Daniel Stephan | Handball/Bundesliga
+Danijel Šarić | Handball/Spanien
+Daouda Karaboué | Handball/Frankreich
+Darja Dmitrijewa | Handball/Frauen | de:Darja Jewgenjewna Dmitrijewa
+David Barrufet | Handball/Spanien
+Demetrio Lozano | Handball/Spanien
+Denis Buntić | Handball/Rest der Welt
+Denis Lathoud | Handball/Frankreich
+Didier Dinart | Handball/Frankreich
+Dika Mem | Handball/Frankreich, Handball/Spanien
+Dinah Eckerle | Handball/Frauen
+Domagoj Duvnjak | Handball/Bundesliga, Handball/Rest der Welt
+Dominik Klein | Handball/Bundesliga
+Dominik Máthé | Handball/Ungarn
+Dragan Gajič | Handball/Ungarn
+Drago Vuković | Handball/Bundesliga
+Dylan Nahi | Handball/Frankreich
+Eduard Kokscharow | Handball/Rest der Welt | de:Eduard Alexandrowitsch Kokscharow
+Eduarda Amorim | Handball/Frauen
+Eduardo Gurbindo | Handball/Spanien
+Elohim Prandi | Handball/Frankreich
+Elvar Örn Jónsson | Handball/Dänemark
+Emil Jakobsen | Handball/Bundesliga, Handball/Dänemark | de:Emil Manfeldt Jakobsen
+Emil Nielsen | Handball/Frankreich, Handball/Dänemark
+Emily Bölk | Handball/Frauen
+Erhard Wunderlich | Handball/Bundesliga
+Espen Lie Hansen | Handball/Dänemark
+Estavana Polman | Handball/Frauen
+Estelle Nze Minko | Handball/Frauen
+Fabian Wiede | Handball/Bundesliga
+Felix Claar | Handball/Dänemark
+Ferran Solé | Handball/Spanien | de:Ferrán Solé
+Filip Jícha | Handball/Bundesliga
+Finn Lemke | Handball/Bundesliga
+Florian Kehrmann | Handball/Bundesliga
+Frank-Michael Wahl | Handball/Bundesliga
+Gašper Marguč | Handball/Ungarn
+Gergő Iváncsik | Handball/Ungarn
+Gonzalo Pérez de Vargas | Handball/Spanien
+Goran Šprem | Handball/Bundesliga
+Grâce Zaadi | Handball/Frauen
+Grit Jurack | Handball/Frauen
+Gro Hammerseng-Edin | Handball/Frauen
+Guðjón Valur Sigurðsson | Handball/Bundesliga, Handball/Rest der Welt
+Guillaume Gille | Handball/Bundesliga, Handball/Frankreich
+Guillaume Joli | Handball/Frankreich
+Hans Lindberg | Handball/Bundesliga, Handball/Dänemark
+Heidi Løke | Handball/Frauen
+Heiner Brand | Handball/Bundesliga
+Hendrik Pekeler | Handball/Bundesliga
+Henning Fritz | Handball/Bundesliga
+Henny Reistad | Handball/Frauen
+Henrik Møllgaard Jensen | Handball/Frankreich, Handball/Dänemark
+Henrik Toft Hansen | Handball/Bundesliga, Handball/Dänemark
+Holger Glandorf | Handball/Bundesliga
+Hugo Descat | Handball/Frankreich, Handball/Ungarn
+Hussein Zaky | Handball/Rest der Welt
+Ian Tarrafeta | Handball/Spanien
+Igor Anic | Handball/Frankreich
+Igor Vori | Handball/Bundesliga, Handball/Rest der Welt
+Iker Romero | Handball/Bundesliga, Handball/Spanien
+Iñaki Urdangarin | Handball/Spanien
+Inger Smits | Handball/Frauen
+Irfan Smajlagić | Handball/Frankreich
+Isabelle Gulldén | Handball/Frauen
+Ivan Čupić | Handball/Ungarn, Handball/Rest der Welt
+Ivan Pešić | Handball/Ungarn
+Ivano Balić | Handball/Bundesliga, Handball/Rest der Welt
+Iztok Puc | Handball/Rest der Welt
+Jackson Richardson | Handball/Frankreich
+Jannick Green Krejberg | Handball/Dänemark
+Jannik Kohlbacher | Handball/Bundesliga
+Jaume Fort | Handball/Spanien
+Jérôme Fernandez | Handball/Bundesliga, Handball/Frankreich
+Jesper Jensen | Handball/Dänemark | de:Jesper Jensen (Handballspieler)
+Jesper Nøddesbo | Handball/Spanien, Handball/Dänemark
+Jim Gottfridsson | Handball/Bundesliga
+Joachim Boldsen | Handball/Dänemark
+Joachim Deckarm | Handball/Bundesliga
+Joan Cañellas | Handball/Spanien
+Jochen Fraatz | Handball/Bundesliga
+Joël Abati | Handball/Frankreich
+Jóhan á Plógv Hansen | Handball/Dänemark
+Johan Hansen | Handball/Dänemark | de:Johan Hansen (Handballspieler)
+Johan Sjöstrand | Handball/Bundesliga, Handball/Dänemark
+Johannes Bitter | Handball/Bundesliga
+Johannes Golla | Handball/Bundesliga
+Jorge Maqueda | Handball/Spanien, Handball/Rest der Welt
+José Javier Hombrados | Handball/Spanien
+Jovanka Radičević | Handball/Frauen
+Juanín García | Handball/Spanien
+Julen Aguinagalde | Handball/Spanien, Handball/Rest der Welt
+Julia Behnke | Handball/Frauen
+Julian Köster | Handball/Bundesliga
+Julius Kühn | Handball/Bundesliga
+Juri Knorr | Handball/Bundesliga, Handball/Spanien
+Kai Häfner | Handball/Bundesliga
+Kalidiatou Niakaté | Handball/Frauen
+Kamil Syprzak | Handball/Frankreich, Handball/Spanien
+Kari Aalvik Grimsbø | Handball/Frauen
+Kari Brattset Dale | Handball/Frauen
+Karol Bielecki | Handball/Bundesliga, Handball/Rest der Welt
+Kasper Hvidt | Handball/Dänemark
+Kasper Søndergaard | Handball/Dänemark
+Katarina Bulatović | Handball/Frauen
+Kathrine Heindahl | Handball/Frauen
+Katrine Lunde | Handball/Frauen | de:Katrine Lunde Haraldsen
+Kay Smits | Handball/Dänemark
+Kentin Mahé | Handball/Bundesliga, Handball/Frankreich, Handball/Ungarn
+Kevin Møller | Handball/Dänemark
+Kim Andersson | Handball/Bundesliga, Handball/Dänemark
+Kim Ekdahl Du Rietz | Handball/Frankreich
+Kiril Lazarov | Handball/Frankreich, Handball/Spanien, Handball/Ungarn, Handball/Rest der Welt
+Klavs Bruun Jørgensen | Handball/Dänemark
+Kristian Bjørnsen | Handball/Dänemark
+Kristian Kjelling | Handball/Dänemark
+Kristina Kristiansen | Handball/Frauen
+Kristine Breistøl | Handball/Frauen
+Kurt Klühspies | Handball/Bundesliga
+Lars Christiansen | Handball/Bundesliga, Handball/Dänemark
+Lars Kaufmann | Handball/Bundesliga
+Lasse Andersson | Handball/Dänemark | de:Lasse Bredekjær Andersson
+Lasse Svan | Handball/Bundesliga, Handball/Dänemark | de:Lasse Svan
+László Nagy | Handball/Spanien, Handball/Ungarn | de:László Nagy (Handballspieler)
+Laura Glauser | Handball/Frauen
+Linn Blohm | Handball/Frauen
+Linn-Kristin Riegelhuth Koren | Handball/Frauen
+Ljubomir Vranjes | Handball/Bundesliga, Handball/Rest der Welt
+Ljudmila Postnowa | Handball/Frauen | de:Ljudmila Grigorjewna Postnowa
+Lois Abbingh | Handball/Frauen
+Louise Burgaard | Handball/Frauen
+Luc Abalo | Handball/Frankreich
+Luc Steins | Handball/Frankreich
+Ludovic Fabregas | Handball/Frankreich, Handball/Spanien, Handball/Ungarn
+Luka Cindrić | Handball/Spanien
+Luka Karabatic | Handball/Frankreich
+Lukas Jørgensen | Handball/Dänemark | de:Lukas Lindhard Jørgensen
+Lukas Sandell | Handball/Dänemark
+Mads Christiansen | Handball/Dänemark
+Mads Mensah Larsen | Handball/Bundesliga, Handball/Dänemark
+Magnus Landin Jacobsen | Handball/Bundesliga, Handball/Dänemark
+Magnus Rød | Handball/Dänemark | de:Magnus Abelvik Rød
+Magnus Saugstrup | Handball/Dänemark
+Magnus Wislander | Handball/Bundesliga, Handball/Rest der Welt
+Manuel Štrlek | Handball/Ungarn
+Marian Cozma | Handball/Ungarn
+Marian Dumitru | Handball/Rest der Welt
+Marit Malm Frafjord | Handball/Frauen
+Mark Dragunski | Handball/Bundesliga
+Marko Vujin | Handball/Bundesliga
+Markus Baur | Handball/Bundesliga
+Marta Mangué | Handball/Frauen
+Martin Schwalb | Handball/Bundesliga
+Martin Strobel | Handball/Bundesliga
+Máté Lékai | Handball/Ungarn
+Mateo Garralda | Handball/Spanien
+Mathias Gidsel | Handball/Bundesliga, Handball/Dänemark
+Mathieu Grébille | Handball/Frankreich
+Melvyn Richardson | Handball/Frankreich, Handball/Spanien
+Michael Damgaard | Handball/Dänemark, Handball/Rest der Welt
+Michaël Guigou | Handball/Frankreich
+Michael Kraus | Handball/Bundesliga | de:Michael Kraus (Handballspieler)
+Michael V. Knudsen | Handball/Dänemark
+Mikael Aggefors | Handball/Dänemark
+Mike Jensen | Handball/Dänemark | de:Mike Jensen (Handballspieler)
+Mikkel Hansen | Handball/Frankreich, Handball/Spanien, Handball/Dänemark, Handball/Ungarn
+Mirko Alilović | Handball/Ungarn
+Mirza Džomba | Handball/Rest der Welt
+Mladen Bojinović | Handball/Frankreich
+Momir Ilić | Handball/Bundesliga, Handball/Ungarn, Handball/Rest der Welt
+Morten Olsen | Handball/Dänemark | de:Morten Olsen (Handballspieler)
+Nadine Krause | Handball/Frauen
+Nándor Fazekas | Handball/Ungarn
+Nathalie Hagman | Handball/Frauen
+Nedim Remili | Handball/Frankreich, Handball/Ungarn
+Nemanja Ilić | Handball/Rest der Welt | de:Nemanja Ilić (Handballspieler)
+Nenad Kljaić | Handball/Rest der Welt
+Niclas Ekberg | Handball/Bundesliga
+Niclas Kirkeløkke | Handball/Dänemark
+Nicolas Tournat | Handball/Frankreich
+Niklas Landin Jacobsen | Handball/Bundesliga, Handball/Dänemark
+Nikola Karabatić | Handball/Bundesliga, Handball/Frankreich, Handball/Spanien
+Nikolaj Øris Nielsen | Handball/Dänemark
+Nora Mørk | Handball/Frauen
+Nycke Groot | Handball/Frauen
+Ola Lindgren | Handball/Bundesliga
+Ólafur Stefánsson | Handball/Bundesliga, Handball/Rest der Welt
+Ole Erevik | Handball/Dänemark
+Oliver Roggisch | Handball/Bundesliga
+Olivier Girault | Handball/Frankreich
+Pascal Hens | Handball/Bundesliga
+Patrick Groetzki | Handball/Bundesliga
+Patrick Wiencek | Handball/Bundesliga
+Paul Drux | Handball/Bundesliga
+Pauletta Foppa | Handball/Frauen
+Petar Nenadić | Handball/Ungarn, Handball/Rest der Welt
+Péter Gulyás | Handball/Ungarn
+Péter Kovács | Handball/Ungarn | de:Péter Kovács (Handballspieler)
+Philippe Gardent | Handball/Frankreich
+Polina Kusnezowa | Handball/Frauen | de:Polina Wiktorowna Kusnezowa
+Rasmus Lauge Schmidt | Handball/Bundesliga, Handball/Dänemark, Handball/Ungarn
+Raúl Entrerríos | Handball/Spanien
+Renārs Uščins | Handball/Bundesliga
+Renato Sulić | Handball/Ungarn
+René Toft Hansen | Handball/Bundesliga, Handball/Dänemark
+Rikke Skov | Handball/Frauen
+Rodrigo Corrales | Handball/Spanien
+Roland Mikler | Handball/Ungarn
+Rolando Uríos | Handball/Frankreich
+Romain Lagarde | Handball/Frankreich
+Rubén Garabaya | Handball/Spanien, Handball/Rest der Welt
+Rune Dahmke | Handball/Bundesliga
+Sławomir Szmal | Handball/Rest der Welt
+Søren Stryger | Handball/Dänemark
+Samuel Honrubia | Handball/Frankreich
+Sander Sagosen | Handball/Bundesliga, Handball/Frankreich, Handball/Dänemark, Handball/Rest der Welt
+Sandra Toft | Handball/Frauen
+Sanna Solberg | Handball/Frauen | de:Sanna Solberg
+Sebastian Preiß | Handball/Bundesliga
+Siarhei Rutenka | Handball/Spanien
+Silje Solberg | Handball/Frauen
+Silvia Navarro | Handball/Frauen | de:Silvia Navarro (Handballspielerin)
+Silvio Heinevetter | Handball/Bundesliga
+Simon Hald Jensen | Handball/Dänemark
+Simon Pytlick | Handball/Bundesliga, Handball/Dänemark
+Slavko Goluža | Handball/Rest der Welt
+Staffan Olsson | Handball/Bundesliga, Handball/Rest der Welt
+Stefan Kretzschmar | Handball/Bundesliga
+Stefan Lövgren | Handball/Bundesliga, Handball/Rest der Welt
+Steffen Fäth | Handball/Bundesliga
+Steffen Weinhold | Handball/Bundesliga
+Stéphane Stoecklin | Handball/Frankreich
+Stine Oftedal Dahmke | Handball/Frauen
+Sven-Sören Christophersen | Handball/Bundesliga
+Talant Dujshebaev | Handball/Bundesliga, Handball/Spanien, Handball/Rest der Welt
+Tamás Iváncsik | Handball/Ungarn
+Tamás Mocsai | Handball/Ungarn
+Thierry Omeyer | Handball/Bundesliga, Handball/Frankreich
+Thomas Mogensen | Handball/Dänemark
+Timothey N’Guessan | Handball/Frankreich, Handball/Spanien
+Timuzsin Schuch | Handball/Ungarn
+Tobias Reichmann | Handball/Bundesliga
+Tomas Svensson | Handball/Rest der Welt
+Torbjørn Bergerud | Handball/Dänemark
+Torsten Jansen | Handball/Bundesliga
+Uroš Zorman | Handball/Spanien, Handball/Rest der Welt
+Uwe Gensheimer | Handball/Bundesliga, Handball/Frankreich
+Valentin Porte | Handball/Frankreich
+Valero Rivera | Handball/Spanien | de:Valero Rivera López
+Venio Losert | Handball/Rest der Welt
+Veronica Kristiansen | Handball/Frauen
+Veselin Vujović | Handball/Spanien, Handball/Rest der Welt
+Víctor Tomás | Handball/Spanien
+Vid Kavtičnik | Handball/Rest der Welt
+Viktor Gísli Hallgrímsson | Handball/Dänemark
+Viktor Melnicsuk | Handball/Ungarn
+Vincent Gérard | Handball/Frankreich
+Viran Morros | Handball/Spanien
+Vladimir Jelčić | Handball/Rest der Welt
+Vlado Šola | Handball/Rest der Welt
+Volker Zerbe | Handball/Bundesliga
+William Accambray | Handball/Frankreich
+Wissem Hmam | Handball/Frankreich
+Xavier Barachet | Handball/Frankreich
+Xenia Smits | Handball/Frauen
+Yanis Lenne | Handball/Frankreich
+Yann Genty | Handball/Frankreich
+Yoon Kyung-shin | Handball/Bundesliga, Handball/Rest der Welt
+Zlatan Saračević | Handball/Frankreich | de:Zlatan Saračević (Handballspieler)
+Zlatko Horvat | Handball/Rest der Welt
+Zoltán Szita | Handball/Ungarn
