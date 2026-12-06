@@ -42,19 +42,25 @@ def commons_url(file_url, w=960):
 
 
 def season_players(lq, y):
-    teams = sparql(f'''SELECT DISTINCT ?team ?club WHERE {{
+    teams = sparql(f'''SELECT DISTINCT ?team ?club ?tl WHERE {{
       ?season wdt:P3450 wd:{lq} ; wdt:P580 ?st . FILTER(YEAR(?st) = {y})
       ?season wdt:P1923 ?team .
+      OPTIONAL {{ ?team rdfs:label ?tl . FILTER(LANG(?tl) = "de") }}
       OPTIONAL {{ ?team wdt:P31 wd:Q103229495 ; wdt:P361 ?club . }} }}''')
     if not teams:
-        return []
+        return {}, []
     ids = set()
+    names = {}
     for b in teams:
-        ids.add(b['team']['value'].rsplit('/', 1)[-1])
+        tq = b['team']['value'].rsplit('/', 1)[-1]
+        ids.add(tq)
+        label = b['tl']['value'] if 'tl' in b else tq
+        names[b['team']['value']] = label
         if 'club' in b:
             ids.add(b['club']['value'].rsplit('/', 1)[-1])
+            names[b['club']['value']] = label
     vals = ' '.join('wd:' + i for i in sorted(ids))
-    return sparql(f'''SELECT DISTINCT ?p ?img ?title ?team ?sl WHERE {{
+    return names, sparql(f'''SELECT DISTINCT ?p ?img ?title ?team ?sl WHERE {{
       VALUES ?team {{ {vals} }}
       ?p p:P54 ?m . ?m ps:P54 ?team ; pq:P580 ?s . OPTIONAL {{ ?m pq:P582 ?e }}
       FILTER(?s <= "{y + 1}-06-30T00:00:00Z"^^xsd:dateTime && ((BOUND(?e) && ?e >= "{y}-08-01T00:00:00Z"^^xsd:dateTime) || (!BOUND(?e) && ?s >= "{y - 4}-07-01T00:00:00Z"^^xsd:dateTime)))
@@ -67,13 +73,13 @@ def main():
     today = datetime.date.today()
     now_y = today.year if today.month >= 7 else today.year - 1
     seasons = [now_y - i for i in range(20)]
-    people = {}  # qid -> {name, cats, src}
+    people = {}  # qid -> {name, cats, src, clubs}
     report = []
     for ln, lq in LEAGUES:
         for y in seasons:
             label = f'{str(y)[2:]}/{str(y + 1)[2:]}'
             try:
-                rows = season_players(lq, y)
+                names, rows = season_players(lq, y)
             except Exception as e:  # noqa: BLE001
                 report.append(f'{ln} {label}: Fehler {e}')
                 continue
@@ -93,11 +99,14 @@ def main():
                         continue
                     title = b['title']['value']
                     name = re.sub(r'\s*\([^)]*\)$', '', title).strip()
-                    e = people.setdefault(q, {'name': name, 'cats': [], 'src': src})
+                    e = people.setdefault(q, {'name': name, 'cats': [], 'src': src, 'clubs': {}})
                     cat = f'Fußball-Saisons/{ln} {label}'
                     if cat not in e['cats']:
                         e['cats'].append(cat)
                         n += 1
+                    club = names.get(t, '').replace(';', ',').replace('=', '-').replace('|', '/')
+                    if club and f'{ln} {label}' not in e['clubs']:
+                        e['clubs'][f'{ln} {label}'] = club
             report.append(f'{ln} {label}: {n}')
             print(report[-1], flush=True)
             time.sleep(2)
@@ -105,7 +114,8 @@ def main():
              f'# Stand: {today.isoformat()} · pro Verein die {PER_TEAM} bekanntesten Spieler der Saison.',
              '# Nicht von Hand bearbeiten – Änderungen werden beim nächsten Lauf überschrieben.', '']
     for e in sorted(people.values(), key=lambda e: e['name'].lower()):
-        lines.append(f"{e['name']} | {', '.join(e['cats'])} | {e['src']}")
+        clubs = '; '.join(f'{k}={v}' for k, v in e['clubs'].items())
+        lines.append(f"{e['name']} | {', '.join(e['cats'])} | {e['src']} | {clubs}")
     with open('saisons.txt', 'w', encoding='utf-8') as f:
         f.write('\n'.join(lines) + '\n')
     print(f'{len(people)} Spieler geschrieben')

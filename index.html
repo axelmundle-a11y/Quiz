@@ -340,6 +340,17 @@ window.FIREBASE_CONFIG = {
       <p class="note">Tippe auf ein Bild, um es ins Quiz zu nehmen oder wieder herauszunehmen. Jede Person kommt nur einmal ins Quiz, auch wenn sie in mehreren gewählten Kategorien steht. Personen pflegst du in GitHub in der Datei „bibliothek.txt“, eigene Fotos im Ordner „bilder“.</p>
     </div>
     <div class="card">
+      <h2>Spieler eines Vereins</h2>
+      <p class="muted" style="margin:0 0 10px">Wähle Liga, Saison und Verein. Oben in der Bibliothek erscheinen dann genau die Spieler dieses Vereins in dieser Saison (die 11 bekanntesten).</p>
+      <div class="row">
+        <select id="clLeague" style="width:auto" aria-label="Liga"></select>
+        <select id="clSeason" style="width:auto" aria-label="Saison"></select>
+        <select id="clClub" style="width:auto;min-width:220px" aria-label="Verein"></select>
+      </div>
+      <div class="row" style="margin-top:10px"><button id="clShow" class="pri">Spieler anzeigen</button><button id="clAdd">Alle ins Quiz</button><button id="clClear">Filter aufheben</button></div>
+      <p class="note" id="clNote" aria-live="polite" style="font-weight:700"></p>
+    </div>
+    <div class="card">
       <h2>Fußball-Saisons neu laden</h2>
       <p class="muted" style="margin:0 0 10px">Die letzten 20 Saisons der fünf Top-Ligen sind schon oben unter „Fußball-Saisons“ enthalten (11 Spieler pro Verein, wird jede Woche automatisch aktualisiert). Hier kannst du sie bei Bedarf mit anderen Einstellungen live nachladen. Lädt die Spieler, die in der gewählten Saison bei einem Verein der Liga unter Vertrag waren (Daten: Wikidata). Startelfen gibt es nicht frei abrufbar, deshalb nimmt die Seite pro Verein die bekanntesten Spieler (gemessen an Wikipedia-Artikeln in vielen Sprachen). Die geladenen Saisons erscheinen oben als Kategorien unter „Fußball-Saisons“.</p>
       <p style="margin:0 0 6px;font-weight:700">Ligen</p>
@@ -919,9 +930,10 @@ function parseList(txt){
   const out = [];
   for (const raw of String(txt).split(/\r?\n/)) {
     const line = raw.trim(); if (!line || line.startsWith('#')) continue;
-    const [n, c = '', x = ''] = line.split('|').map(s => s.trim());
+    const [n, c = '', x = '', cl = ''] = line.split('|').map(s => s.trim());
     const name = clean(n, 80); if (!name) continue;
-    out.push({name, cats: c.split(',').map(s => clean(s, 40)).filter(Boolean), extra: x});
+    const clubs = {}; for (const part of cl.split(';')) { const i = part.indexOf('='); if (i > 0) clubs[clean(part.slice(0, i), 60)] = clean(part.slice(i + 1), 60); }
+    out.push({name, cats: c.split(',').map(s => clean(s, 40)).filter(Boolean), extra: x, clubs});
   }
   return out;
 }
@@ -1015,7 +1027,7 @@ async function resolveWiki(entries, force){
 }
 async function loadLib(force){
   const st = $('#libStatus');
-  if (!force) { const c = ls.get('wbi-lib7', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
+  if (!force) { const c = ls.get('wbi-lib8', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
   if (libLoading) return; libLoading = true; st.textContent = 'Lade Bibliothek …';
   try {
     const [list, paths] = await Promise.all([fetchList(), fetchTree().catch(e => { st.textContent = e.message; return []; })]);
@@ -1031,12 +1043,13 @@ async function loadLib(force){
     for (const it of list) {
       const x = it.extra, own = okSrc(x) ? x : '';
       put(it.name, it.cats.length ? it.cats : ['Ohne Kategorie'], own, own ? '' : x);
+      if (it.clubs && Object.keys(it.clubs).length) { const e = map.get(normA(it.name)); if (e) e.clubs = Object.assign(e.clubs || {}, it.clubs); }
     }
     LIB = [...map.values()];
     await resolveWiki(LIB, force);
     try { const ps = await db.ref('libpicks').once('value'); const pk = vals(ps.val()); for (const e of LIB) { const s = pk[e.key.replace(/[.#$\[\]\/]/g, '_')]; if (typeof s === 'string' && (WIKI_RE.test(s) || OWN_RE.test(s))) e.src = s; } } catch (err) {}
     LIB.sort((a, b) => a.name.localeCompare(b.name, 'de'));
-    ls.set('wbi-lib7', {t: Date.now(), list: LIB});
+    ls.set('wbi-lib8', {t: Date.now(), list: LIB});
     renderLib();
   } catch (e) { st.textContent = 'Bibliothek konnte nicht geladen werden: ' + e.message; }
   libLoading = false;
@@ -1045,6 +1058,7 @@ const inQuizKeys = () => { const s = new Set(); for (const id of Q.order) { s.ad
 const isIn = (e, s) => s.has(e.key) || (e.src && s.has('src:' + e.src));
 function libPool(){
   const q = normA($('#libSearch').value);
+  if (clubFilter) return clubMembers().filter(e => !q || normA(e.name).includes(q));
   return LIB.filter(e => e.cats.some(c => selCats.has(c)) && (!q || normA(e.name + ' ' + e.cats.join(' ')).includes(q)));
 }
 function renderLib(){
@@ -1063,7 +1077,8 @@ function renderLib(){
   $('#libStatus').textContent = LIB.length ? `${LIB.length} Personen in ${names.length} Kategorien` + (noImg ? ` · ${noImg} ohne Bild` : '') + (selCats.size ? '' : ' · Wähle oben eine oder mehrere Kategorien.') : 'Noch keine Bibliothek gefunden (bibliothek.txt oder Ordner „bilder“).';
   const have = inQuizKeys(), pool = libPool();
   const avail = pool.filter(e => e.src && !isIn(e, have)).length;
-  $('#libAvail').textContent = selCats.size ? `${pool.length} Personen in der Auswahl, davon ${avail} mit Bild und noch nicht im Quiz.` : '';
+  $('#libAvail').textContent = clubFilter ? `Filter: ${clubFilter.club} · ${clubFilter.k} – ${pool.length} Spieler, davon ${avail} noch nicht im Quiz.` : (selCats.size ? `${pool.length} Personen in der Auswahl, davon ${avail} mit Bild und noch nicht im Quiz.` : '');
+  renderClubUI();
   $('#libGrid').innerHTML = pool.slice(0, libShow).map(e => { const on = isIn(e, have);
     return `<li class="${on ? 'in' : ''}"><button data-k="${esc(e.key)}" aria-pressed="${on}" aria-label="${esc(e.name)}" ${e.src ? '' : 'disabled'}>${e.src ? (OWN_RE.test(e.src) ? `<img src="${esc(ownCache[e.src.slice(4)] || '')}" data-own="${esc(e.src.slice(4))}" alt="">` : `<img src="${esc(gridUrl(e.src))}" alt="" loading="lazy">`) : ''}<span class="st">${on ? 'Im Quiz' : (e.src ? '+' : 'kein Bild')}</span><span class="lb">${esc(e.name)}</span></button><button class="alt" data-alt="${esc(e.key)}">${e.src ? 'Anderes Bild' : 'Bild suchen'}</button><div class="tools2"><a class="alt" href="https://www.google.com/search?tbm=isch&amp;q=${encodeURIComponent(e.name)}" target="_blank" rel="noopener">Google</a><button class="alt" data-own="${esc(e.key)}">Eigenes Bild</button></div></li>`; }).join('');
   for (const im of $('#libGrid').querySelectorAll('img[data-own]')) loadOwn(im.dataset.own).then(d => { if (d) im.src = d; });
@@ -1097,11 +1112,11 @@ $('#libGrid').addEventListener('click', ev => {
   isIn(e, inQuizKeys()) ? removeLib(e) : addLib([e]);
 });
 $('#libRandom').addEventListener('click', () => {
-  if (!selCats.size) { $('#libNote').textContent = 'Wähle zuerst mindestens eine Kategorie.'; return; }
+  if (!selCats.size && !clubFilter) { $('#libNote').textContent = 'Wähle zuerst mindestens eine Kategorie.'; return; }
   const n = Math.max(1, Math.min(500, Math.round(Number($('#libCount').value) || 20))), have = inQuizKeys();
   addLib(shuffleArr(libPool().filter(e => e.src && !isIn(e, have))).slice(0, n));
 });
-$('#libAll').addEventListener('click', () => { if (!selCats.size) { $('#libNote').textContent = 'Wähle zuerst mindestens eine Kategorie.'; return; } addLib(libPool()); });
+$('#libAll').addEventListener('click', () => { if (!selCats.size && !clubFilter) { $('#libNote').textContent = 'Wähle zuerst mindestens eine Kategorie.'; return; } addLib(libPool()); });
 let clearQArmed = false;
 $('#clearQuiz').addEventListener('click', e => {
   const b = e.currentTarget;
@@ -1140,7 +1155,7 @@ function setPick(e, s){
   e.src = s;
   if (db) db.ref('libpicks/' + pickKey(e.key)).set(s).catch(() => {});
   if (OWN_RE.test(s)) loadOwn(s.slice(4));
-  ls.set('wbi-lib7', {t: Date.now(), list: LIB});
+  ls.set('wbi-lib8', {t: Date.now(), list: LIB});
   const id = Q.order.find(i => normA(Q.ans[i]) === e.key);
   if (id) {
     const nid = 'L' + rid(9), ix = Q.order.indexOf(id);
@@ -1330,6 +1345,41 @@ $('#seasonLoad').addEventListener('click', async () => {
   btn.disabled = false; libShow = 60; renderLib();
   $('#seasonNote').textContent = 'Geladen: ' + report.join(' · ') + '. Die Saisons sind oben unter „Fußball-Saisons“ angehakt.';
 });
+
+
+/* ---------- Spieler eines Vereins in einer Saison ---------- */
+let clubFilter = null;
+const seasonYear = k => { const m = k.match(/(\d\d)\/\d\d$/); if (!m) return 0; const y = Number(m[1]); return y < 50 ? 2000 + y : 1900 + y; };
+function clubData(){ const m = {}; for (const e of LIB) if (e.clubs) for (const [k, c] of Object.entries(e.clubs)) { (m[k] = m[k] || {})[c] = ((m[k] || {})[c] || 0) + 1; } return m; }
+function fillSelect(sel, items, keep){ const v = keep !== undefined ? keep : sel.value; sel.innerHTML = items.map(([val, label]) => `<option value="${esc(val)}">${esc(label)}</option>`).join(''); if (items.some(([val]) => val === v)) sel.value = v; }
+function renderClubUI(){
+  const m = clubData(), keys = Object.keys(m);
+  const dis = !keys.length; for (const id of ['clLeague', 'clSeason', 'clClub', 'clShow', 'clAdd']) $('#' + id).disabled = dis;
+  if (dis) { $('#clNote').textContent = LIB.length ? 'Die Vereinsdaten werden gerade erzeugt. Tippe in ein paar Minuten in der Bibliothek auf „Neu laden“.' : 'Die Vereine erscheinen, sobald die Bibliothek geladen ist.'; return; }
+  const leagues = [...new Set(keys.map(k => k.replace(/ \d\d\/\d\d$/, '')))].sort((a, b) => a.localeCompare(b, 'de'));
+  fillSelect($('#clLeague'), leagues.map(l => [l, l]), $('#clLeague').value || ls.get('wbi-cl', {}).l);
+  const lg = $('#clLeague').value;
+  const seasons = keys.filter(k => k.startsWith(lg + ' ')).sort((a, b) => seasonYear(b) - seasonYear(a));
+  fillSelect($('#clSeason'), seasons.map(k => [k, k.slice(lg.length + 1)]), $('#clSeason').value || ls.get('wbi-cl', {}).s);
+  const sk = $('#clSeason').value, clubs = Object.keys(m[sk] || {}).sort((a, b) => a.localeCompare(b, 'de'));
+  fillSelect($('#clClub'), clubs.map(c => [c, `${c} (${m[sk][c]})`]), $('#clClub').value || ls.get('wbi-cl', {}).c);
+  if (!clubFilter) $('#clNote').textContent = '';
+}
+const clubMembers = () => clubFilter ? LIB.filter(e => e.clubs && e.clubs[clubFilter.k] === clubFilter.club) : [];
+$('#clLeague').addEventListener('change', () => { $('#clSeason').value = ''; $('#clClub').value = ''; renderClubUI(); });
+$('#clSeason').addEventListener('change', () => { $('#clClub').value = ''; renderClubUI(); });
+$('#clShow').addEventListener('click', () => {
+  const k = $('#clSeason').value, club = $('#clClub').value; if (!k || !club) return;
+  clubFilter = {k, club}; ls.set('wbi-cl', {l: $('#clLeague').value, s: k, c: club});
+  libShow = 200; renderLib();
+  $('#clNote').textContent = `${club} · ${k}: ${clubMembers().length} Spieler werden oben angezeigt.`;
+  $('#libGrid').scrollIntoView({behavior: 'smooth', block: 'start'});
+});
+$('#clAdd').addEventListener('click', () => {
+  const k = $('#clSeason').value, club = $('#clClub').value; if (!k || !club) return;
+  clubFilter = {k, club}; addLib(clubMembers());
+});
+$('#clClear').addEventListener('click', () => { clubFilter = null; $('#clNote').textContent = ''; renderLib(); });
 
 }
 </script>
