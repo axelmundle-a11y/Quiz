@@ -41,12 +41,35 @@ def commons_url(file_url, w=960):
     return f'https://upload.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{enc}/{w}px-{enc}'
 
 
+NOW_Y = datetime.date.today().year if datetime.date.today().month >= 7 else datetime.date.today().year - 1
+
+
+def fallback_teams(lq, y):
+    """Wenn Wikidata für eine Saison keine Vereine kennt: aktuelle Ligavereine bzw. Vereine der nächstgelegenen Saison."""
+    if y >= NOW_Y - 3:
+        cur = sparql(f'''SELECT DISTINCT ?team ?tl WHERE {{ ?team wdt:P118 wd:{lq} ; wdt:P31/wdt:P279* wd:Q476028 .
+          OPTIONAL {{ ?team rdfs:label ?tl . FILTER(LANG(?tl) = "de") }} }}''')
+        if len(cur) >= 10:
+            return cur
+    near = sparql(f'''SELECT ?st ?team ?club ?tl WHERE {{
+      ?season wdt:P3450 wd:{lq} ; wdt:P580 ?st ; wdt:P1923 ?team .
+      OPTIONAL {{ ?team rdfs:label ?tl . FILTER(LANG(?tl) = "de") }}
+      OPTIONAL {{ ?team wdt:P31 wd:Q103229495 ; wdt:P361 ?club . }} }}''')
+    if not near:
+        return []
+    years = sorted({int(b['st']['value'][:4]) for b in near}, key=lambda v: (abs(v - y), -v))
+    best = years[0]
+    return [b for b in near if int(b['st']['value'][:4]) == best]
+
+
 def season_players(lq, y):
     teams = sparql(f'''SELECT DISTINCT ?team ?club ?tl WHERE {{
       ?season wdt:P3450 wd:{lq} ; wdt:P580 ?st . FILTER(YEAR(?st) = {y})
       ?season wdt:P1923 ?team .
       OPTIONAL {{ ?team rdfs:label ?tl . FILTER(LANG(?tl) = "de") }}
       OPTIONAL {{ ?team wdt:P31 wd:Q103229495 ; wdt:P361 ?club . }} }}''')
+    if not teams:
+        teams = fallback_teams(lq, y)
     if not teams:
         return {}, []
     ids = set()
@@ -81,8 +104,14 @@ def main():
             try:
                 names, rows = season_players(lq, y)
             except Exception as e:  # noqa: BLE001
-                report.append(f'{ln} {label}: Fehler {e}')
-                continue
+                print(f'{ln} {label}: Fehler {e} – zweiter Versuch', flush=True)
+                time.sleep(30)
+                try:
+                    names, rows = season_players(lq, y)
+                except Exception as e2:  # noqa: BLE001
+                    report.append(f'{ln} {label}: Fehler {e2}')
+                    print(report[-1], flush=True)
+                    continue
             by_team = {}
             for b in rows:
                 t = b['team']['value']
