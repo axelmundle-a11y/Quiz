@@ -857,7 +857,8 @@ setInterval(() => {
 
 /* ---------- Bibliothek: Namensliste (bibliothek.txt) + Ordner bilder/ ---------- */
 const IMG_RE = /\.(jpe?g|png|webp|gif)$/i;
-const WIKI_RE = /^https:\/\/upload\.wikimedia\.org\/[^\s"'<>\\]+$/;
+const WIKI_RE = /^https:\/\/(upload|thumb)\.wikimedia\.org\/[^\s"'<>\\?#]+$/;
+const wm = u => String(u || '').split('?')[0].split('#')[0];
 const okSrc = s => typeof s === 'string' && s.length < 700 && (WIKI_RE.test(s) || (/^bilder\//i.test(s) && !s.includes('..') && !/[?#\\]/.test(s)));
 const stdThumb = (u, w) => String(u).replace(/\/thumb\/(.+)\/\d+px-([^/]+)$/, (m, a, c) => `/thumb/${a}/${w}px-${c}`);
 const libUrl = p => WIKI_RE.test(p) ? stdThumb(p, 960) : p.split('/').map(encodeURIComponent).join('/');
@@ -922,12 +923,12 @@ async function restSummary(lang, title){
     if (!r.ok) return null; const j = await r.json();
     if (j.type === 'disambiguation') return null;
     const o = j.originalimage, t = j.thumbnail;
-    let s = o && o.source ? (o.width > 1100 ? commonsThumb(o.source, 960) : o.source) : (t && t.source || '');
+    let s = o && o.source ? (o.width > 1100 ? commonsThumb(wm(o.source), 960) : wm(o.source)) : wm(t && t.source);
     return WIKI_RE.test(s) ? {s, t: j.title || title} : null;
   } catch (e) { return null; }
 }
 async function resolveWiki(entries, force){
-  const cache = ls.get('wbi-wiki2', {});
+  const cache = ls.get('wbi-wiki3', {});
   if (force) for (const k of Object.keys(cache)) if (!cache[k]) delete cache[k];
   const open = entries.filter(e => !e.src);
   for (let pass = 0; pass < 6; pass++) {
@@ -951,7 +952,7 @@ async function resolveWiki(entries, force){
           const fwd = {}, img = {};
           for (const n of q.normalized) fwd[n.from] = n.to;
           for (const n of q.redirects) fwd[n.from] = n.to;
-          for (const p of Object.values(q.pages)) img[p.title] = p.thumbnail && p.thumbnail.source || '';
+          for (const p of Object.values(q.pages)) img[p.title] = wm(p.thumbnail && p.thumbnail.source);
           for (const t of batch) {
             let tt = t; for (let k = 0; k < 3 && fwd[tt]; k++) tt = fwd[tt];
             const s = WIKI_RE.test(img[tt] || '') ? img[tt] : '';
@@ -973,11 +974,11 @@ async function resolveWiki(entries, force){
       }
     }));
   }
-  ls.set('wbi-wiki2', cache);
+  ls.set('wbi-wiki3', cache);
 }
 async function loadLib(force){
   const st = $('#libStatus');
-  if (!force) { const c = ls.get('wbi-lib4', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
+  if (!force) { const c = ls.get('wbi-lib5', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
   if (libLoading) return; libLoading = true; st.textContent = 'Lade Bibliothek …';
   try {
     const [list, paths] = await Promise.all([fetchList(), fetchTree().catch(e => { st.textContent = e.message; return []; })]);
@@ -998,7 +999,7 @@ async function loadLib(force){
     await resolveWiki(LIB, force);
     try { const ps = await db.ref('libpicks').once('value'); const pk = vals(ps.val()); for (const e of LIB) { const s = pk[e.key.replace(/[.#$\[\]\/]/g, '_')]; if (typeof s === 'string' && WIKI_RE.test(s)) e.src = s; } } catch (err) {}
     LIB.sort((a, b) => a.name.localeCompare(b.name, 'de'));
-    ls.set('wbi-lib4', {t: Date.now(), list: LIB});
+    ls.set('wbi-lib5', {t: Date.now(), list: LIB});
     renderLib();
   } catch (e) { st.textContent = 'Bibliothek konnte nicht geladen werden: ' + e.message; }
   libLoading = false;
@@ -1080,7 +1081,7 @@ async function fetchAlts(e){
         if (!/^image\/(jpeg|png|webp)$/.test(ii.mime || '')) continue;
         if ((ii.width || 0) < 250 || (ii.height || 0) < 250) continue;
         if (/logo|signatur|signature|flag|flagge|wappen|icon|karte|map|symbol|cover|album|stern|star_|award|preis|plakat|poster|ticket|stadion|stadium|hall|bühne|stage|crowd/i.test(p.title || '')) continue;
-        const s = ii.thumburl || ii.url;
+        const s = wm(ii.thumburl || ii.url);
         if (WIKI_RE.test(s) && !out.includes(s)) out.push(s);
       }
     } catch (err) {}
@@ -1093,7 +1094,7 @@ async function fetchAlts(e){
 function setPick(e, s){
   e.src = s;
   if (db) db.ref('libpicks/' + pickKey(e.key)).set(s).catch(() => {});
-  ls.set('wbi-lib4', {t: Date.now(), list: LIB});
+  ls.set('wbi-lib5', {t: Date.now(), list: LIB});
   const id = Q.order.find(i => normA(Q.ans[i]) === e.key);
   if (id) {
     const nid = 'L' + rid(9), ix = Q.order.indexOf(id);
