@@ -25,7 +25,7 @@ def teams_of(y):
 
 def players_of(y, ids):
     vals = ' '.join('wd:' + i for i in sorted(ids))
-    return sparql(f'''SELECT DISTINCT ?p ?team ?title ?lde ?len ?posl ?born WHERE {{
+    return sparql(f'''SELECT DISTINCT ?p ?team ?title WHERE {{
       VALUES ?team {{ {vals} }}
       ?p p:P54 ?m . ?m ps:P54 ?team ; pqv:P580 [ wikibase:timeValue ?s0 ; wikibase:timePrecision ?sp ] .
       OPTIONAL {{ ?m pqv:P582 [ wikibase:timeValue ?e0 ; wikibase:timePrecision ?ep ] }}
@@ -34,11 +34,59 @@ def players_of(y, ids):
       FILTER(?s <= "{y + 1}-02-15T00:00:00Z"^^xsd:dateTime && ((BOUND(?e) && ?e >= "{y}-10-01T00:00:00Z"^^xsd:dateTime) || (!BOUND(?e) && ?s >= "{y - 4}-07-01T00:00:00Z"^^xsd:dateTime)))
       ?p wdt:P106 wd:Q937857 ; wdt:P21 wd:Q6581097 .
       OPTIONAL {{ ?a schema:about ?p ; schema:isPartOf <https://de.wikipedia.org/> ; schema:name ?title . }}
-      OPTIONAL {{ ?p rdfs:label ?lde . FILTER(LANG(?lde) = "de") }}
-      OPTIONAL {{ ?p rdfs:label ?len . FILTER(LANG(?len) = "en") }}
-      OPTIONAL {{ ?p wdt:P413 ?pos . ?pos rdfs:label ?posl . FILTER(LANG(?posl) = "de") }}
-      OPTIONAL {{ ?p wdt:P569 ?born }}
     }}''')
+
+
+POS_CACHE = {}
+
+
+def details(qids):
+    """Namen, Geburtsdatum und Positionen über die Wikidata-API (schnell, 50 pro Anfrage)."""
+    import json
+    import urllib.parse
+    import urllib.request
+    from saisons import UA
+    out, pos_ids = {}, set()
+    qids = list(qids)
+    for i in range(0, len(qids), 50):
+        url = ('https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels|claims'
+               '&languages=de|en&ids=' + '|'.join(qids[i:i + 50]))
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=60) as r:
+                    data = json.load(r)['entities']
+                break
+            except Exception:  # noqa: BLE001
+                time.sleep(5 * (attempt + 1))
+        else:
+            continue
+        for q, e in data.items():
+            labels = e.get('labels', {})
+            name = (labels.get('de') or labels.get('en') or {}).get('value', q)
+            claims = e.get('claims', {})
+            born = ''
+            for c in claims.get('P569', [])[:1]:
+                v = c['mainsnak'].get('datavalue', {}).get('value', {})
+                born = v.get('time', '')[1:11] if isinstance(v, dict) else ''
+            pos = [c['mainsnak'].get('datavalue', {}).get('value', {}).get('id') for c in claims.get('P413', [])]
+            pos = [p for p in pos if p]
+            pos_ids.update(pos)
+            out[q] = {'name': name, 'born': born, 'pos': pos}
+        time.sleep(0.3)
+    missing = [p for p in pos_ids if p not in POS_CACHE]
+    for i in range(0, len(missing), 50):
+        url = ('https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=de|en&ids='
+               + '|'.join(missing[i:i + 50]))
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=60) as r:
+                for q, e in json.load(r)['entities'].items():
+                    lab = e.get('labels', {})
+                    POS_CACHE[q] = (lab.get('de') or lab.get('en') or {}).get('value', '')
+        except Exception:  # noqa: BLE001
+            pass
+    for d in out.values():
+        d['pos'] = ', '.join(POS_CACHE.get(p, '') for p in d['pos'] if POS_CACHE.get(p))
+    return out
 
 
 def main():
@@ -73,18 +121,18 @@ def main():
         for b in rows:
             q = b['p']['value'].rsplit('/', 1)[-1]
             club = names.get(b['team']['value'], '')
-            k = (q, club)
-            if k in seen:
-                pos = b['posl']['value'] if 'posl' in b else ''
-                if pos and pos not in seen[k][3].split(', '):
-                    seen[k][3] = (seen[k][3] + ', ' + pos).strip(', ')
+            if (q, club) in seen:
                 continue
-            title = b['title']['value'] if 'title' in b else ''
-            name = title.split(' (')[0] if title else (b['lde']['value'] if 'lde' in b else (b['len']['value'] if 'len' in b else q))
-            seen[k] = [label, club, name, b['posl']['value'] if 'posl' in b else '',
-                       b['born']['value'][:10] if 'born' in b else '',
-                       ('https://de.wikipedia.org/wiki/' + title.replace(' ', '_')) if title else '',
-                       'https://www.wikidata.org/wiki/' + q]
+            seen[(q, club)] = b['title']['value'] if 'title' in b else ''
+        info = details({q for q, _ in seen})
+        lines = []
+        for (q, club), title in seen.items():
+            d = info.get(q, {'name': q, 'born': '', 'pos': ''})
+            name = title.split(' (')[0] if title else d['name']
+            lines.append([label, club, name, d['pos'], d['born'],
+                          ('https://de.wikipedia.org/wiki/' + title.replace(' ', '_')) if title else '',
+                          'https://www.wikidata.org/wiki/' + q])
+        seen = {i: l for i, l in enumerate(lines)}
         out.extend(seen.values())
         print(label, len(teams), 'Vereine,', len(seen), 'Spieler', flush=True)
         time.sleep(2)
