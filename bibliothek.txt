@@ -12,6 +12,7 @@
 #     mehrere mit ;               z. B. de:Seal (Sänger);en:Seal (musician)
 #     bilder/Ordner/Datei.jpg     ein eigenes Foto aus dem Ordner „bilder“ in GitHub
 #     https://upload.wikimedia.org/…  direkter Link zu einem Wikimedia-Bild
+#     -                           kein automatisches Bild (dann im Quiz „Eigenes Bild“ hochladen)
 # - Zeilen mit # am Anfang werden ignoriert.
 #
 # Kategorien: Top 100 Deutschland, Top 100 International, Deutschsprachig, International,
@@ -213,7 +214,7 @@ Wencke Myhre | Deutschsprachig, Solo, 60er
 Wincent Weiss | Top 100 Deutschland, Deutschsprachig, Solo, 2010er, 2020er
 Wir sind Helden | Deutschsprachig, Bands, 2000er
 Wolfgang Niedecken | Top 100 Deutschland, Deutschsprachig, Solo, 80er
-Wolfgang Petry | Top 100 Deutschland, Deutschsprachig, Solo, 80er, 90er
+Wolfgang Petry | Top 100 Deutschland, Deutschsprachig, Solo, 80er, 90er | -
 Xavier Naidoo | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
 Yvonne Catterfeld | Top 100 Deutschland, Deutschsprachig, Solo, 2000er
 

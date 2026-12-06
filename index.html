@@ -904,6 +904,7 @@ function parseList(txt){
   return out;
 }
 function candidates(e){
+  if (e.wiki === '-') return [];
   const src = e.wiki ? e.wiki.split(';').map(s => s.trim()).filter(Boolean) : [e.name];
   const out = [];
   for (const s of src) { const m = s.match(/^(de|en):(.+)$/i); if (m) out.push([m[1].toLowerCase(), m[2].trim()]); else out.push(['de', s], ['en', s]); }
