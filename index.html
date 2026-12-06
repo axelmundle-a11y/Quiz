@@ -340,8 +340,8 @@ window.FIREBASE_CONFIG = {
       <p class="note">Tippe auf ein Bild, um es ins Quiz zu nehmen oder wieder herauszunehmen. Jede Person kommt nur einmal ins Quiz, auch wenn sie in mehreren gewählten Kategorien steht. Personen pflegst du in GitHub in der Datei „bibliothek.txt“, eigene Fotos im Ordner „bilder“.</p>
     </div>
     <div class="card">
-      <h2>Fußball-Saisons</h2>
-      <p class="muted" style="margin:0 0 10px">Lädt die Spieler, die in der gewählten Saison bei einem Verein der Liga unter Vertrag waren (Daten: Wikidata). Startelfen gibt es nicht frei abrufbar, deshalb nimmt die Seite pro Verein die bekanntesten Spieler (gemessen an Wikipedia-Artikeln in vielen Sprachen). Die geladenen Saisons erscheinen oben als Kategorien unter „Fußball-Saisons“.</p>
+      <h2>Fußball-Saisons neu laden</h2>
+      <p class="muted" style="margin:0 0 10px">Die letzten 20 Saisons der fünf Top-Ligen sind schon oben unter „Fußball-Saisons“ enthalten (11 Spieler pro Verein, wird jede Woche automatisch aktualisiert). Hier kannst du sie bei Bedarf mit anderen Einstellungen live nachladen. Lädt die Spieler, die in der gewählten Saison bei einem Verein der Liga unter Vertrag waren (Daten: Wikidata). Startelfen gibt es nicht frei abrufbar, deshalb nimmt die Seite pro Verein die bekanntesten Spieler (gemessen an Wikipedia-Artikeln in vielen Sprachen). Die geladenen Saisons erscheinen oben als Kategorien unter „Fußball-Saisons“.</p>
       <p style="margin:0 0 6px;font-weight:700">Ligen</p>
       <div class="chips" id="seasonLeagues"></div>
       <p style="margin:12px 0 6px;font-weight:700">Saisons</p>
@@ -911,8 +911,9 @@ async function fetchTree(){
   return [];
 }
 async function fetchList(){
-  try { const r = await fetch('bibliothek.txt?t=' + Date.now(), {cache: 'no-store'}); if (!r.ok) return []; return parseList(await r.text()); }
-  catch (e) { return []; }
+  const one = async f => { try { const r = await fetch(f + '?t=' + Date.now(), {cache: 'no-store'}); return r.ok ? parseList(await r.text()) : []; } catch (e) { return []; } };
+  const [a, b] = await Promise.all([one('bibliothek.txt'), one('saisons.txt')]);
+  return a.concat(b);
 }
 function parseList(txt){
   const out = [];
@@ -1014,7 +1015,7 @@ async function resolveWiki(entries, force){
 }
 async function loadLib(force){
   const st = $('#libStatus');
-  if (!force) { const c = ls.get('wbi-lib6', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
+  if (!force) { const c = ls.get('wbi-lib7', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
   if (libLoading) return; libLoading = true; st.textContent = 'Lade Bibliothek …';
   try {
     const [list, paths] = await Promise.all([fetchList(), fetchTree().catch(e => { st.textContent = e.message; return []; })]);
@@ -1035,7 +1036,7 @@ async function loadLib(force){
     await resolveWiki(LIB, force);
     try { const ps = await db.ref('libpicks').once('value'); const pk = vals(ps.val()); for (const e of LIB) { const s = pk[e.key.replace(/[.#$\[\]\/]/g, '_')]; if (typeof s === 'string' && (WIKI_RE.test(s) || OWN_RE.test(s))) e.src = s; } } catch (err) {}
     LIB.sort((a, b) => a.name.localeCompare(b.name, 'de'));
-    ls.set('wbi-lib6', {t: Date.now(), list: LIB});
+    ls.set('wbi-lib7', {t: Date.now(), list: LIB});
     renderLib();
   } catch (e) { st.textContent = 'Bibliothek konnte nicht geladen werden: ' + e.message; }
   libLoading = false;
@@ -1139,7 +1140,7 @@ function setPick(e, s){
   e.src = s;
   if (db) db.ref('libpicks/' + pickKey(e.key)).set(s).catch(() => {});
   if (OWN_RE.test(s)) loadOwn(s.slice(4));
-  ls.set('wbi-lib6', {t: Date.now(), list: LIB});
+  ls.set('wbi-lib7', {t: Date.now(), list: LIB});
   const id = Q.order.find(i => normA(Q.ans[i]) === e.key);
   if (id) {
     const nid = 'L' + rid(9), ix = Q.order.indexOf(id);
