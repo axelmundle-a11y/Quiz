@@ -1175,7 +1175,6 @@ Spartacus | Geschichte/Antike, Geschichte/Politik & Gesellschaft
 Stephen Hawking | Geschichte/20. Jahrhundert, Geschichte/Wissenschaft & Erfindungen
 Süleyman der Prächtige | Geschichte/Frühe Neuzeit, Geschichte/Herrscher & Feldherren | de:Süleyman I.
 Sulla | Geschichte/Antike, Geschichte/Politik & Gesellschaft | de:Lucius Cornelius Sulla Felix
-Sundiata Keita | Geschichte/Mittelalter, Geschichte/Herrscher & Feldherren | en:Sundiata Keita
 Sunzi | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
 Tacitus | Geschichte/Antike, Geschichte/Kunst, Literatur & Musik
 Thales | Geschichte/Antike, Geschichte/Wissenschaft & Erfindungen, Geschichte/Religion & Philosophie | de:Thales von Milet
@@ -1272,7 +1271,7 @@ Andrés Iniesta | Fußball/La Liga
 Andrij Schewtschenko | Fußball/Serie A, Fußball/Rest der Welt
 Andy Cole | Fußball/Premier League
 Ángel Di María | Fußball/La Liga, Fußball/Ligue 1
-Anthony Yeboah | Fußball/Bundesliga | en:Tony Yeboah
+Anthony Yeboah | Fußball/Bundesliga | -
 Antoine Griezmann | Fußball/La Liga
 Antonio Cassano | Fußball/Serie A
 Antonio Conte | Fußball/Serie A
@@ -1700,7 +1699,7 @@ Siniša Mihajlović | Fußball/Serie A
 Sócrates | Fußball/Rest der Welt | de:Sócrates (Fußballspieler)
 Sol Campbell | Fußball/Premier League
 Sonny Anderson | Fußball/Ligue 1
-Stefan Effenberg | Fußball/Bundesliga | en:Stefan Effenberg
+Stefan Effenberg | Fußball/Bundesliga | -
 Stéphane Chapuisat | Fußball/Bundesliga
 Steve Mandanda | Fußball/Ligue 1
 Steven Gerrard | Fußball/Premier League
@@ -1755,11 +1754,9 @@ Zvonimir Boban | Fußball/Rest der Welt
 Adrià Figueras | Handball/Spanien
 Adrián Sipos | Handball/Ungarn
 Adrien Dipanda | Handball/Frankreich
-Agustín Casado | Handball/Spanien | en:Agustín Casado
 Ahmed El-Ahmar | Handball/Rest der Welt
 Albert Rocas | Handball/Spanien
 Alberto Entrerríos | Handball/Spanien
-Aleix Gómez | Handball/Spanien | en:Aleix Gómez
 Alex Dujshebaev | Handball/Bundesliga, Handball/Spanien
 Alexander Petersson | Handball/Bundesliga
 Alexandra Lacrabère | Handball/Frauen
@@ -1782,7 +1779,6 @@ Anna Loerper | Handball/Frauen
 Anna Wjachirewa | Handball/Frauen | de:Anna Wiktorowna Wjachirewa
 Anne Mette Hansen | Handball/Frauen
 Antje Lauenroth | Handball/Frauen
-Arno Ehret | Handball/Bundesliga | en:Arno Ehret
 Arnór Atlason | Handball/Bundesliga
 Aron Pálmarsson | Handball/Bundesliga, Handball/Spanien, Handball/Ungarn, Handball/Rest der Welt
 Arpad Šterbik | Handball/Spanien, Handball/Ungarn
@@ -1832,7 +1828,6 @@ Dika Mem | Handball/Frankreich, Handball/Spanien
 Dinah Eckerle | Handball/Frauen
 Domagoj Duvnjak | Handball/Bundesliga, Handball/Rest der Welt
 Dominik Klein | Handball/Bundesliga
-Dominik Máthé | Handball/Ungarn | en:Dominik Máthé
 Dragan Gajič | Handball/Ungarn
 Drago Vuković | Handball/Bundesliga
 Dylan Nahi | Handball/Frankreich
@@ -1875,8 +1870,6 @@ Henrik Møllgaard Jensen | Handball/Frankreich, Handball/Dänemark
 Henrik Toft Hansen | Handball/Bundesliga, Handball/Dänemark
 Holger Glandorf | Handball/Bundesliga
 Hugo Descat | Handball/Frankreich, Handball/Ungarn
-Hussein Zaky | Handball/Rest der Welt | en:Hussein Zaky
-Ian Tarrafeta | Handball/Spanien | en:Ian Tarrafeta
 Igor Anic | Handball/Frankreich
 Igor Vori | Handball/Bundesliga, Handball/Rest der Welt
 Iker Romero | Handball/Bundesliga, Handball/Spanien
@@ -1931,7 +1924,6 @@ Kevin Møller | Handball/Dänemark
 Kim Andersson | Handball/Bundesliga, Handball/Dänemark
 Kim Ekdahl Du Rietz | Handball/Frankreich
 Kiril Lazarov | Handball/Frankreich, Handball/Spanien, Handball/Ungarn, Handball/Rest der Welt
-Klavs Bruun Jørgensen | Handball/Dänemark | en:Klavs Bruun Jørgensen
 Kristian Bjørnsen | Handball/Dänemark
 Kristian Kjelling | Handball/Dänemark
 Kristina Kristiansen | Handball/Frauen
@@ -1973,7 +1965,6 @@ Marta Mangué | Handball/Frauen
 Martin Schwalb | Handball/Bundesliga
 Martin Strobel | Handball/Bundesliga
 Máté Lékai | Handball/Ungarn
-Mateo Garralda | Handball/Spanien | en:Mateo Garralda
 Mathias Gidsel | Handball/Bundesliga, Handball/Dänemark
 Mathieu Grébille | Handball/Frankreich
 Melvyn Richardson | Handball/Frankreich, Handball/Spanien
@@ -2015,7 +2006,6 @@ Paul Drux | Handball/Bundesliga
 Pauletta Foppa | Handball/Frauen
 Petar Nenadić | Handball/Ungarn, Handball/Rest der Welt
 Péter Gulyás | Handball/Ungarn
-Péter Kovács | Handball/Ungarn | en:Péter Kovács (handballer)
 Philippe Gardent | Handball/Frankreich
 Polina Kusnezowa | Handball/Frauen | de:Polina Wiktorowna Kusnezowa
 Rasmus Lauge Schmidt | Handball/Bundesliga, Handball/Dänemark, Handball/Ungarn
@@ -2031,7 +2021,6 @@ Romain Lagarde | Handball/Frankreich
 Rubén Garabaya | Handball/Spanien, Handball/Rest der Welt
 Rune Dahmke | Handball/Bundesliga
 Sławomir Szmal | Handball/Rest der Welt
-Søren Stryger | Handball/Dänemark | en:Søren Stryger
 Samuel Honrubia | Handball/Frankreich
 Sander Sagosen | Handball/Bundesliga, Handball/Frankreich, Handball/Dänemark, Handball/Rest der Welt
 Sandra Toft | Handball/Frauen
