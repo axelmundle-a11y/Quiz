@@ -923,8 +923,8 @@ async function fetchTree(){
 }
 async function fetchList(){
   const one = async f => { try { const r = await fetch(f + '?t=' + Date.now(), {cache: 'no-store'}); return r.ok ? parseList(await r.text()) : []; } catch (e) { return []; } };
-  const [a, b] = await Promise.all([one('bibliothek.txt'), one('saisons.txt')]);
-  return a.concat(b);
+  const [a, b, c] = await Promise.all([one('bibliothek.txt'), one('saisons.txt'), one('personen.txt')]);
+  return a.concat(b, c);
 }
 function parseList(txt){
   const out = [];
@@ -1027,7 +1027,7 @@ async function resolveWiki(entries, force){
 }
 async function loadLib(force){
   const st = $('#libStatus');
-  if (!force) { const c = ls.get('wbi-lib9', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
+  if (!force) { const c = ls.get('wbi-lib10', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
   if (libLoading) return; libLoading = true; st.textContent = 'Lade Bibliothek …';
   try {
     const [list, paths] = await Promise.all([fetchList(), fetchTree().catch(e => { st.textContent = e.message; return []; })]);
@@ -1046,10 +1046,10 @@ async function loadLib(force){
       if (it.clubs && Object.keys(it.clubs).length) { const e = map.get(normA(it.name)); if (e) e.clubs = Object.assign(e.clubs || {}, it.clubs); }
     }
     LIB = [...map.values()];
-    await resolveWiki(LIB, force);
+    forceWiki = !!force;
     try { const ps = await db.ref('libpicks').once('value'); const pk = vals(ps.val()); for (const e of LIB) { const s = pk[e.key.replace(/[.#$\[\]\/]/g, '_')]; if (typeof s === 'string' && (WIKI_RE.test(s) || OWN_RE.test(s))) e.src = s; } } catch (err) {}
     LIB.sort((a, b) => a.name.localeCompare(b.name, 'de'));
-    ls.set('wbi-lib9', {t: Date.now(), list: LIB});
+    ls.set('wbi-lib10', {t: Date.now(), list: LIB});
     renderLib();
   } catch (e) { st.textContent = 'Bibliothek konnte nicht geladen werden: ' + e.message; }
   libLoading = false;
@@ -1059,30 +1059,35 @@ const isIn = (e, s) => s.has(e.key) || (e.src && s.has('src:' + e.src));
 function libPool(){
   const q = normA($('#libSearch').value);
   if (clubFilter) return clubMembers().filter(e => !q || normA(e.name).includes(q));
-  return LIB.filter(e => e.cats.some(c => selCats.has(c)) && (!q || normA(e.name + ' ' + e.cats.join(' ')).includes(q)));
+  const diff = new Set([...selCats].filter(c => c.startsWith('Schwierigkeit/'))), main = new Set([...selCats].filter(c => !c.startsWith('Schwierigkeit/')));
+  return LIB.filter(e => (main.size ? e.cats.some(c => main.has(c)) : diff.size > 0)
+    && (!diff.size || !e.cats.some(c => c.startsWith('Schwierigkeit/')) || e.cats.some(c => diff.has(c)))
+    && (!q || normA(e.name + ' ' + e.cats.join(' ')).includes(q)));
 }
 function renderLib(){
   const cats = {}; for (const e of LIB) for (const c of e.cats) cats[c] = (cats[c] || 0) + 1;
   const names = Object.keys(cats).sort((a, b) => a.localeCompare(b, 'de', {numeric: true}));
   if (!selCats) { const saved = ls.get('wbi-libcats', null); selCats = new Set(Array.isArray(saved) ? saved.filter(c => cats[c]) : []); }
   const groups = {}; for (const c of names) { const i = c.indexOf('/'), g = i > 0 ? c.slice(0, i) : 'Weitere'; (groups[g] = groups[g] || []).push(c); }
-  const gord = g => { const i = ['Musik', 'Geschichte', 'Fußball', 'Fußball-Saisons', 'Handball'].indexOf(g); return i < 0 ? 50 : i; };
+  const gord = g => { const i = ['Schwierigkeit', 'Film & TV', 'Musik', 'Sport', 'Fußball', 'Fußball-Saisons', 'Handball', 'Politik & Gesellschaft', 'Geschichte', 'Internet & Sonstige'].indexOf(g); return i < 0 ? 50 : i; };
   $('#libCats').innerHTML = Object.keys(groups).sort((a, b) => gord(a) - gord(b) || a.localeCompare(b, 'de')).map(g => {
     const n = groups[g].filter(c => selCats.has(c)).length;
     return `<details class="cgroup" data-g="${esc(g)}" ${openGroups.has(g) ? 'open' : ''}><summary><b>${esc(g)}</b><span class="muted">${groups[g].length} Kategorien${n ? ' · ' + n + ' gewählt' : ''}</span></summary>` +
       `<div class="chips">${groups[g].map(c => `<label class="chip"><input type="checkbox" data-c="${esc(c)}" ${selCats.has(c) ? 'checked' : ''}> ${esc(c.includes('/') ? c.slice(c.indexOf('/') + 1) : c)} <span class="muted">${cats[c]}</span></label>`).join('')}</div>` +
       `<div class="row" style="margin-top:8px"><button class="mini" data-gall="${esc(g)}">Alle</button><button class="mini" data-gnone="${esc(g)}">Keine</button></div></details>`;
   }).join('');
-  const noImg = LIB.filter(e => !e.src).length;
+  const noImg = LIB.filter(e => e.tried && !e.src).length;
   $('#libStatus').textContent = LIB.length ? `${LIB.length} Personen in ${names.length} Kategorien` + (noImg ? ` · ${noImg} ohne Bild` : '') + (selCats.size ? '' : ' · Wähle oben eine oder mehrere Kategorien.') : 'Noch keine Bibliothek gefunden (bibliothek.txt oder Ordner „bilder“).';
   const have = inQuizKeys(), pool = libPool();
-  const avail = pool.filter(e => e.src && !isIn(e, have)).length;
-  $('#libAvail').textContent = clubFilter ? `Filter: ${clubFilter.club} · ${clubFilter.k} – ${pool.length} Spieler, davon ${avail} noch nicht im Quiz.` : (selCats.size ? `${pool.length} Personen in der Auswahl, davon ${avail} mit Bild und noch nicht im Quiz.` : '');
+  const avail = pool.filter(e => !(e.tried && !e.src) && !isIn(e, have)).length;
+  $('#libAvail').textContent = clubFilter ? `Filter: ${clubFilter.club} · ${clubFilter.k} – ${pool.length} Spieler, davon ${avail} noch nicht im Quiz.` : (selCats.size ? `${pool.length} Personen in der Auswahl, davon ${avail} noch nicht im Quiz.` : '');
   renderClubUI();
   $('#libGrid').innerHTML = pool.slice(0, libShow).map(e => { const on = isIn(e, have);
-    return `<li class="${on ? 'in' : ''}"><button data-k="${esc(e.key)}" aria-pressed="${on}" aria-label="${esc(e.name)}" ${e.src ? '' : 'disabled'}>${e.src ? (OWN_RE.test(e.src) ? `<img src="${esc(ownCache[e.src.slice(4)] || '')}" data-own="${esc(e.src.slice(4))}" alt="">` : `<img src="${esc(gridUrl(e.src))}" alt="" loading="lazy">`) : ''}<span class="st">${on ? 'Im Quiz' : (e.src ? '+' : 'kein Bild')}</span><span class="lb">${esc(e.name)}</span></button><button class="alt" data-alt="${esc(e.key)}">${e.src ? 'Anderes Bild' : 'Bild suchen'}</button><div class="tools2"><a class="alt" href="https://www.google.com/search?tbm=isch&amp;q=${encodeURIComponent(e.name)}" target="_blank" rel="noopener">Google</a><button class="alt" data-own="${esc(e.key)}">Eigenes Bild</button></div></li>`; }).join('');
+    return `<li class="${on ? 'in' : ''}"><button data-k="${esc(e.key)}" aria-pressed="${on}" aria-label="${esc(e.name)}" ${!e.src && e.tried ? 'disabled' : ''}>${e.src ? (OWN_RE.test(e.src) ? `<img src="${esc(ownCache[e.src.slice(4)] || '')}" data-own="${esc(e.src.slice(4))}" alt="">` : `<img src="${esc(gridUrl(e.src))}" alt="" loading="lazy">`) : ''}<span class="st">${on ? 'Im Quiz' : (e.src ? '+' : (e.tried ? 'kein Bild' : 'lädt …'))}</span><span class="lb">${esc(e.name)}</span></button><button class="alt" data-alt="${esc(e.key)}">${e.src ? 'Anderes Bild' : 'Bild suchen'}</button><div class="tools2"><a class="alt" href="https://www.google.com/search?tbm=isch&amp;q=${encodeURIComponent(e.name)}" target="_blank" rel="noopener">Google</a><button class="alt" data-own="${esc(e.key)}">Eigenes Bild</button></div></li>`; }).join('');
   for (const im of $('#libGrid').querySelectorAll('img[data-own]')) loadOwn(im.dataset.own).then(d => { if (d) im.src = d; });
   $('#libMore').hidden = pool.length <= libShow;
+  const shown = pool.slice(0, libShow);
+  if (!gridResolving && shown.some(e => !e.src && !e.tried)) { gridResolving = true; ensureImages(shown).then(() => { gridResolving = false; renderLib(); }); }
 }
 function addLib(items){
   const have = inQuizKeys(); let n = 0;
@@ -1109,14 +1114,14 @@ $('#libMore').addEventListener('click', () => { libShow += 60; renderLib(); });
 $('#libGrid').addEventListener('click', ev => {
   const b = ev.target.closest('button[data-k]'); if (!b) return;
   const e = LIB.find(x => x.key === b.dataset.k); if (!e) return;
-  isIn(e, inQuizKeys()) ? removeLib(e) : addLib([e]);
+  isIn(e, inQuizKeys()) ? removeLib(e) : addResolved([e], 1);
 });
 $('#libRandom').addEventListener('click', () => {
   if (!selCats.size && !clubFilter) { $('#libNote').textContent = 'Wähle zuerst mindestens eine Kategorie.'; return; }
   const n = Math.max(1, Math.min(500, Math.round(Number($('#libCount').value) || 20))), have = inQuizKeys();
-  addLib(shuffleArr(libPool().filter(e => e.src && !isIn(e, have))).slice(0, n));
+  addResolved(shuffleArr(libPool().filter(e => !(e.tried && !e.src) && !isIn(e, have))), n);
 });
-$('#libAll').addEventListener('click', () => { if (!selCats.size && !clubFilter) { $('#libNote').textContent = 'Wähle zuerst mindestens eine Kategorie.'; return; } addLib(libPool()); });
+$('#libAll').addEventListener('click', () => { if (!selCats.size && !clubFilter) { $('#libNote').textContent = 'Wähle zuerst mindestens eine Kategorie.'; return; } const p = libPool(); if (p.length > 500) $('#libNote').textContent = 'Es werden höchstens 500 auf einmal hinzugefügt.'; addResolved(p.slice(0, 500), Infinity); });
 let clearQArmed = false;
 $('#clearQuiz').addEventListener('click', e => {
   const b = e.currentTarget;
@@ -1155,7 +1160,7 @@ function setPick(e, s){
   e.src = s;
   if (db) db.ref('libpicks/' + pickKey(e.key)).set(s).catch(() => {});
   if (OWN_RE.test(s)) loadOwn(s.slice(4));
-  ls.set('wbi-lib9', {t: Date.now(), list: LIB});
+  ls.set('wbi-lib10', {t: Date.now(), list: LIB});
   const id = Q.order.find(i => normA(Q.ans[i]) === e.key);
   if (id) {
     const nid = 'L' + rid(9), ix = Q.order.indexOf(id);
@@ -1380,9 +1385,35 @@ $('#clShow').addEventListener('click', () => {
 });
 $('#clAdd').addEventListener('click', () => {
   const k = $('#clSeason').value, club = $('#clClub').value; if (!k || !club) return;
-  clubFilter = {k, club}; addLib(clubMembers());
+  clubFilter = {k, club}; addResolved(clubMembers(), Infinity);
 });
 $('#clClear').addEventListener('click', () => { clubFilter = null; $('#clNote').textContent = ''; renderLib(); });
+
+
+/* ---------- Fotos erst bei Bedarf suchen ---------- */
+let forceWiki = false, gridResolving = false;
+async function ensureImages(list){
+  const todo = list.filter(e => !e.src && !e.tried);
+  if (!todo.length) return false;
+  const st = $('#libStatus'), msg = st.textContent;
+  try { await resolveWiki(todo, forceWiki); } catch (err) {}
+  for (const e of todo) e.tried = true;
+  st.textContent = msg;
+  return todo.some(e => e.src);
+}
+async function addResolved(cands, n){
+  const have = inQuizKeys(), list = cands.filter(e => !isIn(e, have) && !(e.tried && !e.src)), pick = [];
+  let i = 0;
+  while (i < list.length && pick.length < n) {
+    const size = Math.min(200, Math.max(20, n === Infinity ? 100 : Math.ceil((n - pick.length) * 1.5)));
+    const chunk = list.slice(i, i + size); i += size;
+    $('#libNote').textContent = `Suche Fotos … (${pick.length} von ${n === Infinity ? list.length : n} gefunden)`;
+    await ensureImages(chunk);
+    for (const e of chunk) if (e.src && pick.length < n) pick.push(e);
+  }
+  if (!pick.length) { $('#libNote').textContent = 'Keine passenden Bilder gefunden.'; renderLib(); return; }
+  addLib(pick);
+}
 
 }
 </script>
