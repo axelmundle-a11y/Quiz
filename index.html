@@ -1080,7 +1080,7 @@ function renderLib(){
   $('#libStatus').textContent = LIB.length ? `${LIB.length} Personen in ${names.length} Kategorien` + (noImg ? ` · ${noImg} ohne Bild` : '') + (selCats.size ? '' : ' · Wähle oben eine oder mehrere Kategorien.') : 'Noch keine Bibliothek gefunden (bibliothek.txt oder Ordner „bilder“).';
   const have = inQuizKeys(), pool = libPool();
   const avail = pool.filter(e => !(e.tried && !e.src) && !isIn(e, have)).length;
-  $('#libAvail').textContent = clubFilter ? `Filter: ${clubFilter.club} · ${clubFilter.k} – ${pool.length} Spieler, davon ${avail} noch nicht im Quiz.` : (selCats.size ? `${pool.length} Personen in der Auswahl, davon ${avail} noch nicht im Quiz.` : '');
+  $('#libAvail').textContent = clubFilter ? `Filter: ${clubFilter.club} · ${clubFilter.k.replace(/ \*$/, ', alle Saisons')} – ${pool.length} Spieler, davon ${avail} noch nicht im Quiz.` : (selCats.size ? `${pool.length} Personen in der Auswahl, davon ${avail} noch nicht im Quiz.` : '');
   renderClubUI();
   $('#libGrid').innerHTML = pool.slice(0, libShow).map(e => { const on = isIn(e, have);
     return `<li class="${on ? 'in' : ''}"><button data-k="${esc(e.key)}" aria-pressed="${on}" aria-label="${esc(e.name)}" ${!e.src && e.tried ? 'disabled' : ''}>${e.src ? (OWN_RE.test(e.src) ? `<img src="${esc(ownCache[e.src.slice(4)] || '')}" data-own="${esc(e.src.slice(4))}" alt="">` : `<img src="${esc(gridUrl(e.src))}" alt="" loading="lazy">`) : ''}<span class="st">${on ? 'Im Quiz' : (e.src ? '+' : (e.tried ? 'kein Bild' : 'lädt …'))}</span><span class="lb">${esc(e.name)}</span></button><button class="alt" data-alt="${esc(e.key)}">${e.src ? 'Anderes Bild' : 'Bild suchen'}</button><div class="tools2"><a class="alt" href="https://www.google.com/search?tbm=isch&amp;q=${encodeURIComponent(e.name)}" target="_blank" rel="noopener">Google</a><button class="alt" data-own="${esc(e.key)}">Eigenes Bild</button></div></li>`; }).join('');
@@ -1368,19 +1368,22 @@ function renderClubUI(){
   fillSelect($('#clLeague'), leagues.map(l => [l, l]), $('#clLeague').value || ls.get('wbi-cl', {}).l);
   const lg = $('#clLeague').value;
   const seasons = keys.filter(k => k.startsWith(lg + ' ')).sort((a, b) => seasonYear(b) - seasonYear(a));
-  fillSelect($('#clSeason'), seasons.map(k => [k, k.slice(lg.length + 1)]), $('#clSeason').value || ls.get('wbi-cl', {}).s);
-  const sk = $('#clSeason').value, clubs = Object.keys(m[sk] || {}).sort((a, b) => a.localeCompare(b, 'de'));
-  fillSelect($('#clClub'), clubs.map(c => [c, `${c} (${m[sk][c]})`]), $('#clClub').value || ls.get('wbi-cl', {}).c);
+  fillSelect($('#clSeason'), [[lg + ' *', 'Alle Saisons']].concat(seasons.map(k => [k, k.slice(lg.length + 1)])), $('#clSeason').value || ls.get('wbi-cl', {}).s);
+  const sk = $('#clSeason').value, cnt = {};
+  if (sk.endsWith(' *')) { for (const e of LIB) if (e.clubs) { const own = new Set(); for (const [k, c] of Object.entries(e.clubs)) if (k.startsWith(lg + ' ')) own.add(c); for (const c of own) cnt[c] = (cnt[c] || 0) + 1; } }
+  else Object.assign(cnt, m[sk] || {});
+  const clubs = Object.keys(cnt).sort((a, b) => a.localeCompare(b, 'de'));
+  fillSelect($('#clClub'), clubs.map(c => [c, `${c} (${cnt[c]})`]), $('#clClub').value || ls.get('wbi-cl', {}).c);
   if (!clubFilter) $('#clNote').textContent = '';
 }
-const clubMembers = () => clubFilter ? LIB.filter(e => e.clubs && e.clubs[clubFilter.k] === clubFilter.club) : [];
+const clubMembers = () => { if (!clubFilter) return []; const {k, club} = clubFilter; if (k.endsWith(' *')) { const lg = k.slice(0, -1); return LIB.filter(e => e.clubs && Object.entries(e.clubs).some(([s, c]) => s.startsWith(lg) && c === club)); } return LIB.filter(e => e.clubs && e.clubs[k] === club); };
 $('#clLeague').addEventListener('change', () => { $('#clSeason').value = ''; $('#clClub').value = ''; renderClubUI(); });
 $('#clSeason').addEventListener('change', () => { $('#clClub').value = ''; renderClubUI(); });
 $('#clShow').addEventListener('click', () => {
   const k = $('#clSeason').value, club = $('#clClub').value; if (!k || !club) return;
   clubFilter = {k, club}; ls.set('wbi-cl', {l: $('#clLeague').value, s: k, c: club});
   libShow = 200; renderLib();
-  $('#clNote').textContent = `${club} · ${k}: ${clubMembers().length} Spieler werden oben angezeigt.`;
+  $('#clNote').textContent = `${club} · ${k.endsWith(' *') ? k.slice(0, -2) + ', alle Saisons' : k}: ${clubMembers().length} Spieler werden oben angezeigt.`;
   $('#libGrid').scrollIntoView({behavior: 'smooth', block: 'start'});
 });
 $('#clAdd').addEventListener('click', () => {
