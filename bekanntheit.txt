@@ -209,10 +209,10 @@ Johnny Cash | 1
 Elton John | 1
 Jackie Chan | 1
 Vincent Kompany | 3
-Ozzy Osbourne | 1
 Mariah Carey | 1
-Maggie Smith | 1
+Ozzy Osbourne | 1
 Judi Dench | 1
+Maggie Smith | 1
 Woody Harrelson | 1
 Donald Sutherland | 1
 Will Smith | 1
@@ -369,8 +369,8 @@ Hugh Grant | 1
 Bill Gates | 1
 Eddie Murphy | 1
 50 Cent | 2
-Chris Evans | 1
 Joaquin Phoenix | 1
+Chris Evans | 1
 Gal Gadot | 1
 Bryan Cranston | 1
 Christian Wulff | 2
@@ -947,8 +947,8 @@ Jennifer Morrison | 5
 Dean Martin | 4
 Duran Duran | 6
 Vanessa Hudgens | 4
-Maya Hawke | 5
 Charlotte Gainsbourg | 6
+Maya Hawke | 5
 Die Toten Hosen | 2
 James Van Der Beek | 5
 Rebecca Romijn | 5
@@ -1079,8 +1079,8 @@ Haley Joel Osment | 4
 Andrew Mountbatten-Windsor | 3
 Neil Diamond | 5
 Jürgen Prochnow | 4
-Charles Dance | 5
 Stefan Raab | 1
+Charles Dance | 5
 James Belushi | 5
 Daryl Hannah | 5
 Sean Astin | 4
@@ -1110,8 +1110,8 @@ Mohammad Reza Pahlavi | 6
 Hans-Dietrich Genscher | 3
 Wolf Biermann | 5
 Franck Ribéry | 2
-Heather Graham | 5
 Naruhito | 5
+Heather Graham | 5
 Heinrich Heine | 5
 Olivia Cooke | 6
 Michelle Rodríguez | 3
@@ -1825,8 +1825,8 @@ Jenny McCarthy | 5
 Matthew Goode | 6
 Stéphanie von Monaco | 5
 Tadej Pogačar | 5
-Justin Long | 5
 Malcolm X | 5
+Justin Long | 5
 Serena Williams | 2
 Josefine Preuß | 2
 Tyson Fury | 4
@@ -2075,9 +2075,9 @@ Dante Alighieri | 8
 Christoph Schlingensief | 6
 Erik Zabel | 3
 Joshua Jackson | 6
-Alexander Gauland | 3
 Jared Harris | 6
 Rita Ora | 5
+Alexander Gauland | 3
 Brittany Snow | 6
 Jonathan Bailey | 6
 Van Morrison | 6
@@ -2324,8 +2324,8 @@ Steven Yeun | 6
 Oscar Pistorius | 4
 Sam Shepard | 7
 Luke Hemsworth | 6
-Margot Honecker | 4
 Andrea Berg | 2
+Margot Honecker | 4
 Ben Barnes | 5
 Luís Figo | 3
 Marianne Koch | 5
@@ -2396,8 +2396,8 @@ Gianluigi Donnarumma | 4
 Tim Cook | 5
 Mark Rutte | 5
 Hank Azaria | 6
-Post Malone | 4
 Sebastian Fitzek | 4
+Post Malone | 4
 Bertha von Suttner | 6
 Barry White | 4
 Jules Verne | 5
@@ -2543,10 +2543,10 @@ Meret Becker | 4
 Matthew Lewis | 5
 Ken Jeong | 4
 Hubertus Heil | 3
-Halsey | 6
-Allison Mack | 7
 Emilio Sakraya | 4
 Tony Todd | 6
+Halsey | 6
+Allison Mack | 7
 Emma Mackey | 6
 Nofretete | 5
 James Remar | 7
@@ -2594,8 +2594,8 @@ Horst Buchholz | 5
 Thomas Edison | 4
 Ricarda Lang | 3
 Lou Ferrigno | 5
-Timothy Hutton | 7
 Oscar Piastri | 5
+Timothy Hutton | 7
 Barbara Schöneberger | 2
 James Patterson | 7
 Christoph Maria Herbst | 2
@@ -2615,8 +2615,8 @@ Sadio Mané | 4
 Johnny Hallyday | 6
 Marc Cucurella | 5
 Lee Van Cleef | 5
-Andoni Iraola | 8
 Jasmin Wagner | 4
+Andoni Iraola | 8
 Lily Allen | 5
 Beatrice Arthur | 6
 The Velvet Underground | 7
@@ -2713,8 +2713,8 @@ Dalida | 6
 Schimon Peres | 6
 Victor Hugo | 6
 Erdoğan Atalay | 3
-André the Giant | 5
 Eduardo Saverin | 7
+André the Giant | 5
 Helge Schneider | 2
 Michael Biehn | 6
 Rosi Mittermaier | 4
@@ -2746,8 +2746,8 @@ Robert Mugabe | 5
 Philipp II. von Spanien | 8
 Nuri Şahin | 4
 William Baldwin | 6
-Natalie Imbruglia | 5
 Hudson Williams | 9
+Natalie Imbruglia | 5
 Karl Carstens | 7
 Tom Skerritt | 7
 Nicollette Sheridan | 5
@@ -2779,8 +2779,8 @@ Kathleen Turner | 5
 Crispin Glover | 7
 Trevor Noah | 6
 Maddie Ziegler | 6
-Greg Kinnear | 6
 Kelly Brook | 6
+Greg Kinnear | 6
 Jamiroquai | 6
 Luka Vušković | 8
 Dev Patel | 5
@@ -2992,9 +2992,9 @@ Catharina-Amalia der Niederlande | 7
 Rupert Everett | 5
 Boyzone | 5
 Dwight Schultz | 4
-Thandiwe Newton | 5
 Gabriel Attal | 8
 Ted Cruz | 6
+Thandiwe Newton | 5
 Renate Reinsve | 8
 Natalia Wörner | 3
 Ramses II. | 6
@@ -3106,8 +3106,8 @@ Joachim Fuchsberger | 3
 Sadhguru | 8
 Hugh Bonneville | 6
 Roland Kaiser | 2
-No Doubt | 5
 Deborah Kerr | 7
+No Doubt | 5
 Kurt Krömer | 3
 Madeleine Albright | 6
 Macklemore | 5
@@ -4072,8 +4072,8 @@ Massud Peseschkian | 8
 Eduard III. (England) | 9
 Walther von der Vogelweide | 8
 Charlotte Roche | 4
-Terence Stamp | 6
 Fabio Cannavaro | 4
+Terence Stamp | 6
 Katie Leung | 6
 Malu Dreyer | 3
 Molly C. Quinn | 8
@@ -4178,8 +4178,8 @@ Dante | 8
 Geert Wilders | 6
 Frank Langella | 7
 Jeffrey Jones | 6
-Florian Henckel von Donnersmarck | 6
 Úrsula Corberó | 5
+Florian Henckel von Donnersmarck | 6
 Michael Rensing | 6
 The Yardbirds | 8
 Hadrian | 8
@@ -4360,6 +4360,7 @@ Micky Beisenherz | 5
 Nicole Richie | 5
 Linda Evans | 6
 Jean Smart | 7
+Mario Andretti | 6
 William S. Burroughs | 9
 Michael Maertens | 4
 Mario Mandžukić | 5
@@ -4403,7 +4404,6 @@ Kevin Volland | 4
 Magda Schneider | 7
 Gizem Emre | 4
 Alessandro Zanardi | 6
-Mario Andretti | 6
 Hans-Jochen Vogel | 7
 Sally Özcan | 4
 Heike Drechsler | 5
@@ -4536,8 +4536,8 @@ Björn Engholm | 6
 Olivia Hussey | 7
 Jill St. John | 7
 Monrose | 5
-LaMelo Ball | 7
 Greta Scacchi | 8
+LaMelo Ball | 7
 Takeshi Kitano | 7
 Stephen Moyer | 6
 Tizian | 8
@@ -4594,8 +4594,8 @@ Devon Sawa | 6
 Clueso | 4
 Helmut Krauss | 5
 Roger Vadim | 8
-Dusty Springfield | 6
 Friso von Oranien-Nassau | 9
+Dusty Springfield | 6
 Daniel Auteuil | 7
 Dyan Cannon | 8
 Bret Easton Ellis | 8
@@ -4608,11 +4608,11 @@ Nursultan Nasarbajew | 8
 Dario Argento | 8
 Gaby Köster | 3
 Peter Schmeichel | 5
-Richard Pryor | 6
 Carsten Schneider | 6
-Arne Friedrich | 4
+Richard Pryor | 6
 Robert Carradine | 7
 Dennis Bergkamp | 5
+Arne Friedrich | 4
 Nadja Tiller | 6
 Evi Sachenbacher-Stehle | 5
 Willow Shields | 7
@@ -4706,8 +4706,8 @@ Peter Handke | 6
 Olaf Thon | 4
 Johannes Golla | 6
 René Goscinny | 7
-Maurizio Gucci | 7
 Georgi Maximilianowitsch Malenkow | 9
+Maurizio Gucci | 7
 David Corenswet | 6
 Toby Kebbell | 7
 Olaf Lies | 7
@@ -4801,8 +4801,8 @@ Ruth Drexel | 4
 Erica Durance | 6
 Wolfgang Herrndorf | 8
 Bar Refaeli | 5
-Louis C.K. | 7
 Ödön von Horváth | 8
+Louis C.K. | 7
 Dani Carvajal | 5
 Sibylle Berg | 7
 Dušan Vlahović | 6
@@ -4952,8 +4952,8 @@ Robert Geiss | 3
 Daddy Yankee | 5
 Paluten | 5
 Lilly Krug | 6
-Lily Tomlin | 7
 Liu Cixin | 9
+Lily Tomlin | 7
 Philippe Coutinho | 5
 Marko Arnautović | 5
 Denis Moschitto | 5
@@ -5266,8 +5266,8 @@ James Doohan | 7
 Stewart Granger | 6
 Drake Bell | 6
 Seretse Khama | 10
-Joe Dassin | 7
 Heiko Westermann | 4
+Joe Dassin | 7
 Erich von Däniken | 5
 Daniel Gillies | 7
 Julian Barnes | 9
@@ -5301,8 +5301,8 @@ Nadja Auermann | 5
 Sam Waterston | 7
 Serinda Swan | 7
 David Oyelowo | 7
-Ayaan Hirsi Ali | 8
 Emmanuel Carrère | 10
+Ayaan Hirsi Ali | 8
 José Ferrer | 8
 Mirja Boes | 3
 Heidi Kabel | 4
@@ -5376,8 +5376,8 @@ Laura Karasek | 4
 Lilian Thuram | 5
 Franz Schubert | 6
 Nestor Carbonell | 7
-Ross Lynch | 6
 Carina Wiese | 5
+Ross Lynch | 6
 Shane West | 6
 Rodrigo Santoro | 6
 Alischer Burchanowitsch Usmanow | 8
@@ -5418,8 +5418,8 @@ Bernd Hölzenbein | 5
 Jacob Grimm | 6
 Matt Frewer | 7
 Patrick Rothfuss | 10
-Pierre Cardin | 6
 Danielle Campbell | 7
+Pierre Cardin | 6
 Simu Liu | 6
 Jack Huston | 7
 Benjamin Pavard | 4
@@ -5526,8 +5526,8 @@ Jaromír Jágr | 6
 Julien Bam | 4
 Elizabeth Berkley | 6
 Thore Schölermann | 4
-Ivica Olić | 4
 Laura Gemser | 8
+Ivica Olić | 4
 Ronny Cox | 7
 Singa Gätgens | 5
 Stefan Kießling | 4
@@ -6243,8 +6243,8 @@ Sebastian Vollmer | 7
 Dana White | 7
 Janez Janša | 10
 WestBam | 5
-Petteri Orpo | 10
 Édgar Ramírez | 7
+Petteri Orpo | 10
 Ardal O’Hanlon | 9
 Julie London | 8
 Tinashe | 8
@@ -6475,6 +6475,7 @@ Stéphane Hessel | 9
 Jerry Trainor | 7
 Thomas Oppermann | 5
 Janeane Garofalo | 8
+Frank Miller | 9
 Fahd ibn Abd al-Aziz | 9
 Lisa Marie | 8
 Hito Steyerl | 10
@@ -6522,7 +6523,6 @@ Dean Huijsen | 8
 Uwe Timm | 8
 Audra McDonald | 9
 Vanessa Hessler | 6
-Frank Miller | 9
 David Raya | 8
 Chris Führich | 5
 Guy Parmelin | 9
@@ -6576,8 +6576,8 @@ Edgar Degas | 8
 Meltem Kaptan | 5
 Sara Canning | 8
 Charlie Murphy | 8
-Pieter Willem Botha | 9
 Brenda Lee | 8
+Pieter Willem Botha | 9
 Sawsan Chebli | 5
 Gerwyn Price | 5
 Ann-Kathrin Götze | 4
@@ -6614,8 +6614,8 @@ Bernhard Vogel | 7
 Petra Pau | 5
 Nik Kershaw | 6
 Oliver Hirschbiegel | 8
-Sam Peckinpah | 8
 James Milner | 6
+Sam Peckinpah | 8
 Mark Kelly | 9
 Beau Garrett | 8
 Ibrahima Konaté | 6
@@ -6737,8 +6737,8 @@ Rory McIlroy | 7
 Jean | 10
 Raymond Burr | 7
 Graham Hill | 7
-Lucas Hernández | 5
 Joshua Zirkzee | 6
+Lucas Hernández | 5
 Vitinha | 7
 Marcus Thuram | 5
 Alan Thicke | 7
@@ -6836,8 +6836,8 @@ Jill Hennessy | 8
 Rachael Taylor | 8
 Islom Karimov | 9
 Jaclyn Smith | 5
-Charli D’Amelio | 5
 Thomas Bach | 5
+Charli D’Amelio | 5
 Savage Garden | 5
 André Onana | 5
 Peter Finch | 9
@@ -7381,6 +7381,7 @@ Charles Regnier | 5
 Benjamin List | 9
 John Lasseter | 9
 Loni Anderson | 9
+Masako | 9
 Nigella Lawson | 6
 Matheus Cunha | 5
 Tuba Büyüküstün | 5
@@ -7406,7 +7407,6 @@ Angela Sarafyan | 9
 Natalja Michailowna Wodjanowa | 9
 Simon Rolfes | 5
 Teyonah Parris | 9
-Masako | 9
 Nina Agdal | 9
 Adriane Galisteu | 10
 Stephan El Shaarawy | 5
@@ -7443,9 +7443,9 @@ Jasmin Gassmann | 5
 Florian Neuhaus | 5
 Eli Manning | 10
 Janice Dickinson | 9
-Antonio Cassano | 5
 Bijou Phillips | 5
 Nelson Piquet junior | 5
+Antonio Cassano | 5
 Ariadne von Schirach | 5
 Sam J. Jones | 5
 Audre Lorde | 10
@@ -7527,8 +7527,8 @@ Gro Harlem Brundtland | 9
 Burkhard Jung | 5
 Kenan Karaman | 5
 Ülle Madise | 10
-Rudolph Valentino | 5
 María Pedraza | 9
+Rudolph Valentino | 5
 Jane Alexander | 9
 Ruprecht Polenz | 5
 Claus Peymann | 5
@@ -7557,8 +7557,8 @@ Katie Ledecky | 9
 Ciara Bravo | 9
 Elke Winkens | 5
 Jim Brown | 9
-Zion Williamson | 10
 Ray Dalio | 9
+Zion Williamson | 10
 Hans Riegel junior | 5
 Francesco Rosi | 10
 Chrissy Teigen | 5
@@ -7644,8 +7644,8 @@ Salih Özcan | 5
 Frederic Forrest | 9
 Laura Marano | 9
 Benjamin Disraeli | 5
-Timothy Chandler | 5
 Isabel Preysler | 5
+Timothy Chandler | 5
 Dirk Stermann | 5
 Steve Schirripa | 9
 Qusai Hussein | 5
@@ -7755,8 +7755,8 @@ Laurent Blanc | 5
 Henrik Kristoffersen | 5
 Ben Johnson (Schauspieler) | 10
 Basil Rathbone | 9
-Marcelo Melo | 10
 Mirja du Mont | 4
+Marcelo Melo | 10
 Jérôme D’Ambrosio | 5
 Julian Fellowes | 9
 Swjatlana Zichanouskaja | 5
@@ -7953,8 +7953,8 @@ Kim Sae-ron | 10
 Judith Anderson | 10
 Tarik Muharemović | 10
 Bill Bixby | 9
-Susan Wojcicki | 9
 Donna Murphy | 10
+Susan Wojcicki | 9
 Leon Spinks | 9
 Ferry Porsche | 5
 Paul McGann | 9
@@ -8003,9 +8003,9 @@ Joseph Campbell | 9
 Adèle Haenel | 9
 Michael Gaedt | 5
 Kathy Hochul | 10
-Brian Kemp | 10
 Léa Linster | 4
 Antonio Brown | 10
+Brian Kemp | 10
 José Antonio Reyes | 5
 Sandra Speichert | 5
 Daniel Theis | 5
@@ -8026,8 +8026,8 @@ Jasna Fritzi Bauer | 5
 Gunnar Möller | 5
 Johanna Klum | 4
 Bryan Greenberg | 9
-Wolfgang Graf Berghe von Trips | 5
 Domenico Modugno | 9
+Wolfgang Graf Berghe von Trips | 5
 Kevin Behrens | 5
 Ulli Potofski | 5
 Nyke Slawik | 5
@@ -8085,9 +8085,9 @@ Michael Heltau | 5
 T.O.P | 10
 Pierre-Michel Lasogga | 5
 Sunzi | 5
-Sol Campbell | 5
 Cicely Tyson | 9
 Russell Tovey | 9
+Sol Campbell | 5
 Dave Coulier | 9
 Sandrine Kiberlain | 10
 Frank Borman | 10
@@ -8102,8 +8102,8 @@ Thomas Reiter | 6
 Konstanze Klosterhalfen | 5
 Zhang Zhilei | 9
 Arvydas Sabonis | 9
-Christos Tzolis | 9
 Ptolemaios I. | 9
+Christos Tzolis | 9
 Nina Proll | 5
 Giulietta Masina | 9
 James Dyson | 5
@@ -8368,9 +8368,9 @@ Anni Friesinger-Postma | 5
 Vince Ebert | 5
 Rahul Gandhi | 9
 Sevim Dağdelen | 5
-Gianni Rivera | 9
 Preity Zinta | 10
 Ralph Nader | 9
+Gianni Rivera | 9
 Alyson Michalka | 9
 Barbara Bouchet | 10
 George Tabori | 5
@@ -8505,8 +8505,8 @@ Alicia Joe | 5
 Marcelinho | 5
 Marcos Llorente | 5
 André Malraux | 10
-Lisandro Martínez | 5
 Rudolf Platte | 5
+Lisandro Martínez | 5
 Johann Nestroy | 5
 Andrei Andrejewitsch Rubljow | 9
 James N. Mattis | 9
@@ -8519,8 +8519,8 @@ Farley Granger | 10
 Martin Reinl | 5
 Natasha Liu Bordizzo | 10
 Lina Wertmüller | 10
-Emile Heskey | 5
 Carl Perkins | 9
+Emile Heskey | 5
 Steve Chen | 9
 Daley Blind | 5
 Marco Sturm | 5
@@ -8545,8 +8545,8 @@ Zhang Yiming | 9
 Susanne Hennig-Wellsow | 5
 Kelly Rowan | 10
 Buakaw Banchamek | 9
-Richard Powers | 10
 Helmut Käutner | 5
+Richard Powers | 10
 Irene von Oranien-Nassau | 5
 Bettina Schausten | 5
 Christine Keeler | 9
@@ -8853,8 +8853,8 @@ Alison Lohman | 9
 Iñaki Urdangarin | 5
 José Luis Rodríguez Zapatero | 9
 Andreas Obst | 5
-Bohumil Hrabal | 10
 Karl-Michael Vogler | 5
+Bohumil Hrabal | 10
 Kristine Frøseth | 10
 Barbie Ferreira | 9
 Jalen Hurts | 10
@@ -8918,8 +8918,8 @@ Sandra Day O’Connor | 10
 Yahya Jammeh | 10
 Lotte Lenya | 9
 Jennifer Lee | 10
-Dominic Sherwood | 9
 Dolores del Río | 10
+Dominic Sherwood | 9
 Brandon Flynn | 9
 Wolfgang Tiefensee | 5
 Michèle Mercier | 9
@@ -9352,8 +9352,8 @@ Bouna Sarr | 9
 Lassana Diarra | 9
 Michael Moorer | 10
 Kaan Ayhan | 5
-Henri Dunant | 5
 Martin Hohmann | 5
+Henri Dunant | 5
 Diogo Dalot | 9
 Austin Reaves | 10
 Sarah Miles | 10
@@ -9582,9 +9582,9 @@ Wahagn Chatschaturjan | 10
 Anil Kapoor | 10
 Mike Leigh | 10
 Anna Brüggemann | 5
-Douglas Murray | 10
 Carl-Eduard von Bismarck | 5
 Martin Cooper | 10
+Douglas Murray | 10
 Alessandro Costacurta | 9
 Mosche Katzav | 10
 Thomas Brdarić | 5
@@ -9628,8 +9628,8 @@ Hugo Banzer Suárez | 10
 Divock Origi | 9
 Loïs Openda | 9
 Leon Bailey | 9
-Boris Akunin | 10
 Enzo Francescoli | 10
+Boris Akunin | 10
 Choi Min-sik | 10
 Lily Aldridge | 10
 Dana | 5
@@ -9865,8 +9865,8 @@ Chanel Iman | 10
 Jenny Han | 10
 Tallulah Bankhead | 10
 Karolína Kurková | 9
-Gabriel Mann | 9
 Alistair MacLean | 9
+Gabriel Mann | 9
 Johannes Thingnes Bø | 5
 Francesco Cossiga | 10
 Sal Mineo | 10
@@ -10166,8 +10166,8 @@ Jesús Navas | 6
 Christian Pander | 6
 Karl Schiller | 6
 Karsten Schwanke | 6
-Breel Embolo | 6
 Dak Prescott | 6
+Breel Embolo | 6
 Li Keqiang | 6
 Ernst Jandl | 6
 Archie Moore | 6
@@ -10340,8 +10340,8 @@ André Lotterer | 6
 Gaizka Mendieta | 6
 Joe Cole | 6
 Harvey Milk | 6
-Evelyn Waugh | 6
 Christine Haderthauer | 6
+Evelyn Waugh | 6
 Diana Maximowna Schnaider | 6
 Dana Andrews | 6
 Moïse Tschombé | 6
@@ -10491,12 +10491,12 @@ Wilfried Zaha | 6
 Daniel Altmaier | 6
 Arkadiusz Milik | 6
 Anthony Mann | 6
-Zuzana Čaputová | 6
 Donovan Mitchell | 6
+Zuzana Čaputová | 6
 Luisa Hartema | 6
 Jessi Combs | 6
-Cilla Black | 6
 Piero Hincapié | 6
+Cilla Black | 6
 Pedro Porro | 6
 Dominik Hašek | 6
 Donny van de Beek | 6
@@ -10554,9 +10554,9 @@ Andy Cohen | 6
 Earl Holliman | 6
 Biljana Plavšić | 6
 Marcus Ericsson | 6
-Stevan Jovetić | 6
 Ted Chiang | 6
 Clotilde Courau | 6
+Stevan Jovetić | 6
 Roman Bürki | 6
 Martin Pfister | 6
 Mario Czaja | 6
@@ -10581,8 +10581,8 @@ Javier Pérez de Cuéllar | 6
 Ivano Balić | 6
 Theo Zwanziger | 6
 Joseph Parker | 6
-Teresa Wright | 6
 Johnny Mathis | 6
+Teresa Wright | 6
 Julien Green | 6
 Bob Barker | 6
 Sly and the Family Stone | 6
@@ -10868,10 +10868,10 @@ Michel Bouquet | 6
 Evonne Goolagong Cawley | 6
 Anike Ekina | 6
 Timur Vermes | 6
+Juan Manuel Santos | 6
 Franz Klammer | 5
 Jeremy Sumpter | 6
 Karoline Edtstadler | 6
-Juan Manuel Santos | 6
 Peja Stojaković | 6
 Joseph Patrick Kennedy III | 6
 Alex Iwobi | 6
@@ -10972,8 +10972,8 @@ Claudine Wilde | 6
 Katty Salié | 6
 Florent Malouda | 6
 Jacques Audiard | 6
-Konstantinos Karamanlis | 6
 Levi Miller | 6
+Konstantinos Karamanlis | 6
 Stine Oftedal Dahmke | 6
 Nigel Ng | 6
 Boris Vian | 6
@@ -11349,8 +11349,8 @@ Gerhard Wendland | 6
 Lys Assia | 6
 Emanuel Schikaneder | 6
 Quvenzhané Wallis | 6
-Robin Knoche | 6
 Cristiano Lucarelli | 6
+Robin Knoche | 6
 Paul Henckels | 6
 Federica Mogherini | 6
 Beverly Aadland | 6
@@ -11455,8 +11455,8 @@ James Irwin | 6
 Herr Bergmann | 6
 Tom Scott | 6
 Ludovic Giuly | 6
-Makarios III. | 6
 Hans Liebherr | 6
+Makarios III. | 6
 Günter Deckert | 6
 Alex Rocco | 6
 William Joyce | 6
@@ -11720,8 +11720,8 @@ Sören Bartol | 6
 Samuel Fuller | 6
 Kenneth Lay | 6
 Poul Anderson | 6
-Caspar Weinberger | 6
 Cora Stephan | 6
+Caspar Weinberger | 6
 Chris Hadfield | 6
 Heinrich von Pierer | 6
 Anne Tyler | 6
@@ -11737,8 +11737,8 @@ Eduardo Galeano | 6
 Mousa Dembélé | 6
 George Roy Hill | 6
 Jan Vertonghen | 6
-Steven Adams | 6
 Peter Hintze | 6
+Steven Adams | 6
 Katina Schubert | 6
 Michael J. Saylor | 6
 Valon Behrami | 6
@@ -11884,8 +11884,8 @@ Müge Anlı | 6
 Marcelo Brozović | 6
 Abe Kōbō | 6
 Paul Zipser | 6
-Li Peng | 6
 Alois Konstantin zu Löwenstein-Wertheim-Rosenberg | 6
+Li Peng | 6
 Susanna Tamaro | 6
 Khieu Samphan | 6
 Christl Cranz | 6
@@ -12060,8 +12060,8 @@ Irène Némirovsky | 6
 Jodi Benson | 6
 Peter Hauk | 6
 Clara Morgane | 6
-Bjørn Dæhlie | 6
 Susan Strasberg | 6
+Bjørn Dæhlie | 6
 David S. Goyer | 6
 Jerzy Skolimowski | 6
 John Warner | 6
@@ -12345,8 +12345,8 @@ Natalja Wladimirowna Poklonskaja | 6
 Hans Wilhelm Schlegel | 6
 Harry M. Reid | 6
 Coco Rocha | 6
-George Simion | 6
 Anna Falchi | 6
+George Simion | 6
 Emma Fuhrmann | 6
 Werner Schulz | 6
 Andreas Voglsammer | 6
@@ -12394,8 +12394,8 @@ Fumio Kishida | 6
 Andrew Loog Oldham | 6
 Isabelle Körner | 5
 Scott Morrison | 6
-Tony Brooks | 6
 Lenny Bruce | 6
+Tony Brooks | 6
 Marcel Cerdan | 6
 Radek Štěpánek | 6
 Hans Stuck | 6
@@ -12427,8 +12427,8 @@ Nico Elvedi | 6
 Reinhard Grindel | 6
 Hana Mandlíková | 6
 Richard Bach | 6
-Nikolai von Monpezat | 6
 William Levy | 6
+Nikolai von Monpezat | 6
 Inge Landgut | 6
 Joel Lundqvist | 6
 Jusuf Nurkić | 6
@@ -12504,8 +12504,8 @@ Berndt Seite | 6
 Thomas Partey | 6
 Patrick Leahy | 6
 Reinhard Klimmt | 6
-Robert Donat | 6
 Christine Kangaloo | 6
+Robert Donat | 6
 Paul Bremer | 6
 Pirmin Zurbriggen | 6
 Dan Burn | 6
@@ -12756,8 +12756,8 @@ Atsuto Uchida | 6
 Annie Heger | 6
 Josephine Chaplin | 6
 Jango Edwards | 6
-Lindsay Hoyle | 6
 Lena Schilling | 6
+Lindsay Hoyle | 6
 Janelle James | 6
 Raymond Barre | 6
 Elke Erb | 6
@@ -12799,8 +12799,8 @@ Benedikt Doll | 6
 Saud ibn Faisal | 6
 David Affengruber | 6
 Diant Ramaj | 6
-Leigh-Allyn Baker | 6
 Carola Veit | 6
+Leigh-Allyn Baker | 6
 Chris Smalling | 6
 Wladimir Lwowitsch Maschkow | 6
 Sergei Wladimirowitsch Michalkow | 6
@@ -12888,15 +12888,15 @@ Ani DiFranco | 6
 Marc Girardelli | 6
 Barbara Barrie | 6
 Raoul Walsh | 6
-Fernando Collor de Mello | 6
 Rachel Riley | 6
+Fernando Collor de Mello | 6
 Jasper Cillessen | 6
 Swetlana Alexandrowna Kusnezowa | 6
 Paul Drux | 6
 Hans-Peter Bartels | 6
 Petr Fiala | 6
-Virginia Raggi | 6
 Boudewijn Zenden | 6
+Virginia Raggi | 6
 Guido Crosetto | 6
 Ashton Carter | 6
 Heidi Hetzer | 6
@@ -13018,8 +13018,8 @@ Gao Xingjian | 6
 Kristina vom Dorf | 6
 Dick Bruna | 6
 Derek Carr | 6
-Muhammadu Buhari | 6
 Efraín Ríos Montt | 6
+Muhammadu Buhari | 6
 Barry Jenkins | 6
 Mario Pašalić | 6
 Kaishū Sano | 6
@@ -13056,8 +13056,8 @@ Manuel Fraga Iribarne | 6
 Flavia Pennetta | 6
 Marisa Paredes | 6
 Inna Michailowna Tschurikowa | 6
-Roman Schuchewytsch | 6
 Sven Schipplock | 6
+Roman Schuchewytsch | 6
 Harriet Andersson | 6
 Patrick Hager | 6
 Hansi Burg | 6
@@ -13178,8 +13178,8 @@ Jean-Pierre Beltoise | 6
 Kamla Persad-Bissessar | 6
 Melanie Winiger | 6
 Marie-Antoine Carême | 6
-Kamil Glik | 6
 Maurice Bishop | 6
+Kamil Glik | 6
 Jean-Pierre Jabouille | 6
 Michael Brand | 6
 Jacques Anquetil | 6
@@ -13231,8 +13231,8 @@ Thiago Neves | 6
 Halimah Yacob | 6
 Michel Simon | 6
 Gustav Adolf Scheel | 6
-Inger Christensen | 6
 Henny Reistad | 6
+Inger Christensen | 6
 Gregory van der Wiel | 6
 Liza Marklund | 6
 Castello Lukeba | 6
@@ -13262,8 +13262,8 @@ Jermaine Pennant | 6
 Horst Bienek | 6
 Jeanette Winterson | 6
 Gianluca Scamacca | 6
-Catherine Spaak | 6
 Stikkan Anderson | 6
+Catherine Spaak | 6
 Deandre Ayton | 6
 U Thant | 6
 Gianni Morbidelli | 6
@@ -13479,9 +13479,9 @@ Thomas Pesquet | 6
 Luis Sepúlveda | 6
 Karen Elson | 6
 Chinedu Obasi | 6
-Gonçalo Paciência | 6
 Geraldine von Apponyi | 6
 John Cheever | 6
+Gonçalo Paciência | 6
 Atifete Jahjaga | 6
 Joe Wilkinson | 6
 Paul Muni | 6
@@ -13626,8 +13626,8 @@ Pat Carroll | 7
 Martin Donnelly | 7
 Nikolos Bassilaschwili | 7
 Moritz Körner | 7
-Álvaro Odriozola | 7
 Moritz Volz | 7
+Álvaro Odriozola | 7
 Dirk Bauermann | 7
 Ondrej Duda | 7
 Benjamin Becker | 7
@@ -13733,8 +13733,8 @@ Margaret Sullavan | 7
 Cameron Richardson | 7
 Agnès Jaoui | 7
 Kjetil Jansrud | 7
-José Froilán González | 7
 David Neres | 7
+José Froilán González | 7
 Stephen Kramer Glickman | 7
 Jean d’Ormesson | 7
 Erik Lamela | 7
@@ -13765,8 +13765,8 @@ Dobrica Ćosić | 7
 Brigitte Maier | 7
 Hermann Lang | 7
 Gojko Kačar | 7
-Jean-Jacques Beineix | 7
 Niels Zonneveld | 7
+Jean-Jacques Beineix | 7
 Alessandro Florenzi | 7
 Douglas Santos | 7
 Kyle Kuzma | 7
@@ -14223,16 +14223,16 @@ Josephine Skriver | 7
 Daniel Böhm | 7
 Norbert Gstrein | 7
 Julien Gracq | 7
-Andrei Sergejewitsch Kontschalowski | 7
 Angela Carter | 7
+Andrei Sergejewitsch Kontschalowski | 7
 Jakob Pöltl | 7
 Manfred Mölgg | 7
 Willy Hernangómez | 7
 Dmytro Firtasch | 7
 Andrei Gennadjewitsch Kirilenko | 7
 Dorothee Elmiger | 7
-Max Chilton | 7
 Dorothea Wieck | 7
+Max Chilton | 7
 Jadranka Kosor | 7
 Marko Livaja | 7
 Nicky Oppenheimer | 7
@@ -14247,8 +14247,8 @@ Sim | 7
 Aaron Wan-Bissaka | 7
 Uwe Hünemeier | 7
 George Mikan | 7
-Niccolò Ammaniti | 7
 Zaza Pachulia | 7
+Niccolò Ammaniti | 7
 Brother Theodore | 7
 Friedrich von Preußen | 7
 Cindy McCain | 7
@@ -14325,15 +14325,15 @@ Gordon Hayward | 7
 Giorgio Pantano | 7
 Glen Durrant | 7
 Alexander Granach | 7
-Ewa Kopacz | 7
 Carl Froch | 7
+Ewa Kopacz | 7
 Tyler Adams | 7
 Chris Richards | 7
 Łukasz Fabiański | 7
 Darryl F. Zanuck | 7
 Lois Lowry | 7
-Muriel Barbery | 7
 Guy Grosso | 7
+Muriel Barbery | 7
 Thorben Marx | 7
 Duje Ćaleta-Car | 7
 Santiago Giménez | 7
@@ -14342,8 +14342,8 @@ Fabio Jakobsen | 7
 Deb Fischer | 7
 Axel Merckx | 7
 Ruud Lubbers | 7
-Genki Haraguchi | 7
 Jim Justice | 7
+Genki Haraguchi | 7
 Alexandra Meissnitzer | 7
 Fernando Gago | 7
 Carl Ludwig Habsburg-Lothringen | 7
@@ -14476,9 +14476,9 @@ Dario Šarić | 7
 Peter Liese | 7
 Rustam Nurgalijewitsch Minnichanow | 7
 Niclas Kirkeløkke | 7
-Patrick Wimmer | 7
 Aleix Espargaró | 7
 Adriano Panatta | 7
+Patrick Wimmer | 7
 Hannah Neumann | 7
 CommanderKrieger | 7
 Winston Groom | 7
@@ -14529,8 +14529,8 @@ Katrin Apel | 7
 Udo Schütz | 7
 Hannes Androsch | 7
 Andres Veiel | 7
-Nikolai Alexejewitsch Ostrowski | 7
 Alfred Müller-Armack | 7
+Nikolai Alexejewitsch Ostrowski | 7
 Fatima Mernissi | 7
 Carlos Baleba | 7
 Milly Carlucci | 7
@@ -14553,8 +14553,8 @@ Eric Saade | 7
 Herbert Mies | 7
 Viktor Rossi | 7
 Klaus Wedemeier | 7
-Zeppo Marx | 7
 Jonathan Woodgate | 7
+Zeppo Marx | 7
 Althea Gibson | 7
 Käthe Dorsch | 7
 Tyson Beckford | 7
@@ -14877,8 +14877,8 @@ Bruno Giacomelli | 7
 Olivia Dunne | 7
 Richard Lugar | 7
 Kaho Shibuya | 7
-Alexander Alexandrowitsch Bolschunow | 7
 C. W. Ceram | 7
+Alexander Alexandrowitsch Bolschunow | 7
 Bill Bradley | 7
 Anke Spoorendonk | 7
 Gary Snyder | 7
@@ -15336,8 +15336,8 @@ Vanna White | 7
 Pierre Bérégovoy | 7
 Alberto Juantorena | 7
 Martine Aubry | 7
-Simon Mignolet | 7
 Bruce Bennett | 7
+Simon Mignolet | 7
 Joe Johnson | 7
 Christian Rahn | 7
 Katharina Hacker | 7
@@ -15444,8 +15444,8 @@ Philipp Horn | 7
 Sophia Schneider | 7
 Shashi Kapoor | 7
 Donna Douglas | 7
-Takehiro Tomiyasu | 7
 Svenja Brunckhorst | 7
+Takehiro Tomiyasu | 7
 Sanjay Dutt | 7
 Darius Garland | 7
 Sylvia Bretschneider | 7
@@ -15563,8 +15563,8 @@ Fita Benkhoff | 7
 Choi Kyu-ha | 7
 Fatmir Sejdiu | 7
 Christine Maier | 7
-Hélder Postiga | 7
 Albrecht Haushofer | 7
+Hélder Postiga | 7
 Bettina Bunge | 7
 Natalie Wynn | 7
 Sonny Bill Williams | 7
@@ -15715,8 +15715,8 @@ Mir Hossein Mussawi | 7
 Antônio Rodrigo Nogueira | 7
 Wolfram Berger | 7
 Bradley Beal | 7
-Iwan Andrejewitsch Urgant | 7
 Jo Stafford | 7
+Iwan Andrejewitsch Urgant | 7
 Guy Ligier | 7
 Yohan Cabaye | 7
 Yoan Pablo Hernández | 7
@@ -15752,8 +15752,8 @@ Mustafa Abduldschemil Dschemiljew | 7
 Schanna Borissowna Nemzowa | 7
 Stuart Roosa | 7
 Helen Wills Moody | 7
-Diego Lugano | 7
 Ananya Panday | 7
+Diego Lugano | 7
 Nikola Žigić | 7
 Lill Lindfors | 7
 Nikola Vlašić | 7
@@ -16117,8 +16117,8 @@ Papu Gómez | 7
 Sorin Grindeanu | 7
 Melissa Lee | 7
 Jean-Paul Agon | 7
-Knut von Dänemark | 7
 Bertrand Delanoë | 7
+Knut von Dänemark | 7
 Richard Wright | 7
 Mohammed al-Baschir | 7
 David Garrick | 7
@@ -16472,8 +16472,8 @@ Michail Pawlowitsch Schischkin | 7
 Elisa Mevius | 7
 Mauro Zárate | 7
 Tommaso Giacomel | 7
-Joaquim Alberto Chissano | 7
 Lucas Miedler | 7
+Joaquim Alberto Chissano | 7
 Jeanine Meerapfel | 7
 Lukas Moodysson | 7
 Kevin Painter | 7
@@ -16541,8 +16541,8 @@ Radmila Šekerinska | 7
 Chen Shui-bian | 7
 Henri Richard | 7
 Meg Cabot | 7
-Ileana D’Cruz | 7
 Dennis Gastmann | 7
+Ileana D’Cruz | 7
 Danilo Gallinari | 7
 Hanna Kebinger | 7
 Ville Peltonen | 7
@@ -16555,14 +16555,14 @@ Verónica Castro | 7
 Shruti Haasan | 7
 Declan Donnelly | 7
 Brendan Behan | 7
-José Sócrates | 7
 Ids Postma | 7
+José Sócrates | 7
 Walter Veltroni | 7
 Uisenma Borchu | 7
 Maria Cantwell | 7
 Alexander Bade | 7
-Mauricio Funes | 7
 Bill Johnson | 7
+Mauricio Funes | 7
 Peach Weber | 7
 Luis Alberto Lacalle Pou | 7
 Konrad Heiden | 7
@@ -16658,11 +16658,11 @@ Karoline Offigstad Knotten | 7
 Wolfgang Behrendt | 7
 Heng Samrin | 7
 Karl Darlow | 7
-Sophia de Mello Breyner Andresen | 7
 Michael Berrer | 7
+Sophia de Mello Breyner Andresen | 7
 Tim Pool | 7
-Judy Blume | 7
 Billy Gilmour | 7
+Judy Blume | 7
 Harry Enfield | 7
 Moe Howard | 7
 Ronnie Corbett | 7
@@ -16685,14 +16685,14 @@ Duke Kahanamoku | 7
 Richard Jefferson | 7
 Marco Chiesa | 7
 Scotty Bowman | 7
-Umaro Sissoco Embaló | 7
 Rajeev Ram | 7
+Umaro Sissoco Embaló | 7
 Jamaica Kincaid | 7
 Rob Friend | 7
 Zhang Shuai | 7
 Kurt Marti | 7
-Eduard Nikolajewitsch Uspenski | 7
 Irwin Shaw | 7
+Eduard Nikolajewitsch Uspenski | 7
 David Zobel | 7
 Darrell Hammond | 7
 Kiro Gligorov | 7
@@ -16706,8 +16706,8 @@ Meng Wanzhou | 7
 Julian Barratt | 7
 Ian Livingstone | 7
 Marc Ravalomanana | 7
-Mohamed Nasheed | 7
 Daniel Levy | 7
+Mohamed Nasheed | 7
 Carlos Sastre | 7
 Camille Muffat | 7
 Ingrid Turković-Wendl | 7
@@ -17130,8 +17130,8 @@ Toni-Ann Singh | 7
 Otto Graham | 7
 Thomas Wassberg | 7
 Anders Eggert | 7
-Mario Frick | 7
 Daniel Schultheiß | 7
+Mario Frick | 7
 Roberto Cammarelle | 7
 Steven Zuber | 7
 Peter Atkins | 7
@@ -17206,8 +17206,8 @@ Shon Weissman | 7
 Cilly Aussem | 7
 Sadegh Hedayat | 7
 Hans Keilson | 7
-Tony Rominger | 7
 Lisa Raymond | 7
+Tony Rominger | 7
 Harold Abrahams | 7
 Ben Davies | 7
 Alizé Cornet | 7
@@ -17239,8 +17239,8 @@ Stan Mikita | 7
 Tim Merlier | 7
 Víctor Paz Estenssoro | 7
 Demetri Martin | 7
-Claude Nicollier | 7
 Stefan Lainer | 7
+Claude Nicollier | 7
 Linus Gerdemann | 7
 Johannes Strolz | 7
 Jérôme Rothen | 7
@@ -17716,8 +17716,8 @@ Maria Paudler | 8
 Stephan Jäger | 8
 Lương Cường | 8
 Dražen Dalipagić | 8
-Rudy Gay | 8
 Pascal Quignard | 8
+Rudy Gay | 8
 Dick Smothers | 8
 Falk Boden | 8
 Max Stadler | 8
@@ -17791,8 +17791,8 @@ Sébastien Frey | 8
 Dennis Johnson | 8
 Momir Bulatović | 8
 Wes Unseld | 8
-Maxine Waters | 8
 Andreï Makine | 8
+Maxine Waters | 8
 Gianmaria Bruni | 8
 David Lange | 8
 Conrad Bain | 8
@@ -18254,14 +18254,14 @@ Henrique Capriles | 8
 Satō Eisaku | 8
 Ramazan Özcan | 8
 Monika Bergmann | 8
-Paul Keating | 8
 Lance Stephenson | 8
+Paul Keating | 8
 Alenka Bratušek | 8
 Facundo Campazzo | 8
 Jeff Ross | 8
 Romeo Franz | 8
-Connor Metcalfe | 8
 Jörg Leichtfried | 8
+Connor Metcalfe | 8
 Bianna Golodryga | 8
 Carrie Crowley | 8
 Martin Bartenstein | 8
@@ -18738,9 +18738,9 @@ Andreas Wank-Mockenhaupt | 8
 Kwadwo Asamoah | 8
 Louison Bobet | 8
 Edith Evans | 8
-Denis Suárez | 8
 Henning Schmidtke | 8
 Karen Putzer | 8
+Denis Suárez | 8
 Maria Bueno | 8
 Andrea Ehrig-Mitscherlich | 8
 M’Baye Niang | 8
@@ -19326,8 +19326,8 @@ Ainsley Maitland-Niles | 8
 Etrit Berisha | 8
 Anne McClain | 8
 Adrián López | 8
-Ellen van Dijk | 8
 Hajo Meyer | 8
+Ellen van Dijk | 8
 Reinfried Herbst | 8
 Róbert Mak | 8
 Jon Kyl | 8
@@ -19450,8 +19450,8 @@ Alexander Cejka | 8
 Anton Mosimann | 8
 Fred Kerley | 8
 Conor Coady | 8
-Didier Reynders | 8
 Marcia Fudge | 8
+Didier Reynders | 8
 Tom Lantos | 8
 Laurent Jans | 8
 Hermann Hauser | 8
@@ -19461,8 +19461,8 @@ Tim Schneider | 8
 Dalia Itzik | 8
 Katarina Johnson-Thompson | 8
 Philipp Schwethelm | 8
-Jean-Louis Borloo | 8
 Jack Layton | 8
+Jean-Louis Borloo | 8
 İsmet Akpınar | 8
 Pablo Hernández | 8
 Didier Défago | 8
@@ -19503,8 +19503,8 @@ Virgil Widrich | 8
 Tamara Sedmak | 8
 Ștefan Radu | 8
 Klemen Slakonja | 8
-Pat Cox | 8
 Ahmadou Kourouma | 8
+Pat Cox | 8
 Benny Cristo | 8
 Konstantin Lwowitsch Ernst | 8
 Daniel Vasella | 8
@@ -20029,8 +20029,8 @@ Audley Harrison | 8
 Aymen Abdennour | 8
 Max Aub | 8
 Yordenis Ugás | 8
-Jaka Bijol | 8
 Wjatscheslaw Hlaskow | 8
+Jaka Bijol | 8
 Erik Morales | 8
 Odise Roshi | 8
 Nello Pagani | 8
@@ -20754,8 +20754,8 @@ Justin Hubner | 8
 Barbara Weiler | 8
 Anita Görbicz | 8
 Teresa Brewer | 8
-Toshiki Kaifu | 8
 Tyrrell Hatton | 8
+Toshiki Kaifu | 8
 Paul-José Mpoku | 8
 Stefan Härtel | 8
 Sergei Bagapsch | 8
@@ -21453,9 +21453,9 @@ Don Hutson | 8
 Rebecca Soni | 8
 Stéphane Stoecklin | 8
 Ljudmila Stefanowna Petruschewskaja | 8
-Yuriko, Prinzessin Mikasa | 8
 Naoko Takahashi | 8
 Maurren Higa Maggi | 8
+Yuriko, Prinzessin Mikasa | 8
 Markel Susaeta | 8
 Petar Nenadić | 8
 Athing Mu | 8
@@ -21493,8 +21493,8 @@ Abdelkader Bensalah | 8
 Bence Bánhidi | 8
 Rio Mavuba | 8
 Sverrir Ingi Ingason | 8
-Oswaldo López Arellano | 8
 Simone Niggli-Luder | 8
+Oswaldo López Arellano | 8
 Mátyás Szűrös | 8
 Samuel Sánchez | 8
 Jules Albert Wijdenbosch | 8
@@ -21503,8 +21503,8 @@ Derviş Eroğlu | 8
 Stephen Warnock | 8
 Paolo Nespoli | 8
 Margaret Chan | 8
-Don Schollander | 8
 Barend Biesheuvel | 8
+Don Schollander | 8
 Francis Obikwelu | 8
 Shirley Strickland de la Hunty | 8
 Brigitte Totschnig | 8
@@ -21554,9 +21554,9 @@ Prithvirajsing Roopun | 9
 Magdaléna Rybáriková | 9
 Marc Garneau | 9
 Johnny Isakson | 9
-Irina-Camelia Begu | 9
 Hugo Loetscher | 9
 Anna Mitgutsch | 9
+Irina-Camelia Begu | 9
 Nikola Špirić | 9
 Rodrigo Chaves | 9
 Peter Monteverdi | 9
@@ -21567,12 +21567,12 @@ Andreas Granqvist | 9
 Anna Karolína Schmiedlová | 9
 Yıldırım Akbulut | 9
 Stephanie Wilson | 9
-Klára Koukalová | 9
 Jean-Michel Sama Lukonde | 9
 Leo Buscaglia | 9
+Klára Koukalová | 9
 Lisbeth Trickett | 9
-Nathalie Dechy | 9
 George Allen | 9
+Nathalie Dechy | 9
 Jiří Paroubek | 9
 Park Tae-hwan | 9
 Juan Mónaco | 9
@@ -21580,8 +21580,8 @@ Fay Bainter | 9
 Yannick Agnel | 9
 Marí Bin Amude Alkatiri | 9
 Klaus Ebner | 9
-Casey Dellacqua | 9
 Paul Richter | 9
+Casey Dellacqua | 9
 Oguchi Onyewu | 9
 Mireia Belmonte | 9
 Robbie McEwen | 9
@@ -21743,8 +21743,8 @@ Jordan Farmar | 9
 Ben Wallace (Politiker) | 9
 Theodoros Papaloukas | 9
 Tom Carper | 9
-Paul-Henri Mathieu | 9
 Michael Grabner | 9
+Paul-Henri Mathieu | 9
 Anderson Varejão | 9
 At-Tayyib Salih | 9
 Sven Tumba | 9
@@ -21790,10 +21790,10 @@ Wyomia Tyus | 9
 Mahiedine Mekhissi | 9
 Evelyn Sharma | 9
 Léa Pool | 9
-Su Tseng-chang | 9
 Churandy Martina | 9
 Guillermo Cabrera Infante | 9
 Malalai Joya | 9
+Su Tseng-chang | 9
 Edmonde Charles-Roux | 9
 Kamisese Mara | 9
 Parry O’Brien | 9
@@ -21938,8 +21938,8 @@ Michael Woods | 9
 Christian Maggio | 9
 Anthony Réveillère | 9
 Sari Essayah | 9
-Shahbaz Bhatti | 9
 Jordy Clasie | 9
+Shahbaz Bhatti | 9
 Penelope Heyns | 9
 Sergi Samper | 9
 Yvonne van Gennip | 9
@@ -22094,8 +22094,8 @@ Robert Farah | 9
 Vincent Defrasne | 9
 Thomas Kahlenberg | 9
 Dušan Lajović | 9
-Amr Mussa | 9
 Alessandro Ballan | 9
+Amr Mussa | 9
 Aslan Bschania | 9
 Galina Alexejewna Kulakowa | 9
 Hubert Marischka | 9
@@ -22937,8 +22937,8 @@ Ilja Nikolajewitsch Brysgalow | 9
 Brad Guzan | 9
 Marie Eleonore zu Wied | 9
 Thomas Bjørn | 9
-Slobodan Rajković | 9
 Ann-Marie MacDonald | 9
+Slobodan Rajković | 9
 Leonid Tschernowezkyj | 9
 Tom Kite | 9
 Retief Goosen | 9
@@ -23072,14 +23072,14 @@ Jonas Lössl | 9
 Gaëtan Haas | 9
 Stephen Hunt | 9
 Minjee Lee | 9
-Pedro León | 9
 Paul Casey | 9
+Pedro León | 9
 Willi Agatz | 9
 Caterina Fake | 9
 Leopoldine Konstantin | 9
 Steve Stricker | 9
-Paulo da Silva | 9
 Werner Schwarz | 9
+Paulo da Silva | 9
 Stefan Mitrović | 9
 Kathrin Bertschy | 9
 Birgit Treiber | 9
@@ -23088,8 +23088,8 @@ Katharina Kramer | 9
 Kerstin Kielgaß | 9
 Steed Malbranque | 9
 Maurice Strong | 9
-Patrick Müller | 9
 Eva-Maria ten Elsen | 9
+Patrick Müller | 9
 John Moffat | 9
 Ernst-Joachim Küppers | 9
 Martin Blumenau | 9
@@ -23177,8 +23177,8 @@ Junior Hoilett | 9
 Ulises de la Cruz | 9
 Cristiano Doni | 9
 Ivo Rüthemann | 9
-Mattia Caldara | 9
 Morgan Pressel | 9
+Mattia Caldara | 9
 Ernst Waldbrunn | 9
 Ruslana Pyssanka | 9
 Craig Stadler | 9
@@ -23400,8 +23400,8 @@ Barthélemy Boganda | 9
 Firyal Irshaid | 9
 Salman bin Sultan Al Saud | 9
 Thomas Burke | 9
-Gary Caldwell | 9
 Dagmar Roth-Behrendt | 9
+Gary Caldwell | 9
 Betty Compson | 9
 Matthew Etherington | 9
 Ruth Hieronymi | 9
@@ -23587,8 +23587,8 @@ Michael Marx | 9
 Danny Baggish | 9
 Dieter R. Fuchs | 9
 Sasha Di Capri | 9
-Benik Afobe | 9
 Emmanuel Mayuka | 9
+Benik Afobe | 9
 Reyad Danah | 9
 Torsten Koch | 9
 Sophie Meister | 9
@@ -23599,8 +23599,8 @@ Didier Sornette | 9
 Bartosz Kapustka | 9
 Peter Hotez | 9
 Tanja Jess | 9
-Barry Bannan | 9
 Bernd Hebecker | 9
+Barry Bannan | 9
 Hannah Witton | 9
 Thomas Bruchhäuser | 9
 Marco Ehrenfried | 9
@@ -24257,8 +24257,8 @@ Jerry Colonna | 9
 Vanessa Brown | 9
 Iajuddin Ahmed | 9
 Ernst Loof | 9
-Maurizio Micheli | 9
 Georges Vézina | 9
+Maurizio Micheli | 9
 Miguel Crespo | 9
 Thomas Rohregger | 9
 Reda Khadra | 9
@@ -24749,6 +24749,7 @@ Neil Taylor | 9
 Susanna Kubelka | 9
 Hilde Maroff | 9
 Gerhard Nenning | 9
+Arne Duncan | 9
 Wladimir Wiktorowitsch Aksjonow | 9
 Hansheinrich Kummerow | 9
 Mubarak Wakaso | 9
@@ -24774,8 +24775,8 @@ Hansi Niese | 9
 Olga Orozco | 9
 Niklas Hoheneder | 9
 Claire Rommer | 9
-Khuang Aphaiwong | 9
 Lenore Aubert | 9
+Khuang Aphaiwong | 9
 Giorgio De Simone | 9
 Muhammad Khan Junejo | 9
 Anna-Maria Alexandri | 9
@@ -24875,8 +24876,8 @@ Jonas Baumann | 9
 Max Neufeld | 9
 Kassim Majaliwa | 9
 Attilio Bignasca | 9
-Leisel Jones | 9
 Mariano Andújar | 9
+Leisel Jones | 9
 Giorgio Mondini | 9
 Álvaro Martín | 9
 Grigol Mgaloblischwili | 9
@@ -24888,7 +24889,6 @@ Susan Bandecchi | 9
 Muchammedkaly Abylgasijew | 9
 Aleksander Klumberg | 9
 Domitien Ndayizeye | 9
-Arne Duncan | 9
 Yaimé Pérez | 9
 Nigʻmatilla Yoʻldoshev | 9
 Ahti Karjalainen | 9
@@ -24925,8 +24925,8 @@ David Andersen | 9
 Ibrahim Mahlab | 9
 Bernard Makuza | 9
 Fritz Chervet | 9
-Carlos Delfino | 9
 Tallis Obed Moses | 9
+Carlos Delfino | 9
 Zhai Zhigang | 9
 Sato Kilman | 9
 James McCarthy | 9
@@ -24936,8 +24936,8 @@ Juan Gelman | 9
 Vasile Tarlev | 9
 Seni Pramoj | 9
 Manuel Serifo Nhamadjo | 9
-Yan Zi | 9
 Vicente Iborra | 9
+Yan Zi | 9
 Margit Barnay | 9
 Florian Burkhardt | 9
 Ludwig Stössel | 9
@@ -24964,8 +24964,8 @@ Lia Manoliu | 9
 Mirko Ellis | 9
 Emmanuel Korir | 9
 Krishan Kant | 9
-Justinas Marcinkevičius | 9
 Matej Tóth | 9
+Justinas Marcinkevičius | 9
 Emanuel Reicher | 9
 Monica Zanchi | 9
 Arun Jaitley | 9
@@ -24985,8 +24985,8 @@ Nina Apollonowna Ponomarjowa | 9
 Hilmar Baunsgaard | 9
 Heli Rantanen | 9
 Hedda Vernon | 9
-Iurie Leancă | 9
 Krisztián Pars | 9
+Iurie Leancă | 9
 Ernst Rückert | 9
 Daniel Kablan Duncan | 9
 Bob Richards | 9
@@ -25011,13 +25011,13 @@ Ingrid Eberle | 9
 Krista Nell | 9
 Liu Hong | 9
 Georg Mayer | 9
-Denzil Douglas | 9
 Allen Johnson | 9
+Denzil Douglas | 9
 Curdin Perl | 9
 Christophe Soglo | 9
 Ramūnas Šiškauskas | 9
-John Lyng | 9
 Anja Weber | 9
+John Lyng | 9
 Natalja Nikolajewna Antjuch | 9
 Chetan Bhagat | 9
 Đặng Thị Ngọc Thịnh | 9
@@ -25033,8 +25033,8 @@ Esther Brand | 9
 Galina Woskobojewa | 9
 Pierre Gamarra | 9
 Rolf Schweiger | 9
-Natalija Dobrynska | 9
 Sébastien Bassong | 9
+Natalija Dobrynska | 9
 Elżbieta Krzesińska | 9
 Lauren Davis | 9
 Aristidis Konstantinidis | 9
@@ -25062,8 +25062,8 @@ Laxmi Prasad Devkota | 9
 Enchbatyn Badar-Uugan | 9
 Otis Davis | 9
 Constantina Diță | 9
-Robert Behnken | 9
 Ida Vitale | 9
+Robert Behnken | 9
 Christian Olsson | 9
 Stephen Ward | 9
 Tessy Thomas | 9
@@ -25112,8 +25112,8 @@ Rami Hamdallah | 9
 Étienne Mourrut | 9
 Somdev Devvarman | 9
 Lionel Aingimea | 9
-Pavel Filip | 9
 Jelena Anatoljewna Laschmanowa | 9
+Pavel Filip | 9
 Chanelle Scheepers | 9
 Ilmari Salminen | 9
 Bruno Decarli | 9
@@ -25131,8 +25131,8 @@ Bronislovas Lubys | 9
 Teddy Tamgho | 9
 Grit Hegesa | 9
 Elisabeth Schnell | 9
-Surab Noghaideli | 9
 Eva Speyer | 9
+Surab Noghaideli | 9
 Nebojša Radmanović | 9
 Lotte Friis | 9
 Helene Madison | 9
@@ -25146,8 +25146,8 @@ Verghese Kurien | 9
 Tianna Bartoletta | 9
 Hans Marr | 9
 Rafik Halliche | 9
-P. T. Usha | 9
 Retno Marsudi | 9
+P. T. Usha | 9
 Alfred Kirwa Yego | 9
 Walter Buser | 9
 Hans Sternberg | 9
@@ -25233,8 +25233,8 @@ Oda Mikio | 10
 Sam Morsy | 10
 Bronte Campbell | 10
 Pawel Wladimirowitsch Winogradow | 10
-Bako Sahakjan | 10
 Carl Robie | 10
+Bako Sahakjan | 10
 Kōsuke Hagino | 10
 Maxie Long | 10
 Alphonse Massemba-Débat | 10
@@ -26189,9 +26189,9 @@ Servílio de Oliveira | 10
 Naledi Pandor | 10
 Massimiliano Rosolino | 10
 Marcus Johansson | 10
-Ádám Lang | 10
 Sami Salo | 10
 Jeffrey Skoll | 10
+Ádám Lang | 10
 Claudio Barrientos | 10
 Mattias Öhlund | 10
 Alexander Gennadjewitsch Legkow | 10
@@ -26328,8 +26328,8 @@ Daniel Rickardsson | 10
 Andrij Derysemlja | 10
 Sami Jauhojärvi | 10
 Donald Louis Evans | 10
-Túlio de Melo | 10
 Anna Iwanowna Bogali-Titowez | 10
+Túlio de Melo | 10
 Louis Dufour | 10
 Ahmed Miitig | 10
 Alex Harvey | 10
@@ -26398,9 +26398,9 @@ Isabel Gemio | 10
 Jiří Drahoš | 10
 Bianca Maria Piccinino | 10
 María Teresa Campos | 10
-Stephen Kelly | 10
 Annastacia Palaszczuk | 10
 Ciaran Clark | 10
+Stephen Kelly | 10
 Patricia Schmid | 10
 Devon Allen | 10
 Nadiem Makarim | 10
@@ -26531,8 +26531,8 @@ Robert Breiter | 10
 Marillyn Hewson | 10
 Michael Campbell | 10
 Sílvia Marsó | 10
-Roberto Trashorras | 10
 Charles Oser | 10
+Roberto Trashorras | 10
 Corey Pavin | 10
 Joel Obi | 10
 Stefan Šćepović | 10
@@ -26619,8 +26619,8 @@ Flore Revalles | 10
 Marco Weber | 10
 Paul Ludwig Stein | 10
 Maciej Rybus | 10
-Pablo Barrera | 10
 Karin Huttary | 10
+Pablo Barrera | 10
 Peter Jacobsen | 10
 Tsandzile Dlamini | 10
 Jovian Hediger | 10
@@ -26638,8 +26638,8 @@ Claude Hêche | 10
 Mousse Boulanger | 10
 Charles P. Slichter | 10
 Marek Hilšer | 10
-Omar Bravo | 10
 Jon Skolmen | 10
+Omar Bravo | 10
 Ola Brown | 10
 Yamna Lobos | 10
 Claude Lafortune | 10
@@ -27020,9 +27020,9 @@ Søren Hansen | 10
 John Ball | 10
 Tim Clark | 10
 Nicolás Pareja | 10
-Matt Targett | 10
 Wansa | 10
 Steve Maish | 10
+Matt Targett | 10
 Lee Elder | 10
 Precious Ogbevoen | 10
 Ernst Bach | 10
