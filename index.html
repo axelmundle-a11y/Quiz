@@ -213,6 +213,29 @@ input,select{font:16px var(--font);border:1px solid var(--input-line);border-rad
 .buzz:active:not(:disabled){box-shadow:0 3px 0 #4a2a2c,0 6px 12px rgba(0,0,0,.18)}
 .buzz:disabled{background:radial-gradient(circle at 34% 28%,#d9d2c8,#b3aa9e 50%,#8d857a);box-shadow:0 10px 0 #77706a}
 .buzz.me{background:radial-gradient(circle at 34% 28%,#9cc7bf,#6b9c94 46%,#3f645d);box-shadow:0 10px 0 #34514c,0 14px 22px rgba(0,0,0,.18)}
+
+/* Bibliothek: Filter am Rand */
+.libwrap{display:grid;gap:16px}
+@media(min-width:900px){.libwrap{grid-template-columns:280px minmax(0,1fr);align-items:start}.libside{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}}
+.sidebox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sidebox>summary{cursor:pointer;font-weight:700;color:var(--primary);font-size:1.1rem;min-height:32px}
+@media(min-width:900px){.sidebox>summary{pointer-events:none;list-style:none}.sidebox>summary::-webkit-details-marker{display:none}}
+.diffbox{margin:8px 0 16px}
+.diffhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.diffhead span{font-weight:700;color:var(--primary)}
+.drange{position:relative;height:36px}
+.dtrack{position:absolute;left:11px;right:11px;top:15px;height:6px;border-radius:3px;background:var(--line)}
+.dfill{position:absolute;top:0;bottom:0;background:var(--primary);border-radius:3px}
+.drange input[type=range]{position:absolute;left:0;right:0;top:4px;width:100%;margin:0;padding:0;min-height:0;height:28px;border:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.drange input[type=range]::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--surface);border:3px solid var(--primary);cursor:pointer}
+.drange input[type=range]::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;background:var(--surface);border:3px solid var(--primary);cursor:pointer}
+.drange input[type=range]::-webkit-slider-runnable-track{background:none}
+.drange input[type=range]::-moz-range-track{background:none}
+.dscale{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.sidecats>b{display:block;margin-bottom:6px}
+.libside .cgroup{padding:6px 10px}
+.libside .chips{gap:6px}
+.libside .chip{padding:4px 10px;font-size:14px}
 </style>
 </head>
 <body>
@@ -378,8 +401,24 @@ window.FIREBASE_CONFIG = {
     <div class="card">
       <h2>Aus der Bibliothek</h2>
       <p class="muted" id="libStatus" style="margin:0 0 10px">Öffne diesen Bereich, um die Bibliothek zu laden.</p>
-      <div class="chips" id="libCats"></div>
-      <div class="row" style="margin:12px 0">
+      <div class="libwrap">
+      <aside class="libside" aria-label="Filter">
+        <details class="sidebox" id="sideBox" open>
+          <summary>Filter</summary>
+          <div class="diffbox">
+            <div class="diffhead"><b>Schwierigkeit</b><span id="diffLbl">1 bis 10</span></div>
+            <div class="drange" id="dRange">
+              <div class="dtrack"><div class="dfill" id="dFill"></div></div>
+              <input type="range" id="diffMin" min="1" max="10" step="1" value="1" aria-label="Schwierigkeit mindestens">
+              <input type="range" id="diffMax" min="1" max="10" step="1" value="10" aria-label="Schwierigkeit höchstens">
+            </div>
+            <div class="dscale"><span>1 · kennt jeder</span><span>10 · kaum bekannt</span></div>
+          </div>
+          <div class="sidecats"><b>Kategorien</b><div id="libCats"></div></div>
+        </details>
+      </aside>
+      <div class="libmain">
+      <div class="row" style="margin:0 0 12px">
         <input id="libSearch" placeholder="Name oder Kategorie suchen" style="flex:1 1 200px" aria-label="Bibliothek durchsuchen">
         <button id="libReload">Neu laden</button>
       </div>
@@ -393,6 +432,8 @@ window.FIREBASE_CONFIG = {
       <p class="note" id="libNote" aria-live="polite" style="font-weight:700"></p>
       <ul class="libgrid" id="libGrid"></ul>
       <button id="libMore" hidden>Mehr anzeigen</button>
+      </div>
+      </div>
       <p class="note">Tippe auf ein Bild, um es ins Quiz zu nehmen oder wieder herauszunehmen. Jede Person kommt nur einmal ins Quiz, auch wenn sie in mehreren gewählten Kategorien steht. Personen pflegst du in GitHub in der Datei „bibliothek.txt“, eigene Fotos im Ordner „bilder“.</p>
     </div>
     <div class="card">
@@ -1085,7 +1126,7 @@ async function resolveWiki(entries, force){
 }
 async function loadLib(force){
   const st = $('#libStatus');
-  if (!force) { const c = ls.get('wbi-lib11', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
+  if (!force) { const c = ls.get('wbi-lib12', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
   if (libLoading) return; libLoading = true; st.textContent = 'Lade Bibliothek …';
   try {
     const [list, paths] = await Promise.all([fetchList(), fetchTree().catch(e => { st.textContent = e.message; return []; })]);
@@ -1104,11 +1145,12 @@ async function loadLib(force){
       if (it.clubs && Object.keys(it.clubs).length) { const e = map.get(normA(it.name)); if (e) e.clubs = Object.assign(e.clubs || {}, it.clubs); }
     }
     LIB = [...map.values()];
-    for (const e of LIB) { const s = SCORES.get(e.key); if (!s) continue; e.score = s; e.cats = e.cats.filter(c => !c.startsWith('Schwierigkeit/')); e.cats.push('Schwierigkeit/' + (s === 1 ? '1 · kennt jeder' : s === 10 ? '10 · kaum bekannt' : 'Stufe ' + s)); }
+    for (const e of LIB) { const s = SCORES.get(e.key); if (!s) continue; e.score = s; }
+    for (const e of LIB) e.cats = e.cats.filter(c => !c.startsWith('Schwierigkeit/'));
     forceWiki = !!force;
     try { const ps = await db.ref('libpicks').once('value'); const pk = vals(ps.val()); for (const e of LIB) { const s = pk[e.key.replace(/[.#$\[\]\/]/g, '_')]; if (typeof s === 'string' && (WIKI_RE.test(s) || OWN_RE.test(s))) e.src = s; } } catch (err) {}
     LIB.sort((a, b) => a.name.localeCompare(b.name, 'de'));
-    ls.set('wbi-lib11', {t: Date.now(), list: LIB});
+    ls.set('wbi-lib12', {t: Date.now(), list: LIB});
     renderLib();
   } catch (e) { st.textContent = 'Bibliothek konnte nicht geladen werden: ' + e.message; }
   libLoading = false;
@@ -1118,9 +1160,9 @@ const isIn = (e, s) => s.has(e.key) || (e.src && s.has('src:' + e.src));
 function libPool(){
   const q = normA($('#libSearch').value);
   if (clubFilter) return clubMembers().filter(e => !q || normA(e.name).includes(q));
-  const diff = new Set([...selCats].filter(c => c.startsWith('Schwierigkeit/'))), main = new Set([...selCats].filter(c => !c.startsWith('Schwierigkeit/')));
-  return LIB.filter(e => (main.size ? e.cats.some(c => main.has(c)) : diff.size > 0)
-    && (!diff.size || !e.cats.some(c => c.startsWith('Schwierigkeit/')) || e.cats.some(c => diff.has(c)))
+  const main = new Set([...selCats].filter(c => !c.startsWith('Schwierigkeit/'))), [dMin, dMax] = diffRange();
+  return LIB.filter(e => main.size && e.cats.some(c => main.has(c))
+    && (!e.score || (e.score >= dMin && e.score <= dMax))
     && (!q || normA(e.name + ' ' + e.cats.join(' ')).includes(q)));
 }
 function renderLib(){
@@ -1139,7 +1181,7 @@ function renderLib(){
   $('#libStatus').textContent = LIB.length ? `${LIB.length} Personen in ${names.length} Kategorien` + (noImg ? ` · ${noImg} ohne Bild` : '') + (selCats.size ? '' : ' · Wähle oben eine oder mehrere Kategorien.') : 'Noch keine Bibliothek gefunden (bibliothek.txt oder Ordner „bilder“).';
   const have = inQuizKeys(), pool = libPool();
   const avail = pool.filter(e => !(e.tried && !e.src) && !isIn(e, have)).length;
-  $('#libAvail').textContent = clubFilter ? `Filter: ${clubFilter.club} · ${clubFilter.k.replace(/ \*$/, ', alle Saisons')} – ${pool.length} Spieler, davon ${avail} noch nicht im Quiz.` : (selCats.size ? `${pool.length} Personen in der Auswahl, davon ${avail} noch nicht im Quiz.` : '');
+  $('#libAvail').textContent = clubFilter ? `Filter: ${clubFilter.club} · ${clubFilter.k.replace(/ \*$/, ', alle Saisons')} – ${pool.length} Spieler, davon ${avail} noch nicht im Quiz.` : (selCats.size ? `${pool.length} Personen in der Auswahl (Schwierigkeit ${diffRange().join(' bis ')}), davon ${avail} noch nicht im Quiz.` : '');
   renderClubUI();
   $('#libGrid').innerHTML = pool.slice(0, libShow).map(e => { const on = isIn(e, have);
     return `<li class="${on ? 'in' : ''}"><button data-k="${esc(e.key)}" aria-pressed="${on}" aria-label="${esc(e.name)}" ${!e.src && e.tried ? 'disabled' : ''}>${e.src ? (OWN_RE.test(e.src) ? `<img src="${esc(ownCache[e.src.slice(4)] || '')}" data-own="${esc(e.src.slice(4))}" alt="">` : `<img src="${esc(gridUrl(e.src))}" alt="" loading="lazy">`) : ''}<span class="st">${on ? 'Im Quiz' : (e.src ? '+' : (e.tried ? 'kein Bild' : 'lädt …'))}</span>${e.score ? `<span class="sc" style="--s:${e.score}" title="Schwierigkeit ${e.score} von 10">${e.score}</span>` : ''}<span class="lb">${esc(e.name)}</span></button><button class="alt" data-alt="${esc(e.key)}">${e.src ? 'Anderes Bild' : 'Bild suchen'}</button><div class="tools2"><a class="alt" href="https://www.google.com/search?tbm=isch&amp;q=${encodeURIComponent(e.name)}" target="_blank" rel="noopener">Google</a><button class="alt" data-own="${esc(e.key)}">Eigenes Bild</button></div></li>`; }).join('');
@@ -1219,7 +1261,7 @@ function setPick(e, s){
   e.src = s;
   if (db) db.ref('libpicks/' + pickKey(e.key)).set(s).catch(() => {});
   if (OWN_RE.test(s)) loadOwn(s.slice(4));
-  ls.set('wbi-lib11', {t: Date.now(), list: LIB});
+  ls.set('wbi-lib12', {t: Date.now(), list: LIB});
   const id = Q.order.find(i => normA(Q.ans[i]) === e.key);
   if (id) {
     const nid = 'L' + rid(9), ix = Q.order.indexOf(id);
@@ -1477,6 +1519,19 @@ async function addResolved(cands, n){
   addLib(pick);
 }
 
+
+/* ---------- Schwierigkeit von–bis ---------- */
+function diffRange(){ const a = Number($('#diffMin').value) || 1, b = Number($('#diffMax').value) || 10; return [Math.min(a, b), Math.max(a, b)]; }
+function paintDiff(){ const [a, b] = diffRange(); $('#diffLbl').textContent = a === b ? 'nur ' + a : a + ' bis ' + b; $('#dFill').style.left = ((a - 1) / 9 * 100) + '%'; $('#dFill').style.right = ((10 - b) / 9 * 100) + '%'; }
+(function(){
+  const s = ls.get('wbi-diff', null); if (Array.isArray(s)) { $('#diffMin').value = s[0]; $('#diffMax').value = s[1]; }
+  const on = which => { let a = Number($('#diffMin').value), b = Number($('#diffMax').value);
+    if (a > b) { if (which === 'min') $('#diffMax').value = a; else $('#diffMin').value = b; }
+    ls.set('wbi-diff', diffRange()); paintDiff(); libShow = 60; renderLib(); };
+  $('#diffMin').addEventListener('input', () => on('min')); $('#diffMax').addEventListener('input', () => on('max'));
+  paintDiff();
+  if (window.matchMedia && matchMedia('(max-width:899px)').matches) $('#sideBox').open = false;
+})();
 }
 </script>
 </body>
