@@ -6226,3 +6226,1686 @@ Hugo Lloris | 5
 Miriam Pielhau | 4
 Cato der Ältere | 9
 Culture Beat | 5
+# --- Durchsicht Stufe 5 ---
+Oliver Geissen | 3
+Reinhold Beckmann | 3
+Sabine Christiansen | 3
+Marcel Hirscher | 4
+Hermann Maier | 4
+Martina Hingis | 3
+Beatrice Egli | 3
+Dagi Bee | 4
+LeFloid | 4
+Sophia Thiel | 4
+Christian Rach | 4
+Bernhard Langer | 4
+Britta Steffen | 4
+Linda Zervakis | 3
+Daniel Hartwich | 3
+Willi Weitzel | 3
+Christina Stürmer | 4
+Jürgen Domian | 4
+Bernd Stelter | 3
+Hansi Hinterseer | 3
+Andy Borg | 3
+Waris Dirie | 4
+Stan Wawrinka | 4
+Bono | 2
+Dirk Niebel | 4
+Svenja Schulze | 4
+Bettina Stark-Watzinger | 4
+Steffi Lemke | 4
+Hubert von Goisern | 4
+Fips Asmussen | 4
+Lara Gut-Behrami | 4
+Heinz Sielmann | 4
+Marco Huck | 4
+Sven Ottke | 4
+Claudia Pechstein | 4
+Ulrike Nasse-Meyfarth | 6
+Jürgen Hingsen | 6
+Arved Fuchs | 6
+Ulf Merbold | 6
+Thomas Reiter | 6
+Matthias Maurer | 6
+Willy Astor | 4
+Urban Priol | 3
+Kalle Pohl | 4
+Thomas Hermanns | 4
+Tine Wittler | 3
+Léa Linster | 4
+Heston Blumenthal | 6
+Wolfgang Puck | 6
+Alain Ducasse | 7
+Joël Robuchon | 8
+Nigella Lawson | 6
+Marco Pierre White | 7
+René Redzepi | 8
+Lizzo | 4
+Fred again.. | 7
+Captain Jack | 4
+Culcha Candela | 4
+Glasperlenspiel | 4
+Ben Zucker | 4
+Laith Al-Deen | 4
+Purple Schulz | 4
+Middle of the Road | 6
+Girls Aloud | 7
+The Temptations | 6
+Boyz II Men | 6
+Huey Lewis & the News | 6
+Ike & Tina Turner | 5
+J Balvin | 6
+Anitta | 8
+Markiplier | 6
+Dream | 8
+Sturmwaffel | 7
+Johanna Klum | 4
+Aleksandra Bechtel | 4
+Sophia Vegas | 4
+Sarah Knappik | 4
+Mirja du Mont | 4
+Jana Beller | 6
+Lorena Rae | 6
+Jörg Draeger | 4
+Petra Gerster | 4
+Theo Koll | 6
+Michail Paweletz | 6
+Markus Preiß | 6
+Sandra Rieß | 6
+Tatjana Geßler | 6
+Carolin Reiber | 4
+Maxi Biewer | 4
+Gunther Emmerlich | 4
+Peter Kraus | 4
+Rainhard Fendrich | 4
+Patricia Kelly | 4
+Siw Malmkvist | 6
+Margot Eskens | 6
+Horaz | 9
+Rani Mukerji | 8
+Palmer Luckey | 9
+Dario Fo | 8
+Jerry Rice | 9
+Günter de Bruyn | 9
+Liu Yifei | 8
+Michael Cimino | 9
+Lakeith Stanfield | 8
+Joseph Cotten | 8
+Andy Richter | 9
+Mike Godwin | 10
+Milorad Dodik | 9
+Alice, Duchess of Gloucester | 10
+Robert Taylor | 9
+James Whitmore | 9
+Joe Burrow | 10
+Jill Hennessy | 8
+Rachael Taylor | 8
+Islom Karimov | 9
+Peter Finch | 9
+Mikel Oyarzabal | 8
+Hanya Yanagihara | 9
+Patrick Ewing | 8
+Isabella zu Dänemark | 10
+Ernst Lubitsch | 9
+Rita Levi-Montalcini | 9
+Spiro Agnew | 10
+Stephen Tobolowsky | 9
+Christian Danner | 8
+Tobe Hooper | 9
+Auliʻi Cravalho | 9
+Samia Suluhu Hassan | 10
+Çağatay Ulusoy | 9
+Sean Baker | 9
+Marley Shelton | 9
+Jim Clark | 8
+Emily Carey | 9
+Brigitte Helm | 9
+Lasse Hallström | 9
+Kim Soo-hyun (Schauspieler, 1988) | 9
+Chris Paul | 8
+Albert Brooks | 8
+Leandro Paredes | 8
+Capucine | 9
+Gustavo Petro | 9
+Song Joong-ki | 9
+Diego Velázquez | 9
+Ronald Lauder | 9
+Andrew Cuomo | 8
+Ali Daei | 9
+Sugar Ray Robinson | 8
+Chris Hughes | 9
+Jean-Jacques Annaud | 9
+Michele Alboreto | 8
+Eric Braeden | 9
+Laurent-Désiré Kabila | 9
+Ed Miliband | 8
+Claire Bloom | 9
+John Mahoney | 8
+Giorgio Napolitano | 8
+Madeline Kahn | 9
+Ken Loach | 9
+Maiara Walsh | 9
+Kirsty Coventry | 9
+Charles G. Koch | 9
+Ahmad Yasin | 9
+Jetsun Pema | 10
+Dacia Maraini | 10
+Abdullah Gül | 8
+Tschulpan Nailjewna Chamatowa | 10
+Brian Epstein | 9
+Tharman Shanmugaratnam | 10
+David Henrie | 8
+Euripides | 9
+Holger Rune | 8
+James Mangold | 9
+Eugène Ionesco | 9
+Franco Zeffirelli | 9
+Uzo Aduba | 9
+Cassandra Clare | 9
+Joyce Carol Oates | 9
+Jackie Gleason | 9
+Changpeng Zhao | 9
+Nancy Meyers | 9
+Hyun Bin | 9
+Claude Jade | 9
+Richard Donner | 8
+Steve Reeves | 8
+Thomas Massie | 10
+Nathan Kress | 9
+Choe Ryong-hae | 10
+Jovenel Moïse | 10
+Jean Seberg | 8
+Suzy Amis | 9
+Gabriel Bortoleto | 8
+Sandra Bernhard | 9
+Joanna García | 9
+Catherine Tate | 8
+Wolfram von Eschenbach | 8
+Süleyman Demirel | 9
+Burak Yılmaz | 8
+Richard Lewis | 9
+Aliko Dangote | 9
+Nick Swardson | 8
+James Clerk Maxwell | 9
+Alia Shawkat | 9
+Leslie Wexner | 9
+Charles Laughton | 8
+John Frankenheimer | 9
+Chris Van Hollen | 10
+Sacha Boey | 8
+Michiko Shōda | 10
+Dan Simmons | 9
+Dan Castellaneta | 9
+Françoise Gilot | 9
+Saïd Taghmaoui | 9
+Dražen Petrović | 8
+Sonny Chiba | 8
+Katharine, Duchess of Kent | 10
+Philip Baker Hall | 9
+Alex Borstein | 9
+Carlos Reutemann | 8
+John Ratcliffe | 10
+Meg Tilly | 9
+Lloyd Austin | 9
+Salome Surabischwili | 10
+Makoto Iwamatsu | 9
+Autumn Reeser | 9
+Aischylos | 9
+Gottfried von Bouillon | 9
+Son Yejin | 9
+Anthony Horowitz | 9
+Ghassan Massoud | 9
+Swetlana Alexandrowna Alexijewitsch | 9
+Omarosa Manigault | 9
+Barkhad Abdi | 8
+Sam Harris | 8
+Wladimir Semjonowitsch Wyssozki | 9
+Iris Apfel | 8
+Olivia Holt | 8
+Ross Perot | 9
+Alia Bhatt | 8
+Milton Obote | 10
+Alexander Payne | 9
+Alan Parker | 9
+Steve Kerr | 9
+Bibi Andersson | 9
+Ranbir Kapoor | 9
+Santiago Carrillo | 10
+Lennart Bernadotte | 9
+Lakshmi Mittal | 9
+Lana Condor | 8
+Micheál Martin | 10
+Eric McCormack | 8
+Simeon II. | 9
+Krzysztof Kieślowski | 9
+Salva Kiir Mayardit | 10
+Fred Rogers | 9
+Emmerson Mnangagwa | 10
+Vincent Gallo | 8
+Kathleen Quinlan | 9
+Alexander von Jugoslawien | 10
+Tuesday Weld | 9
+Iain Banks | 9
+Makoto Shinkai | 9
+Jackie Coogan | 9
+Ben Carson | 9
+Asif Ali Zardari | 9
+Howie Mandel | 9
+Kaiser Meiji | 9
+Ariana DeBose | 8
+Oliver Jackson-Cohen | 8
+John Madden | 9
+Eric Kripke | 9
+Pat Hingle | 9
+Netumbo Nandi-Ndaitwah | 10
+Abdulrazak Gurnah | 10
+John Mills | 9
+Herman’s Hermits | 8
+Alexandra Shipp | 8
+Michele Placido | 9
+Martin Donovan | 9
+Ray Milland | 9
+Harold Pinter | 9
+Maha Chakri Sirindhorn | 10
+Tab Hunter | 9
+Jameela Jamil | 8
+Lorenza Izzo | 9
+Nick Cassavetes | 9
+Rowan Blanchard | 9
+Sarah Kirsch | 9
+Rochelle Aytes | 9
+Claudette Colbert | 9
+Mike Krieger | 10
+Paul L. Smith | 9
+Joseph Brodsky | 10
+Bill Cobbs | 9
+Lee J. Cobb | 9
+Roberto Bolaño | 10
+Rodney Dangerfield | 9
+Halla Tómasdóttir | 10
+Jitzchak Schamir | 9
+Paul Winfield | 9
+Robert Culp | 9
+Dabney Coleman | 9
+Kane Parsons | 10
+Trevor Howard | 9
+Anupam Kher | 10
+Diahann Carroll | 9
+Dipangkorn Rasmijoti | 10
+Paulo Freire | 10
+Mahmud Darwisch | 10
+Isao Takahata | 9
+Bajram Begaj | 10
+Juri Alexandrowitsch Borissow | 10
+Robert Clarence Irwin | 10
+Reinhard Mohn | 9
+Xavier Dolan | 9
+Nadine Gordimer | 10
+Lai Ching-te | 10
+Adam McKay | 9
+Livia | 10
+Michael Redgrave | 9
+Michèle Morgan | 9
+Mira Furlan | 9
+Zach Bryan | 9
+Saif Ali Khan | 9
+Daniel Noboa | 10
+Barbara Bain | 9
+Patty Duke | 9
+Monica Vitti | 9
+Christine Lahti | 9
+Peter Coyote | 9
+Sali Berisha | 10
+Patrick Modiano | 9
+Frank Vincent | 9
+Éric Rohmer | 10
+Colm Feore | 9
+Jill Clayburgh | 9
+Dylan Thomas | 9
+Cory Doctorow | 10
+Jean Genet | 10
+Dareios I. | 9
+Jimmy Butler | 9
+Julie Newmar | 9
+Jerry Brown | 10
+Demián Bichir | 9
+Benjamin List | 9
+John Lasseter | 9
+Loni Anderson | 9
+Ralph Bellamy | 9
+Shu Qi | 9
+Rian Johnson | 9
+Ken Wilber | 10
+Dan Quayle | 9
+Letsie III. | 10
+Kais Saied | 10
+Jon Kortajarena | 9
+Penn Jillette | 9
+Angela Sarafyan | 9
+Natalja Michailowna Wodjanowa | 9
+Teyonah Parris | 9
+Masako | 9
+Nina Agdal | 9
+Adriane Galisteu | 10
+Peter Pellegrini | 10
+Moulay Hassan | 10
+Vincente Minnelli | 9
+Yaya DaCosta | 10
+Kevin O’Leary | 10
+András Baka | 10
+George Wallace | 9
+Riddick Bowe | 9
+Lil Dagover | 9
+Pam Shriver | 9
+Eli Manning | 10
+Janice Dickinson | 9
+Audre Lorde | 10
+Julius Erving | 9
+Virginie Despentes | 9
+Shannon Lee | 9
+Jayson Tatum | 9
+Leonid Krawtschuk | 9
+Andy Ruiz | 9
+Lita Grey | 10
+Daniel Olbrychski | 9
+Carmen Ejogo | 9
+Octavia E. Butler | 10
+Al-Walid ibn Talal | 9
+Cameron Crowe | 9
+Jaylen Brown | 10
+Richard Blumenthal | 10
+Kemal Kılıçdaroğlu | 9
+Ramiz Alia | 10
+Brit Marling | 9
+Claudia Christian | 9
+Red Buttons | 10
+Song Hye-kyo | 9
+Kurt Warner | 10
+Wendie Malick | 9
+Markwayne Mullin | 10
+Elsa Lanchester | 9
+Adam Neumann | 9
+Chic | 9
+Rod Laver | 9
+Mark Fisher | 10
+Alexander Haig | 9
+Gro Harlem Brundtland | 9
+Ülle Madise | 10
+María Pedraza | 9
+Jane Alexander | 9
+Jalen Brunson | 10
+Karen Fukuhara | 9
+Ted Hughes | 10
+Charles Trenet | 9
+Ève Curie | 10
+Zine el-Abidine Ben Ali | 9
+Yoon Suk-yeol | 9
+Veronica Roth | 9
+Fay Wray | 9
+Katie Ledecky | 9
+Ciara Bravo | 9
+Jim Brown | 9
+Zion Williamson | 10
+Ray Dalio | 9
+Francesco Rosi | 10
+Greg Grunberg | 9
+Steven Knight | 9
+Tom Courtenay | 9
+Jo Van Fleet | 10
+Ray Walston | 9
+Stefania Sandrelli | 10
+Masud Barzani | 10
+Ismail Kadare | 10
+Necmettin Erbakan | 9
+Luís Montenegro | 10
+Najwa Nimri | 9
+Frank McCourt | 9
+Lucas Hedges | 9
+María Valverde | 9
+Dale Dye | 10
+Margaux Hemingway | 9
+Moon Jae-in | 9
+Gad Elmaleh | 9
+Cees Nooteboom | 9
+Joaw Galant | 9
+Lauren Boebert | 10
+Liz Cheney | 9
+Mike Huckabee | 10
+Martin Amis | 10
+Eliza Scanlen | 9
+Roberto Rossellini | 9
+Mehriban Əliyeva | 10
+Bruno Cremer | 9
+Aimee Mullins | 9
+Frederic Forrest | 9
+Laura Marano | 9
+Steve Schirripa | 9
+Nataša Pirc Musar | 10
+Tim Sweeney | 9
+Joseph Khalil Aoun | 10
+Charlie Kaufman | 9
+Mike Epps | 9
+Lillian Gish | 9
+Peter Greenaway | 9
+Dania Ramírez | 9
+George Burns | 9
+Jacob Rees-Mogg | 9
+David H. Koch | 9
+Frederick Douglass | 9
+David Koechner | 9
+Alan Young | 9
+Ritchie Valens | 9
+Bo Diddley | 9
+Daniella Alonso | 9
+Theresa Russell | 9
+Ken Kesey | 10
+Neal Stephenson | 10
+Kwame Nkrumah | 10
+Romain Duris | 9
+Josh Hawley | 10
+Walter Raleigh | 9
+Jakov Milatović | 10
+Hamdan bin Muhammad Al Maktum | 9
+Ulli Lommel | 9
+Hasina Wajed | 10
+Mylène Demongeot | 10
+Ian Khama | 10
+Efrem Zimbalist, Jr. | 9
+Anna Karina | 9
+Thomas Aeschi | 10
+Abédi Pelé | 9
+Pim Fortuyn | 9
+Demi Vollering | 9
+Gitanas Nausėda | 10
+Xavier Samuel | 9
+Martin Brundle | 9
+Paul Ryan | 9
+Erik Prince | 9
+P. D. James | 9
+Saul Bellow | 10
+Hakan Fidan | 9
+Kim Ji-won | 10
+Abdelmadjid Tebboune | 10
+Blaise Compaoré | 10
+Denis Wladimirowitsch Puschilin | 10
+Solon | 9
+John Berger | 10
+Stan Kroenke | 10
+Ben Johnson (Schauspieler) | 10
+Basil Rathbone | 9
+Marcelo Melo | 10
+Julian Fellowes | 9
+Lamar Jackson | 10
+Geraldine Page | 10
+Sterling Hayden | 9
+Sandie Shaw | 9
+Maggie Cheung | 9
+Li Bingbing | 9
+Morgan Wallen | 10
+Jessica Lucas | 9
+Ben Chaplin | 9
+Michael Dukakis | 9
+Gustav Fröhlich | 9
+Anthony Burgess | 9
+Jane Campion | 9
+Andrea de Cesaris | 9
+John Boorman | 9
+Nancy Ajram | 10
+Alan Watts | 9
+Christian McCaffrey | 10
+Mary Higgins Clark | 9
+Gabriel Iglesias | 9
+Lawrence Wong | 10
+Masayoshi Son | 9
+Sinbad | 9
+Katy Jurado | 10
+Eduard Weniaminowitsch Limonow | 10
+Florian Zeller | 10
+Don DeLillo | 10
+Ian Rankin | 9
+Gabriel Boric | 10
+Raymond Kopa | 9
+Léopold Sédar Senghor | 10
+Brett Favre | 10
+Vince Carter | 9
+Todor Schiwkow | 9
+Elena Anaya | 9
+Nicole Garcia | 10
+Wilhelm Stuckart | 10
+Marine Vacth | 9
+Astrid von Belgien | 10
+Ari Behn | 9
+Cesar Romero | 9
+Kyler Murray | 10
+Matt Gaetz | 9
+Siim Kallas | 10
+Sônia Braga | 9
+Sergei Michailowitsch Eisenstein | 9
+Jay Mohr | 9
+Katherine Moennig | 9
+Gloria Laura Vanderbilt | 9
+NewJeans | 9
+Laura Antonelli | 9
+Cory Booker | 10
+Martin Shkreli | 9
+Mychajlo Fedorow | 9
+Jack Swigert | 10
+Maude Apatow | 9
+Wibke Bruhns | 9
+Mateusz Morawiecki | 9
+Alyson Stoner | 9
+Booboo Stewart | 9
+Neale Donald Walsch | 9
+Greer Garson | 10
+Park Seo-joon | 9
+Liana Liberato | 9
+Hamad bin Isa Al Chalifa | 10
+Éric-Emmanuel Schmitt | 9
+Jesús Owono | 10
+Michael Ansara | 10
+Wisława Szymborska | 9
+Seth Meyers | 9
+Ayo Edebiri | 9
+Emma Caulfield | 9
+Bülent Ecevit | 9
+Jared Isaacman | 10
+Stanley Donen | 9
+Renaud Camus | 10
+Odell Beckham Jr. | 10
+Mercedes Ruehl | 10
+Joan García | 10
+Maia Mitchell | 9
+Andy Dick | 9
+Rand Paul | 9
+Sheldon Adelson | 10
+Kristrún Frostadóttir | 10
+Kim Sae-ron | 10
+Judith Anderson | 10
+Tarik Muharemović | 10
+Bill Bixby | 9
+Susan Wojcicki | 9
+Donna Murphy | 10
+Leon Spinks | 9
+Paul McGann | 9
+Osman I. | 9
+Sara Sampaio | 9
+Macklin Celebrini | 10
+Louise Glück | 10
+Bob Fosse | 9
+Hasim Rahman | 10
+Neill Blomkamp | 9
+Kevin Rudd | 9
+John Wyclif | 9
+Patrick Dewaere | 10
+Ibrahim Ismail von Johor | 10
+Enes Kanter | 9
+Siad Barre | 10
+Lorenzo Musetti | 9
+Joseph Campbell | 9
+Adèle Haenel | 9
+Kathy Hochul | 10
+Brian Kemp | 10
+Antonio Brown | 10
+Dan Sullivan | 10
+Julia Kristeva | 10
+Amy Klobuchar | 10
+Fu'ād II. | 10
+Joséphine Charlotte von Belgien | 10
+Papst Urban II. | 9
+Bryan Greenberg | 9
+Domenico Modugno | 9
+Micheil Qawelaschwili | 10
+Daniel Henney | 9
+Rex Tillerson | 9
+Toni Kukoč | 9
+Ed Lauter | 10
+Cam Newton | 10
+Richard Osman | 9
+Zheng He | 9
+Debbie Allen | 9
+Tansu Çiller | 10
+Ibn Battuta | 9
+Bae Suzy | 10
+Brandon T. Jackson | 9
+Ruben Östlund | 10
+Cecilia von Griechenland | 10
+Conrad Veidt | 9
+Arno Schmidt | 9
+Martha Gellhorn | 10
+Thomas Vinterberg | 10
+Margriet von Oranien-Nassau | 10
+Alberto Moravia | 10
+Giant González | 9
+Thomas Wolfe | 10
+Michelle Bachelet | 9
+Ion Iliescu | 10
+Seth Curry | 10
+T.O.P | 10
+Cicely Tyson | 9
+Russell Tovey | 9
+Dave Coulier | 9
+Sandrine Kiberlain | 10
+Frank Borman | 10
+Asta Nielsen | 9
+Diora Baird | 9
+Xenija Anatoljewna Sobtschak | 9
+Zhang Zhilei | 9
+Arvydas Sabonis | 9
+Christos Tzolis | 9
+Ptolemaios I. | 9
+Giulietta Masina | 9
+Brad Bird | 9
+Walter Brennan | 10
+Shanna Moakler | 10
+Shane McMahon | 9
+Benedikte zu Dänemark | 10
+Abdul Raschid Dostum | 10
+Shiva Ayyadurai | 10
+Christian Anderson Jr. | 10
+Magdalena Andersson | 9
+Robert Hossein | 10
+Strom Thurmond | 10
+Hande Erçel | 9
+Chinua Achebe | 10
+Nancy Cartwright | 9
+Emmeline Pankhurst | 9
+Ken Miles | 9
+Robert Morley | 10
+Gino Bartali | 9
+Dschochar Mussajewitsch Dudajew | 9
+John Lewis | 10
+Dianne Feinstein | 10
+Luke Benward | 9
+Bérénice Bejo | 9
+William Golding | 9
+Cathie Wood | 10
+Kristen Michal | 10
+Campbell Scott | 10
+Richard Todd | 10
+Faye Wong | 10
+Maren Ade | 9
+Mitch Mitchell | 10
+Harrison Schmitt | 10
+Asghar Farhadi | 10
+Paul George | 10
+Oleksandr Turtschynow | 10
+Val McDermid | 9
+Pauly Shore | 9
+Karolina Wydra | 10
+Miloš Zeman | 9
+Alberto Ascari | 9
+Tom Kenny | 9
+Christopher Luxon | 10
+Jason Kidd | 9
+Antonio Giovinazzi | 9
+Nora Fatehi | 10
+Gian Maria Volonté | 10
+Pernilla August | 9
+Abel Ferrara | 9
+Luis Suárez Miramontes | 10
+Wade Williams | 10
+N. K. Jemisin | 10
+W. H. Auden | 10
+Emine Erdoğan | 9
+Hélène Carrère d’Encausse | 10
+Maria Elena Boschi | 10
+Abolhassan Banisadr | 10
+Martin Seligman | 10
+Nikolay Storonsky | 10
+Maureen O’Sullivan | 10
+Michel Temer | 10
+Abe Vigoda | 10
+Tristan Thompson | 9
+David Robinson | 10
+Hussein bin Abdullah | 10
+Tua Tagovailoa | 10
+Bettino Craxi | 9
+Sridevi | 10
+Arnaldur Indriðason | 9
+Orlando Jones | 9
+Ken Mattingly | 10
+Denis Hulme | 10
+Blake Clark | 10
+Grant Imahara | 9
+Emil Nielsen | 9
+Fernando Muslera | 9
+Mario Casas | 9
+Kristen Connolly | 9
+John Peel | 10
+Agnieszka Holland | 10
+Gordie Howe | 9
+Diane Baker | 10
+Juvénal Habyarimana | 10
+Lisa Rinna | 9
+Luca Cordero di Montezemolo | 9
+Peter Lawford | 10
+Satoru Iwata | 9
+Fabiola de Mora y Aragón | 9
+Rich Piana | 9
+Bilal El Khannouss | 9
+George Saunders | 10
+Barbara Cartland | 9
+Celia Cruz | 9
+Danielle Darrieux | 10
+Tomás Milián | 10
+Wole Soyinka | 10
+James Ellroy | 9
+Luc Frieden | 10
+Matt Lanter | 9
+Jerry West | 10
+Shelley Hennig | 9
+Clive Cussler | 9
+Ngô Đình Diệm | 10
+Lily Gladstone | 9
+Park Min-young | 10
+Howard Schultz | 9
+Habib Bourguiba | 10
+Glenn Greenwald | 9
+Louise Hay | 9
+Hermione Corfield | 10
+Claude Lelouch | 10
+Myriam Spiteri Debono | 10
+Alexander Newski | 9
+DeMar DeRozan | 10
+Charles Babbage | 9
+Esther Vilar | 9
+Just Fontaine | 9
+Juan Hernangómez | 10
+Rob Van Dam | 9
+Arthur Kennedy | 10
+Olga von Kiew | 9
+Paul Whitehouse | 10
+Rahm Emanuel | 10
+Aristophanes | 9
+Jack Dempsey | 9
+Paul Greengrass | 9
+Lauren Ambrose | 9
+César Gaviria | 10
+Ram Dass | 10
+Chad Hurley | 9
+Dante Basco | 9
+Omid Djalili | 9
+Peggy Lee | 9
+Lara Stone | 9
+Manute Bol | 9
+P. J. Soles | 10
+Holland Roden | 9
+Marsha Thomason | 9
+Samantha Eggar | 10
+Reuven Rivlin | 9
+Don Ameche | 10
+Wiktor Felixowitsch Wekselberg | 9
+Ibrahim Rugova | 10
+Michael Spinks | 9
+Catherine Breillat | 10
+Anne Francis | 10
+Katrina Kaif | 10
+Rahul Gandhi | 9
+Gianni Rivera | 9
+Preity Zinta | 10
+Ralph Nader | 9
+Alyson Michalka | 9
+Barbara Bouchet | 10
+Joe Flacco | 10
+Markus Zusak | 9
+Richard Ford | 10
+Luisana Lopilato | 9
+Susannah York | 9
+Edwige Fenech | 9
+Kim Soo-hyun (Schauspielerin, 1985) | 10
+Ashoka | 9
+Ingrid Caven | 9
+Karin Keller-Sutter | 9
+Jack Whitehall | 9
+William Sanderson | 9
+Michael Moorcock | 10
+Leslie Cheung | 9
+Stéphanie von Luxemburg | 10
+Christopher Isherwood | 10
+Mario Lanza | 10
+Ahmed Ben Bella | 10
+Dick Fosbury | 9
+Chantal Akerman | 10
+Kristina Mladenovic | 9
+Aslan Alijewitsch Maschadow | 9
+Barbara Walters | 9
+Czesław Miłosz | 10
+John DeLorean | 9
+Turgut Özal | 10
+Kenzaburō Ōe | 10
+Adama Barrow | 10
+Jeff Garlin | 9
+Bradley Steven Perry | 9
+Andrés Manuel López Obrador | 9
+Gary Payton | 9
+Petrus Abaelardus | 9
+Václav Klaus | 9
+Davy Jones | 9
+Paul Wolfowitz | 9
+Noah Beck | 9
+Gilbert Arenas | 10
+Irene von Griechenland | 10
+Marcelo Ríos | 9
+Paul von Griechenland | 10
+Josephine zu Dänemark | 10
+Michel Serrault | 10
+Denys Schmyhal | 9
+Dylan Penn | 9
+Eberechi Eze | 9
+Abhishek Bachchan | 10
+Christopher O’Neill | 10
+Tony Hale | 9
+Kateřina Siniaková | 10
+Mircea Eliade | 10
+Dominique Sanda | 10
+Jimmy Garoppolo | 10
+Brady Corbet | 10
+Gemma Whelan | 9
+Kim Delaney | 9
+Rudy Gobert | 9
+Isaac Bashevis Singer | 10
+Birgitte, Duchess of Gloucester | 10
+Carlos Menem | 9
+Burl Ives | 10
+André Malraux | 10
+Andrei Andrejewitsch Rubljow | 9
+James N. Mattis | 9
+Farley Granger | 10
+Natasha Liu Bordizzo | 10
+Lina Wertmüller | 10
+Carl Perkins | 9
+Steve Chen | 9
+Shannon Briggs | 9
+Robert Wise | 10
+Halldór Laxness | 10
+Guy Hamilton | 10
+Boris Tadić | 10
+Zhang Yiming | 9
+Kelly Rowan | 10
+Buakaw Banchamek | 9
+Richard Powers | 10
+Christine Keeler | 9
+Sulli | 10
+Yılmaz Güney | 10
+Chord Overstreet | 9
+Erin Heatherton | 10
+Filippo Brunelleschi | 9
+Haya bint al-Hussein | 9
+Edward Gierek | 10
+Arturo Pérez-Reverte | 9
+Sandro Mazzola | 9
+Irakli Kobachidse | 10
+Assan Ouédraogo | 9
+Kim Hunter | 10
+Ferdy Mayne | 9
+Jennifer Simons | 10
+Piero Ferrari | 10
+Jonathan Safran Foer | 9
+Karin Kneissl | 9
+Andrei Igorewitsch Melnitschenko | 10
+Landon Donovan | 9
+Gordana Siljanovska-Davkova | 10
+Laura Fernández Delgado | 9
+Zhang Yimou | 9
+Marta Kostjuk | 10
+David Grossman | 10
+Bảo Đại | 10
+Wladislaw Jurjewitsch Surkow | 9
+Ryan Garcia | 10
+William Ruto | 10
+Song Kang-ho | 9
+Aziz Sancar | 10
+Robert Aldrich | 10
+Leigh Bardugo | 9
+Harry Mulisch | 10
+Gabrielle Giffords | 9
+M. C. Gainey | 10
+Dave | 10
+James Simons | 10
+Călin Georgescu | 9
+Andoni Zubizarreta | 9
+Sally Kellerman | 10
+Yoona | 10
+Shehbaz Sharif | 10
+Jerry Jones | 10
+Vincent zu Dänemark | 10
+Wladimir Georgijewitsch Sorokin | 10
+Michelle Keegan | 9
+Zhou Guanyu | 9
+Pete Maravich | 10
+Peter II. | 10
+Abdel Fattah Burhan | 10
+Jared Goff | 10
+Semjon Judkowitsch Mogilewitsch | 10
+Ruth Rendell | 9
+Gideon Adlon | 10
+Thom Tillis | 10
+Milana Vayntrub | 10
+Abel Tasman | 9
+Gregory Hines | 9
+Tony Leung Chiu-wai | 9
+JB Pritzker | 10
+Candace Bushnell | 9
+Siân Phillips | 10
+Hassan Sheikh Mohamud | 10
+Marion Maréchal | 10
+Chris Vance | 9
+Balen Shah | 10
+Stephen Boyd | 10
+Shah Jahan | 9
+François Duvalier | 9
+Elsa Martinelli | 10
+Angus King | 10
+Kim Dae-jung | 10
+Sam Walton | 9
+James Callaghan | 10
+Courtney Eaton | 9
+Guillermo Vilas | 9
+Robert Sapolsky | 10
+Hanna Öberg | 9
+Inma Cuesta | 10
+Fahriye Evcen | 10
+Anwar Ibrahim | 10
+Larry the Cable Guy | 9
+Drew Brees | 10
+Sarah Vaughan | 9
+István Szabó | 10
+João Neves | 9
+Milo Yiannopoulos | 9
+Anatoli Alexandrowitsch Sobtschak | 10
+Gervonta Davis | 10
+George McGovern | 10
+Béla Tarr | 10
+Eric Bogosian | 10
+Jacques Delors | 9
+Lawrence Summers | 10
+Boban Marjanović | 9
+James Baker | 10
+Harlan Ellison | 10
+Julian Edelman | 10
+Barbara Kingsolver | 10
+Bae Doona | 9
+Santiago Peña | 10
+Katie Douglas | 10
+Ajay Devgan | 10
+Mercedes McCambridge | 10
+Al-Muhtadee Billah | 10
+George Miller (Musiker) | 9
+Earnie Shavers | 10
+Devin Booker | 10
+Robert Abela | 10
+Nigel Hawthorne | 10
+John Bogle | 10
+Shirley Knight | 10
+Vjosa Osmani | 10
+Ryū Murakami | 10
+Rupert Sheldrake | 10
+Hwang Hee-chan | 9
+Bill Ackman | 10
+Yamandú Orsi | 10
+Dennis Lehane | 10
+Geoffrey Chaucer | 9
+Sue Lyon | 9
+Jessica Pegula | 10
+Justin Herbert | 10
+George Sanders | 10
+Joan Bennett | 10
+Helen Hayes | 10
+Nikos Christodoulidis | 10
+Ali al-Saidi | 10
+David Mitchell | 9
+Lizzie Velásquez | 9
+Ali Akbar Haschemi Rafsandschani | 10
+António José Seguro | 10
+Paulina Chávez | 10
+Sandra Dee | 9
+Gretchen Carlson | 10
+Cristian Mungiu | 10
+Leslie Howard | 9
+Lauren Hutton | 9
+Bam Adebayo | 10
+Matthew Stafford | 10
+Françoise Dorléac | 10
+Kay Ivey | 10
+James L. Brooks | 10
+Władysław Gomułka | 10
+Susan Hayward | 10
+Demet Özdemir | 9
+Maria de Medeiros | 9
+Gina Rinehart | 10
+Lucio Fulci | 10
+Hirokazu Koreeda | 10
+Amber Riley | 9
+The Four Seasons | 9
+Mike Hawthorn | 10
+Mohammed Nadschibullāh | 10
+Walter Schirra | 10
+Ademola Lookman | 9
+Tracy McGrady | 10
+Kari Byron | 9
+Takashi Miike | 10
+Artur Assilbekowitsch Beterbijew | 10
+Nuno Mendes | 9
+Céline Dept | 9
+Wu Zetian | 10
+Tig Notaro | 10
+Eddie Albert | 10
+Alison Lohman | 9
+José Luis Rodríguez Zapatero | 9
+Bohumil Hrabal | 10
+Kristine Frøseth | 10
+Barbie Ferreira | 9
+Jalen Hurts | 10
+Jake T. Austin | 9
+Carrie Snodgress | 10
+Ray Allen | 9
+Jorge Semprún | 10
+Dan Marino | 9
+Cayetana Fitz-James Stuart | 9
+William Powell | 10
+Renārs Uščins | 9
+Baker Mayfield | 10
+Richard Matheson | 10
+Jean-Pierre Léaud | 10
+Olga Tschechowa | 9
+Raoul Bova | 9
+Latifa bint Muhammad Al Maktum | 10
+John Elway | 10
+Norma Shearer | 10
+Ethan Nwaneri | 10
+Chaim Herzog | 10
+Crystal Reed | 9
+Ali Abdullah Salih | 9
+Tyrese Haliburton | 10
+Shaun Toub | 9
+Paula Wessely | 9
+Arthur Ashe | 9
+Zelda Rubinstein | 9
+Rain | 9
+Lenny Henry | 10
+Nasim Pedrad | 10
+Marisol Nichols | 9
+Henk Rogers | 10
+Bobby Moore | 9
+Sandra Day O’Connor | 10
+Yahya Jammeh | 10
+Lotte Lenya | 9
+Jennifer Lee | 10
+Dominic Sherwood | 9
+Dolores del Río | 10
+Brandon Flynn | 9
+Michèle Mercier | 9
+Elizabeth Daily | 10
+Heather Morris | 9
+Stanisław Marcin Ulam | 10
+Maria Drăguș | 9
+Harvey Fierstein | 9
+Mark Shuttleworth | 10
+Sándor Márai | 10
+John Dramani Mahama | 10
+Stephen A. Schwarzman | 10
+Jean-Claude Brialy | 10
+Ben Roethlisberger | 10
+Rinko Kikuchi | 9
+Wanda Jackson | 10
+Ubol Ratana | 10
+Ronnie Peterson | 9
+Elsa Hosk | 9
+Kevin McCarthy | 9
+Howard Keel | 10
+Aleksander Kwaśniewski | 9
+Keisha Castle-Hughes | 9
+Brigitte Bierlein | 9
+Galeazzo Ciano | 10
+George Kittle | 10
+Moses Malone | 10
+Elio de Angelis | 10
+Reid Wiseman | 10
+Karl-Anthony Towns | 10
+Robert Jordan | 9
+Shirley Chisholm | 10
+Raymond Massey | 10
+Mehmet Oz | 9
+Ornella Vanoni | 10
+Woody Strode | 10
+Winnie Markus | 9
+Bernadette Peters | 10
+Kako | 10
+Ayyoub Bouaddi | 10
+Patrick Troughton | 10
+Esther Williams | 9
+Rush Limbaugh | 10
+Neil Jordan | 10
+Andris Kulbergs | 10
+David Koepp | 10
+Gil Scott-Heron | 10
+Konstantinos Tasoulas | 10
+Tim Tebow | 10
+Theodora | 9
+Samantha Cristoforetti | 9
+Dmitri Jewgenjewitsch Rybolowlew | 9
+Leslie Jordan | 9
+Stoffel Vandoorne | 9
+Maja Chwalińska | 10
+Bogdan Bogdanović | 10
+Hélène Cixous | 10
+John DiMaggio | 10
+Ibn Chaldun | 10
+Lena Horne | 10
+Hermann Kant | 9
+Jeremy Lin | 9
+Bruce McLaren | 9
+Stephen Frears | 10
+Ørjan Nyland | 10
+Cyd Charisse | 10
+Gennadi Andrejewitsch Sjuganow | 9
+Craig Ferguson | 9
+Joan Laporta | 9
+Wesley Clark | 10
+Shiri Appleby | 9
+V. S. Naipaul | 10
+Julio Cortázar | 10
+Chris Christie | 9
+Shahid Khan | 10
+Rurik | 9
+Mo Yan | 10
+Talant Dujshebaev | 9
+Ira Levin | 10
+Thabo Mbeki | 10
+Ann Coulter | 10
+Douglas Luiz | 9
+Rodrigo Paz Pereira | 10
+Frédéric Beigbeder | 10
+Themistokles | 9
+François Bayrou | 9
+Douglas Fairbanks senior | 9
+Jack McBrayer | 9
+Dazai Osamu | 10
+Astrid von Schweden | 10
+Jules Dassin | 10
+Olivier Panis | 9
+Didier Pironi | 10
+Amrish Puri | 10
+Maribel Verdú | 10
+Sukarno | 9
+China Miéville | 10
+Reid Hoffman | 10
+Kenneth C. Griffin | 10
+Arthur Penn | 10
+Gerhard Klopfer | 10
+Hope Lange | 10
+Péter Nádas | 10
+Charles Duke | 10
+Mélanie Thierry | 10
+Fei-Fei Li | 10
+Sergei Wassiljewitsch Lukjanenko | 9
+Eoin Colfer | 9
+Ranulph Fiennes | 10
+David Janssen | 10
+Acun Ilıcalı | 10
+Chun Doo-hwan | 10
+Kristaps Porziņģis | 9
+Theodor Oberländer | 10
+Henry Ford II | 9
+Giuseppe Meazza | 9
+Antoni van Leeuwenhoek | 9
+Julie Gayet | 9
+Muna al-Hussein | 10
+Pierre Bergé | 10
+Gulbuddin Hekmatyār | 10
+Googoosh | 10
+Henry, 1. Duke of Gloucester | 10
+Robert Merle | 9
+Marie José von Belgien | 10
+Naomi Wolf | 10
+Karen Bass | 10
+Dorothy Malone | 10
+Désirée Silfverschiöld | 10
+Indya Moore | 10
+Fernando Rey | 10
+Céline Amaudruz | 10
+Clyde Drexler | 10
+Howard Hawks | 10
+JJ Lehto | 10
+Idriss Déby | 10
+Tristan da Silva | 10
+Kris Wu | 10
+Justin Wilson | 10
+Troy Kotsur | 9
+Alain Resnais | 10
+Tracy Austin | 10
+Bill O’Reilly | 10
+Annie Proulx | 10
+Skai Jackson | 9
+Türkân Şoray | 10
+Rebecca Mader | 9
+Edward Zwick | 10
+Judith Tuluka Suminwa | 10
+Lionel Jospin | 9
+Jaya Bachchan | 10
+Luis Abinader | 10
+Nnamdi Asomugha | 10
+Bill Daily | 10
+Pancho Gonzales | 10
+Chris Diamantopoulos | 10
+Marshawn Lynch | 10
+Stella Stevens | 10
+Elaine Paige | 10
+Charles von Luxemburg | 10
+Marsha Blackburn | 10
+Christina Magnuson | 10
+Ralph Richardson | 10
+Rick Beato | 10
+Tim Conway | 10
+Trae Young | 10
+Ester Ledecká | 9
+Joko Widodo | 9
+Noël Coward | 10
+Conchita Martínez | 9
+Hans Richter | 9
+Lio Tipton | 10
+Edie Sedgwick | 9
+Jacques de Molay | 9
+Anna Lindh | 9
+Karan Brar | 9
+Lydia Davis | 10
+Simon Sebag Montefiore | 10
+Freddy Adu | 9
+Diana Nyad | 10
+Vlade Divac | 9
+Pierre Omidyar | 10
+Anna Magnani | 9
+Isiah Thomas | 10
+Donald O’Connor | 10
+Javier Marías | 10
+Atahualpa | 9
+Francisco Gento | 10
+Christa McAuliffe | 9
+Pat Buchanan | 10
+Kalpana Chawla | 9
+Steve Young | 10
+Dschalal Talabani | 10
+Sergei Semjonowitsch Sobjanin | 9
+Robert Wilson | 10
+Mako Komuro | 10
+Michael Waltz | 9
+Milojko Spajić | 10
+Valerie Perrine | 10
+Laurence Harvey | 10
+Jess Franco | 10
+Hun Sen | 10
+Alain Chabat | 10
+Cosimo de’ Medici | 9
+Marija Alexejewna Lwowa-Belowa | 10
+Alexa Chung | 9
+Garry Shandling | 10
+Alan Eustace | 10
+Jeffrey Hunter | 10
+Ike Barinholtz | 10
+Rhonda Fleming | 10
+Paavo Nurmi | 9
+China Anne McClain | 9
+Pier Angeli | 10
+Douglas Fairbanks junior | 10
+Li Ka-shing | 10
+Noa Lang | 9
+Lawrence Durrell | 10
+Jack Doherty | 10
+Bob Iger | 9
+Bouna Sarr | 9
+Lassana Diarra | 9
+Michael Moorer | 10
+Diogo Dalot | 9
+Austin Reaves | 10
+Sarah Miles | 10
+Anutin Charnvirakul | 10
+Amin Maalouf | 10
+Colm Tóibín | 10
+Maxim Alexandrowitsch Galkin | 10
+Raf Vallone | 10
+Iñaki Williams | 9
+Alberto Gilardino | 9
+Jonathan Haidt | 10
+Leopoldo Galtieri | 10
+Lee Evans | 10
+Nêçîrvan Barzanî | 10
+Julie Kavner | 9
+Trevor Lawrence | 10
+Nicolás Otamendi | 9
+Patrick Kane | 10
+Shaun Wright-Phillips | 10
+John Charles Francis von Großbritannien und Irland | 10
+Liz McClarnon | 10
+Alain Badiou | 10
+Hattie McDaniel | 9
+Jelena Temnikowa | 10
+Giuseppe Tornatore | 10
+Deb Haaland | 10
+José Ramos-Horta | 10
+Pat Tillman | 10
+Andreas Babler | 9
+Oskar Werner | 9
+Briana Evigan | 9
+Rajinikanth | 9
+Salma Paralluelo | 9
+Rachel Stevens | 10
+Randy Moss | 10
+Robbie Kay | 9
+Anura Kumara Dissanayake | 10
+Sally Kirkland | 10
+Leonore von Schweden | 10
+Rashida Tlaib | 10
+Ugo Tognazzi | 10
+Joey Lauren Adams | 9
+Shalom Harlow | 10
+Wanda Sykes | 10
+Dilan Yeşilgöz | 10
+Zenobia | 9
+German Stepanowitsch Titow | 10
+Isabelle Carré | 10
+June Allyson | 10
+Natalia Ginzburg | 10
+Hilda Heine | 10
+Franco Battiato | 9
+Alexei Nikolajewitsch Kossygin | 10
+Stanley Kramer | 10
+Folarin Balogun | 9
+Lucas Torreira | 9
+Elisabeth Baume-Schneider | 10
+Khalid | 9
+Alassane Ouattara | 10
+Arsenio Hall | 9
+Gilberto Gil | 9
+Draymond Green | 10
+Andre Geim | 10
+Sam Darnold | 10
+Enrico Berlinguer | 10
+Rick Genest | 9
+Peter Mandelson | 10
+Waleri Wladimirowitsch Bure | 10
+Ernesto Cardenal | 10
+Tom McCarthy | 10
+Andrew Niccol | 10
+Antonio Tajani | 9
+Serhij Schadan | 10
+Johnny Gaudreau | 10
+Robert Gates | 10
+Reggie Miller | 10
+Domantas Sabonis | 10
+Alice Wetterlund | 10
+Kamui Kobayashi | 9
+James Wade | 9
+Jorge Amado | 10
+Alexander Wladimirowitsch Powetkin | 9
+Sai Pallavi | 10
+Frances Tiafoe | 9
+Ellen Johnson Sirleaf | 10
+Robert Ryan | 10
+Jean Arthur | 10
+Jason Earles | 9
+Mohamed Muizzu | 10
+Kathy Griffin | 9
+Marwan Barghuthi | 10
+Leon Uris | 10
+Michael O’Leary | 10
+Wadim Nikolajewitsch Krasnoselski | 10
+Julia Gillard | 10
+Bidsina Iwanischwili | 10
+Swetlana Jewgenjewna Sawizkaja | 10
+Marguerite Yourcenar | 10
+Rosario Murillo | 10
+Mika Salo | 9
+Ivica Dačić | 10
+Kenneth Walker III | 10
+Linda Nosková | 10
+Robert Evans | 10
+Nicholas Latifi | 9
+Giuseppe Farina | 10
+Marvelous Marvin Hagler | 9
+James A. Michener | 10
+Adel Taarabt | 9
+Edgars Rinkēvičs | 10
+Sylvia Sidney | 10
+Teófilo Stevenson | 10
+Lisa Vittozzi | 9
+Seamus Heaney | 10
+Hugo Almeida | 9
+Ada Colau | 10
+Fábio Vieira | 10
+Sandro Tonali | 9
+Swetlana Wiktorowna Chodtschenkowa | 10
+Özgür Özel | 10
+Michelle Gisin | 9
+Rachida Dati | 9
+Rubén Blades | 10
+Pat Riley | 10
+Wahagn Chatschaturjan | 10
+Anil Kapoor | 10
+Mike Leigh | 10
+Douglas Murray | 10
+Martin Cooper | 10
+Alessandro Costacurta | 9
+Mosche Katzav | 10
+Johan Eliasch | 10
+Carmen Maura | 10
+Park Chung-hee | 10
+Alexandra von Frederiksborg | 10
+Jewgeni Alexandrowitsch Jewtuschenko | 10
+Samantha Barks | 10
+José Antonio Primo de Rivera | 10
+Mitchel Musso | 9
+Sauli Niinistö | 10
+Konstantin Sergejewitsch Stanislawski | 9
+Bob Beamon | 9
+Geoff Pierson | 10
+Len Blavatnik | 10
+Michael Ondaatje | 10
+Thomas Meunier | 9
+Anne Ramsey | 9
+Harry Shearer | 10
+Masiela Lusha | 10
+Jewgeni Maximowitsch Primakow | 10
+Jeffrey Eugenides | 10
+Steven Cherundolo | 9
+Dmytro Kuleba | 9
+Monika Helfer | 10
+Hugo Banzer Suárez | 10
+Divock Origi | 9
+Loïs Openda | 9
+Leon Bailey | 9
+Boris Akunin | 10
+Enzo Francescoli | 10
+Choi Min-sik | 10
+Lily Aldridge | 10
+Edie McClurg | 10
+Hamdi Ulukaya | 10
+Bernard Hinault | 9
+Teddy Kollek | 10
+May Ayim | 10
+Michail Alexandrowitsch Scholochow | 10
+João Lourenço | 10
+Pat McAfee | 10
+Agyness Deyn | 10
+Devlet Bahçeli | 10
+Ed Koch | 10
+Ray Lewis | 10
+Medhi Benatia | 9
+Jean-Claude Killy | 9
+Dušan Tadić | 9
+Andy Lau | 9
+Buddy Hackett | 10
+Ross Smith | 10
+Arto Paasilinna | 9
+David Mamet | 10
+Gyula Horn | 10
+Ignazio Cassis | 9
+Xavier Bettel | 9
+Ana Kasparian | 10
+Clarice Lispector | 10
+Michel Salgado | 9
+Chris Coons | 10
+Rhys Darby | 10
+Nawal El Saadawi | 10
+Carlo Azeglio Ciampi | 10
+Mauricio Macri | 9
+Bobby Darin | 9
+Jimmy O. Yang | 9
+Patsy Cline | 10
+Philipp Grubauer | 9
+Phil Neville | 9
+Wladislaw Alexandrowitsch Tretjak | 9
+Bridget Marquardt | 10
+Kendall Schmidt | 9
+Noel Fielding | 10
+John Houseman | 10
+Lê Minh Hưng | 10
+Eleanor Parker | 10
+Mário Soares | 10
+Kevin Systrom | 9
+Andrew Cole | 9
+Josh Hokit | 10
+Jackie Cooper | 10
+Julius Nyerere | 10
+Bourvil | 9
+Victor Mature | 10
+Alexei Borissowitsch Miller | 10
+Íngrid Betancourt | 9
+Marisa Miller | 10
+John Thune | 10
+Mike Hailwood | 10
+Joe Lieberman | 10
+Erich von Stroheim | 10
+Antonin Artaud | 10
+Eric García | 9
+Álex Baena | 9
+Gareth Barry | 9
+Hoagy Carmichael | 10
+Carrot Top | 10
+Milton Berle | 10
+Lê Đức Thọ | 10
+Betsy DeVos | 10
+Padma Lakshmi | 10
+Jonas Savimbi | 10
+Anna Gavalda | 9
+Wilson Pickett | 9
+Tony Adams | 9
+Bill Nye | 9
+Elmore Leonard | 10
+Lapo Elkann | 10
+Farahnaz Pahlavi | 10
+Jonathan Littell | 10
+Jack Harlow | 9
+Deion Sanders | 10
+Noni Madueke | 9
+Kirk Kerkorian | 10
+Vittorio De Sica | 10
+Alejandro Amenábar | 10
+Kris Humphries | 9
+James Maslow | 9
+Nâzım Hikmet | 10
+Bernardo Arévalo | 10
+Fra Angelico | 10
+Carl Icahn | 10
+Fernando Redondo | 9
+Janet Yellen | 9
+Stuart Whitman | 10
+Wladimir Olegowitsch Potanin | 10
+The Platters | 9
+Laurentien Brinkhorst | 10
+Ingrid Thulin | 10
+Alec Douglas-Home | 10
+Jack Welch | 10
+Nwankwo Kanu | 9
+Kevin McHale (Schauspieler) | 9
+Pat Cash | 9
+Drake Maye | 10
+Manmohan Singh | 10
+Liam Aiken | 9
+William Anders | 10
+Əli Əsədov | 10
+Stephen R. Covey | 10
+Leonid Iwanowitsch Passetschnik | 10
+Justin Tucker | 10
+Nikita Sergejewitsch Michalkow | 10
+Nguyễn Văn Thiệu | 10
+Connor Hellebuyck | 10
+Roger Bacon | 9
+Enoch Powell | 10
+Naoya Inoue | 10
+Facundo Medina | 10
+Gillian Flynn | 9
+Michel Gondry | 10
+Femke Broeders-Bol | 9
+Kjeld Kirk Kristiansen | 10
+Gérard Philipe | 10
+Bryan Mbeumo | 10
+Tim Kaine | 10
+Beren Saat | 10
+Gustáv Husák | 10
+Alissa Brunowna Freindlich | 10
+Marthe Keller | 9
+Garbiñe Muguruza | 9
+Irene Dunne | 10
+Park Geun-hye | 10
+Peter Farrelly | 9
+Steven Moffat | 10
+Dawn French | 9
+Teemu Pukki | 9
+Luke Shaw | 9
+Senne Lammens | 10
+Cecil B. DeMille | 9
+Déborah François | 10
+Margaret Hamilton | 9
+Faustin-Archange Touadéra | 10
+Morgan Rogers | 10
+Al Sharpton | 10
+Osamu Tezuka | 9
+Clara Bow | 10
+Luca Zidane | 9
+Faizon Love | 10
+J. J. Watt | 10
+Tom Hooper | 10
+Andy Beshear | 10
+Jason Marsden | 10
+Fabinho | 9
+Kim Stanley Robinson | 10
+Kirsten Gillibrand | 10
+Toni Sailer | 9
+Hume Cronyn | 10
+Chanel Iman | 10
+Jenny Han | 10
+Tallulah Bankhead | 10
+Karolína Kurková | 9
+Gabriel Mann | 9
+Alistair MacLean | 9
+Francesco Cossiga | 10
+Sal Mineo | 10
+Paul Dirac | 10
+Kubrat Pulew | 9
+Nick Young | 10
+Dorothy McGuire | 10
+Karolína Muchová | 10
+Lella Lombardi | 10
+Zelda Fitzgerald | 10
+Domagoj Duvnjak | 9
+Hubert H. Humphrey | 10
+Logan Sargeant | 9
+Jack Wilshere | 9
+Whitney Wolfe Herd | 10
+Veronica Lake | 10
+Jerry Rawlings | 10
+Santi Cazorla | 9
+Natalia Yegorova | 10
+Vanessa Angel | 10
+Claudia Winkleman | 10
+Derrick Henry | 10
+Frankie Avalon | 10
+Carlos Boozer | 10
+Phil LaMarr | 10
+Artie Lange | 10
+José Maria Neves | 10
+Giovanni Franzoni | 10
+David Belle | 9
+Margaret Mitchell | 9
+John Matuszak | 10
