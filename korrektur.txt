@@ -7909,3 +7909,68 @@ Giovanni Franzoni | 10
 David Belle | 9
 Margaret Mitchell | 9
 John Matuszak | 10
+# --- Durchsicht Stufe 6 ---
+Simon Ammann | 4
+Martin Kaymer | 4
+Paul Biedermann | 4
+Jelena Gadschijewna Issinbajewa | 3
+Franz Klammer | 5
+Karl Moik | 4
+Hans Moser | 4
+Angelika Kallwass | 4
+Franziska Knuppe | 4
+Heinz Florian Oertel | 5
+Michel Barnier | 5
+Marit Bjørgen | 5
+Bastian Sick | 5
+Jens Voigt | 5
+Tony Martin | 4
+Andreas Klöden | 5
+Christian Ehrhoff | 5
+Justin Gatlin | 5
+Mo Farah | 5
+Kai Böcking | 5
+Gabi Bauer | 5
+Ingo Nommsen | 5
+Tim Frühling | 5
+Vico Torriani | 5
+Ricco Groß | 5
+Benjamin Raich | 5
+André Greipel | 5
+Klaus-Jürgen Deuser | 5
+Annette Gerlach | 5
+Steffi Nerius | 5
+Christina Obergföll | 5
+Johannes Vetter | 5
+Blanka Vlašić | 5
+Michael Rösch | 5
+Philipp Nawrath | 5
+Isabelle Körner | 5
+Ariane Sommer | 5
+Kelly MissesVlog | 5
+Sami Slimani | 5
+F1NN5TER | 5
+Liont | 5
+Selma Ergeç | 5
+Larissa Marolt | 5
+Megawati Sukarnoputri | 9
+Akshay Kumar | 7
+Indra Nooyi | 8
+Marques Brownlee | 7
+Zoe Sugg | 7
+Jenna Marbles | 7
+Marzia Kjellberg | 8
+XQc | 7
+Casey Neistat | 7
+David Dobrik | 7
+Shane Dawson | 7
+# --- Durchsicht Stufen 6-10 (bekannte Gesichter) ---
+Thomas Mann | 3
+Richard Wagner | 3
+Fabian Cancellara | 4
+Roman Josi | 5
+Orville Wright | 5
+Kurt Felix | 5
+Giorgio A. Tsoukalos | 5
+Max Schautzer | 5
+Paola Felix | 5
