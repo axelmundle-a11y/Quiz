@@ -358,6 +358,7 @@ window.FIREBASE_CONFIG = {
           <div class="ph" id="hPh"><span id="hPhT">Bereit?</span><small id="hPhSub"></small></div>
         </div>
         <p class="solution" id="hSol"></p>
+        <label class="chk" style="margin:-4px 0 10px"><input type="checkbox" id="hSharpMe"> Bild für mich scharf zeigen (die Mitspieler sehen es weiter unscharf)</label>
         <div class="ctrl">
           <button id="bPrev">‹ Zurück</button>
           <button id="bSharp">Schärfer</button>
@@ -772,6 +773,8 @@ function renderHost(){
   if (active) {
     if (src && img.getAttribute('src') !== src) img.src = src;
     $('#hTag').textContent = `Bild ${idx + 1}/${Q.order.length} · ` + (ST.step ? `Unschärfe ${ST.step}/5` : 'scharf');
+    const hb = $('#hSharpMe').checked ? 0 : Math.max(0, Math.min(40, Number(ST.blur) || 0));
+    img.style.filter = hb ? `blur(${hb}px)` : 'none'; img.style.transform = hb ? 'scale(1.08)' : 'none';
     $('#hSol').textContent = 'Lösung (nur Hosts sehen sie): ' + (Q.ans[ST.img] || 'keine eingetragen');
   } else $('#hSol').textContent = '';
   $('#bStart').hidden = idx >= 0; $('#bEnd').hidden = idx < 0; $('#bRestart').hidden = idx < 0;
@@ -830,6 +833,8 @@ const drop = $('#drop');
 drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('on'); });
 drop.addEventListener('dragleave', () => drop.classList.remove('on'));
 drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('on'); upload(e.dataTransfer.files); });
+$('#hSharpMe').checked = !!ls.get('wbi-hsharp', false);
+$('#hSharpMe').addEventListener('change', e => { ls.set('wbi-hsharp', e.target.checked); renderHost(); });
 $('#startBlur').addEventListener('change', e => { Q.start = Number(e.target.value); saveQ(); });
 
 let editing = false;
