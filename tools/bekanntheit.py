@@ -19,16 +19,23 @@ UA = 'WerBinIchQuiz/1.0 (https://github.com/axelmundle-a11y/Quiz)'
 DATEIEN = ['bibliothek.txt', 'saisons.txt', 'personen.txt']
 
 
-def get(url, params, tries=5):
+FEHLER = []
+
+
+def get(url, params, tries=12):
     qs = urllib.parse.urlencode(params)
     for a in range(tries):
         try:
+            time.sleep(0.25)
             req = urllib.request.Request(url + '?' + qs, headers={'User-Agent': UA})
             with urllib.request.urlopen(req, timeout=90) as r:
                 return json.load(r)
         except Exception as e:
-            print('  Wiederholung:', e, flush=True)
-            time.sleep(5 * (a + 1))
+            warte = int(getattr(e, 'headers', {}).get('Retry-After', 0) or 0) if hasattr(e, 'headers') and e.headers else 0
+            warte = max(warte, 10 * (a + 1))
+            print(f'  Wiederholung in {warte}s:', e, flush=True)
+            time.sleep(warte)
+    FEHLER.append(url)
     return {}
 
 
@@ -150,6 +157,9 @@ def main():
         if i % 2000 == 0:
             print('  wikidata', i, '/', len(qids), flush=True)
 
+    if FEHLER:
+        print(len(FEHLER), 'Abfragen endgültig fehlgeschlagen – Ergebnis wird nicht gespeichert', flush=True)
+        return 1
     liste = list(personen.values())
     n = len(liste)
 
