@@ -26,6 +26,7 @@ DATEIEN = ['bibliothek.txt', 'saisons.txt', 'personen.txt']
 
 FEHLER = []
 KORREKTUR = {}
+ZAEHLER = {}
 
 
 def get(url, params, tries=12):
@@ -104,6 +105,7 @@ def jahres_median(lang, title, zeitraum):
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return 0
+            ZAEHLER[e.code] = ZAEHLER.get(e.code, 0) + 1
             time.sleep(5 * (a + 1))
         except Exception:
             time.sleep(5 * (a + 1))
@@ -192,11 +194,11 @@ def main():
 
     def hole(x):
         return x, jahres_median(x[0], x[1], zeitraum)
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(20) as ex:
         for k, (x, v) in enumerate(ex.map(hole, aufgaben)):
             jahr[x] = v
-            if k % 4000 == 0:
-                print('   ', k, '/', len(aufgaben), flush=True)
+            if k % 2000 == 0:
+                print('   ', k, '/', len(aufgaben), 'Fehlercodes:', ZAEHLER, flush=True)
     for p in personen.values():
         p['views'] = 0
         if p.get('de_tt'):
