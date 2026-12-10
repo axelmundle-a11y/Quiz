@@ -14,6 +14,9 @@ import time
 import unicodedata
 import urllib.parse
 import urllib.request
+import urllib.error
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 
 UA = 'WerBinIchQuiz/1.0 (https://github.com/axelmundle-a11y/Quiz)'
 # Stufen werden nach unten hin größer: nur die bekanntesten 3 % bekommen eine 1
@@ -22,6 +25,7 @@ DATEIEN = ['bibliothek.txt', 'saisons.txt', 'personen.txt']
 
 
 FEHLER = []
+KORREKTUR = {}
 
 
 def get(url, params, tries=12):
@@ -77,6 +81,34 @@ def wiki(lang, titles, extra):
         if p and not p['missing']:
             out[t] = (tt, p)
     return out
+
+
+def monate():
+    ende = date.today().replace(day=1)          # erster Tag des laufenden Monats (nicht mitgezählt)
+    start = date(ende.year - 1, ende.month, 1)  # zwölf volle Monate davor
+    letzter = date.fromordinal(ende.toordinal() - 1)
+    return start.strftime('%Y%m%d00'), letzter.strftime('%Y%m%d00')
+
+
+def jahres_median(lang, title, zeitraum):
+    """Mittlerer Monatswert (Median) der Aufrufe durch Menschen in den letzten 12 Monaten – Ausreißer zählen nicht."""
+    url = (f'https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/{lang}.wikipedia/user/'
+           + urllib.parse.quote(title.replace(' ', '_'), safe='') + f'/monthly/{zeitraum[0]}/{zeitraum[1]}')
+    for a in range(10):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': UA})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                werte = sorted(x.get('views', 0) for x in json.load(r).get('items', []))
+            werte = [0] * (12 - len(werte)) + werte if len(werte) < 12 else werte
+            return werte[len(werte) // 2]
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return 0
+            time.sleep(5 * (a + 1))
+        except Exception:
+            time.sleep(5 * (a + 1))
+    FEHLER.append(url)
+    return 0
 
 
 def main():
@@ -140,14 +172,37 @@ def main():
         de_info.update(wiki('de', de[i:i + 50], dict(prop='pageviews|pageprops', ppprop='wikibase_item', pvipdays=60)))
         if i % 2000 == 0:
             print('  de', i, '/', len(de), flush=True)
+    zeitraum = monate()
+    aufgaben = set()
     for p in personen.values():
-        p['views'] = 0
         if p['de'] in de_info:
             tt, info = de_info[p['de']]
-            p['views'] = sum(info['views'].values())
+            p['de_tt'] = tt
             p['qid'] = p.get('qid') or info['qid']
-        elif p.get('en_views'):
-            p['views'] = p['en_views'] / 10  # nur englischer Artikel: deutlich weniger bekannt bei uns
+            aufgaben.add(('de', tt))
+        elif p.get('en_views') is not None:
+            for l, t in p['refs']:
+                if l == 'en' and t in en_info:
+                    p['en_tt'] = en_info[t][0]
+                    aufgaben.add(('en', p['en_tt']))
+                    break
+    aufgaben = sorted(aufgaben)
+    print('  Jahresaufrufe für', len(aufgaben), 'Artikel', zeitraum, flush=True)
+    jahr = {}
+
+    def hole(x):
+        return x, jahres_median(x[0], x[1], zeitraum)
+    with ThreadPoolExecutor(8) as ex:
+        for k, (x, v) in enumerate(ex.map(hole, aufgaben)):
+            jahr[x] = v
+            if k % 4000 == 0:
+                print('   ', k, '/', len(aufgaben), flush=True)
+    for p in personen.values():
+        p['views'] = 0
+        if p.get('de_tt'):
+            p['views'] = jahr.get(('de', p['de_tt']), 0)
+        elif p.get('en_tt'):
+            p['views'] = jahr.get(('en', p['en_tt']), 0) / 10  # nur englischer Artikel: bei uns deutlich weniger bekannt
 
     # 3) Anzahl Sprachversionen
     qids = sorted({p['qid'] for p in personen.values() if p.get('qid')})
@@ -171,6 +226,15 @@ def main():
     if FEHLER:
         print(len(FEHLER), 'Abfragen endgültig fehlgeschlagen – Ergebnis wird nicht gespeichert', flush=True)
         return 1
+    KORREKTUR.clear()
+    try:
+        for line in open('korrektur.txt', encoding='utf-8'):
+            if '|' in line and not line.startswith('#'):
+                nm, s = line.rsplit('|', 1)
+                KORREKTUR[norm(nm)] = max(1, min(10, int(s.strip())))
+    except FileNotFoundError:
+        pass
+    print(len(KORREKTUR), 'Korrekturen von Hand', flush=True)
     liste = list(personen.values())
     n = len(liste)
 
@@ -202,9 +266,10 @@ def main():
         for pos, i in enumerate(order):
             anteil = pos / n
             punkte = next(s for s, g in enumerate(STUFEN, 1) if anteil < g)
+            punkte = KORREKTUR.get(norm(liste[i]['name']), punkte)
             f.write(f"{liste[i]['name']} | {punkte}\n")
     print('fertig:', n, 'Personen bewertet', flush=True)
-    stufe = {liste[i]['name']: next(s for s, g in enumerate(STUFEN, 1) if pos / n < g) for pos, i in enumerate(order)}
+    stufe = {liste[i]['name']: KORREKTUR.get(norm(liste[i]['name']), next(s for s, g in enumerate(STUFEN, 1) if pos / n < g)) for pos, i in enumerate(order)}
     for nm in ['Angela Merkel', 'Alexander Van der Bellen', 'Christian Stocker', 'Bruno Kreisky', 'Baldur von Schirach', 'Olaf Scholz', 'Thomas Müller', 'Helene Fischer', 'Erich Honecker']:
         print('  Beispiel:', nm, stufe.get(nm), flush=True)
     for pos in range(0, n, max(1, n // 20)):

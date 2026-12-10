@@ -5,6 +5,7 @@ on:
     paths:
       - tools/bekanntheit.py
       - .github/workflows/bekanntheit.yml
+      - korrektur.txt
   schedule:
     - cron: '17 4 2 * *'
 

@@ -1,0 +1,2 @@
+# Korrekturen von Hand: Name | Punktzahl (1 = kennt jeder, 10 = kaum bekannt)
+# Diese Werte überschreiben die automatische Berechnung.
