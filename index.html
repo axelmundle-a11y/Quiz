@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#557e76">
 <title>Wer bin ich?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -159,9 +160,63 @@ label{font-weight:700;display:block;margin-bottom:6px}
 .cgroup summary{cursor:pointer;font-size:17px;min-height:34px;display:flex;align-items:center;gap:8px}
 .cgroup .chips{margin-top:8px}
 .mini{min-height:34px;padding:2px 12px;font-size:14px;box-shadow:2px 2px 0 var(--line)}
+
+/* ===== Gestaltung wie die Bibel-Marathon-App (Farben der Gemeinde-Homepage) =====
+   Salbeigrün für Kopfzeile, Buttons, Überschriften · Pfirsich für Kacheln · weiße Flächen · Sarabun */
+:root{
+  --bg:light-dark(#ffffff,#141211);--ink:light-dark(#1a1a1a,#ece6df);
+  --card:light-dark(#f9e3c8,#2a2420);--surface:light-dark(#ffffff,#1e1b18);
+  --line:light-dark(#e7d6c2,#3d362f);--input-line:light-dark(#d8c7b2,#4a4239);
+  --primary:light-dark(#557e76,#5f9088);--primary-2:light-dark(#6b9c94,#7fb0a8);--primary-soft:light-dark(#e4eeec,#23332f);
+  --dark:light-dark(#714547,#5e3a3c);--contrast:light-dark(#eca45e,#d9944f);
+  --red:light-dark(#a33a35,#ec8f88);--red2:#5a3537;--ok:light-dark(#2f7a55,#72c79a);--mute:light-dark(#5f6662,#aaa39b);
+  --font:"Sarabun","Segoe UI","Helvetica Neue",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+body{font:17px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,.disp,.next,.timer,.final li,.scores .pt,.ph,.buzz,.libgrid .sc{font-family:var(--font)!important;font-weight:700!important;letter-spacing:0}
+h1{font-size:clamp(28px,6vw,40px)}h2{font-size:1.3rem;color:var(--primary)}
+.appbar{position:sticky;top:0;z-index:20;background:var(--primary);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));min-height:60px}
+.appbar .t{font-size:1.15rem;font-weight:700;line-height:1.2}.appbar .s{font-size:.8rem;opacity:.85}
+.appbar .ic{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;font-weight:700;font-size:20px}
+.card{background:var(--card);border:0;border-radius:12px;box-shadow:none;padding:20px}
+.card .card,.cgroup{background:var(--surface);border:1px solid var(--line)}
+button{font:600 16px var(--font);border:1px solid var(--primary);border-radius:6px;background:var(--surface);color:var(--primary);box-shadow:none!important}
+button:active:not(:disabled){transform:none}
+.pri,.okb{background:var(--primary);border-color:var(--primary);color:#fff}
+.pri:hover{background:light-dark(#4a6f68,#6b9c94)}
+.okb{background:var(--ok);border-color:var(--ok)}
+.tabs button[aria-pressed=true]{background:var(--primary);color:#fff;border-color:var(--primary)}
+input,select{font:16px var(--font);border:1px solid var(--input-line);border-radius:8px;background:var(--surface);color:var(--ink)}
+:focus-visible{outline:3px solid var(--contrast)}
+.linkbtn{color:var(--primary);border:0;background:none}
+.stage{border:0;border-radius:12px;box-shadow:none}
+.tag,.thumbs .num{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.answer{background:var(--ok);border:0;border-radius:12px}
+.status{font-weight:700}
+.scores li,.answers li{border-bottom:1px solid var(--line)}
+.scores .you{color:var(--dark)}
+.answers .tag2{border:1px solid var(--line)}.answers .tag2.no{background:var(--surface)}
+#qr{border:1px solid var(--line);border-radius:12px}
+.thumbs li{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.drop{border:2px dashed var(--input-line);border-radius:12px;background:var(--surface)}
+.drop.on{background:var(--primary-soft)}
+.chip{border:1px solid var(--line);background:var(--surface);font-weight:600}
+.chip input,.chk input{accent-color:var(--primary)}
+.libgrid button,.pick .pi{box-shadow:none;border:0}
+.libgrid a.alt{border:1px solid var(--primary);border-radius:6px;background:var(--surface);color:var(--primary)}
+.libgrid .lb,.pick .lb{background:var(--surface);color:var(--ink)}
+.libgrid li.in button{outline-color:var(--primary)}.libgrid li.in .st{background:var(--primary)}
+.pick.cur .pi{outline-color:var(--dark)}.pick.cur .st{background:var(--dark)}
+.hero h1{color:var(--primary)}
+/* Buzzer in Bordeaux, beim eigenen Buzz grün */
+.buzz{background:radial-gradient(circle at 34% 28%,#b07a7c,#8a5254 46%,#5a3537);border:0;box-shadow:0 10px 0 #4a2a2c,0 14px 22px rgba(0,0,0,.18);font-size:clamp(28px,8vw,40px)}
+.buzz:active:not(:disabled){box-shadow:0 3px 0 #4a2a2c,0 6px 12px rgba(0,0,0,.18)}
+.buzz:disabled{background:radial-gradient(circle at 34% 28%,#d9d2c8,#b3aa9e 50%,#8d857a);box-shadow:0 10px 0 #77706a}
+.buzz.me{background:radial-gradient(circle at 34% 28%,#9cc7bf,#6b9c94 46%,#3f645d);box-shadow:0 10px 0 #34514c,0 14px 22px rgba(0,0,0,.18)}
 </style>
 </head>
 <body>
+<header class="appbar"><div class="ic" aria-hidden="true">?</div><div><div class="t">Wer bin ich?</div><div class="s">Bilder-Ratespiel für den Spieleabend</div></div></header>
 
 <!-- ======== CONFIG: hier die Firebase-Daten eintragen ======== -->
 <script>
