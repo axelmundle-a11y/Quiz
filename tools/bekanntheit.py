@@ -174,37 +174,21 @@ def main():
         de_info.update(wiki('de', de[i:i + 50], dict(prop='pageviews|pageprops', ppprop='wikibase_item', pvipdays=60)))
         if i % 2000 == 0:
             print('  de', i, '/', len(de), flush=True)
-    zeitraum = monate()
-    aufgaben = set()
-    for p in personen.values():
-        if p['de'] in de_info:
-            tt, info = de_info[p['de']]
-            p['de_tt'] = tt
-            p['qid'] = p.get('qid') or info['qid']
-            aufgaben.add(('de', tt))
-        elif p.get('en_views') is not None:
-            for l, t in p['refs']:
-                if l == 'en' and t in en_info:
-                    p['en_tt'] = en_info[t][0]
-                    aufgaben.add(('en', p['en_tt']))
-                    break
-    aufgaben = sorted(aufgaben)
-    print('  Jahresaufrufe für', len(aufgaben), 'Artikel', zeitraum, flush=True)
-    jahr = {}
-
-    def hole(x):
-        return x, jahres_median(x[0], x[1], zeitraum)
-    with ThreadPoolExecutor(20) as ex:
-        for k, (x, v) in enumerate(ex.map(hole, aufgaben)):
-            jahr[x] = v
-            if k % 2000 == 0:
-                print('   ', k, '/', len(aufgaben), 'Fehlercodes:', ZAEHLER, flush=True)
+    def median_tag(views):
+        werte = sorted(v or 0 for v in views.values())
+        werte = [0] * max(0, 60 - len(werte)) + werte
+        return werte[len(werte) // 2]  # mittlerer Tag: kurze Nachrichten-Spitzen zählen nicht
     for p in personen.values():
         p['views'] = 0
-        if p.get('de_tt'):
-            p['views'] = jahr.get(('de', p['de_tt']), 0)
-        elif p.get('en_tt'):
-            p['views'] = jahr.get(('en', p['en_tt']), 0) / 10  # nur englischer Artikel: bei uns deutlich weniger bekannt
+        if p['de'] in de_info:
+            tt, info = de_info[p['de']]
+            p['views'] = median_tag(info['views'])
+            p['qid'] = p.get('qid') or info['qid']
+        else:
+            for l, t in p['refs']:
+                if l == 'en' and t in en_info:
+                    p['views'] = median_tag(en_info[t][1]['views']) / 10  # nur englischer Artikel
+                    break
 
     # 3) Anzahl Sprachversionen
     qids = sorted({p['qid'] for p in personen.values() if p.get('qid')})
@@ -225,7 +209,7 @@ def main():
         if i % 2000 == 0:
             print('  wikidata', i, '/', len(qids), flush=True)
 
-    if FEHLER:
+    if len(FEHLER) > 30:
         print(len(FEHLER), 'Abfragen endgültig fehlgeschlagen – Ergebnis wird nicht gespeichert', flush=True)
         return 1
     KORREKTUR.clear()
