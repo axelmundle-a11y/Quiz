@@ -1,2 +1,452 @@
 # Korrekturen von Hand: Name | Punktzahl (1 = kennt jeder, 10 = kaum bekannt)
 # Diese Werte überschreiben die automatische Berechnung.
+# --- Durchsicht 10.12.2026: bei uns weniger bekannt als ihre Wikipedia-Aufrufe vermuten lassen ---
+Nasim Najafi Aghdam | 10
+Abdul El-Sayed | 9
+Gadi Eizenkot | 9
+Andy Burnham | 9
+Robin Tunney | 7
+Kaja Kallas | 7
+Zohran Mamdani | 6
+Pete Hegseth | 6
+Martín Demichelis | 7
+RJ Mitte | 7
+Richard Kiel | 6
+Michelle Trachtenberg | 6
+Jared Kushner | 5
+Nayib Bukele | 6
+Marco Rubio | 5
+Jean-Luc Mélenchon | 6
+Vajiralongkorn | 6
+Alexis Bledel | 5
+Leighton Meester | 5
+Hayden Panettiere | 4
+Sydney Sweeney | 3
+Margaret Qualley | 5
+Hunter Schafer | 6
+Morena Baccarin | 6
+Malin Åkerman | 6
+Natasha Richardson | 6
+Shannen Doherty | 4
+Eric Dane | 5
+Milo Ventimiglia | 5
+Jared Padalecki | 5
+Jensen Ackles | 5
+Kaya Scodelario | 6
+Mckenna Grace | 6
+Theo James | 5
+Adam Brody | 5
+Sadie Sink | 4
+Bonnie Wright | 5
+Jamie Campbell Bower | 6
+Ben Whishaw | 5
+Jon Bernthal | 5
+Nathan Fillion | 5
+Richard Dean Anderson | 4
+Alan Ritchson | 5
+Lauren Graham | 5
+Jennifer Love Hewitt | 4
+Katherine Heigl | 4
+James Caviezel | 4
+Mary Steenburgen | 6
+Natalie Dormer | 5
+Kit Harington | 3
+Hugo Weaving | 4
+Emilio Estevez | 5
+Anne Heche | 5
+Zooey Deschanel | 4
+Aaron Taylor-Johnson | 4
+Hayley Atwell | 4
+Kirstie Alley | 4
+Ray Liotta | 3
+Teri Hatcher | 4
+Elisabeth Moss | 4
+Neve Campbell | 4
+Julia Stiles | 5
+Famke Janssen | 4
+Simon Baker | 4
+Olga Kurylenko | 5
+Dakota Fanning | 3
+Elle Fanning | 3
+Rosamund Pike | 3
+Rebecca Ferguson | 3
+Hailee Steinfeld | 3
+Nicholas Hoult | 3
+Stellan Skarsgård | 3
+Bill Skarsgård | 4
+Alexander Skarsgård | 4
+Vanessa Kirby | 4
+Gillian Anderson | 2
+Tim Curry | 4
+Kathy Bates | 3
+Stanley Tucci | 3
+Catherine O’Hara | 4
+Sam Rockwell | 4
+Josh Brolin | 3
+Christopher Lee | 2
+Catherine Zeta-Jones | 2
+Ana de Armas | 3
+Eva Green | 3
+Florence Pugh | 3
+Michael Fassbender | 3
+Michael Olise | 4
+Andrea Kimi Antonelli | 5
+Lamine Yamal | 3
+Vincent Kompany | 3
+Niclas Füllkrug | 3
+Christoph Kramer | 4
+Mario Götze | 2
+Erling Haaland | 2
+Harry Kane | 2
+Jude Bellingham | 3
+Jamal Musiala | 2
+Florian Wirtz | 2
+Jannik Sinner | 3
+Carlos Alcaraz | 3
+Charles Leclerc | 3
+Nico Rosberg | 2
+Richard von Weizsäcker | 3
+Horst Köhler | 3
+Christian Wulff | 2
+Paul von Hindenburg | 4
+Otto von Habsburg | 6
+Elizabeth Bowes-Lyon | 6
+Margaret, Countess of Snowdon | 7
+Anne, Princess Royal | 5
+Philip, Duke of Edinburgh | 3
+Kaiser Franz Joseph I. | 4
+Kaiser Wilhelm I. | 5
+Kaiser Wilhelm II. | 3
+Karl V. | 7
+Karl der Große | 5
+Augustus | 7
+Julius Caesar | 4
+Alexander der Große | 5
+Dschingis Khan | 6
+Kleopatra | 5
+Jeanne d’Arc | 6
+Heinrich VIII. | 3
+Elisabeth I. | 4
+Ludwig XIV. | 5
+Katharina die Große | 6
+Friedrich der Große | 4
+Maria Theresia | 5
+Marie Antoinette | 5
+Christoph Kolumbus | 5
+Leonardo da Vinci | 3
+Johann Sebastian Bach | 4
+Frédéric Chopin | 6
+Ludwig van Beethoven | 3
+Immanuel Kant | 5
+Friedrich Schiller | 4
+Fjodor Dostojewski | 6
+Franz Kafka | 4
+Friedrich Nietzsche | 4
+Hannah Arendt | 6
+Rosa Luxemburg | 6
+Erwin Rommel | 5
+Leonid Iljitsch Breschnew | 6
+Nicolae Ceaușescu | 6
+Jassir Arafat | 5
+Baschar al-Assad | 4
+Rosa Parks | 6
+Michelle Yeoh | 3
+Gene Hackman | 3
+Robert Duvall | 3
+Max von Sydow | 4
+Alec Guinness | 4
+Richard Harris | 4
+Edmund Hillary | 6
+Reinhold Messner | 2
+Neil Armstrong | 2
+Robert Oppenheimer | 3
+Nikola Tesla | 3
+Marie Curie | 3
+Hermann Hesse | 4
+Günter Grass | 3
+Michel Houellebecq | 6
+Martin McDonagh | 7
+Denis Villeneuve | 6
+David Fincher | 5
+Ridley Scott | 4
+Tim Burton | 3
+Guy Ritchie | 4
+Peter Jackson | 4
+Francis Ford Coppola | 4
+Kenneth Branagh | 4
+Wim Wenders | 4
+Werner Herzog | 3
+David Lynch | 3
+Stanley Kubrick | 3
+Roman Polański | 3
+Woody Allen | 2
+Giorgia Meloni | 2
+Xi Jinping | 2
+JD Vance | 2
+Christine Lagarde | 3
+Javier Milei | 3
+Marine Le Pen | 3
+Gavin Newsom | 5
+Alexandria Ocasio-Cortez | 5
+Ivanka Trump | 3
+Peter Thiel | 4
+Sam Altman | 4
+Bernard Arnault | 5
+George Soros | 4
+Warren Buffett | 3
+Jewgeni Wiktorowitsch Prigoschin | 4
+Andrew Tate | 4
+Henry Kissinger | 3
+Franklin D. Roosevelt | 3
+Richard Nixon | 3
+Jimmy Carter | 3
+George H. W. Bush | 3
+Che Guevara | 2
+Lenin | 3
+Fidel Castro | 2
+Mutter Teresa | 2
+Dalai Lama | 2
+Sahra Wagenknecht | 2
+Guido Westerwelle | 2
+Franz Josef Strauß | 3
+Konrad Adenauer | 2
+Joachim Gauck | 2
+Lynyrd Skynyrd | 6
+Boney M. | 4
+Roxette | 4
+The Cranberries | 5
+The Prodigy | 5
+Eagles | 5
+Bee Gees | 3
+Genesis | 5
+Dire Straits | 5
+Black Sabbath | 5
+Deep Purple | 5
+Led Zeppelin | 4
+Pink Floyd | 4
+Fleetwood Mac | 5
+The Who | 5
+Kiss | 3
+Iron Maiden | 4
+Scorpions | 3
+Take That | 3
+Spice Girls | 2
+Backstreet Boys | 2
+Red Hot Chili Peppers | 4
+Guns N’ Roses | 3
+Linkin Park | 3
+Metallica | 3
+Nirvana | 3
+Coldplay | 3
+U2 | 3
+Queen | 2
+The Rolling Stones | 2
+Depeche Mode | 3
+Tokio Hotel | 2
+Rammstein | 2
+BTS | 3
+Enya | 5
+Björk | 4
+Tom Waits | 6
+Neil Young | 4
+Joan Baez | 5
+Cat Stevens | 4
+Annie Lennox | 4
+Kate Bush | 4
+Meat Loaf | 3
+Leonard Cohen | 3
+Bob Dylan | 2
+Prince | 2
+Sinéad O’Connor | 3
+Mireille Mathieu | 3
+Nina Hagen | 3
+Bonnie Tyler | 2
+Avicii | 3
+50 Cent | 2
+Anthony Bourdain | 6
+Philip Seymour Hoffman | 3
+Roger Moore | 2
+Kirk Douglas | 3
+Cary Grant | 4
+Gregory Peck | 4
+Tony Curtis | 4
+Grace Kelly | 3
+Katharine Hepburn | 4
+Marlene Dietrich | 3
+Romy Schneider | 2
+Steve McQueen (Schauspieler) | 3
+Paul Newman | 3
+Louis de Funès | 2
+Jean-Paul Belmondo | 3
+Burt Reynolds | 3
+Christopher Reeve | 3
+River Phoenix | 4
+Brittany Murphy | 4
+David Carradine | 4
+James Gandolfini | 4
+Luke Perry | 3
+Chadwick Boseman | 3
+Robert Enke | 3
+Andreas Brehme | 3
+Elliot Page | 3
+Sibel Kekilli | 4
+Franka Potente | 3
+Armin Mueller-Stahl | 3
+Sandra Hüller | 3
+Nastassja Kinski | 3
+Ornella Muti | 4
+Sophie Marceau | 3
+Léa Seydoux | 4
+Omar Sy | 3
+Vincent Cassel | 4
+Jean Reno | 2
+Catherine Deneuve | 3
+Monica Bellucci | 2
+Gérard Depardieu | 2
+Adriano Celentano | 2
+Josh Hartnett | 3
+Liv Tyler | 2
+Alicia Vikander | 4
+Mads Mikkelsen | 3
+Zoë Saldaña | 3
+Sarah Paulson | 4
+Paul Bettany | 4
+Andy Serkis | 4
+Ed Harris | 3
+Harvey Keitel | 3
+Jon Voight | 3
+James Spader | 3
+Hugh Laurie | 2
+David Tennant | 4
+Laurence Fishburne | 3
+Jeremy Irons | 3
+Kevin Bacon | 2
+Jonathan Rhys Meyers | 4
+Taron Egerton | 3
+Josh Hutcherson | 3
+Liam Hemsworth | 2
+Kiefer Sutherland | 2
+Michael B. Jordan | 3
+Brendan Gleeson | 4
+Bill Nighy | 3
+Pedro Pascal | 2
+Austin Butler | 3
+Jacob Elordi | 3
+Tom Felton | 2
+Cara Delevingne | 3
+Kendall Jenner | 2
+Kaley Cuoco | 2
+Robin Wright | 3
+Kristen Bell | 2
+Anya Taylor-Joy | 3
+Jenna Ortega | 2
+Lily Collins | 3
+Alexandra Daddario | 3
+Shailene Woodley | 3
+Christina Ricci | 3
+Christina Applegate | 3
+Melanie Griffith | 3
+Andie MacDowell | 3
+Juliette Lewis | 4
+Marisa Tomei | 3
+Michelle Williams | 3
+Hilary Swank | 3
+Sally Field | 3
+Geena Davis | 3
+Jane Seymour | 3
+Ed O’Neill | 2
+Dan Aykroyd | 2
+Tom Selleck | 2
+Don Johnson | 2
+Rob Lowe | 4
+Matthew Broderick | 3
+Steven Seagal | 2
+Robbie Coltrane | 3
+Michael Gambon | 3
+Ben Kingsley | 3
+Dennis Quaid | 3
+Bill Murray | 2
+Drew Barrymore | 2
+Eva Mendes | 3
+Eva Longoria | 2
+Sofía Vergara | 2
+Brooke Shields | 3
+Elizabeth Olsen | 2
+Elizabeth Banks | 3
+Zoë Kravitz | 3
+Lenny Kravitz | 2
+Sebastian Stan | 3
+Chris Pine | 2
+James McAvoy | 2
+Martin Freeman | 2
+Charlie Hunnam | 3
+Zac Efron | 2
+Jennifer Coolidge | 3
+Melissa McCarthy | 2
+Kevin Spacey | 2
+Joe Pesci | 2
+Liev Schreiber | 4
+Ethan Hawke | 2
+MrBeast | 2
+Tupac Shakur | 2
+Pablo Picasso | 2
+Andy Warhol | 2
+Salvador Dalí | 2
+Vincent van Gogh | 2
+Frida Kahlo | 2
+Papst Johannes Paul II. | 2
+Karl-Heinz Rummenigge | 2
+Xabi Alonso | 2
+Pep Guardiola | 2
+Fernando Alonso | 2
+Shaquille O’Neal | 2
+Kobe Bryant | 2
+LeBron James | 2
+Tom Brady | 3
+John Cena | 2
+Dave Bautista | 2
+Andre Agassi | 2
+# --- Durchsicht 10.12.2026: bei uns sehr bekannte Gesichter ---
+Günther Jauch | 1
+Thomas Gottschalk | 1
+Stefan Raab | 1
+Heino | 1
+Udo Lindenberg | 1
+Herbert Grönemeyer | 1
+Dirk Nowitzki | 1
+Otto Waalkes | 1
+Matthias Schweighöfer | 1
+Elyas M’Barek | 1
+Bushido | 1
+Karl Lauterbach | 1
+Christian Lindner | 1
+Hape Kerkeling | 1
+Boris Becker | 1
+Steffi Graf | 1
+Michael Ballack | 1
+Bastian Schweinsteiger | 1
+Oliver Kahn | 1
+Thomas Müller | 1
+Toni Kroos | 1
+Udo Jürgens | 2
+Anke Engelke | 2
+Barbara Schöneberger | 2
+Markus Lanz | 2
+Joko Winterscheidt | 2
+Klaas Heufer-Umlauf | 2
+Jan Böhmermann | 2
+Mario Barth | 2
+Daniela Katzenberger | 2
+Florian Silbereisen | 2
+Andrea Berg | 2
+Peter Maffay | 2
+Roland Kaiser | 2
+Wolfgang Petry | 2
+Jürgen Drews | 2
+DJ Ötzi | 3
+Horst Lichter | 2
+Tim Mälzer | 3
+Mike Krüger | 3
+Gerd Müller | 2
+Jens Spahn | 2
+Mick Schumacher | 2

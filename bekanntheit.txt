@@ -1,7 +1,7 @@
 # Bekanntheit: 1 = kennt jeder, 10 = kaum bekannt. Automatisch erzeugt von tools/bekanntheit.py
 Donald Trump | 1
 Michael Jackson | 1
-Nasim Najafi Aghdam | 1
+Nasim Najafi Aghdam | 10
 Wladimir Wladimirowitsch Putin | 1
 Elon Musk | 1
 Cristiano Ronaldo | 1
@@ -9,7 +9,7 @@ Michael Schumacher | 1
 Angela Merkel | 1
 Elisabeth II. | 1
 Queen Elizabeth II. | 1
-Bob Dylan | 1
+Bob Dylan | 2
 Sylvester Stallone | 1
 Brad Pitt | 1
 Jennifer Lawrence | 1
@@ -41,7 +41,7 @@ Dwayne Johnson | 1
 Keanu Reeves | 1
 Taylor Swift | 1
 The Beatles | 1
-Heinrich VIII. | 1
+Heinrich VIII. | 3
 Liam Neeson | 1
 Keira Knightley | 1
 Sandra Bullock | 1
@@ -81,21 +81,21 @@ Melania Trump | 1
 Madonna | 1
 Dua Lipa | 1
 Max Verstappen | 1
-Gillian Anderson | 1
+Gillian Anderson | 2
 Cate Blanchett | 1
 Shakira | 1
 Gary Oldman | 1
-Christopher Lee | 1
+Christopher Lee | 2
 Dolly Parton | 1
-Rammstein | 1
+Rammstein | 2
 Mark Wahlberg | 1
-Linkin Park | 1
+Linkin Park | 3
 Miley Cyrus | 1
 Phil Collins | 1
 Willy Brandt | 1
 Matthew Perry | 1
 Steven Spielberg | 1
-Pink Floyd | 1
+Pink Floyd | 4
 Ian McKellen | 1
 Jennifer Aniston | 1
 Timothée Chalamet | 1
@@ -106,10 +106,10 @@ Matthew McConaughey | 1
 Christopher Nolan | 1
 Jeremy Renner | 1
 Alan Rickman | 1
-Sydney Sweeney | 1
-Kathy Bates | 1
-Prince | 1
-Harry Kane | 1
+Sydney Sweeney | 3
+Kathy Bates | 3
+Prince | 2
+Harry Kane | 2
 Albert Einstein | 1
 Gerhard Schröder | 1
 George Clooney | 1
@@ -126,52 +126,52 @@ Emily Blunt | 1
 Dakota Johnson | 1
 Ralph Fiennes | 1
 Sisi | 1
-Papst Johannes Paul II. | 1
-Lamine Yamal | 1
-Philip Seymour Hoffman | 1
+Papst Johannes Paul II. | 2
+Lamine Yamal | 3
+Philip Seymour Hoffman | 3
 Denzel Washington | 1
-Anthony Bourdain | 1
+Anthony Bourdain | 6
 Sebastian Vettel | 1
 Jim Carrey | 1
 Kylian Mbappé | 1
-Led Zeppelin | 1
+Led Zeppelin | 4
 Julia Roberts | 1
 Lena Meyer-Landrut | 1
 Penélope Cruz | 1
 Mel Gibson | 1
-Roman Polański | 1
-Elisabeth I. | 1
+Roman Polański | 3
+Elisabeth I. | 4
 Stephen Hawking | 1
-The Rolling Stones | 1
+The Rolling Stones | 2
 Ayrton Senna | 1
 Amanda Seyfried | 1
-Kaiser Franz Joseph I. | 1
+Kaiser Franz Joseph I. | 4
 John Travolta | 1
 Charlie Sheen | 1
-Leonard Cohen | 1
-Xi Jinping | 1
+Leonard Cohen | 3
+Xi Jinping | 2
 Kevin Costner | 1
 Christoph Waltz | 1
 Steffi Graf | 1
-Philip, Duke of Edinburgh | 1
+Philip, Duke of Edinburgh | 3
 Lothar Matthäus | 1
 Al Pacino | 1
-Tokio Hotel | 1
-Erling Haaland | 1
-Catherine Zeta-Jones | 1
+Tokio Hotel | 2
+Erling Haaland | 2
+Catherine Zeta-Jones | 2
 Steve Jobs | 1
 Dustin Hoffman | 1
 Mila Kunis | 1
-Hayden Panettiere | 1
+Hayden Panettiere | 4
 Henry Cavill | 1
-JD Vance | 1
-U2 | 1
+JD Vance | 2
+U2 | 3
 Michael J. Fox | 1
 Robert Downey Jr. | 1
 Meryl Streep | 1
-Roger Moore | 1
+Roger Moore | 2
 Otto von Bismarck | 1
-Metallica | 1
+Metallica | 3
 Michail Sergejewitsch Gorbatschow | 1
 Emma Thompson | 1
 Michail Gorbatschow | 1
@@ -184,7 +184,7 @@ Cillian Murphy | 1
 AC/DC | 1
 Christian Bale | 1
 Meghan, Duchess of Sussex | 1
-Michael Fassbender | 1
+Michael Fassbender | 3
 Robert Lewandowski | 1
 Helena Bonham Carter | 1
 Paul McCartney | 1
@@ -192,23 +192,23 @@ Emilia Clarke | 1
 Sophia Loren | 1
 Macaulay Culkin | 1
 Céline Dion | 1
-Adriano Celentano | 1
+Adriano Celentano | 2
 Uma Thurman | 1
 Morgan Freeman | 1
-Giorgia Meloni | 1
+Giorgia Meloni | 2
 Nelson Mandela | 1
 Katy Perry | 1
 Bud Spencer | 1
-Tim Curry | 1
+Tim Curry | 4
 Val Kilmer | 1
-Deep Purple | 1
-Florence Pugh | 1
+Deep Purple | 5
+Florence Pugh | 3
 Jessica Chastain | 1
 Ronald Reagan | 1
 Johnny Cash | 1
 Elton John | 1
 Jackie Chan | 1
-Vincent Kompany | 1
+Vincent Kompany | 3
 Ozzy Osbourne | 1
 Mariah Carey | 1
 Maggie Smith | 1
@@ -223,7 +223,7 @@ Viggo Mortensen | 1
 Ryan Reynolds | 1
 Kate Winslet | 1
 Avril Lavigne | 1
-Queen | 1
+Queen | 2
 Cameron Diaz | 1
 Emma Stone | 1
 Emmanuel Macron | 1
@@ -233,16 +233,16 @@ Javier Bardem | 1
 Britney Spears | 1
 Julianne Moore | 1
 John Lennon | 1
-Andrea Kimi Antonelli | 1
+Andrea Kimi Antonelli | 5
 Erich Honecker | 1
-Frida Kahlo | 1
+Frida Kahlo | 2
 Cher | 1
 Johann Wolfgang von Goethe | 1
 Adam Sandler | 1
 Jack Black | 1
 Whitney Houston | 1
 Jamie Lee Curtis | 1
-Eva Green | 1
+Eva Green | 3
 Rihanna | 1
 Hugh Jackman | 1
 Ben Stiller | 1
@@ -253,601 +253,601 @@ Saddam Hussein | 1
 Muammar al-Gaddafi | 1
 Alice Weidel | 1
 Diana, Princess of Wales | 1
-Konrad Adenauer | 1
+Konrad Adenauer | 2
 Prinzessin Diana | 1
-Nina Hagen | 1
+Nina Hagen | 3
 Franz Beckenbauer | 1
 Paul Walker | 1
 Ronaldinho | 1
-Kaiser Wilhelm II. | 1
-Fleetwood Mac | 1
-Avicii | 1
+Kaiser Wilhelm II. | 3
+Fleetwood Mac | 5
+Avicii | 3
 Miroslav Klose | 1
-Elliot Page | 1
+Elliot Page | 3
 Terence Hill | 1
 Margaret Thatcher | 1
 George W. Bush | 1
-Ana de Armas | 1
+Ana de Armas | 3
 Jean-Claude Van Damme | 1
 Milla Jovovich | 1
 Kirsten Dunst | 1
 Elizabeth Taylor | 1
 Reese Witherspoon | 1
-Karl der Große | 1
+Karl der Große | 5
 Megan Fox | 1
 Marlon Brando | 1
 Boris Becker | 1
 Samuel L. Jackson | 1
 Sam Neill | 1
 Mark Zuckerberg | 1
-Mads Mikkelsen | 1
+Mads Mikkelsen | 3
 Ewan McGregor | 1
 Orlando Bloom | 1
-Sinéad O’Connor | 1
+Sinéad O’Connor | 3
 Patrick Swayze | 1
 Thomas Müller | 1
 Astrid Lindgren | 1
 Audrey Hepburn | 1
 Jessica Biel | 1
 Naomi Watts | 1
-Anya Taylor-Joy | 1
+Anya Taylor-Joy | 3
 Rupert Grint | 1
-Reinhold Messner | 1
-Monica Bellucci | 1
+Reinhold Messner | 2
+Monica Bellucci | 2
 Winona Ryder | 1
 Jared Leto | 1
 Sean Penn | 1
 Joe Biden | 1
 Barbra Streisand | 1
 Harry Styles | 1
-Joachim Gauck | 1
-Franz Kafka | 1
-Ethan Hawke | 1
+Joachim Gauck | 2
+Franz Kafka | 4
+Ethan Hawke | 2
 Olivia Rodrigo | 1
 Gwyneth Paltrow | 1
 Rachel Weisz | 1
-Michael Olise | 1
-Werner Herzog | 1
+Michael Olise | 4
+Werner Herzog | 3
 Jude Law | 1
 Josef Stalin | 1
-Jenna Ortega | 1
-Marlene Dietrich | 1
-Alexis Bledel | 1
+Jenna Ortega | 2
+Marlene Dietrich | 3
+Alexis Bledel | 5
 Margot Robbie | 1
-Pedro Pascal | 1
-Andrew Tate | 1
-Sam Altman | 1
+Pedro Pascal | 2
+Andrew Tate | 4
+Sam Altman | 4
 Diego Maradona | 1
-Josh Hartnett | 1
+Josh Hartnett | 3
 Billie Eilish | 1
-LeBron James | 1
+LeBron James | 2
 Willem Dafoe | 1
 Bruce Springsteen | 1
-Zohran Mamdani | 1
+Zohran Mamdani | 6
 Colin Farrell | 1
 Salma Hayek | 1
 Olivia Wilde | 1
 Millie Bobby Brown | 1
 Olaf Scholz | 1
 Demi Moore | 1
-Josh Brolin | 1
+Josh Brolin | 3
 Chuck Norris | 1
-Kristen Bell | 1
-Stellan Skarsgård | 1
+Kristen Bell | 2
+Stellan Skarsgård | 3
 Lana Del Rey | 1
 Rami Malek | 1
 Michelle Pfeiffer | 1
-Pep Guardiola | 1
+Pep Guardiola | 2
 Owen Wilson | 1
 Courteney Cox | 1
-Margaret Qualley | 1
+Margaret Qualley | 5
 Carrie Fisher | 1
-Margaret, Countess of Snowdon | 1
+Margaret, Countess of Snowdon | 7
 Charles Bronson | 1
 Justin Bieber | 1
 Klaus Kinski | 1
 Robert Redford | 1
-Catherine O’Hara | 1
-Sam Rockwell | 1
+Catherine O’Hara | 4
+Sam Rockwell | 4
 Amy Adams | 1
 Bryan Adams | 1
-Gérard Depardieu | 1
-Katharina die Große | 1
-Stanley Tucci | 1
-Kirk Douglas | 1
+Gérard Depardieu | 2
+Katharina die Große | 6
+Stanley Tucci | 3
+Kirk Douglas | 3
 Elijah Wood | 1
-Rosamund Pike | 1
+Rosamund Pike | 3
 Channing Tatum | 1
-Nicholas Hoult | 1
+Nicholas Hoult | 3
 Steve Buscemi | 1
-Woody Allen | 1
+Woody Allen | 2
 Arnold Schwarzenegger | 1
 Vin Diesel | 1
-David Lynch | 1
-Nikola Tesla | 1
+David Lynch | 3
+Nikola Tesla | 3
 Hugh Grant | 1
 Bill Gates | 1
 Eddie Murphy | 1
-50 Cent | 1
+50 Cent | 2
 Chris Evans | 1
 Joaquin Phoenix | 1
 Gal Gadot | 1
 Bryan Cranston | 1
-Christian Wulff | 1
+Christian Wulff | 2
 Robbie Williams | 1
-Rebecca Ferguson | 1
-Hailee Steinfeld | 1
+Rebecca Ferguson | 3
+Hailee Steinfeld | 3
 Kate Hudson | 1
 Leni Riefenstahl | 1
 Zlatan Ibrahimović | 1
-Marie Curie | 1
-Depeche Mode | 1
+Marie Curie | 3
+Depeche Mode | 3
 Glenn Close | 1
-Tim Burton | 1
+Tim Burton | 3
 Ashton Kutcher | 1
-Backstreet Boys | 1
-Guy Ritchie | 1
-Kenneth Branagh | 1
-Liv Tyler | 1
-Romy Schneider | 1
+Backstreet Boys | 2
+Guy Ritchie | 4
+Kenneth Branagh | 4
+Liv Tyler | 2
+Romy Schneider | 2
 Sigourney Weaver | 1
 Sarah Jessica Parker | 1
 Kurt Russell | 1
 William Shatner | 1
-Kevin Spacey | 1
+Kevin Spacey | 2
 O. J. Simpson | 1
-Shannen Doherty | 1
+Shannen Doherty | 4
 Alexander Zverev | 1
-Niclas Füllkrug | 1
+Niclas Füllkrug | 3
 Pamela Anderson | 1
 Daniel Brühl | 1
 Neymar | 1
 Mick Jagger | 1
 Edward Norton | 1
-John Cena | 1
+John Cena | 2
 Antonio Banderas | 1
-Ludwig XIV. | 1
-Iron Maiden | 1
+Ludwig XIV. | 5
+Iron Maiden | 4
 Selena Gomez | 1
 Kurt Cobain | 1
 Sting | 1
 Annalena Baerbock | 1
-Sophie Marceau | 1
+Sophie Marceau | 3
 Idris Elba | 1
 Queen Victoria | 1
-Julius Caesar | 1
+Julius Caesar | 4
 Peter Dinklage | 1
-Léa Seydoux | 1
+Léa Seydoux | 4
 Justin Timberlake | 1
-Scorpions | 1
+Scorpions | 3
 Amber Heard | 1
-Günter Grass | 1
+Günter Grass | 3
 Lukas Podolski | 1
 Jeff Bezos | 1
 Lindsay Lohan | 1
 Bastian Schweinsteiger | 1
 Alec Baldwin | 1
-Dakota Fanning | 1
+Dakota Fanning | 3
 Jeff Bridges | 1
-Simon Baker | 1
+Simon Baker | 4
 Halle Berry | 1
 Karl Marx | 1
 Saoirse Ronan | 1
 Frank Sinatra | 1
 Till Lindemann | 1
-Jamal Musiala | 1
-Ridley Scott | 1
-Eric Dane | 1
-Bee Gees | 1
+Jamal Musiala | 2
+Ridley Scott | 4
+Eric Dane | 5
+Bee Gees | 3
 Nina Dobrev | 1
-Jon Bernthal | 1
-Omar Sy | 1
-James Spader | 1
-Jean Reno | 1
-BTS | 1
-Elle Fanning | 1
+Jon Bernthal | 5
+Omar Sy | 3
+James Spader | 3
+Jean Reno | 2
+BTS | 3
+Elle Fanning | 3
 Olivia Colman | 1
-Genesis | 1
-Ludwig van Beethoven | 1
-Richard Harris | 1
+Genesis | 5
+Ludwig van Beethoven | 3
+Richard Harris | 4
 Helene Fischer | 1
-Fernando Alonso | 1
-Edmund Hillary | 1
+Fernando Alonso | 2
+Edmund Hillary | 6
 Diane Kruger | 1
-Jude Bellingham | 1
+Jude Bellingham | 3
 Susan Sarandon | 1
-Leighton Meester | 1
+Leighton Meester | 5
 Richard Gere | 1
 Dolph Lundgren | 1
 Benedict Cumberbatch | 1
-Dire Straits | 1
-Stanley Kubrick | 1
-Neil Armstrong | 1
-Lily Collins | 1
-Cary Grant | 1
+Dire Straits | 5
+Stanley Kubrick | 3
+Neil Armstrong | 2
+Lily Collins | 3
+Cary Grant | 4
 Sienna Miller | 1
-Jamie Campbell Bower | 1
-Nastassja Kinski | 1
+Jamie Campbell Bower | 6
+Nastassja Kinski | 3
 Mark Ruffalo | 1
 Martin Scorsese | 1
-Richard von Weizsäcker | 1
+Richard von Weizsäcker | 3
 Ronaldo | 1
 Martin Sheen | 1
 Blake Lively | 1
-Alexander Skarsgård | 1
-Ben Whishaw | 1
+Alexander Skarsgård | 4
+Ben Whishaw | 5
 Claudia Schiffer | 1
-Nayib Bukele | 1
-Jared Kushner | 1
+Nayib Bukele | 6
+Jared Kushner | 5
 Christopher Walken | 1
-Ed Harris | 1
+Ed Harris | 3
 Gerard Butler | 1
-Ivanka Trump | 1
+Ivanka Trump | 3
 Rachel McAdams | 1
-Christoph Kolumbus | 1
-Red Hot Chili Peppers | 1
-Friedrich Nietzsche | 1
-Peter Thiel | 1
-Jean-Luc Mélenchon | 1
-Michael B. Jordan | 1
-Abdul El-Sayed | 1
+Christoph Kolumbus | 5
+Red Hot Chili Peppers | 4
+Friedrich Nietzsche | 4
+Peter Thiel | 4
+Jean-Luc Mélenchon | 6
+Michael B. Jordan | 3
+Abdul El-Sayed | 9
 Brendan Fraser | 1
 Danny DeVito | 1
-Warren Buffett | 1
+Warren Buffett | 3
 William, Prince of Wales | 1
 Stevie Wonder | 1
 Christopher Lloyd | 1
-Christine Lagarde | 1
-Jannik Sinner | 1
-Henry Kissinger | 1
-Horst Köhler | 1
-Alexander der Große | 1
+Christine Lagarde | 3
+Jannik Sinner | 3
+Henry Kissinger | 3
+Horst Köhler | 3
+Alexander der Große | 5
 Alfred Hitchcock | 1
 Dick Van Dyke | 1
 Catherine, Princess of Wales | 1
 John F. Kennedy | 1
 Bill Clinton | 1
-Mario Götze | 1
+Mario Götze | 2
 Sean Bean | 1
-Sahra Wagenknecht | 1
-Alexandra Daddario | 1
-Pete Hegseth | 1
-Robert Duvall | 1
-Dalai Lama | 1
+Sahra Wagenknecht | 2
+Alexandra Daddario | 3
+Pete Hegseth | 6
+Robert Duvall | 3
+Dalai Lama | 2
 Timothy Dalton | 1
-George H. W. Bush | 1
-Marie Antoinette | 1
+George H. W. Bush | 3
+Marie Antoinette | 5
 Novak Đoković | 1
-Paul von Hindenburg | 1
-MrBeast | 1
-Nathan Fillion | 1
+Paul von Hindenburg | 4
+MrBeast | 2
+Nathan Fillion | 5
 Daniel Day-Lewis | 1
 Oliver Kahn | 1
-Hannah Arendt | 1
-Black Sabbath | 1
-Otto von Habsburg | 1
-Johann Sebastian Bach | 1
-Xabi Alonso | 1
-Kobe Bryant | 1
-Eagles | 1
-Alicia Vikander | 1
-Michael Gambon | 1
+Hannah Arendt | 6
+Black Sabbath | 5
+Otto von Habsburg | 6
+Johann Sebastian Bach | 4
+Xabi Alonso | 2
+Kobe Bryant | 2
+Eagles | 5
+Alicia Vikander | 4
+Michael Gambon | 3
 Recep Tayyip Erdoğan | 1
-Zoë Saldaña | 1
-Liam Hemsworth | 1
-Dennis Quaid | 1
+Zoë Saldaña | 3
+Liam Hemsworth | 2
+Dennis Quaid | 3
 Bob Marley | 1
-Maria Theresia | 1
+Maria Theresia | 5
 Russell Brand | 1
 John Cleese | 1
-Frédéric Chopin | 1
+Frédéric Chopin | 6
 Til Schweiger | 1
-Robin Tunney | 1
-Michelle Yeoh | 1
-Bill Murray | 1
-Drew Barrymore | 1
+Robin Tunney | 7
+Michelle Yeoh | 3
+Bill Murray | 2
+Drew Barrymore | 2
 Priscilla Presley | 1
-Luke Perry | 1
-Gadi Eizenkot | 1
-Gene Hackman | 1
-Elizabeth Bowes-Lyon | 1
-Salvador Dalí | 1
-Dave Bautista | 1
-Josh Hutcherson | 1
-Gregory Peck | 1
+Luke Perry | 3
+Gadi Eizenkot | 9
+Gene Hackman | 3
+Elizabeth Bowes-Lyon | 6
+Salvador Dalí | 2
+Dave Bautista | 2
+Josh Hutcherson | 3
+Gregory Peck | 4
 Ed Sheeran | 1
-Kaja Kallas | 1
+Kaja Kallas | 7
 Marilyn Monroe | 1
-Louis de Funès | 1
+Louis de Funès | 2
 Simon Pegg | 1
 Jessica Alba | 1
-Sarah Paulson | 1
-Kiefer Sutherland | 1
-Meat Loaf | 1
+Sarah Paulson | 4
+Kiefer Sutherland | 2
+Meat Loaf | 3
 Philipp Lahm | 1
 Dieter Bohlen | 1
-Fidel Castro | 1
-Friedrich der Große | 1
-Shailene Woodley | 1
-Franz Josef Strauß | 1
+Fidel Castro | 2
+Friedrich der Große | 4
+Shailene Woodley | 3
+Franz Josef Strauß | 3
 Tom Hiddleston | 1
 Adele | 1
-Ben Kingsley | 1
-Paul Bettany | 1
-Lynyrd Skynyrd | 1
-Sadie Sink | 1
-Tupac Shakur | 1
-Jimmy Carter | 1
-Steven Seagal | 1
-Mutter Teresa | 1
-Andy Burnham | 1
-Robbie Coltrane | 1
-Elizabeth Olsen | 1
-Bonnie Tyler | 1
-Carlos Alcaraz | 1
-Melanie Griffith | 1
-Nirvana | 1
-Milo Ventimiglia | 1
-Andie MacDowell | 1
-Jared Padalecki | 1
+Ben Kingsley | 3
+Paul Bettany | 4
+Lynyrd Skynyrd | 6
+Sadie Sink | 4
+Tupac Shakur | 2
+Jimmy Carter | 3
+Steven Seagal | 2
+Mutter Teresa | 2
+Andy Burnham | 9
+Robbie Coltrane | 3
+Elizabeth Olsen | 2
+Bonnie Tyler | 2
+Carlos Alcaraz | 3
+Melanie Griffith | 3
+Nirvana | 3
+Milo Ventimiglia | 5
+Andie MacDowell | 3
+Jared Padalecki | 5
 Mesut Özil | 1
-Kevin Bacon | 1
+Kevin Bacon | 2
 James Blunt | 1
-Jassir Arafat | 1
+Jassir Arafat | 5
 Meg Ryan | 1
 Zinédine Zidane | 1
-Hilary Swank | 1
-Olga Kurylenko | 1
+Hilary Swank | 3
+Olga Kurylenko | 5
 Michael Ballack | 1
 Kate Beckinsale | 1
-Robert Enke | 1
+Robert Enke | 3
 Emma Roberts | 1
 John Goodman | 1
-Nicolae Ceaușescu | 1
+Nicolae Ceaușescu | 6
 Toni Kroos | 1
 Shia LaBeouf | 1
 Paris Hilton | 1
-Grace Kelly | 1
-Kaya Scodelario | 1
+Grace Kelly | 3
+Kaya Scodelario | 6
 Rafael Nadal | 1
 Claire Danes | 1
-Christina Applegate | 1
-Leonardo da Vinci | 1
-The Prodigy | 1
-The Cranberries | 1
-Natasha Richardson | 1
-Taron Egerton | 1
+Christina Applegate | 3
+Leonardo da Vinci | 3
+The Prodigy | 5
+The Cranberries | 5
+Natasha Richardson | 6
+Taron Egerton | 3
 Andrew Garfield | 1
 Billy Bob Thornton | 1
-Vincent van Gogh | 1
+Vincent van Gogh | 2
 Kanye West | 1
 Colin Firth | 1
 Harry, Duke of Sussex | 1
 Snoop Dogg | 1
 Rod Stewart | 1
-Zac Efron | 1
-Denis Villeneuve | 1
-Immanuel Kant | 1
+Zac Efron | 2
+Denis Villeneuve | 6
+Immanuel Kant | 5
 Kylie Minogue | 1
-Marisa Tomei | 1
+Marisa Tomei | 3
 Anna Kendrick | 1
 Tilda Swinton | 1
 Whoopi Goldberg | 1
-Michel Houellebecq | 1
+Michel Houellebecq | 6
 David Beckham | 1
 Eddie Redmayne | 1
-Liev Schreiber | 1
-Kendall Jenner | 1
-Joe Pesci | 1
+Liev Schreiber | 4
+Kendall Jenner | 2
+Joe Pesci | 2
 Uli Hoeneß | 1
-Juliette Lewis | 1
-Hunter Schafer | 1
-Morena Baccarin | 1
+Juliette Lewis | 4
+Hunter Schafer | 6
+Morena Baccarin | 6
 Brigitte Bardot | 1
-Elizabeth Banks | 1
+Elizabeth Banks | 3
 Jane Fonda | 1
 Tommy Lee Jones | 1
 Daisy Ridley | 1
 John Lithgow | 1
-Kaley Cuoco | 1
-Joan Baez | 1
+Kaley Cuoco | 2
+Joan Baez | 5
 Michael Keaton | 1
 Vitali Klitschko | 1
 Denise Richards | 1
-Take That | 1
-Augustus | 1
-Tom Selleck | 1
+Take That | 3
+Augustus | 7
+Tom Selleck | 2
 John Krasinski | 1
-Max von Sydow | 1
-Sandra Hüller | 1
-Charlie Hunnam | 1
-Brendan Gleeson | 1
-Andre Agassi | 1
+Max von Sydow | 4
+Sandra Hüller | 3
+Charlie Hunnam | 3
+Brendan Gleeson | 4
+Andre Agassi | 2
 Nena | 1
 James Franco | 1
-Robin Wright | 1
-Jon Voight | 1
-Jensen Ackles | 1
-Boney M. | 1
-Theo James | 1
-Adam Brody | 1
-Mckenna Grace | 1
-Anne, Princess Royal | 1
-Sibel Kekilli | 1
-Vanessa Kirby | 1
-Neve Campbell | 1
-Marco Rubio | 1
+Robin Wright | 3
+Jon Voight | 3
+Jensen Ackles | 5
+Boney M. | 4
+Theo James | 5
+Adam Brody | 5
+Mckenna Grace | 6
+Anne, Princess Royal | 5
+Sibel Kekilli | 4
+Vanessa Kirby | 4
+Neve Campbell | 4
+Marco Rubio | 5
 Tobey Maguire | 1
 Beyoncé | 1
 Angela Lansbury | 1
-Tom Felton | 1
-Julia Stiles | 1
-Christoph Kramer | 1
+Tom Felton | 2
+Julia Stiles | 5
+Christoph Kramer | 4
 Winston Churchill | 1
 Paul Rudd | 1
-Marine Le Pen | 1
-Don Johnson | 1
-Lenny Kravitz | 1
-Chadwick Boseman | 1
-Sebastian Stan | 1
-Jacob Elordi | 1
-Kiss | 1
-Bill Skarsgård | 1
-Florian Wirtz | 1
+Marine Le Pen | 3
+Don Johnson | 2
+Lenny Kravitz | 2
+Chadwick Boseman | 3
+Sebastian Stan | 3
+Jacob Elordi | 3
+Kiss | 3
+Bill Skarsgård | 4
+Florian Wirtz | 2
 Bruno Mars | 1
-Martín Demichelis | 1
-Eva Mendes | 1
-Tony Curtis | 1
-Famke Janssen | 1
+Martín Demichelis | 7
+Eva Mendes | 3
+Tony Curtis | 4
+Famke Janssen | 4
 Chloë Grace Moretz | 1
 Pink | 1
-Kate Bush | 1
-Malin Åkerman | 1
+Kate Bush | 4
+Malin Åkerman | 6
 Vanessa Redgrave | 1
-Christina Ricci | 1
-Ed O’Neill | 1
-James McAvoy | 1
-Jeanne d’Arc | 1
-Charles Leclerc | 1
-Burt Reynolds | 1
+Christina Ricci | 3
+Ed O’Neill | 2
+James McAvoy | 2
+Jeanne d’Arc | 6
+Charles Leclerc | 3
+Burt Reynolds | 3
 Luciano Pavarotti | 1
-Rosa Luxemburg | 1
+Rosa Luxemburg | 6
 Jennifer Garner | 1
 Wladimir Klitschko | 1
-Jennifer Coolidge | 1
-Paul Newman | 1
-David Fincher | 1
-Kaiser Wilhelm I. | 1
-Mireille Mathieu | 1
-Vajiralongkorn | 1
+Jennifer Coolidge | 3
+Paul Newman | 3
+David Fincher | 5
+Kaiser Wilhelm I. | 5
+Mireille Mathieu | 3
+Vajiralongkorn | 6
 Renée Zellweger | 1
-Dschingis Khan | 1
-George Soros | 1
-Chris Pine | 1
-Nico Rosberg | 1
-River Phoenix | 1
-Christopher Reeve | 1
-Alexandria Ocasio-Cortez | 1
-Jean-Paul Belmondo | 1
-Erwin Rommel | 1
-Javier Milei | 1
-Enya | 1
-Elisabeth Moss | 1
-Neil Young | 1
-Michelle Williams | 1
-Austin Butler | 1
-Annie Lennox | 1
-Bonnie Wright | 1
-Sally Field | 1
+Dschingis Khan | 6
+George Soros | 4
+Chris Pine | 2
+Nico Rosberg | 2
+River Phoenix | 4
+Christopher Reeve | 3
+Alexandria Ocasio-Cortez | 5
+Jean-Paul Belmondo | 3
+Erwin Rommel | 5
+Javier Milei | 3
+Enya | 5
+Elisabeth Moss | 4
+Neil Young | 4
+Michelle Williams | 3
+Austin Butler | 3
+Annie Lennox | 4
+Bonnie Wright | 5
+Sally Field | 3
 Adrien Brody | 1
-Zoë Kravitz | 1
-Richard Kiel | 1
+Zoë Kravitz | 3
+Richard Kiel | 6
 Rudi Völler | 1
-Gavin Newsom | 1
-Tom Waits | 1
-Tom Brady | 1
-Jewgeni Wiktorowitsch Prigoschin | 1
-Hugh Laurie | 1
-Roxette | 1
-Martin Freeman | 1
-Jane Seymour | 1
-Pablo Picasso | 1
-Jonathan Rhys Meyers | 1
-Bill Nighy | 1
+Gavin Newsom | 5
+Tom Waits | 6
+Tom Brady | 3
+Jewgeni Wiktorowitsch Prigoschin | 4
+Hugh Laurie | 2
+Roxette | 4
+Martin Freeman | 2
+Jane Seymour | 3
+Pablo Picasso | 2
+Jonathan Rhys Meyers | 4
+Bill Nighy | 3
 Mel Brooks | 1
-Teri Hatcher | 1
-Leonid Iljitsch Breschnew | 1
-Andy Warhol | 1
-Vincent Cassel | 1
-Brittany Murphy | 1
-Guns N’ Roses | 1
+Teri Hatcher | 4
+Leonid Iljitsch Breschnew | 6
+Andy Warhol | 2
+Vincent Cassel | 4
+Brittany Murphy | 4
+Guns N’ Roses | 3
 Armie Hammer | 1
-Armin Mueller-Stahl | 1
-Rosa Parks | 1
-Brooke Shields | 1
-Che Guevara | 1
-Martin McDonagh | 1
-Natalie Dormer | 1
-Bernard Arnault | 1
+Armin Mueller-Stahl | 3
+Rosa Parks | 6
+Brooke Shields | 3
+Che Guevara | 2
+Martin McDonagh | 7
+Natalie Dormer | 5
+Bernard Arnault | 5
 Goldie Hawn | 1
-Kit Harington | 1
-Richard Dean Anderson | 1
-Lauren Graham | 1
-Sofía Vergara | 1
-Geena Davis | 1
-Cara Delevingne | 1
-Lenin | 1
-Peter Jackson | 1
+Kit Harington | 3
+Richard Dean Anderson | 4
+Lauren Graham | 5
+Sofía Vergara | 2
+Geena Davis | 3
+Cara Delevingne | 3
+Lenin | 3
+Peter Jackson | 4
 Anne Frank | 1
 Jon Bon Jovi | 1
 Leslie Nielsen | 1
-Michelle Trachtenberg | 1
-Robert Oppenheimer | 1
-Jennifer Love Hewitt | 1
+Michelle Trachtenberg | 6
+Robert Oppenheimer | 3
+Jennifer Love Hewitt | 4
 Markus Söder | 1
-Eva Longoria | 1
-Cat Stevens | 1
-James Gandolfini | 1
+Eva Longoria | 2
+Cat Stevens | 4
+James Gandolfini | 4
 Olivia Newton-John | 1
-Franka Potente | 1
+Franka Potente | 3
 Janet Jackson | 1
-David Tennant | 1
-Ornella Muti | 1
-RJ Mitte | 1
+David Tennant | 4
+Ornella Muti | 4
+RJ Mitte | 7
 Martin Luther King | 1
-Guido Westerwelle | 1
-Hugo Weaving | 1
+Guido Westerwelle | 2
+Hugo Weaving | 4
 Robert Habeck | 1
-Melissa McCarthy | 1
-Kirstie Alley | 1
-Spice Girls | 1
-Shaquille O’Neal | 1
-Rob Lowe | 1
-Matthew Broderick | 1
-Franklin D. Roosevelt | 1
+Melissa McCarthy | 2
+Kirstie Alley | 4
+Spice Girls | 2
+Shaquille O’Neal | 2
+Rob Lowe | 4
+Matthew Broderick | 3
+Franklin D. Roosevelt | 3
 Queen Camilla | 1
-Steve McQueen (Schauspieler) | 1
+Steve McQueen (Schauspieler) | 3
 Kieran Culkin | 1
-Kleopatra | 1
-Baschar al-Assad | 1
-Björk | 1
-Karl V. | 1
-Ray Liotta | 1
+Kleopatra | 5
+Baschar al-Assad | 4
+Björk | 4
+Karl V. | 7
+Ray Liotta | 3
 Mats Hummels | 1
-Wim Wenders | 1
-Katharine Hepburn | 1
-Karl-Heinz Rummenigge | 1
-Alec Guinness | 1
+Wim Wenders | 4
+Katharine Hepburn | 4
+Karl-Heinz Rummenigge | 2
+Alec Guinness | 4
 Alice Cooper | 1
-Richard Nixon | 1
-Laurence Fishburne | 1
-Jeremy Irons | 1
-Catherine Deneuve | 1
-Friedrich Schiller | 1
-Aaron Taylor-Johnson | 1
-Hayley Atwell | 1
-Hermann Hesse | 1
-Emilio Estevez | 1
-David Carradine | 1
-Coldplay | 1
-Andy Serkis | 1
-Francis Ford Coppola | 1
-Harvey Keitel | 1
-Katherine Heigl | 1
+Richard Nixon | 3
+Laurence Fishburne | 3
+Jeremy Irons | 3
+Catherine Deneuve | 3
+Friedrich Schiller | 4
+Aaron Taylor-Johnson | 4
+Hayley Atwell | 4
+Hermann Hesse | 4
+Emilio Estevez | 5
+David Carradine | 4
+Coldplay | 3
+Andy Serkis | 4
+Francis Ford Coppola | 4
+Harvey Keitel | 3
+Katherine Heigl | 4
 Gisele Bündchen | 1
 Luke Evans | 1
-Alan Ritchson | 1
-Dan Aykroyd | 1
-Fjodor Dostojewski | 1
+Alan Ritchson | 5
+Dan Aykroyd | 2
+Fjodor Dostojewski | 6
 Nick Nolte | 1
 Taylor Lautner | 1
-The Who | 1
-Anne Heche | 1
-James Caviezel | 1
-Andreas Brehme | 1
+The Who | 5
+Anne Heche | 5
+James Caviezel | 4
+Andreas Brehme | 3
 Keri Russell | 1
-Mary Steenburgen | 1
-Zooey Deschanel | 1
+Mary Steenburgen | 6
+Zooey Deschanel | 4
 Sharon Stone | 1
 David Duchovny | 1
 Shah Rukh Khan | 2
@@ -903,7 +903,7 @@ Julie Andrews | 2
 Hildegard Knef | 2
 Benicio del Toro | 2
 Volker Schlöndorff | 2
-Dirk Nowitzki | 2
+Dirk Nowitzki | 1
 Haruki Murakami | 2
 Hilary Duff | 2
 Sam Worthington | 2
@@ -957,7 +957,7 @@ Mao Zedong | 2
 Annette Bening | 2
 Luiz Inácio Lula da Silva | 2
 Paul Simon | 2
-Christian Lindner | 2
+Christian Lindner | 1
 Sandra | 2
 Gwen Stefani | 2
 Kimi Räikkönen | 2
@@ -1080,7 +1080,7 @@ Andrew Mountbatten-Windsor | 2
 Neil Diamond | 2
 Jürgen Prochnow | 2
 Charles Dance | 2
-Stefan Raab | 2
+Stefan Raab | 1
 James Belushi | 2
 Daryl Hannah | 2
 Sean Astin | 2
@@ -1329,7 +1329,7 @@ David Guetta | 2
 Henry Fonda | 2
 Ernest Hemingway | 2
 David Thewlis | 2
-Herbert Grönemeyer | 2
+Herbert Grönemeyer | 1
 Radiohead | 2
 Van Halen | 2
 Anton Yelchin | 2
@@ -1509,7 +1509,7 @@ Ken Follett | 2
 a-ha | 2
 Mariska Hargitay | 2
 Debbie Harry | 2
-Elyas M’Barek | 2
+Elyas M’Barek | 1
 Sophie Scholl | 2
 Black Eyed Peas | 2
 Burt Lancaster | 2
@@ -1529,7 +1529,7 @@ Lily James | 2
 Faye Dunaway | 2
 Walter Matthau | 2
 Christopher Lambert | 2
-Matthias Schweighöfer | 2
+Matthias Schweighöfer | 1
 Tino Chrupalla | 2
 Ingmar Bergman | 2
 Janet Leigh | 2
@@ -1574,7 +1574,7 @@ Alphaville | 2
 Brenda Song | 2
 Jimi Hendrix | 2
 Paul Dano | 2
-Heino | 2
+Heino | 1
 David Arquette | 2
 Glen Powell | 2
 Jena Malone | 2
@@ -1753,7 +1753,7 @@ Boy George | 2
 Geraldine Chaplin | 2
 Franz Liszt | 2
 Dschinghis Khan | 2
-Udo Lindenberg | 2
+Udo Lindenberg | 1
 Richard Dreyfuss | 2
 Alexander Nübel | 2
 Olivia de Havilland | 2
@@ -1974,7 +1974,7 @@ Jean-Jacques Rousseau | 2
 Chappell Roan | 2
 Julia Louis-Dreyfus | 2
 Ice-T | 2
-Thomas Gottschalk | 2
+Thomas Gottschalk | 1
 Miles Davis | 2
 Heinz-Harald Frentzen | 2
 Volker Bruch | 2
@@ -1984,7 +1984,7 @@ Lee Pace | 2
 Pete Davidson | 2
 Priyanka Chopra Jonas | 2
 Robert F. Kennedy | 2
-Bushido | 2
+Bushido | 1
 Finn Wolfhard | 2
 Hannibal | 2
 Joan Cusack | 2
@@ -2070,7 +2070,7 @@ Máxima der Niederlande | 2
 Phoebe Tonkin | 2
 Wolfgang Amadeus Mozart | 2
 Donnie Yen | 2
-Otto Waalkes | 2
+Otto Waalkes | 1
 Dante Alighieri | 2
 Christoph Schlingensief | 2
 Erik Zabel | 2
@@ -2245,7 +2245,7 @@ Truman Capote | 2
 R. Lee Ermey | 2
 Beth Behrs | 2
 Paul Auster | 2
-Günther Jauch | 2
+Günther Jauch | 1
 John C. McGinley | 2
 Helena Zengel | 2
 Mata Hari | 2
@@ -2304,13 +2304,13 @@ Salman ibn Abd al-Aziz | 3
 Karen Allen | 3
 Jordan Peterson | 3
 Reinhard Mey | 3
-Peter Maffay | 3
+Peter Maffay | 2
 Shawn Mendes | 3
 Sam Raimi | 3
 Wotan Wilke Möhring | 3
 Scott Caan | 3
 Fred C. Trump | 3
-Jens Spahn | 3
+Jens Spahn | 2
 The Kinks | 3
 Klemens von Metternich | 3
 John Legend | 3
@@ -2325,7 +2325,7 @@ Oscar Pistorius | 3
 Sam Shepard | 3
 Luke Hemsworth | 3
 Margot Honecker | 3
-Andrea Berg | 3
+Andrea Berg | 2
 Ben Barnes | 3
 Luís Figo | 3
 Marianne Koch | 3
@@ -2415,7 +2415,7 @@ Attila | 3
 Simone Thomalla | 3
 Zazie Beetz | 3
 Bradley Whitford | 3
-Hape Kerkeling | 3
+Hape Kerkeling | 1
 Derek Jacobi | 3
 Greta Gerwig | 3
 Letizia von Spanien | 3
@@ -2492,7 +2492,7 @@ Daniel Stern | 3
 Philip K. Dick | 3
 Randy Quaid | 3
 Bruce Campbell | 3
-Jan Böhmermann | 3
+Jan Böhmermann | 2
 Paula Abdul | 3
 Jennie | 3
 António Guterres | 3
@@ -2596,7 +2596,7 @@ Ricarda Lang | 3
 Lou Ferrigno | 3
 Timothy Hutton | 3
 Oscar Piastri | 3
-Barbara Schöneberger | 3
+Barbara Schöneberger | 2
 James Patterson | 3
 Christoph Maria Herbst | 3
 Thomas von Aquin | 3
@@ -2663,7 +2663,7 @@ Alicia von Rittberg | 3
 Julie Delpy | 3
 Kevin Großkreutz | 3
 Henry Maske | 3
-Karl Lauterbach | 3
+Karl Lauterbach | 1
 Carlos Sainz junior | 3
 Blümchen | 3
 Heiner Lauterbach | 3
@@ -2837,9 +2837,9 @@ Arthur C. Clarke | 3
 Alain Delon | 3
 Collien Fernandes | 3
 Olivia Munn | 3
-Markus Lanz | 3
+Markus Lanz | 2
 Chris Evert | 3
-Florian Silbereisen | 3
+Florian Silbereisen | 2
 Luke Littler | 3
 Rudy Giuliani | 3
 Jennifer Beals | 3
@@ -2986,7 +2986,7 @@ Virginia Madsen | 3
 Anna Torv | 3
 Mukesh Ambani | 3
 Britt Ekland | 3
-Daniela Katzenberger | 3
+Daniela Katzenberger | 2
 Joss Stone | 3
 Catharina-Amalia der Niederlande | 3
 Rupert Everett | 3
@@ -3105,7 +3105,7 @@ Susanne Wolff | 3
 Joachim Fuchsberger | 3
 Sadhguru | 3
 Hugh Bonneville | 3
-Roland Kaiser | 3
+Roland Kaiser | 2
 No Doubt | 3
 Deborah Kerr | 3
 Kurt Krömer | 3
@@ -3372,7 +3372,7 @@ Anna Loos | 3
 Anna Schudt | 3
 Mansa Musa | 3
 Rue McClanahan | 3
-Wolfgang Petry | 3
+Wolfgang Petry | 2
 Rita Moreno | 3
 Kaitlyn Dever | 3
 Isaac Hayes | 3
@@ -3410,7 +3410,7 @@ Kristi Noem | 3
 Devid Striesow | 3
 OneRepublic | 3
 Erika Eleniak | 3
-Horst Lichter | 3
+Horst Lichter | 2
 Lana Parrilla | 3
 Sydney Pollack | 3
 Wilhelm Busch | 3
@@ -3518,7 +3518,7 @@ Andreas Pietschmann | 3
 Walentina Wladimirowna Tereschkowa | 3
 Tic Tac Toe | 3
 Wunmi Mosaku | 3
-Klaas Heufer-Umlauf | 3
+Klaas Heufer-Umlauf | 2
 Amy Madigan | 3
 Husni Mubarak | 3
 Pete Postlethwaite | 3
@@ -3610,7 +3610,7 @@ Jaimie Alexander | 3
 Leslie Mann | 3
 Kollegah | 3
 Magnús Scheving | 3
-Joko Winterscheidt | 3
+Joko Winterscheidt | 2
 Steve Harvey | 3
 Julia Jentsch | 3
 Noah Centineo | 3
@@ -4305,7 +4305,7 @@ Pau Cubarsí | 4
 Jodi Lyn O’Keefe | 4
 Chyler Leigh | 4
 Charlotte Knobloch | 4
-Jürgen Drews | 4
+Jürgen Drews | 2
 Flávio Bolsonaro | 4
 Chelsea Clinton | 4
 Samuel Finzi | 4
@@ -4488,7 +4488,7 @@ Pietro Lombardi | 4
 Henry Golding | 4
 Gina-Lisa Lohfink | 4
 Jürgen Grabowski | 4
-Mario Barth | 4
+Mario Barth | 2
 Doris Roberts | 4
 Aki Kaurismäki | 4
 Yusra Mardini | 4
@@ -5129,7 +5129,7 @@ Jan Sosniok | 4
 Jay Baruchel | 4
 Richard, 2. Duke of Gloucester | 4
 Jimmy Smits | 4
-Tim Mälzer | 4
+Tim Mälzer | 3
 Sonya Kraus | 4
 Katie Price | 4
 Sönke Wortmann | 4
@@ -7333,7 +7333,7 @@ Daniel Noboa | 5
 Barbara Bain | 5
 Vanessa Lachey | 5
 Linda Teuteberg | 5
-DJ Ötzi | 5
+DJ Ötzi | 3
 Rose Ausländer | 5
 Patty Duke | 5
 Thomas Kraft | 5
@@ -10320,7 +10320,7 @@ Anja Karliczek | 6
 Cyrus Vance | 6
 Joel Pohjanpalo | 6
 Jean Asselborn | 6
-Gerd Müller | 6
+Gerd Müller | 2
 Brady Tkachuk | 6
 Arturo Merzario | 6
 Patricia Wettig | 6
