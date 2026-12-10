@@ -1,0 +1,179 @@
+"""Gibt jeder Person der Bibliothek eine Bekanntheits-Punktzahl von 1 (kennt jeder) bis 10 (kaum jemand kennt sie).
+
+Grundlage:
+  * Aufrufe des deutschen Wikipedia-Artikels in den letzten 60 Tagen (wie bekannt ist die Person bei uns)
+  * Anzahl der Wikipedia-Sprachversionen (wie bekannt ist die Person weltweit)
+Die Personen werden danach sortiert und in zehn gleich große Stufen eingeteilt.
+Ergebnis: bekanntheit.txt mit Zeilen „Name | Punktzahl“.
+"""
+import json
+import math
+import re
+import sys
+import time
+import unicodedata
+import urllib.parse
+import urllib.request
+
+UA = 'WerBinIchQuiz/1.0 (https://github.com/axelmundle-a11y/Quiz)'
+DATEIEN = ['bibliothek.txt', 'saisons.txt', 'personen.txt']
+
+
+def get(url, params, tries=5):
+    qs = urllib.parse.urlencode(params)
+    for a in range(tries):
+        try:
+            req = urllib.request.Request(url + '?' + qs, headers={'User-Agent': UA})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return json.load(r)
+        except Exception as e:
+            print('  Wiederholung:', e, flush=True)
+            time.sleep(5 * (a + 1))
+    return {}
+
+
+def norm(s):
+    s = unicodedata.normalize('NFD', s.lower())
+    return re.sub(r'[^a-z0-9]', '', ''.join(c for c in s if unicodedata.category(c) != 'Mn'))
+
+
+def wiki(lang, titles, extra):
+    """Fragt bis zu 50 Titel ab, folgt Weiterleitungen, liefert {angefragter Titel: Seite}."""
+    url = f'https://{lang}.wikipedia.org/w/api.php'
+    base = dict(action='query', format='json', redirects=1, titles='|'.join(titles), **extra)
+    pages, fwd, cont = {}, {}, {}
+    for _ in range(30):
+        j = get(url, {**base, **cont})
+        q = j.get('query', {})
+        for n in q.get('normalized', []) + q.get('redirects', []):
+            fwd[n['from']] = n['to']
+        for p in q.get('pages', {}).values():
+            alt = pages.setdefault(p['title'], {'views': {}, 'll': None, 'qid': None, 'missing': 'missing' in p})
+            for d, v in (p.get('pageviews') or {}).items():
+                if v:
+                    alt['views'][d] = v
+            if p.get('langlinks'):
+                alt['ll'] = p['langlinks'][0].get('*')
+            if p.get('pageprops', {}).get('wikibase_item'):
+                alt['qid'] = p['pageprops']['wikibase_item']
+        if 'continue' not in j:
+            break
+        cont = j['continue']
+    out = {}
+    for t in titles:
+        tt = t
+        for _ in range(3):
+            tt = fwd.get(tt, tt)
+        p = pages.get(tt)
+        if p and not p['missing']:
+            out[t] = (tt, p)
+    return out
+
+
+def main():
+    personen = {}  # Schlüssel -> {name, refs}
+    for f in DATEIEN:
+        try:
+            lines = open(f, encoding='utf-8').read().splitlines()
+        except FileNotFoundError:
+            continue
+        for line in lines:
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            teile = [x.strip() for x in line.split('|')]
+            name = teile[0]
+            k = norm(name)
+            if not k:
+                continue
+            p = personen.setdefault(k, {'name': name, 'refs': []})
+            ref = teile[2] if len(teile) > 2 else ''
+            for r in ref.split(';'):
+                r = r.strip()
+                m = re.match(r'^(de|en):(.+)$', r, re.I)
+                if m:
+                    p['refs'].append((m.group(1).lower(), m.group(2).strip()))
+            if not p['refs']:
+                p.setdefault('fallback', True)
+    for p in personen.values():
+        if not p['refs']:
+            p['refs'] = [('de', p['name'])]
+    print(len(personen), 'Personen', flush=True)
+
+    # 1) englische Titel auf den deutschen Artikel umlenken
+    en = sorted({t for p in personen.values() for l, t in p['refs'] if l == 'en'})
+    en_info = {}
+    for i in range(0, len(en), 50):
+        en_info.update(wiki('en', en[i:i + 50], dict(prop='langlinks|pageprops|pageviews', lllang='de', lllimit=500, ppprop='wikibase_item', pvipdays=60)))
+        if i % 1000 == 0:
+            print('  en', i, '/', len(en), flush=True)
+    de_titles = set()
+    for p in personen.values():
+        p['de'] = None
+        for l, t in p['refs']:
+            if l == 'de':
+                p['de'] = t
+                break
+            if l == 'en' and t in en_info:
+                tt, info = en_info[t]
+                p['qid'] = info['qid']
+                p['en_views'] = sum(info['views'].values())
+                if info['ll']:
+                    p['de'] = info['ll']
+                    break
+        if p['de']:
+            de_titles.add(p['de'])
+
+    # 2) Aufrufe der deutschen Artikel
+    de = sorted(de_titles)
+    de_info = {}
+    for i in range(0, len(de), 50):
+        de_info.update(wiki('de', de[i:i + 50], dict(prop='pageviews|pageprops', ppprop='wikibase_item', pvipdays=60)))
+        if i % 2000 == 0:
+            print('  de', i, '/', len(de), flush=True)
+    for p in personen.values():
+        p['views'] = 0
+        if p['de'] in de_info:
+            tt, info = de_info[p['de']]
+            p['views'] = sum(info['views'].values())
+            p['qid'] = p.get('qid') or info['qid']
+        elif p.get('en_views'):
+            p['views'] = p['en_views'] / 10  # nur englischer Artikel: deutlich weniger bekannt bei uns
+
+    # 3) Anzahl Sprachversionen
+    qids = sorted({p['qid'] for p in personen.values() if p.get('qid')})
+    sl = {}
+    for i in range(0, len(qids), 50):
+        j = get('https://www.wikidata.org/w/api.php', dict(action='wbgetentities', format='json', props='sitelinks', ids='|'.join(qids[i:i + 50])))
+        for q, ent in (j.get('entities') or {}).items():
+            sl[q] = sum(1 for s in (ent.get('sitelinks') or {}) if s.endswith('wiki') and s not in ('commonswiki', 'specieswiki', 'metawiki'))
+        if i % 2000 == 0:
+            print('  wikidata', i, '/', len(qids), flush=True)
+
+    liste = list(personen.values())
+    n = len(liste)
+
+    def rang(werte):
+        order = sorted(range(n), key=lambda i: werte[i])
+        r = [0.0] * n
+        for pos, i in enumerate(order):
+            r[i] = pos / max(1, n - 1)
+        return r
+
+    rv = rang([math.log1p(p['views']) for p in liste])
+    rs = rang([sl.get(p.get('qid'), 0) for p in liste])
+    ruhm = [0.75 * rv[i] + 0.25 * rs[i] for i in range(n)]
+    order = sorted(range(n), key=lambda i: -ruhm[i])
+    with open('bekanntheit.txt', 'w', encoding='utf-8') as f:
+        f.write('# Bekanntheit: 1 = kennt jeder, 10 = kaum bekannt. Automatisch erzeugt von tools/bekanntheit.py\n')
+        for pos, i in enumerate(order):
+            punkte = min(10, 1 + pos * 10 // n)
+            f.write(f"{liste[i]['name']} | {punkte}\n")
+    print('fertig:', n, 'Personen bewertet', flush=True)
+    for pos in range(0, n, max(1, n // 20)):
+        i = order[pos]
+        print(f"  Platz {pos}: {liste[i]['name']} ({int(liste[i]['views'])} Aufrufe, {sl.get(liste[i].get('qid'), 0)} Sprachen)")
+
+
+if __name__ == '__main__':
+    sys.exit(main())
