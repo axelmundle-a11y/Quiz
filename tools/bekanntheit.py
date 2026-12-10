@@ -16,6 +16,8 @@ import urllib.parse
 import urllib.request
 
 UA = 'WerBinIchQuiz/1.0 (https://github.com/axelmundle-a11y/Quiz)'
+# Stufen werden nach unten hin größer: nur die bekanntesten 3 % bekommen eine 1
+STUFEN = [0.03, 0.08, 0.15, 0.24, 0.35, 0.48, 0.62, 0.76, 0.89, 1.01]
 DATEIEN = ['bibliothek.txt', 'saisons.txt', 'personen.txt']
 
 
@@ -149,11 +151,20 @@ def main():
 
     # 3) Anzahl Sprachversionen
     qids = sorted({p['qid'] for p in personen.values() if p.get('qid')})
-    sl = {}
+    sl, info_wd = {}, {}
     for i in range(0, len(qids), 50):
-        j = get('https://www.wikidata.org/w/api.php', dict(action='wbgetentities', format='json', props='sitelinks', ids='|'.join(qids[i:i + 50])))
+        j = get('https://www.wikidata.org/w/api.php', dict(action='wbgetentities', format='json', props='sitelinks|claims', ids='|'.join(qids[i:i + 50])))
         for q, ent in (j.get('entities') or {}).items():
             sl[q] = sum(1 for s in (ent.get('sitelinks') or {}) if s.endswith('wiki') and s not in ('commonswiki', 'specieswiki', 'metawiki'))
+            cl = ent.get('claims') or {}
+            land = {((c.get('mainsnak') or {}).get('datavalue') or {}).get('value', {}).get('id') for c in cl.get('P27', [])}
+            tod = None
+            for c in cl.get('P570', []):
+                v = ((c.get('mainsnak') or {}).get('datavalue') or {}).get('value') or {}
+                m = re.match(r'^[+-](\d{4})', v.get('time', ''))
+                if m:
+                    tod = int(m.group(1))
+            info_wd[q] = (land, tod)
         if i % 2000 == 0:
             print('  wikidata', i, '/', len(qids), flush=True)
 
@@ -170,16 +181,32 @@ def main():
             r[i] = pos / max(1, n - 1)
         return r
 
+    # Deutsche Wikipedia wird auch in Österreich und der Schweiz gelesen und viel für Geschichte genutzt:
+    # Österreicher/Schweizer ohne deutsche Staatsbürgerschaft und lange Verstorbene zählen hier weniger.
+    for p in liste:
+        land, tod = info_wd.get(p.get('qid'), (set(), None))
+        f = 1.0
+        if land & {'Q40', 'Q39', 'Q347'} and 'Q183' not in land:
+            f *= 0.25
+        if tod and tod < 1980:
+            f *= 0.4
+        elif tod and tod < 2000:
+            f *= 0.7
+        p['views'] *= f
     rv = rang([math.log1p(p['views']) for p in liste])
     rs = rang([sl.get(p.get('qid'), 0) for p in liste])
-    ruhm = [0.75 * rv[i] + 0.25 * rs[i] for i in range(n)]
+    ruhm = [0.85 * rv[i] + 0.15 * rs[i] for i in range(n)]
     order = sorted(range(n), key=lambda i: -ruhm[i])
     with open('bekanntheit.txt', 'w', encoding='utf-8') as f:
         f.write('# Bekanntheit: 1 = kennt jeder, 10 = kaum bekannt. Automatisch erzeugt von tools/bekanntheit.py\n')
         for pos, i in enumerate(order):
-            punkte = min(10, 1 + pos * 10 // n)
+            anteil = pos / n
+            punkte = next(s for s, g in enumerate(STUFEN, 1) if anteil < g)
             f.write(f"{liste[i]['name']} | {punkte}\n")
     print('fertig:', n, 'Personen bewertet', flush=True)
+    stufe = {liste[i]['name']: next(s for s, g in enumerate(STUFEN, 1) if pos / n < g) for pos, i in enumerate(order)}
+    for nm in ['Angela Merkel', 'Alexander Van der Bellen', 'Christian Stocker', 'Bruno Kreisky', 'Baldur von Schirach', 'Olaf Scholz', 'Thomas Müller', 'Helene Fischer', 'Erich Honecker']:
+        print('  Beispiel:', nm, stufe.get(nm), flush=True)
     for pos in range(0, n, max(1, n // 20)):
         i = order[pos]
         print(f"  Platz {pos}: {liste[i]['name']} ({int(liste[i]['views'])} Aufrufe, {sl.get(liste[i].get('qid'), 0)} Sprachen)")
