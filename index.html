@@ -1214,7 +1214,8 @@ function renderLib(){
     const i = c.indexOf('/'), g = i > 0 ? c.slice(0, i) : 'Weitere', r = i > 0 ? c.slice(i + 1) : c;
     if (g === 'Fußball-Saisons') continue;
     if (g === 'Sport') { const m = r.match(/^(.*?) \((Welt|Deutschland)\)$/); add('Sport', m ? m[1] : r, c, m ? m[2] : r); }
-    else if (g === 'Fußball' || g === 'Handball') add('Sport', g, c, r);
+    else if (g === 'Fußball') continue;
+    else if (g === 'Handball') add('Sport', g, c, r);
     else add(g, null, c, r);
   }
   if (tree.Sport) tree.Sport.subs['Fußball'] = tree.Sport.subs['Fußball'] || [];
@@ -1231,7 +1232,7 @@ function renderLib(){
     let body = '';
     if (subs.length) body = subs.map(s => { const id = g + '›' + s, L = G.subs[s]; CATSETS[id] = L.map(([c]) => c); const k = cnt(L);
       return `<details class="csub" data-g="${esc(id)}" ${openGroups.has(id) ? 'open' : ''}><summary>${esc(s)}<span class="muted">${k ? k + ' gewählt' : ''}</span></summary>` +
-        (s === 'Fußball' ? `<div class="sublbl2">Bekannte Spieler</div>` : '') + (L.length ? chipsOf(L) + btns(id) : '') + (s === 'Fußball' ? '<div id="fbSlot"></div>' : '') + `</details>`; }).join('');
+        (L.length ? chipsOf(L) + btns(id) : '') + (s === 'Fußball' ? '<div id="fbSlot"></div>' : '') + `</details>`; }).join('');
     if (G.cats.length) body += chipsOf(G.cats) + btns(g);
     return `<details class="cgroup" data-g="${esc(g)}" ${openGroups.has(g) ? 'open' : ''}><summary><b>${esc(g)}</b><span class="muted">${info}${n ? ' · ' + n + ' gewählt' : ''}</span></summary>${body}</details>`;
   }).join('');
@@ -1526,10 +1527,13 @@ function renderClubUI(){
   const dis = !keys.length; for (const id of ['flLeague', 'flSeason', 'flShow', 'flAdd', 'clLeague', 'clSeason', 'clClub', 'clShow', 'clAdd']) $('#' + id).disabled = dis;
   if (dis) { $('#clNote').textContent = LIB.length ? 'Die Vereinsdaten werden gerade erzeugt. Tippe in ein paar Minuten oben auf „Neu laden“.' : ''; return; }
   const leagues = [...new Set(keys.map(k => k.replace(/ \d\d\/\d\d$/, '')))].sort((a, b) => a.localeCompare(b, 'de'));
+  const flLeagues = leagues.concat(LIB.some(e => e.cats.includes('Fußball/Rest der Welt')) ? ['Rest der Welt'] : []);
   // Liga + Jahr
-  fillSelect($('#flLeague'), leagues.map(l => [l, l]), $('#flLeague').value || saved.fl);
-  const fl = $('#flLeague').value;
-  fillSelect($('#flSeason'), seasonOpts(fl, keys.filter(k => k.startsWith(fl + ' '))), $('#flSeason').value || saved.fs);
+  fillSelect($('#flLeague'), flLeagues.map(l => [l, l]), $('#flLeague').value || saved.fl);
+  const fl = $('#flLeague').value, fks = keys.filter(k => k.startsWith(fl + ' '));
+  const opts = seasonOpts(fl, fks.slice()), first = fks.sort((a, b) => seasonYear(a) - seasonYear(b))[0];
+  if (first && LIB.some(e => isLegend(e, fl))) opts.push([fl + ' vor', 'vor ' + first.slice(fl.length + 1) + ' (ältere Spieler)']);
+  fillSelect($('#flSeason'), opts, $('#flSeason').value || saved.fs);
   // Verein + Jahr
   fillSelect($('#clLeague'), leagues.map(l => [l, l]), $('#clLeague').value || saved.l);
   const lg = $('#clLeague').value, cnt = {};
@@ -1540,9 +1544,14 @@ function renderClubUI(){
   fillSelect($('#clSeason'), seasonOpts(lg, keys.filter(k => k.startsWith(lg + ' ') && m[k][club])), $('#clSeason').value || saved.s);
   $('#clClear').hidden = !clubFilter;
 }
-const fbLabel = f => `${f.club || f.league} · ${f.season.endsWith(' *') ? 'alle Jahre' : f.season.slice(f.league.length + 1)}`;
+const fbLabel = f => `${f.club || f.league} · ${f.season.endsWith(' *') ? 'alle Jahre' : f.season === f.league + ' vor' ? 'ältere Spieler' : f.season.slice(f.league.length + 1)}`;
 const clubMembers = () => { if (!clubFilter) return []; const {league, season, club} = clubFilter, all = season.endsWith(' *'), [dMin, dMax] = diffRange();
-  return LIB.filter(e => e.clubs && Object.entries(e.clubs).some(([k, c]) => k.startsWith(league + ' ') && (all || k === season) && (!club || c === club)) && (!e.score || (e.score >= dMin && e.score <= dMax))); };
+  const old = season === league + ' vor';
+  return LIB.filter(e => (old ? isLegend(e, league)
+      : (e.clubs && Object.entries(e.clubs).some(([k, c]) => k.startsWith(league + ' ') && (all || k === season) && (!club || c === club))) || (all && !club && e.cats.includes('Fußball/' + league)))
+    && (!e.score || (e.score >= dMin && e.score <= dMax))); };
+// ältere Spieler: aus der Liste bekannter Spieler einer Liga, aber in keiner Saison der Liga-Daten
+function isLegend(e, league){ return e.cats.includes('Fußball/' + league) && !(e.clubs && Object.keys(e.clubs).some(k => k.startsWith(league + ' '))); }
 function setFb(f, add){
   clubFilter = f; ls.set('wbi-cl', Object.assign(ls.get('wbi-cl', {}), f.club ? {l: f.league, s: f.season, c: f.club} : {fl: f.league, fs: f.season}));
   if (add) { const all = clubMembers(); if (all.length > 500) $('#clNote').textContent = 'Es werden höchstens 500 auf einmal hinzugefügt.'; addResolved(all.slice(0, 500), Infinity); return; }
