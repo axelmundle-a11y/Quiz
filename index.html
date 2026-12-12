@@ -225,6 +225,13 @@ input,select{font:16px var(--font);border:1px solid var(--input-line);border-rad
 .allcats input{width:20px;height:20px;accent-color:var(--primary);margin:0}
 .allcats span{display:grid;line-height:1.25}.allcats small{color:var(--mute);font-size:12px}
 #libCats.off{opacity:.45;pointer-events:none}
+.csub{border-top:1px solid var(--line);padding:6px 0 4px}
+.csub>summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center;gap:8px}
+.csub>summary .muted{font-size:12px;font-weight:400}
+.sublbl2{font-size:13px;font-weight:700;color:var(--mute);margin:4px 0}
+.fbbox{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px;background:var(--bg)}
+.fbbox>b{display:block;margin-bottom:6px;font-size:14px}
+.fbbox select{width:100%;margin:0 0 6px}
 /* Bilder-Ansicht: Auswahl-Leiste am linken Rand */
 .libside{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}
 .sidehead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:1.15rem;color:var(--primary)}
@@ -439,16 +446,7 @@ window.FIREBASE_CONFIG = {
         <label class="allcats"><input type="checkbox" id="allCats"> <span><b>Alle Kategorien</b><small>nur nach Schwierigkeit auswählen</small></span></label>
         <div id="libCats"></div>
       </details>
-      <details class="sidesec" id="secClub">
-        <summary>Spieler eines Vereins</summary>
-        <p class="note" style="margin:0 0 8px">Liga, Saison und Verein wählen – rechts erscheinen genau dessen Spieler.</p>
-        <select id="clLeague" aria-label="Liga"></select>
-        <select id="clSeason" aria-label="Saison"></select>
-        <select id="clClub" aria-label="Verein"></select>
-        <div class="sidebtns"><button id="clShow" class="pri">Anzeigen</button><button id="clAdd">Alle ins Quiz</button><button id="clClear">Aufheben</button></div>
-        <p class="note" id="clNote" aria-live="polite" style="font-weight:700"></p>
-      </details>
-      <details class="sidesec" id="secSeason">
+      <details class="sidesec" id="secSeason" hidden>
         <summary>Fußball-Saisons neu laden</summary>
         <p class="note" style="margin:0 0 8px">Die letzten 20 Saisons der fünf Top-Ligen sind schon unter „Fußball-Saisons“ enthalten und werden jede Woche aktualisiert. Hier kannst du sie mit anderen Einstellungen live nachladen (Daten: Wikidata).</p>
         <b class="sublbl">Ligen</b>
@@ -461,6 +459,21 @@ window.FIREBASE_CONFIG = {
         <button id="seasonLoad" class="pri" style="width:100%">Spieler laden</button>
         <p class="note" id="seasonNote" aria-live="polite" style="font-weight:700"></p>
       </details>
+    <div hidden id="fbHold"><div id="fbPanel">
+      <div class="fbbox"><b>Nach Liga und Jahr</b>
+        <select id="flLeague" aria-label="Liga"></select>
+        <select id="flSeason" aria-label="Jahr"></select>
+        <div class="sidebtns"><button id="flShow" class="pri">Anzeigen</button><button id="flAdd">Alle ins Quiz</button></div>
+      </div>
+      <div class="fbbox"><b>Nach Verein und Jahr</b>
+        <select id="clLeague" aria-label="Liga"></select>
+        <select id="clClub" aria-label="Verein"></select>
+        <select id="clSeason" aria-label="Jahr"></select>
+        <div class="sidebtns"><button id="clShow" class="pri">Anzeigen</button><button id="clAdd">Alle ins Quiz</button></div>
+      </div>
+      <p class="note" id="clNote" aria-live="polite" style="font-weight:700;margin:6px 0"></p>
+      <button id="clClear" class="mini" hidden>Fußball-Filter aufheben</button>
+    </div></div>
     </aside>
     <div class="libmain">
     <div class="card">
@@ -558,7 +571,7 @@ $('#createBtn').addEventListener('click', async () => {
   $('#createBtn').disabled = true; $('#createErr').textContent = '';
   try {
     // lesbarer Spielcode wie „fuchs27“; ist er schon vergeben, wird ein neuer probiert
-    const TIERE = ['adler','affe','biber','dachs','delfin','eule','elch','esel','falke','fuchs','gams','gecko','hase','hirsch','igel','jaguar','koala','kranich','lama','loewe','luchs','maus','marder','otter','panda','pinguin','rabe','reh','robbe','spatz','storch','tiger','uhu','wal','wolf','zebra','zebu','yak','kauz','molch'];
+    const TIERE = ['adler','affe','biber','dachs','delfin','elch','ente','esel','eule','falke','frosch','fuchs','gans','hai','hase','hirsch','hund','igel','katze','koala','kuh','lama','luchs','maus','otter','panda','pferd','pinguin','rabe','robbe','schaf','spatz','storch','tiger','wal','wolf','zebra','ziege']
     const code = n => TIERE[crypto.getRandomValues(new Uint32Array(1))[0] % TIERE.length] + String(crypto.getRandomValues(new Uint32Array(1))[0] % (n === 2 ? 90 : 900) + (n === 2 ? 10 : 100));
     for (let i = 0; ; i++) {
       room = code(i < 4 ? 2 : 3);
@@ -1195,19 +1208,39 @@ function renderLib(){
   const cats = {}; for (const e of LIB) for (const c of e.cats) cats[c] = (cats[c] || 0) + 1;
   const names = Object.keys(cats).sort((a, b) => a.localeCompare(b, 'de', {numeric: true}));
   if (!selCats) { const saved = ls.get('wbi-libcats', null); selCats = new Set(Array.isArray(saved) ? saved.filter(c => cats[c]) : []); }
-  const groups = {}; for (const c of names) { const i = c.indexOf('/'), g = i > 0 ? c.slice(0, i) : 'Weitere'; (groups[g] = groups[g] || []).push(c); }
-  const gord = g => { const i = ['Schwierigkeit', 'Film & TV', 'Musik', 'Sport', 'Fußball', 'Fußball-Saisons', 'Handball', 'Politik & Gesellschaft', 'Geschichte', 'Internet & Sonstige'].indexOf(g); return i < 0 ? 50 : i; };
-  $('#libCats').innerHTML = Object.keys(groups).sort((a, b) => gord(a) - gord(b) || a.localeCompare(b, 'de')).map(g => {
-    const n = groups[g].filter(c => selCats.has(c)).length;
-    return `<details class="cgroup" data-g="${esc(g)}" ${openGroups.has(g) ? 'open' : ''}><summary><b>${esc(g)}</b><span class="muted">${groups[g].length} Kategorien${n ? ' · ' + n + ' gewählt' : ''}</span></summary>` +
-      `<div class="chips">${groups[g].map(c => `<label class="chip"><input type="checkbox" data-c="${esc(c)}" ${selCats.has(c) ? 'checked' : ''}> ${esc(c.includes('/') ? c.slice(c.indexOf('/') + 1) : c)} <span class="muted">${cats[c]}</span></label>`).join('')}</div>` +
-      `<div class="row" style="margin-top:8px"><button class="mini" data-gall="${esc(g)}">Alle</button><button class="mini" data-gnone="${esc(g)}">Keine</button></div></details>`;
+  const fbPanel = $('#fbPanel'); $('#fbHold').appendChild(fbPanel);
+  const tree = {}, add = (g, s, c, l) => { const G = tree[g] = tree[g] || {subs: {}, cats: []}; if (s) (G.subs[s] = G.subs[s] || []).push([c, l]); else G.cats.push([c, l]); };
+  for (const c of names) {
+    const i = c.indexOf('/'), g = i > 0 ? c.slice(0, i) : 'Weitere', r = i > 0 ? c.slice(i + 1) : c;
+    if (g === 'Fußball-Saisons') continue;
+    if (g === 'Sport') { const m = r.match(/^(.*?) \((Welt|Deutschland)\)$/); add('Sport', m ? m[1] : r, c, m ? m[2] : r); }
+    else if (g === 'Fußball' || g === 'Handball') add('Sport', g, c, r);
+    else add(g, null, c, r);
+  }
+  if (tree.Sport) tree.Sport.subs['Fußball'] = tree.Sport.subs['Fußball'] || [];
+  CATSETS = {};
+  const chipsOf = list => `<div class="chips">${list.map(([c, l]) => `<label class="chip"><input type="checkbox" data-c="${esc(c)}" ${selCats.has(c) ? 'checked' : ''}> ${esc(l)} <span class="muted">${cats[c]}</span></label>`).join('')}</div>`;
+  const btns = id => `<div class="row" style="margin-top:6px"><button class="mini" data-gall="${esc(id)}">Alle</button><button class="mini" data-gnone="${esc(id)}">Keine</button></div>`;
+  const cnt = list => list.filter(([c]) => selCats.has(c)).length;
+  const gord = g => { const i = ['Film & TV', 'Musik', 'Sport', 'Politik & Gesellschaft', 'Geschichte', 'Internet & Sonstige'].indexOf(g); return i < 0 ? 50 : i; };
+  const sord = s => s === 'Fußball' ? 0 : s === 'Handball' ? 1 : 2;
+  $('#libCats').innerHTML = Object.keys(tree).sort((a, b) => gord(a) - gord(b) || a.localeCompare(b, 'de')).map(g => {
+    const G = tree[g], subs = Object.keys(G.subs).sort((a, b) => sord(a) - sord(b) || a.localeCompare(b, 'de'));
+    const all = G.cats.concat(...subs.map(s => G.subs[s])); CATSETS[g] = all.map(([c]) => c);
+    const n = cnt(all), info = subs.length ? `${subs.length} Bereiche` : `${G.cats.length} Kategorien`;
+    let body = '';
+    if (subs.length) body = subs.map(s => { const id = g + '›' + s, L = G.subs[s]; CATSETS[id] = L.map(([c]) => c); const k = cnt(L);
+      return `<details class="csub" data-g="${esc(id)}" ${openGroups.has(id) ? 'open' : ''}><summary>${esc(s)}<span class="muted">${k ? k + ' gewählt' : ''}</span></summary>` +
+        (s === 'Fußball' ? `<div class="sublbl2">Bekannte Spieler</div>` : '') + (L.length ? chipsOf(L) + btns(id) : '') + (s === 'Fußball' ? '<div id="fbSlot"></div>' : '') + `</details>`; }).join('');
+    if (G.cats.length) body += chipsOf(G.cats) + btns(g);
+    return `<details class="cgroup" data-g="${esc(g)}" ${openGroups.has(g) ? 'open' : ''}><summary><b>${esc(g)}</b><span class="muted">${info}${n ? ' · ' + n + ' gewählt' : ''}</span></summary>${body}</details>`;
   }).join('');
+  if ($('#fbSlot')) $('#fbSlot').appendChild(fbPanel);
   const noImg = LIB.filter(e => e.tried && !e.src).length;
   $('#libStatus').textContent = LIB.length ? `${LIB.length} Personen in ${names.length} Kategorien` + (noImg ? ` · ${noImg} ohne Bild` : '') + (hasSel() ? '' : ' · Wähle unten eine oder mehrere Kategorien.') : 'Noch keine Bibliothek gefunden (bibliothek.txt oder Ordner „bilder“).';
   const have = inQuizKeys(), pool = libPool();
   const avail = pool.filter(e => !(e.tried && !e.src) && !isIn(e, have)).length;
-  $('#libAvail').textContent = clubFilter ? `Filter: ${clubFilter.club} · ${clubFilter.k.replace(/ \*$/, ', alle Saisons')} – ${pool.length} Spieler, davon ${avail} noch nicht im Quiz.` : (hasSel() ? `${pool.length} Personen in der Auswahl (Schwierigkeit ${diffRange().join(' bis ')}), davon ${avail} noch nicht im Quiz.` : 'Wähle links in der Auswahl eine oder mehrere Kategorien – dann erscheinen hier die Bilder.');
+  $('#libAvail').textContent = clubFilter ? `Fußball-Filter: ${fbLabel(clubFilter)} – ${pool.length} Spieler, davon ${avail} noch nicht im Quiz.` : (hasSel() ? `${pool.length} Personen in der Auswahl (Schwierigkeit ${diffRange().join(' bis ')}), davon ${avail} noch nicht im Quiz.` : 'Wähle links in der Auswahl eine oder mehrere Kategorien – dann erscheinen hier die Bilder.');
   renderClubUI();
   $('#libGrid').innerHTML = pool.slice(0, libShow).map(e => { const on = isIn(e, have);
     return `<li class="${on ? 'in' : ''}"><button data-k="${esc(e.key)}" aria-pressed="${on}" aria-label="${esc(e.name)}" ${!e.src && e.tried ? 'disabled' : ''}>${e.src ? (OWN_RE.test(e.src) ? `<img src="${esc(ownCache[e.src.slice(4)] || '')}" data-own="${esc(e.src.slice(4))}" alt="">` : `<img src="${esc(gridUrl(e.src))}" alt="" loading="lazy">`) : ''}<span class="st">${on ? 'Im Quiz' : (e.src ? '+' : (e.tried ? 'kein Bild' : 'lädt …'))}</span>${e.score ? `<span class="sc" style="--s:${e.score}" title="Schwierigkeit ${e.score} von 10">${e.score}</span>` : ''}<span class="lb">${esc(e.name)}</span></button><button class="alt" data-alt="${esc(e.key)}">${e.src ? 'Anderes Bild' : 'Bild suchen'}</button><div class="tools2"><a class="alt" href="https://www.google.com/search?tbm=isch&amp;q=${encodeURIComponent(e.name)}" target="_blank" rel="noopener">Google</a><button class="alt" data-own="${esc(e.key)}">Eigenes Bild</button></div></li>`; }).join('');
@@ -1359,7 +1392,7 @@ $('#libCats').addEventListener('click', ev => {
   const b = ev.target.closest('button[data-gall],button[data-gnone]'); if (!b) return;
   ev.preventDefault();
   const g = b.dataset.gall || b.dataset.gnone, on = !!b.dataset.gall;
-  for (const e of LIB) for (const c of e.cats) if (c.startsWith(g + '/') || (g === 'Weitere' && !c.includes('/'))) on ? selCats.add(c) : selCats.delete(c);
+  for (const c of (CATSETS[g] || [])) on ? selCats.add(c) : selCats.delete(c);
   ls.set('wbi-libcats', [...selCats]); libShow = 60; renderLib();
 });
 
@@ -1487,41 +1520,49 @@ let clubFilter = null;
 const seasonYear = k => { const m = k.match(/(\d\d)\/\d\d$/); if (!m) return 0; const y = Number(m[1]); return y < 50 ? 2000 + y : 1900 + y; };
 function clubData(){ const m = {}; for (const e of LIB) if (e.clubs) for (const [k, c] of Object.entries(e.clubs)) { (m[k] = m[k] || {})[c] = ((m[k] || {})[c] || 0) + 1; } return m; }
 function fillSelect(sel, items, keep){ const v = keep !== undefined ? keep : sel.value; sel.innerHTML = items.map(([val, label]) => `<option value="${esc(val)}">${esc(label)}</option>`).join(''); if (items.some(([val]) => val === v)) sel.value = v; }
+function seasonOpts(lg, list){ return [[lg + ' *', 'Alle Jahre']].concat(list.sort((a, b) => seasonYear(b) - seasonYear(a)).map(k => [k, k.slice(lg.length + 1)])); }
 function renderClubUI(){
-  const m = clubData(), keys = Object.keys(m);
-  const dis = !keys.length; for (const id of ['clLeague', 'clSeason', 'clClub', 'clShow', 'clAdd']) $('#' + id).disabled = dis;
-  if (dis) { $('#clNote').textContent = LIB.length ? 'Die Vereinsdaten werden gerade erzeugt. Tippe in ein paar Minuten in der Bibliothek auf „Neu laden“.' : 'Die Vereine erscheinen, sobald die Bibliothek geladen ist.'; return; }
+  const m = clubData(), keys = Object.keys(m), saved = ls.get('wbi-cl', {});
+  const dis = !keys.length; for (const id of ['flLeague', 'flSeason', 'flShow', 'flAdd', 'clLeague', 'clSeason', 'clClub', 'clShow', 'clAdd']) $('#' + id).disabled = dis;
+  if (dis) { $('#clNote').textContent = LIB.length ? 'Die Vereinsdaten werden gerade erzeugt. Tippe in ein paar Minuten oben auf „Neu laden“.' : ''; return; }
   const leagues = [...new Set(keys.map(k => k.replace(/ \d\d\/\d\d$/, '')))].sort((a, b) => a.localeCompare(b, 'de'));
-  fillSelect($('#clLeague'), leagues.map(l => [l, l]), $('#clLeague').value || ls.get('wbi-cl', {}).l);
-  const lg = $('#clLeague').value;
-  const seasons = keys.filter(k => k.startsWith(lg + ' ')).sort((a, b) => seasonYear(b) - seasonYear(a));
-  fillSelect($('#clSeason'), [[lg + ' *', 'Alle Saisons']].concat(seasons.map(k => [k, k.slice(lg.length + 1)])), $('#clSeason').value || ls.get('wbi-cl', {}).s);
-  const sk = $('#clSeason').value, cnt = {};
-  if (sk.endsWith(' *')) { for (const e of LIB) if (e.clubs) { const own = new Set(); for (const [k, c] of Object.entries(e.clubs)) if (k.startsWith(lg + ' ')) own.add(c); for (const c of own) cnt[c] = (cnt[c] || 0) + 1; } }
-  else Object.assign(cnt, m[sk] || {});
+  // Liga + Jahr
+  fillSelect($('#flLeague'), leagues.map(l => [l, l]), $('#flLeague').value || saved.fl);
+  const fl = $('#flLeague').value;
+  fillSelect($('#flSeason'), seasonOpts(fl, keys.filter(k => k.startsWith(fl + ' '))), $('#flSeason').value || saved.fs);
+  // Verein + Jahr
+  fillSelect($('#clLeague'), leagues.map(l => [l, l]), $('#clLeague').value || saved.l);
+  const lg = $('#clLeague').value, cnt = {};
+  for (const e of LIB) if (e.clubs) { const own = new Set(); for (const [k, c] of Object.entries(e.clubs)) if (k.startsWith(lg + ' ')) own.add(c); for (const c of own) cnt[c] = (cnt[c] || 0) + 1; }
   const clubs = Object.keys(cnt).sort((a, b) => a.localeCompare(b, 'de'));
-  fillSelect($('#clClub'), clubs.map(c => [c, `${c} (${cnt[c]})`]), $('#clClub').value || ls.get('wbi-cl', {}).c);
-  if (!clubFilter) $('#clNote').textContent = '';
+  fillSelect($('#clClub'), clubs.map(c => [c, `${c} (${cnt[c]})`]), $('#clClub').value || saved.c);
+  const club = $('#clClub').value;
+  fillSelect($('#clSeason'), seasonOpts(lg, keys.filter(k => k.startsWith(lg + ' ') && m[k][club])), $('#clSeason').value || saved.s);
+  $('#clClear').hidden = !clubFilter;
 }
-const clubMembers = () => { if (!clubFilter) return []; const {k, club} = clubFilter; if (k.endsWith(' *')) { const lg = k.slice(0, -1); return LIB.filter(e => e.clubs && Object.entries(e.clubs).some(([s, c]) => s.startsWith(lg) && c === club)); } return LIB.filter(e => e.clubs && e.clubs[k] === club); };
-$('#clLeague').addEventListener('change', () => { $('#clSeason').value = ''; $('#clClub').value = ''; renderClubUI(); });
-$('#clSeason').addEventListener('change', () => { $('#clClub').value = ''; renderClubUI(); });
-$('#clShow').addEventListener('click', () => {
-  const k = $('#clSeason').value, club = $('#clClub').value; if (!k || !club) return;
-  clubFilter = {k, club}; ls.set('wbi-cl', {l: $('#clLeague').value, s: k, c: club});
+const fbLabel = f => `${f.club || f.league} · ${f.season.endsWith(' *') ? 'alle Jahre' : f.season.slice(f.league.length + 1)}`;
+const clubMembers = () => { if (!clubFilter) return []; const {league, season, club} = clubFilter, all = season.endsWith(' *'), [dMin, dMax] = diffRange();
+  return LIB.filter(e => e.clubs && Object.entries(e.clubs).some(([k, c]) => k.startsWith(league + ' ') && (all || k === season) && (!club || c === club)) && (!e.score || (e.score >= dMin && e.score <= dMax))); };
+function setFb(f, add){
+  clubFilter = f; ls.set('wbi-cl', Object.assign(ls.get('wbi-cl', {}), f.club ? {l: f.league, s: f.season, c: f.club} : {fl: f.league, fs: f.season}));
+  if (add) { const all = clubMembers(); if (all.length > 500) $('#clNote').textContent = 'Es werden höchstens 500 auf einmal hinzugefügt.'; addResolved(all.slice(0, 500), Infinity); return; }
   libShow = 200; renderLib();
-  $('#clNote').textContent = `${club} · ${k.endsWith(' *') ? k.slice(0, -2) + ', alle Saisons' : k}: ${clubMembers().length} Spieler werden oben angezeigt.`;
-  $('#libGrid').scrollIntoView({behavior: 'smooth', block: 'start'});
-});
-$('#clAdd').addEventListener('click', () => {
-  const k = $('#clSeason').value, club = $('#clClub').value; if (!k || !club) return;
-  clubFilter = {k, club}; addResolved(clubMembers(), Infinity);
-});
+  $('#clNote').textContent = `${fbLabel(f)}: ${clubMembers().length} Spieler werden rechts angezeigt.`;
+}
+$('#flLeague').addEventListener('change', () => { $('#flSeason').value = ''; renderClubUI(); });
+$('#clLeague').addEventListener('change', () => { $('#clClub').value = ''; $('#clSeason').value = ''; renderClubUI(); });
+$('#clClub').addEventListener('change', () => renderClubUI());
+const flSel = () => ({league: $('#flLeague').value, season: $('#flSeason').value, club: null});
+const clSel = () => ({league: $('#clLeague').value, season: $('#clSeason').value, club: $('#clClub').value});
+$('#flShow').addEventListener('click', () => { const f = flSel(); if (f.league && f.season) setFb(f); });
+$('#flAdd').addEventListener('click', () => { const f = flSel(); if (f.league && f.season) setFb(f, true); });
+$('#clShow').addEventListener('click', () => { const f = clSel(); if (f.league && f.season && f.club) setFb(f); });
+$('#clAdd').addEventListener('click', () => { const f = clSel(); if (f.league && f.season && f.club) setFb(f, true); });
 $('#clClear').addEventListener('click', () => { clubFilter = null; $('#clNote').textContent = ''; renderLib(); });
 
 
 /* ---------- Fotos erst bei Bedarf suchen ---------- */
-let SCORES = new Map(), forceWiki = false, gridResolving = false;
+let CATSETS = {}, SCORES = new Map(), forceWiki = false, gridResolving = false;
 async function ensureImages(list){
   const todo = list.filter(e => !e.src && !e.tried);
   if (!todo.length) return false;
