@@ -217,6 +217,11 @@ input,select{font:16px var(--font);border:1px solid var(--input-line);border-rad
 .libgrid button.alt{background:var(--surface);color:var(--primary);border:1px solid var(--primary);border-radius:6px;aspect-ratio:auto;font-size:13px;font-weight:600;line-height:1.15}
 .libgrid button:not(.alt),.libgrid img,.pick .pi img{background:light-dark(#e9e1d6,#26211c)}
 .libgrid .st{background:light-dark(#5f6662cc,#000a)}
+.allcats{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:4px 0 10px;border:1px solid var(--primary);border-radius:8px;background:var(--surface);cursor:pointer;font-weight:400}
+.allcats:has(input:checked){background:var(--primary-soft)}
+.allcats input{width:20px;height:20px;accent-color:var(--primary);margin:0}
+.allcats span{display:grid;line-height:1.25}.allcats small{color:var(--mute);font-size:12px}
+#libCats.off{opacity:.45;pointer-events:none}
 /* Bilder-Ansicht: Auswahl-Leiste am linken Rand */
 .libside{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}
 .sidehead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:1.15rem;color:var(--primary)}
@@ -428,6 +433,7 @@ window.FIREBASE_CONFIG = {
       </div>
       <details class="sidesec" id="secCats" open>
         <summary>Kategorien</summary>
+        <label class="allcats"><input type="checkbox" id="allCats"> <span><b>Alle Kategorien</b><small>nur nach Schwierigkeit auswählen</small></span></label>
         <div id="libCats"></div>
       </details>
       <details class="sidesec" id="secClub">
@@ -1178,7 +1184,7 @@ function libPool(){
   const q = normA($('#libSearch').value);
   if (clubFilter) return clubMembers().filter(e => !q || normA(e.name).includes(q));
   const main = new Set([...selCats].filter(c => !c.startsWith('Schwierigkeit/'))), [dMin, dMax] = diffRange();
-  return LIB.filter(e => main.size && e.cats.some(c => main.has(c))
+  return LIB.filter(e => (allCats || (main.size && e.cats.some(c => main.has(c))))
     && (!e.score || (e.score >= dMin && e.score <= dMax))
     && (!q || normA(e.name + ' ' + e.cats.join(' ')).includes(q)));
 }
@@ -1195,10 +1201,10 @@ function renderLib(){
       `<div class="row" style="margin-top:8px"><button class="mini" data-gall="${esc(g)}">Alle</button><button class="mini" data-gnone="${esc(g)}">Keine</button></div></details>`;
   }).join('');
   const noImg = LIB.filter(e => e.tried && !e.src).length;
-  $('#libStatus').textContent = LIB.length ? `${LIB.length} Personen in ${names.length} Kategorien` + (noImg ? ` · ${noImg} ohne Bild` : '') + (selCats.size ? '' : ' · Wähle unten eine oder mehrere Kategorien.') : 'Noch keine Bibliothek gefunden (bibliothek.txt oder Ordner „bilder“).';
+  $('#libStatus').textContent = LIB.length ? `${LIB.length} Personen in ${names.length} Kategorien` + (noImg ? ` · ${noImg} ohne Bild` : '') + (hasSel() ? '' : ' · Wähle unten eine oder mehrere Kategorien.') : 'Noch keine Bibliothek gefunden (bibliothek.txt oder Ordner „bilder“).';
   const have = inQuizKeys(), pool = libPool();
   const avail = pool.filter(e => !(e.tried && !e.src) && !isIn(e, have)).length;
-  $('#libAvail').textContent = clubFilter ? `Filter: ${clubFilter.club} · ${clubFilter.k.replace(/ \*$/, ', alle Saisons')} – ${pool.length} Spieler, davon ${avail} noch nicht im Quiz.` : (selCats.size ? `${pool.length} Personen in der Auswahl (Schwierigkeit ${diffRange().join(' bis ')}), davon ${avail} noch nicht im Quiz.` : 'Wähle links in der Auswahl eine oder mehrere Kategorien – dann erscheinen hier die Bilder.');
+  $('#libAvail').textContent = clubFilter ? `Filter: ${clubFilter.club} · ${clubFilter.k.replace(/ \*$/, ', alle Saisons')} – ${pool.length} Spieler, davon ${avail} noch nicht im Quiz.` : (hasSel() ? `${pool.length} Personen in der Auswahl (Schwierigkeit ${diffRange().join(' bis ')}), davon ${avail} noch nicht im Quiz.` : 'Wähle links in der Auswahl eine oder mehrere Kategorien – dann erscheinen hier die Bilder.');
   renderClubUI();
   $('#libGrid').innerHTML = pool.slice(0, libShow).map(e => { const on = isIn(e, have);
     return `<li class="${on ? 'in' : ''}"><button data-k="${esc(e.key)}" aria-pressed="${on}" aria-label="${esc(e.name)}" ${!e.src && e.tried ? 'disabled' : ''}>${e.src ? (OWN_RE.test(e.src) ? `<img src="${esc(ownCache[e.src.slice(4)] || '')}" data-own="${esc(e.src.slice(4))}" alt="">` : `<img src="${esc(gridUrl(e.src))}" alt="" loading="lazy">`) : ''}<span class="st">${on ? 'Im Quiz' : (e.src ? '+' : (e.tried ? 'kein Bild' : 'lädt …'))}</span>${e.score ? `<span class="sc" style="--s:${e.score}" title="Schwierigkeit ${e.score} von 10">${e.score}</span>` : ''}<span class="lb">${esc(e.name)}</span></button><button class="alt" data-alt="${esc(e.key)}">${e.src ? 'Anderes Bild' : 'Bild suchen'}</button><div class="tools2"><a class="alt" href="https://www.google.com/search?tbm=isch&amp;q=${encodeURIComponent(e.name)}" target="_blank" rel="noopener">Google</a><button class="alt" data-own="${esc(e.key)}">Eigenes Bild</button></div></li>`; }).join('');
@@ -1235,11 +1241,11 @@ $('#libGrid').addEventListener('click', ev => {
   isIn(e, inQuizKeys()) ? removeLib(e) : addResolved([e], 1);
 });
 $('#libRandom').addEventListener('click', () => {
-  if (!selCats.size && !clubFilter) { $('#libNote').textContent = 'Wähle zuerst mindestens eine Kategorie.'; return; }
+  if (!hasSel() && !clubFilter) { $('#libNote').textContent = 'Wähle zuerst mindestens eine Kategorie.'; return; }
   const n = Math.max(1, Math.min(500, Math.round(Number($('#libCount').value) || 20))), have = inQuizKeys();
   addResolved(shuffleArr(libPool().filter(e => !(e.tried && !e.src) && !isIn(e, have))), n);
 });
-$('#libAll').addEventListener('click', () => { if (!selCats.size && !clubFilter) { $('#libNote').textContent = 'Wähle zuerst mindestens eine Kategorie.'; return; } const p = libPool(); if (p.length > 500) $('#libNote').textContent = 'Es werden höchstens 500 auf einmal hinzugefügt.'; addResolved(p.slice(0, 500), Infinity); });
+$('#libAll').addEventListener('click', () => { if (!hasSel() && !clubFilter) { $('#libNote').textContent = 'Wähle zuerst mindestens eine Kategorie.'; return; } const p = libPool(); if (p.length > 500) $('#libNote').textContent = 'Es werden höchstens 500 auf einmal hinzugefügt.'; addResolved(p.slice(0, 500), Infinity); });
 let clearQArmed = false;
 $('#clearQuiz').addEventListener('click', e => {
   const b = e.currentTarget;
@@ -1536,6 +1542,12 @@ async function addResolved(cands, n){
   addLib(pick);
 }
 
+
+/* ---------- Alle Kategorien ---------- */
+var allCats = !!ls.get('wbi-allcats', false);
+function hasSel(){ return allCats || selCats.size > 0; }
+$('#allCats').checked = allCats; $('#libCats').classList.toggle('off', allCats);
+$('#allCats').addEventListener('change', e => { allCats = e.target.checked; ls.set('wbi-allcats', allCats); $('#libCats').classList.toggle('off', allCats); libShow = 60; renderLib(); });
 
 /* ---------- Schwierigkeit von–bis ---------- */
 function diffRange(){ const a = Number($('#diffMin').value) || 1, b = Number($('#diffMax').value) || 10; return [Math.min(a, b), Math.max(a, b)]; }
