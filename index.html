@@ -233,6 +233,25 @@ input,select{font:16px var(--font);border:1px solid var(--input-line);border-rad
 .fbbox>b{display:block;margin-bottom:6px;font-size:14px}
 .fbbox select{width:100%;margin:0 0 6px}
 .fbl{display:block;font-size:12px;color:var(--mute);margin:2px 0 2px;font-weight:600}
+/* Übersicht */
+.homegrid{display:grid;gap:24px;padding-top:clamp(10px,3vw,32px)}
+@media(min-width:900px){.homegrid{grid-template-columns:minmax(0,1fr) 380px;align-items:start}}
+.homegrid h1{color:var(--primary);margin:0 0 6px}.lead{font-size:18px;max-width:36em;margin:0 0 18px}
+.games{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.gametile{display:flex;align-items:center;gap:14px;text-align:left;padding:16px;border-radius:12px;border:0;background:var(--card);color:var(--ink);min-height:96px;cursor:pointer;font-weight:400}
+.gametile:hover{outline:2px solid var(--primary)}
+.gametile img,.gametile .ph2{width:60px;height:60px;border-radius:12px;flex:none}
+.gametile span{display:grid;gap:4px;flex:1}.gametile b{font-size:1.2rem;color:var(--primary)}.gametile small{font-size:14px;color:var(--mute);line-height:1.35}
+.gametile .go{flex:none;font-size:32px;color:var(--primary)}
+.gametile.soon{background:var(--surface);border:2px dashed var(--line);cursor:default;outline:0}
+.gametile .ph2{display:grid;place-items:center;font-size:30px;color:var(--mute);background:var(--bg)}
+#acctCard label{margin:10px 0 4px}#acctCard input{width:100%}
+.acctabs{display:flex;gap:6px;margin:6px 0 4px}.acctabs button{flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:var(--surface);border-radius:10px;padding:10px 6px;text-align:center;display:grid}
+.stats b{font-size:1.5rem;color:var(--primary)}.stats span{font-size:12px;color:var(--mute)}
+.lastg{list-style:none;padding:0;margin:0;font-size:14px}.lastg li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.acctline{margin-top:4px}
 /* Bilder-Ansicht: Auswahl-Leiste am linken Rand */
 .libside{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}
 .sidehead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:1.15rem;color:var(--primary)}
@@ -265,7 +284,7 @@ button.mini{min-height:34px;padding:4px 12px;font-size:14px}
 </style>
 </head>
 <body>
-<header class="appbar"><img class="ic" src="favicon.svg" alt="" aria-hidden="true"><div><div class="t">Wer bin ich?</div><div class="s">Bilder-Ratespiel für den Spieleabend</div></div></header>
+<header class="appbar" id="appbar" title="Zur Übersicht" style="cursor:pointer"><img class="ic" src="favicon.svg" alt="" aria-hidden="true"><div><div class="t">Spieleabend</div><div class="s">Ratespiele für die ganze Runde – mitspielen per Handy</div></div></header>
 
 <!-- ======== CONFIG: hier die Firebase-Daten eintragen ======== -->
 <script>
@@ -283,7 +302,29 @@ window.FIREBASE_CONFIG = {
 };
 </script>
 
-<section id="start" class="view wrap">
+<section id="home" class="view wrap">
+  <div class="homegrid">
+    <div>
+      <h1>Spiele</h1>
+      <p class="lead">Such dir ein Spiel aus. Mitspielen geht ohne App: Die anderen treten mit ihrem Handy über einen QR-Code bei.</p>
+      <div class="games">
+        <button class="gametile" id="gWbi">
+          <img src="favicon.svg" alt="">
+          <span><b>Wer bin ich?</b><small>Bilder-Ratespiel: Wer erkennt die Person zuerst? Mit Buzzer oder Antwort eintippen.</small></span>
+          <span class="go" aria-hidden="true">›</span>
+        </button>
+        <div class="gametile soon" aria-disabled="true">
+          <span class="ph2" aria-hidden="true">+</span>
+          <span><b>Weitere Spiele</b><small>folgen</small></span>
+        </div>
+      </div>
+    </div>
+    <aside class="card" id="acctCard" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section id="start" class="view wrap" hidden>
+  <p style="margin:12px 0 0"><button class="linkbtn" id="toHome">‹ Alle Spiele</button></p>
   <div class="hero">
     <div>
       <h1>Wer bin ich?</h1>
@@ -301,6 +342,7 @@ window.FIREBASE_CONFIG = {
           <button id="joinBtn" class="pri" disabled>Mitspielen</button>
         </div>
         <p id="conn" class="note">Verbinde …</p>
+        <p class="note acctline" id="joinAcct"></p>
         <p class="note"><button class="linkbtn" id="iAmHost">Ich bin der Host</button></p>
       </div>
 
@@ -526,7 +568,7 @@ const list = a => Array.isArray(a) ? a.filter(Boolean) : (a && typeof a === 'obj
 function show(id){ for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== id; window.scrollTo(0, 0); }
 function setUrl(){ try { history.replaceState(null, '', base + '?raum=' + room); } catch (e) {} }
 
-let db = null, uid = null, TS = null;
+let db = null, uid = null, TS = null, ACCT = null;
 let ST = {}, PL = {}, BZ = {}, imgCache = {}, myName = ls.get('wbi-name', ''), role = null;
 const R = p => db.ref('rooms/' + room + (p ? '/' + p : ''));
 
@@ -538,15 +580,23 @@ const R = p => db.ref('rooms/' + room + (p ? '/' + p : ''));
     firebase.initializeApp(cfg);
     db = firebase.database(); TS = firebase.database.ServerValue.TIMESTAMP;
     db.ref('.info/serverTimeOffset').on('value', s => { off = Number(s.val()) || 0; });
-    const cred = await firebase.auth().signInAnonymously();
-    uid = cred.user.uid;
+    await new Promise((res, rej) => {
+      let first = true;
+      firebase.auth().onAuthStateChanged(u => {
+        if (!u) { firebase.auth().signInAnonymously().catch(e => { if (first) { first = false; rej(e); } }); return; }
+        uid = u.uid; ACCT = u.isAnonymous ? null : {name: u.displayName || 'Spieler'};
+        renderAcct(); if (first) { first = false; res(); }
+      });
+    });
   } catch (e) {
     $('#setupCard').hidden = false;
     $('#setupCard').querySelector('p').textContent = 'Verbindung zu Firebase fehlgeschlagen: ' + (e && e.message || e) + '. Ist die anonyme Anmeldung in Firebase aktiviert?';
     return;
   }
   const last = ls.get('wbi-host', null);
+  if (!room) { show('home'); }
   if (room) {
+    show('start');
     $('#joinCard').hidden = false; $('#nameIn').value = myName;
     $('#joinBtn').disabled = false; $('#conn').textContent = 'Bereit. Gib deinen Namen ein.';
     if (last && last.room === room) showHostCard(last);
@@ -655,6 +705,7 @@ function renderPlayer(){
     img.hidden = true; $('#pWait').hidden = false; b.disabled = true; b.classList.remove('me'); ans.hidden = true;
     $('#pForm').hidden = true; $('#pResCard').hidden = true; b.hidden = d.mode === 'type';
     $('#pRound').textContent = d.end ? 'Endstand' : 'Wer bin ich?';
+    if (d.end) saveStats();
     $('#pWaitT').textContent = d.end ? 'Spiel vorbei' : "Gleich geht's los";
     const top = scoreRows()[0];
     $('#pWaitSub').textContent = d.end ? (top ? 'Gewonnen hat ' + top[1] : '') : 'Warte auf den Host …';
@@ -1594,6 +1645,84 @@ async function addResolved(cands, n){
   addLib(pick);
 }
 
+
+/* ---------- Übersicht & Konto (Name + PIN) ---------- */
+// Anmeldung über Name + PIN: daraus werden eine interne E-Mail-Adresse und ein Passwort gebildet – es wird nie eine E-Mail verschickt.
+// WICHTIG: Diese beiden Werte nach dem Start nicht mehr ändern, sonst kommt niemand mehr in sein Konto.
+const LOGIN_DOMAIN = 'werbinich.local', PIN_PREFIX = 'wbi-pin-';
+const loginKey = n => String(n || '').trim().toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+  .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '').slice(0, 40);
+let acctTab = 'login', STATS = null;
+function authErr(e){ const c = e && e.code || '';
+  if (/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)) return 'Name oder PIN stimmt nicht.';
+  if (/email-already-in-use/.test(c)) return 'Diesen Namen gibt es schon. Wähle einen anderen oder melde dich an.';
+  if (/operation-not-allowed/.test(c)) return 'Die Anmeldung ist in Firebase noch nicht eingeschaltet.';
+  if (/too-many-requests/.test(c)) return 'Zu viele Versuche – bitte kurz warten.';
+  if (/network/.test(c)) return 'Keine Verbindung.';
+  return 'Das hat nicht geklappt (' + (c || e) + ').'; }
+async function loadStats(){
+  STATS = null; if (!ACCT) return;
+  try { const s = await db.ref('users/' + uid + '/games').once('value'); STATS = Object.entries(s.val() || {}).map(([r, g]) => Object.assign({room: r}, g)).sort((a, b) => (b.t || 0) - (a.t || 0)); }
+  catch (e) { STATS = []; }
+  renderAcct(true);
+}
+function renderAcct(noLoad){
+  const c = $('#acctCard'); if (!c) return;
+  if ($('#joinAcct')) $('#joinAcct').innerHTML = ACCT ? `Angemeldet als <b>${esc(ACCT.name)}</b> – deine Ergebnisse werden gespeichert.` : 'Du spielst als Gast – deine Punkte werden nicht gespeichert. <button class="linkbtn" id="joinLogin">Anmelden</button>';
+  if (ACCT && $('#nameIn') && !$('#nameIn').value) $('#nameIn').value = ACCT.name;
+  if (!ACCT) {
+    c.innerHTML = `<h2>Dein Konto</h2>
+      <p class="muted" style="margin-top:0">Du spielst gerade als <b>Gast</b>. Das geht ohne Anmeldung, aber deine Punkte werden nicht gespeichert. Mit einem Konto nimmst du deine Statistik dauerhaft mit – auf jedem Gerät.</p>
+      <div class="tabs acctabs"><button data-at="login" aria-pressed="${acctTab === 'login'}">Anmelden</button><button data-at="new" aria-pressed="${acctTab === 'new'}">Konto erstellen</button></div>
+      <label for="acName">Name</label><input id="acName" maxlength="20" autocomplete="username" placeholder="z. B. Lisa">
+      <label for="acPin">PIN (4–8 Ziffern)</label><input id="acPin" type="password" inputmode="numeric" maxlength="8" autocomplete="${acctTab === 'new' ? 'new-password' : 'current-password'}" placeholder="••••">
+      ${acctTab === 'new' ? '<label for="acPin2">PIN wiederholen</label><input id="acPin2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="••••">' : ''}
+      <button id="acGo" class="pri" style="width:100%;margin-top:12px">${acctTab === 'new' ? 'Konto erstellen' : 'Anmelden'}</button>
+      <p class="note err" id="acErr"></p>
+      <p class="note">Name und PIN gut merken – eine E-Mail gibt es nicht, deshalb kann die PIN nicht zurückgesetzt werden.</p>`;
+    return;
+  }
+  if (!noLoad) { c.innerHTML = `<h2>Hallo, ${esc(ACCT.name)}!</h2><p class="muted">Statistik wird geladen …</p>`; loadStats(); return; }
+  const g = STATS || [], n = g.length, pts = g.reduce((s, x) => s + (Number(x.pts) || 0), 0), wins = g.filter(x => x.place === 1).length;
+  const best = n ? Math.max(...g.map(x => Number(x.pts) || 0)) : 0;
+  const dt = t => t ? new Date(t).toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit', year: '2-digit'}) : '';
+  c.innerHTML = `<h2>Hallo, ${esc(ACCT.name)}!</h2>
+    <div class="stats"><div><b>${n}</b><span>Spiele</span></div><div><b>${wins}</b><span>Siege</span></div><div><b>${pts}</b><span>Punkte gesamt</span></div><div><b>${n ? (pts / n).toFixed(1).replace('.', ',') : '–'}</b><span>Punkte pro Spiel</span></div><div><b>${best}</b><span>Bestes Spiel</span></div><div><b>${n ? Math.round(wins / n * 100) + ' %' : '–'}</b><span>Siegquote</span></div></div>
+    ${n ? `<p style="font-weight:700;margin:14px 0 4px">Letzte Spiele</p><ul class="lastg">${g.slice(0, 8).map(x => `<li><span>${dt(x.t)} · Wer bin ich?</span><span>${x.pts} Pkt. · Platz ${x.place} von ${x.n}</span></li>`).join('')}</ul>` : '<p class="muted">Noch keine Spiele. Deine Ergebnisse werden gespeichert, sobald der Host am Ende „Endstand zeigen“ drückt.</p>'}
+    <button id="acOut" style="margin-top:12px">Abmelden</button>`;
+}
+document.addEventListener('click', async e => {
+  const at = e.target.closest('[data-at]'); if (at) { acctTab = at.dataset.at; renderAcct(); return; }
+  if (e.target.id === 'joinLogin') { show('home'); setTimeout(() => $('#acName') && $('#acName').focus(), 50); return; }
+  if (e.target.id === 'acOut') { await firebase.auth().signOut(); return; }
+  if (e.target.id !== 'acGo') return;
+  const name = clean($('#acName').value), pin = $('#acPin').value.trim(), err = $('#acErr'), key = loginKey(name);
+  if (!key) { err.textContent = 'Bitte einen Namen eingeben (Buchstaben oder Ziffern).'; return; }
+  if (!/^\d{4,8}$/.test(pin)) { err.textContent = 'Die PIN muss aus 4 bis 8 Ziffern bestehen.'; return; }
+  const email = key + '@' + LOGIN_DOMAIN, pw = PIN_PREFIX + pin;
+  err.textContent = ''; e.target.disabled = true;
+  try {
+    if (acctTab === 'new') {
+      if ($('#acPin2').value.trim() !== pin) { err.textContent = 'Die beiden PINs sind verschieden.'; e.target.disabled = false; return; }
+      const cr = await firebase.auth().createUserWithEmailAndPassword(email, pw);
+      await cr.user.updateProfile({displayName: name});
+      ACCT = {name}; await db.ref('users/' + cr.user.uid + '/name').set(name).catch(() => {});
+      renderAcct();
+    } else await firebase.auth().signInWithEmailAndPassword(email, pw);
+    if (room) show('start');
+  } catch (x) { err.textContent = authErr(x); e.target.disabled = false; }
+});
+$('#gWbi').addEventListener('click', () => { show('start'); if (!$('#hostCard').hidden || !$('#joinCard').hidden) return; showHostCard(ls.get('wbi-host', null)); });
+$('#toHome').addEventListener('click', () => show('home'));
+$('#appbar').addEventListener('click', () => { if (role) { if (!confirm('Zur Übersicht wechseln? Das laufende Spiel bleibt bestehen.')) return; location.href = base; return; } show('home'); });
+let lastStatSig = '';
+function saveStats(){
+  if (!ACCT || role !== 'player' || !room) return;
+  const rows = scoreRows(), me = rows.find(r => r[0] === uid); if (!me) return;
+  const place = rows.filter(r => r[2] > me[2]).length + 1, sig = room + ':' + me[2] + ':' + place + ':' + rows.length;
+  if (sig === lastStatSig) return; lastStatSig = sig;
+  db.ref('users/' + uid + '/games/' + room).set({t: TS, pts: me[2], place, n: rows.length, game: 'wbi'}).catch(() => {});
+}
 
 /* ---------- Alle Kategorien ---------- */
 var allCats = !!ls.get('wbi-allcats', false);

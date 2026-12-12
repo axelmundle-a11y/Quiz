@@ -1,0 +1,103 @@
+{
+  "rules": {
+    "secrets": {
+      "$room": {
+        ".read": false,
+        ".write": "auth != null && !data.exists()",
+        ".validate": "newData.isString() && newData.val().length >= 4 && newData.val().length <= 64"
+      }
+    },
+    "rooms": {
+      "$room": {
+        "hosts": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.val() === root.child('secrets').child($room).val()"
+          }
+        },
+        "meta": {
+          ".read": true,
+          ".write": "auth != null && root.child('rooms').child($room).child('hosts').child(auth.uid).exists()"
+        },
+        "quiz": {
+          ".read": "auth != null && root.child('rooms').child($room).child('hosts').child(auth.uid).exists()",
+          ".write": "auth != null && root.child('rooms').child($room).child('hosts').child(auth.uid).exists()"
+        },
+        "state": {
+          ".read": true,
+          ".write": "auth != null && root.child('rooms').child($room).child('hosts').child(auth.uid).exists()"
+        },
+        "imgs": {
+          ".read": true,
+          ".write": "auth != null && root.child('rooms').child($room).child('hosts').child(auth.uid).exists()"
+        },
+        "players": {
+          ".read": true,
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($room).child('meta').exists()",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length <= 20"
+            }
+          }
+        },
+        "buzz": {
+          ".read": true,
+          "$key": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('rooms').child($room).child('state').child('key').val() === $key && root.child('rooms').child($room).child('state').child('open').val() === true",
+              ".validate": "newData.val() === now"
+            }
+          }
+        },
+        "first": {
+          ".read": true,
+          "$key": {
+            ".write": "auth != null && !data.exists() && root.child('rooms').child($room).child('state').child('key').val() === $key && root.child('rooms').child($room).child('state').child('open').val() === true",
+            ".validate": "newData.val() === now"
+          }
+        },
+        "answers": {
+          ".read": "auth != null && root.child('rooms').child($room).child('hosts').child(auth.uid).exists()",
+          "$key": {
+            "$uid": {
+              ".read": "auth != null && auth.uid === $uid",
+              ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($room).child('state').child('key').val() === $key && root.child('rooms').child($room).child('state').child('open').val() === true && root.child('rooms').child($room).child('state').child('mode').val() === 'type' && (!root.child('rooms').child($room).child('first').child($key).exists() || now <= root.child('rooms').child($room).child('first').child($key).val() + root.child('rooms').child($room).child('state').child('timer').val() * 1000 + 3000)",
+              ".validate": "newData.hasChildren(['text', 't']) && newData.child('text').isString() && newData.child('text').val().length <= 80 && newData.child('t').val() === now"
+            }
+          }
+        }
+      }
+    },
+    "libpicks": {
+      ".read": true,
+      "$k": {
+        ".write": "auth != null",
+        ".validate": "newData.isString() && (newData.val().beginsWith('https://upload.wikimedia.org/') || newData.val().beginsWith('https://thumb.wikimedia.org/') || newData.val() === 'own:' + $k) && newData.val().length < 700"
+      }
+    },
+    "libimgs": {
+      ".read": true,
+      "$k": {
+        ".write": "auth != null",
+        ".validate": "newData.isString() && newData.val().beginsWith('data:image/jpeg;base64,') && newData.val().length < 400000"
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider !== 'anonymous'",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        },
+        "games": {
+          "$room": {
+            ".validate": "newData.hasChildren(['t', 'pts', 'place', 'n']) && newData.child('pts').isNumber() && newData.child('place').isNumber() && newData.child('n').isNumber() && newData.child('t').val() === now"
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
