@@ -1,4 +1,4 @@
-# Bibliothek für das „Wer bin ich?“-Quiz
+# Bibliothek für das „Wer ist das?“-Quiz
 #
 # Eine Zeile pro Person:   Name | Oberkategorie/Kategorie, … | (optional) Bildquelle
 #
