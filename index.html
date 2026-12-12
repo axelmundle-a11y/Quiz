@@ -1524,21 +1524,23 @@ const leagueOf = k => k.replace(/ \d\d\/\d\d$/, '');
 function isLegend(e, league){ return e.cats.includes('Fußball/' + league) && !(e.clubs && Object.keys(e.clubs).some(k => k.startsWith(league + ' '))); }
 function renderClubUI(){
   const m = clubData(), keys = Object.keys(m), saved = ls.get('wbi-fb', {});
+  // aktuelle Auswahl behalten – auch „Alle …“ (leerer Wert); gespeicherte Auswahl nur beim ersten Füllen
+  const cur = (sel, sv, def) => $(sel).options.length ? $(sel).value : (sv != null ? sv : def);
   const dis = !keys.length; for (const id of ['fbLeague', 'fbClub', 'fbSeason', 'fbShow', 'fbAdd']) $('#' + id).disabled = dis;
   if (dis) { $('#clNote').textContent = LIB.length ? 'Die Vereinsdaten werden gerade erzeugt. Tippe in ein paar Minuten oben auf „Neu laden“.' : ''; return; }
   const ligs = [...new Set(keys.map(leagueOf))].sort((a, b) => (FB_LEAGUES.indexOf(a) + 1 || 99) - (FB_LEAGUES.indexOf(b) + 1 || 99));
   if (LIB.some(e => e.cats.includes('Fußball/Rest der Welt'))) ligs.push('Rest der Welt');
-  fillSelect($('#fbLeague'), [['*', 'Alle Ligen']].concat(ligs.map(l => [l, l])), $('#fbLeague').value || saved.l || '*');
+  fillSelect($('#fbLeague'), [['*', 'Alle Ligen']].concat(ligs.map(l => [l, l])), cur('#fbLeague', saved.l, '*'));
   const lg = $('#fbLeague').value, inLg = k => lg === '*' || leagueOf(k) === lg;
   const cnt = {};
   for (const e of LIB) if (e.clubs) { const own = new Set(); for (const [k, c] of Object.entries(e.clubs)) if (inLg(k)) own.add(c); for (const c of own) cnt[c] = (cnt[c] || 0) + 1; }
-  fillSelect($('#fbClub'), [['', 'Alle Vereine']].concat(Object.keys(cnt).sort((a, b) => a.localeCompare(b, 'de')).map(c => [c, `${c} (${cnt[c]})`])), $('#fbClub').value || saved.c || '');
+  fillSelect($('#fbClub'), [['', 'Alle Vereine']].concat(Object.keys(cnt).sort((a, b) => a.localeCompare(b, 'de')).map(c => [c, `${c} (${cnt[c]})`])), cur('#fbClub', saved.c, ''));
   const club = $('#fbClub').value;
   const sz = [...new Set(keys.filter(k => inLg(k) && (!club || m[k][club])).map(szOf))].sort((a, b) => seasonYear('x ' + b) - seasonYear('x ' + a));
   const opts = [['*', 'Alle Jahre']].concat(sz.map(s => [s, s]));
   const legLgs = lg === '*' ? ligs : [lg];
   if (!club && sz.length && LIB.some(e => legLgs.some(L => isLegend(e, L) && L !== 'Rest der Welt'))) opts.push(['vor', 'vor ' + sz[sz.length - 1] + ' (ältere Spieler)']);
-  fillSelect($('#fbSeason'), opts, $('#fbSeason').value || saved.s || '*');
+  fillSelect($('#fbSeason'), opts, cur('#fbSeason', saved.s, '*'));
   $('#clClear').hidden = !clubFilter;
 }
 const fbLabel = f => [f.club || (f.league === '*' ? 'Alle Ligen' : f.league), f.season === '*' ? 'alle Jahre' : f.season === 'vor' ? 'ältere Spieler' : f.season].join(' · ');
