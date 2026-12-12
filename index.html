@@ -245,7 +245,7 @@ input,select{font:16px var(--font);border:1px solid var(--input-line);border-rad
 <script>
 // Bilder-Bibliothek: Namensliste in bibliothek.txt (neben dieser Datei), eigene Fotos im Ordner bilder/.
 // LIB_REPO leer lassen, wenn die Seite über GitHub Pages läuft (wird automatisch erkannt). Sonst: "benutzername/repository"
-window.LIB_REPO = "";
+window.LIB_REPO = "axelmundle-a11y/Quiz";
 window.FIREBASE_CONFIG = {
   apiKey: "AIzaSyCs1_Pg41hOiM3_5J_ChbbLIjQ3G6ggyTY",
   authDomain: "wer-bin-ich-e99c0.firebaseapp.com",
@@ -542,8 +542,14 @@ $('#createBtn').addEventListener('click', async () => {
   if (pin.length < 4) { $('#createErr').textContent = 'Die PIN braucht mindestens 4 Zeichen.'; return; }
   $('#createBtn').disabled = true; $('#createErr').textContent = '';
   try {
-    room = rid(6);
-    await db.ref('secrets/' + room).set(pin);
+    // lesbarer Spielcode wie „fuchs27“; ist er schon vergeben, wird ein neuer probiert
+    const TIERE = ['adler','affe','biber','dachs','delfin','eule','elch','esel','falke','fuchs','gams','gecko','hase','hirsch','igel','jaguar','koala','kranich','lama','loewe','luchs','maus','marder','otter','panda','pinguin','rabe','reh','robbe','spatz','storch','tiger','uhu','wal','wolf','zebra','zebu','yak','kauz','molch'];
+    const code = n => TIERE[crypto.getRandomValues(new Uint32Array(1))[0] % TIERE.length] + String(crypto.getRandomValues(new Uint32Array(1))[0] % (n === 2 ? 90 : 900) + (n === 2 ? 10 : 100));
+    for (let i = 0; ; i++) {
+      room = code(i < 4 ? 2 : 3);
+      try { await db.ref('secrets/' + room).set(pin); break; }
+      catch (err) { if (i >= 9) throw err; }
+    }
     await R('hosts/' + uid).set(pin);
     await R('meta').set({created: TS});
     await R('quiz').set({start: 4});

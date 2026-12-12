@@ -1,0 +1,39 @@
+# Lädt das Quiz auf die schöne Adresse https://wer-bin-ich-quiz.web.app hoch.
+# Läuft bei jeder Änderung, nach den automatischen Listen-Updates und einmal täglich.
+# Voraussetzung (einmalig): Secret FIREBASE_SERVICE_ACCOUNT_WER_BIN_ICH im Repository anlegen.
+name: Auf Firebase hochladen
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Bekanntheit berechnen", "Personen-Datenbank aktualisieren", "Fußball-Saisons aktualisieren"]
+    types: [completed]
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: firebase-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Adresse anlegen (nur beim ersten Mal nötig)
+        continue-on-error: true
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_WER_BIN_ICH }}
+        run: |
+          echo "$SA" > "$RUNNER_TEMP/sa.json"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json" npx -y firebase-tools@13 hosting:sites:create wer-bin-ich-quiz --project wer-bin-ich-e99c0 --non-interactive || true
+          rm -f "$RUNNER_TEMP/sa.json"
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_WER_BIN_ICH }}
+          channelId: live
+          projectId: wer-bin-ich-e99c0

@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "site": "wer-bin-ich-quiz",
+    "public": ".",
+    "ignore": ["firebase.json", "**/.*", "tools/**", "export/**", "firebase-regeln.json", "*.md"],
+    "headers": [
+      {"source": "**/*.@(html|txt)", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}
+    ]
+  }
+}
