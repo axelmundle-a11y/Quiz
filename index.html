@@ -214,12 +214,26 @@ input,select{font:16px var(--font);border:1px solid var(--input-line);border-rad
 .buzz:disabled{background:radial-gradient(circle at 34% 28%,#d9d2c8,#b3aa9e 50%,#8d857a);box-shadow:0 10px 0 #77706a}
 .buzz.me{background:radial-gradient(circle at 34% 28%,#9cc7bf,#6b9c94 46%,#3f645d);box-shadow:0 10px 0 #34514c,0 14px 22px rgba(0,0,0,.18)}
 
-/* Bibliothek: Filter am Rand */
-.libwrap{display:grid;gap:16px}
-@media(min-width:900px){.libwrap{grid-template-columns:280px minmax(0,1fr);align-items:start}.libside{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}}
-.sidebox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.sidebox>summary{cursor:pointer;font-weight:700;color:var(--primary);font-size:1.1rem;min-height:32px}
-@media(min-width:900px){.sidebox>summary{pointer-events:none;list-style:none}.sidebox>summary::-webkit-details-marker{display:none}}
+.libgrid button.alt{background:var(--surface);color:var(--primary);border:1px solid var(--primary);border-radius:6px;aspect-ratio:auto;font-size:13px;font-weight:600;line-height:1.15}
+.libgrid button:not(.alt),.libgrid img,.pick .pi img{background:light-dark(#e9e1d6,#26211c)}
+.libgrid .st{background:light-dark(#5f6662cc,#000a)}
+/* Bilder-Ansicht: Auswahl-Leiste am linken Rand */
+.libside{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.sidehead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:1.15rem;color:var(--primary)}
+.sidestat{font-size:13px;margin:4px 0 8px}
+.sidesec{border-top:1px solid var(--line);padding:12px 0}
+.sidesec>summary{cursor:pointer;font-weight:700;color:var(--primary);min-height:30px;display:flex;align-items:center}
+.sidesec select,.sidesec>input{width:100%;margin:0 0 8px}
+.sidebtns{display:flex;flex-wrap:wrap;gap:6px}.sidebtns button{flex:1 1 auto;padding:8px 10px;min-height:40px;font-size:15px}
+.sublbl{display:block;margin:10px 0 6px}
+button.mini{min-height:34px;padding:4px 12px;font-size:14px}
+.libside .cgroup{padding:6px 10px}.libside .chips{display:flex;flex-direction:column;gap:4px}.libside .chip{display:flex;align-items:center;gap:8px;border-radius:8px;padding:6px 10px;font-size:14px;min-height:36px}.libside .chip:has(input:checked){background:var(--primary-soft);border-color:var(--primary)}
+.libside .cgroup .row{margin-top:6px}
+.libside .cgroup summary{font-size:15px}
+@media(min-width:900px){
+  body.imgmode #host.wrap{max-width:none;padding-left:calc(320px + 32px)}
+  body.imgmode .libside{position:fixed;left:0;top:60px;bottom:0;width:320px;margin:0;border-radius:0;border-width:0 1px 0 0;overflow-y:auto;z-index:15}
+}
 .diffbox{margin:8px 0 16px}
 .diffhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
 .diffhead span{font-weight:700;color:var(--primary)}
@@ -232,10 +246,6 @@ input,select{font:16px var(--font);border:1px solid var(--input-line);border-rad
 .drange input[type=range]::-webkit-slider-runnable-track{background:none}
 .drange input[type=range]::-moz-range-track{background:none}
 .dscale{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
-.sidecats>b{display:block;margin-bottom:6px}
-.libside .cgroup{padding:6px 10px}
-.libside .chips{gap:6px}
-.libside .chip{padding:4px 10px;font-size:14px}
 </style>
 </head>
 <body>
@@ -399,14 +409,14 @@ window.FIREBASE_CONFIG = {
   </div>
 
   <div id="paneImgs" hidden>
-    <div class="card">
-      <h2>Aus der Bibliothek</h2>
-      <p class="muted" id="libStatus" style="margin:0 0 10px">Öffne diesen Bereich, um die Bibliothek zu laden.</p>
-      <div class="libwrap">
-      <aside class="libside" aria-label="Filter">
-        <details class="sidebox" id="sideBox" open>
-          <summary>Filter</summary>
-          <div class="diffbox">
+    <aside class="libside" aria-label="Auswahl">
+      <div class="sidehead"><b>Auswahl</b><button id="libReload" class="mini">Neu laden</button></div>
+      <p class="muted sidestat" id="libStatus">Bibliothek wird geladen …</p>
+      <div class="sidesec">
+        <input id="libSearch" placeholder="Name oder Kategorie suchen" aria-label="Bibliothek durchsuchen">
+      </div>
+      <div class="sidesec">
+        <div class="diffbox">
             <div class="diffhead"><b>Schwierigkeit</b><span id="diffLbl">1 bis 10</span></div>
             <div class="drange" id="dRange">
               <div class="dtrack"><div class="dfill" id="dFill"></div></div>
@@ -415,14 +425,37 @@ window.FIREBASE_CONFIG = {
             </div>
             <div class="dscale"><span>1 · kennt jeder</span><span>10 · kaum bekannt</span></div>
           </div>
-          <div class="sidecats"><b>Kategorien</b><div id="libCats"></div></div>
-        </details>
-      </aside>
-      <div class="libmain">
-      <div class="row" style="margin:0 0 12px">
-        <input id="libSearch" placeholder="Name oder Kategorie suchen" style="flex:1 1 200px" aria-label="Bibliothek durchsuchen">
-        <button id="libReload">Neu laden</button>
       </div>
+      <details class="sidesec" id="secCats" open>
+        <summary>Kategorien</summary>
+        <div id="libCats"></div>
+      </details>
+      <details class="sidesec" id="secClub">
+        <summary>Spieler eines Vereins</summary>
+        <p class="note" style="margin:0 0 8px">Liga, Saison und Verein wählen – rechts erscheinen genau dessen Spieler.</p>
+        <select id="clLeague" aria-label="Liga"></select>
+        <select id="clSeason" aria-label="Saison"></select>
+        <select id="clClub" aria-label="Verein"></select>
+        <div class="sidebtns"><button id="clShow" class="pri">Anzeigen</button><button id="clAdd">Alle ins Quiz</button><button id="clClear">Aufheben</button></div>
+        <p class="note" id="clNote" aria-live="polite" style="font-weight:700"></p>
+      </details>
+      <details class="sidesec" id="secSeason">
+        <summary>Fußball-Saisons neu laden</summary>
+        <p class="note" style="margin:0 0 8px">Die letzten 20 Saisons der fünf Top-Ligen sind schon unter „Fußball-Saisons“ enthalten und werden jede Woche aktualisiert. Hier kannst du sie mit anderen Einstellungen live nachladen (Daten: Wikidata).</p>
+        <b class="sublbl">Ligen</b>
+        <div class="chips" id="seasonLeagues"></div>
+        <b class="sublbl">Saisons</b>
+        <div class="chips" id="seasonYears"></div>
+        <b class="sublbl">Pro Verein</b>
+        <select id="seasonPer" aria-label="Spieler pro Verein"><option value="11">die 11 bekanntesten (≈ Startelf)</option><option value="18">die 18 bekanntesten (≈ Spieltagskader)</option><option value="0">alle</option></select>
+        <label class="chk"><input type="checkbox" id="seasonKnown" checked> nur mit deutschem Wikipedia-Artikel</label>
+        <button id="seasonLoad" class="pri" style="width:100%">Spieler laden</button>
+        <p class="note" id="seasonNote" aria-live="polite" style="font-weight:700"></p>
+      </details>
+    </aside>
+    <div class="libmain">
+    <div class="card">
+      <h2>Aus der Bibliothek</h2>
       <div class="row">
         <label for="libCount" style="margin:0">Anzahl</label>
         <input id="libCount" type="number" min="1" max="500" value="20" inputmode="numeric" style="width:96px">
@@ -433,35 +466,7 @@ window.FIREBASE_CONFIG = {
       <p class="note" id="libNote" aria-live="polite" style="font-weight:700"></p>
       <ul class="libgrid" id="libGrid"></ul>
       <button id="libMore" hidden>Mehr anzeigen</button>
-      </div>
-      </div>
-      <p class="note">Tippe auf ein Bild, um es ins Quiz zu nehmen oder wieder herauszunehmen. Jede Person kommt nur einmal ins Quiz, auch wenn sie in mehreren gewählten Kategorien steht. Personen pflegst du in GitHub in der Datei „bibliothek.txt“, eigene Fotos im Ordner „bilder“.</p>
-    </div>
-    <div class="card">
-      <h2>Spieler eines Vereins</h2>
-      <p class="muted" style="margin:0 0 10px">Wähle Liga, Saison und Verein. Oben in der Bibliothek erscheinen dann genau die Spieler dieses Vereins in dieser Saison (die 11 bekanntesten).</p>
-      <div class="row">
-        <select id="clLeague" style="width:auto" aria-label="Liga"></select>
-        <select id="clSeason" style="width:auto" aria-label="Saison"></select>
-        <select id="clClub" style="width:auto;min-width:220px" aria-label="Verein"></select>
-      </div>
-      <div class="row" style="margin-top:10px"><button id="clShow" class="pri">Spieler anzeigen</button><button id="clAdd">Alle ins Quiz</button><button id="clClear">Filter aufheben</button></div>
-      <p class="note" id="clNote" aria-live="polite" style="font-weight:700"></p>
-    </div>
-    <div class="card">
-      <h2>Fußball-Saisons neu laden</h2>
-      <p class="muted" style="margin:0 0 10px">Die letzten 20 Saisons der fünf Top-Ligen sind schon oben unter „Fußball-Saisons“ enthalten (11 Spieler pro Verein, wird jede Woche automatisch aktualisiert). Hier kannst du sie bei Bedarf mit anderen Einstellungen live nachladen. Lädt die Spieler, die in der gewählten Saison bei einem Verein der Liga unter Vertrag waren (Daten: Wikidata). Startelfen gibt es nicht frei abrufbar, deshalb nimmt die Seite pro Verein die bekanntesten Spieler (gemessen an Wikipedia-Artikeln in vielen Sprachen). Die geladenen Saisons erscheinen oben als Kategorien unter „Fußball-Saisons“.</p>
-      <p style="margin:0 0 6px;font-weight:700">Ligen</p>
-      <div class="chips" id="seasonLeagues"></div>
-      <p style="margin:12px 0 6px;font-weight:700">Saisons</p>
-      <div class="chips" id="seasonYears"></div>
-      <div class="row" style="margin-top:12px">
-        <label for="seasonPer" style="margin:0">Pro Verein</label>
-        <select id="seasonPer" style="width:auto"><option value="11">die 11 bekanntesten (≈ Startelf)</option><option value="18">die 18 bekanntesten (≈ Spieltagskader)</option><option value="0">alle</option></select>
-        <label class="chk"><input type="checkbox" id="seasonKnown" checked> nur mit deutschem Wikipedia-Artikel</label>
-        <button id="seasonLoad" class="pri">Spieler laden</button>
-      </div>
-      <p class="note" id="seasonNote" aria-live="polite" style="font-weight:700"></p>
+      <p class="note">Tippe auf ein Bild, um es ins Quiz zu nehmen oder wieder herauszunehmen. Gefiltert wird links in der Auswahl. Jede Person kommt nur einmal ins Quiz.</p>
     </div>
     <div class="card">
       <h2>Bilder für das Quiz</h2>
@@ -481,6 +486,7 @@ window.FIREBASE_CONFIG = {
       </div>
       <ul class="thumbs" id="thumbs"></ul>
       <p class="note">Bilder und Lösungen liegen online in deinem Quiz. Die Lösungen sehen nur Hosts.</p>
+    </div>
     </div>
   </div>
 </section>
@@ -766,7 +772,7 @@ $('#copyBtn').addEventListener('click', e => {
 });
 $('#tGame').addEventListener('click', () => tab(true));
 $('#tImgs').addEventListener('click', () => tab(false));
-function tab(g){ $('#paneGame').hidden = !g; $('#paneImgs').hidden = g; $('#tGame').setAttribute('aria-pressed', g); $('#tImgs').setAttribute('aria-pressed', !g); if (!g) { if (LIB.length) renderLib(); else loadLib(); } }
+function tab(g){ $('#paneGame').hidden = !g; $('#paneImgs').hidden = g; document.body.classList.toggle('imgmode', !g); $('#tGame').setAttribute('aria-pressed', g); $('#tImgs').setAttribute('aria-pressed', !g); if (!g) { if (LIB.length) renderLib(); else loadLib(); } }
 
 function renderHost(){
   const online = Object.values(PL).filter(p => p && p.on && p.name).length;
@@ -1189,10 +1195,10 @@ function renderLib(){
       `<div class="row" style="margin-top:8px"><button class="mini" data-gall="${esc(g)}">Alle</button><button class="mini" data-gnone="${esc(g)}">Keine</button></div></details>`;
   }).join('');
   const noImg = LIB.filter(e => e.tried && !e.src).length;
-  $('#libStatus').textContent = LIB.length ? `${LIB.length} Personen in ${names.length} Kategorien` + (noImg ? ` · ${noImg} ohne Bild` : '') + (selCats.size ? '' : ' · Wähle oben eine oder mehrere Kategorien.') : 'Noch keine Bibliothek gefunden (bibliothek.txt oder Ordner „bilder“).';
+  $('#libStatus').textContent = LIB.length ? `${LIB.length} Personen in ${names.length} Kategorien` + (noImg ? ` · ${noImg} ohne Bild` : '') + (selCats.size ? '' : ' · Wähle unten eine oder mehrere Kategorien.') : 'Noch keine Bibliothek gefunden (bibliothek.txt oder Ordner „bilder“).';
   const have = inQuizKeys(), pool = libPool();
   const avail = pool.filter(e => !(e.tried && !e.src) && !isIn(e, have)).length;
-  $('#libAvail').textContent = clubFilter ? `Filter: ${clubFilter.club} · ${clubFilter.k.replace(/ \*$/, ', alle Saisons')} – ${pool.length} Spieler, davon ${avail} noch nicht im Quiz.` : (selCats.size ? `${pool.length} Personen in der Auswahl (Schwierigkeit ${diffRange().join(' bis ')}), davon ${avail} noch nicht im Quiz.` : '');
+  $('#libAvail').textContent = clubFilter ? `Filter: ${clubFilter.club} · ${clubFilter.k.replace(/ \*$/, ', alle Saisons')} – ${pool.length} Spieler, davon ${avail} noch nicht im Quiz.` : (selCats.size ? `${pool.length} Personen in der Auswahl (Schwierigkeit ${diffRange().join(' bis ')}), davon ${avail} noch nicht im Quiz.` : 'Wähle links in der Auswahl eine oder mehrere Kategorien – dann erscheinen hier die Bilder.');
   renderClubUI();
   $('#libGrid').innerHTML = pool.slice(0, libShow).map(e => { const on = isIn(e, have);
     return `<li class="${on ? 'in' : ''}"><button data-k="${esc(e.key)}" aria-pressed="${on}" aria-label="${esc(e.name)}" ${!e.src && e.tried ? 'disabled' : ''}>${e.src ? (OWN_RE.test(e.src) ? `<img src="${esc(ownCache[e.src.slice(4)] || '')}" data-own="${esc(e.src.slice(4))}" alt="">` : `<img src="${esc(gridUrl(e.src))}" alt="" loading="lazy">`) : ''}<span class="st">${on ? 'Im Quiz' : (e.src ? '+' : (e.tried ? 'kein Bild' : 'lädt …'))}</span>${e.score ? `<span class="sc" style="--s:${e.score}" title="Schwierigkeit ${e.score} von 10">${e.score}</span>` : ''}<span class="lb">${esc(e.name)}</span></button><button class="alt" data-alt="${esc(e.key)}">${e.src ? 'Anderes Bild' : 'Bild suchen'}</button><div class="tools2"><a class="alt" href="https://www.google.com/search?tbm=isch&amp;q=${encodeURIComponent(e.name)}" target="_blank" rel="noopener">Google</a><button class="alt" data-own="${esc(e.key)}">Eigenes Bild</button></div></li>`; }).join('');
@@ -1533,7 +1539,7 @@ async function addResolved(cands, n){
 
 /* ---------- Schwierigkeit von–bis ---------- */
 function diffRange(){ const a = Number($('#diffMin').value) || 1, b = Number($('#diffMax').value) || 10; return [Math.min(a, b), Math.max(a, b)]; }
-function paintDiff(){ const [a, b] = diffRange(); $('#diffLbl').textContent = a === b ? 'nur ' + a : a + ' bis ' + b; $('#dFill').style.left = ((a - 1) / 9 * 100) + '%'; $('#dFill').style.right = ((10 - b) / 9 * 100) + '%'; }
+function paintDiff(){ const [a, b] = diffRange(); $('#diffLbl').textContent = a === b ? 'nur ' + a : a + ' bis ' + b; $('#dFill').style.left = ((a - 1) / 9 * 100) + '%'; $('#dFill').style.right = ((10 - b) / 9 * 100) + '%'; $('#diffMin').style.zIndex = a >= 6 ? 3 : 1; $('#diffMax').style.zIndex = 2; }
 (function(){
   const s = ls.get('wbi-diff', null); if (Array.isArray(s)) { $('#diffMin').value = s[0]; $('#diffMax').value = s[1]; }
   const on = which => { let a = Number($('#diffMin').value), b = Number($('#diffMax').value);
@@ -1541,7 +1547,6 @@ function paintDiff(){ const [a, b] = diffRange(); $('#diffLbl').textContent = a 
     ls.set('wbi-diff', diffRange()); paintDiff(); libShow = 60; renderLib(); };
   $('#diffMin').addEventListener('input', () => on('min')); $('#diffMax').addEventListener('input', () => on('max'));
   paintDiff();
-  if (window.matchMedia && matchMedia('(max-width:899px)').matches) $('#sideBox').open = false;
 })();
 }
 </script>
