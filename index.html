@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#557e76">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Wer bin ich?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
@@ -177,7 +180,7 @@ h1,h2,.disp,.next,.timer,.final li,.scores .pt,.ph,.buzz,.libgrid .sc{font-famil
 h1{font-size:clamp(28px,6vw,40px)}h2{font-size:1.3rem;color:var(--primary)}
 .appbar{position:sticky;top:0;z-index:20;background:var(--primary);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));min-height:60px}
 .appbar .t{font-size:1.15rem;font-weight:700;line-height:1.2}.appbar .s{font-size:.8rem;opacity:.85}
-.appbar .ic{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;font-weight:700;font-size:20px}
+.appbar .ic{width:38px;height:38px;border-radius:9px;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
 .card{background:var(--card);border:0;border-radius:12px;box-shadow:none;padding:20px}
 .card .card,.cgroup{background:var(--surface);border:1px solid var(--line)}
 button{font:600 16px var(--font);border:1px solid var(--primary);border-radius:6px;background:var(--surface);color:var(--primary);box-shadow:none!important}
@@ -254,7 +257,7 @@ button.mini{min-height:34px;padding:4px 12px;font-size:14px}
 </style>
 </head>
 <body>
-<header class="appbar"><div class="ic" aria-hidden="true">?</div><div><div class="t">Wer bin ich?</div><div class="s">Bilder-Ratespiel für den Spieleabend</div></div></header>
+<header class="appbar"><img class="ic" src="favicon.svg" alt="" aria-hidden="true"><div><div class="t">Wer bin ich?</div><div class="s">Bilder-Ratespiel für den Spieleabend</div></div></header>
 
 <!-- ======== CONFIG: hier die Firebase-Daten eintragen ======== -->
 <script>
