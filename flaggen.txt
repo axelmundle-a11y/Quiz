@@ -1,0 +1,208 @@
+# Automatisch erzeugt von tools/bilder.py (Daten: Wikidata; Bilder: Wikimedia Commons).
+# Land | Flagge (Commons) | Bekanntheit | Wikidata-ID
+Türkei | Flag of Turkey.svg | 434 | Q43
+Frankreich | Flag of France.svg | 428 | Q142
+Vereinigte Staaten | Flag of the United States (DDD-F-416E specifications).svg | 427 | Q30
+Russland | Flag of Russia.svg | 421 | Q159
+Japan | Flag of Japan.svg | 419 | Q17
+Italien | Flag of Italy.svg | 408 | Q38
+Indien | Flag of India.svg | 404 | Q668
+Deutschland | Flag of Germany.svg | 404 | Q183
+Finnland | Flag of Finland.svg | 402 | Q33
+Mexiko | Flag of Mexico.svg | 402 | Q96
+Volksrepublik China | Flag of the People's Republic of China.svg | 402 | Q148
+Australien | Flag of Australia (converted).svg | 401 | Q408
+Kanada | Flag of Canada (Pantone).svg | 398 | Q16
+Vereinigtes Königreich | Flag of the United Kingdom (3-5).svg | 397 | Q145
+Spanien | Flag of Spain.svg | 396 | Q29
+Norwegen | Flag of Norway.svg | 394 | Q20
+Ägypten | Flag of Egypt.svg | 393 | Q79
+Polen | Flag of Poland.svg | 391 | Q36
+Ukraine | Flag of Ukraine.svg | 389 | Q212
+Albanien | Flag of Albania.svg | 388 | Q222
+Brasilien | Flag of Brazil.svg | 387 | Q155
+Schweiz | Flag of Switzerland.svg | 386 | Q39
+Belgien | Flag of Belgium.svg | 385 | Q31
+Chile | Flag of Chile.svg | 384 | Q298
+Israel | Flag of Israel.svg | 380 | Q801
+Iran | Flag of Iran.svg | 378 | Q794
+Griechenland | Flag of Greece.svg | 377 | Q41
+Niederlande | Flag of the Netherlands.svg | 375 | Q55
+Algerien | Flag of Algeria.svg | 374 | Q262
+Argentinien | Flag of Argentina.svg | 372 | Q414
+Österreich | Flag of Austria.svg | 372 | Q40
+Portugal | Flag of Portugal (official).svg | 372 | Q45
+Vietnam | Flag of Vietnam.svg | 370 | Q881
+Dänemark | Flag of Denmark.svg | 369 | Q35
+Schweden | Flag of Sweden.svg | 369 | Q34
+Südafrika | Flag of South Africa.svg | 368 | Q258
+Kolumbien | Flag of Colombia.svg | 367 | Q739
+Indonesien | Flag of Indonesia.svg | 366 | Q252
+Afghanistan | Flag of the Taliban.svg | 364 | Q889
+Aserbaidschan | Flag of Azerbaijan.svg | 364 | Q227
+Bulgarien | Flag of Bulgaria.svg | 361 | Q219
+Belarus | Flag of Belarus.svg | 360 | Q184
+Ungarn | Flag of Hungary.svg | 358 | Q28
+Pakistan | Flag of Pakistan.svg | 358 | Q843
+Kroatien | Flag of Croatia.svg | 358 | Q224
+Armenien | Flag of Armenia.svg | 357 | Q399
+Thailand | Flag of Thailand.svg | 356 | Q869
+Südkorea | Flag of South Korea.svg | 356 | Q884
+Island | Flag of Iceland.svg | 356 | Q189
+Tschechien | Flag of the Czech Republic.svg | 355 | Q213
+Neuseeland | Flag of New Zealand.svg | 353 | Q664
+Estland | Flag of Estonia.svg | 353 | Q191
+Serbien | Flag of Serbia.svg | 351 | Q403
+Litauen | Flag of Lithuania.svg | 351 | Q37
+Saudi-Arabien | Flag of Saudi Arabia.svg | 351 | Q851
+Kasachstan | Flag of Kazakhstan.svg | 350 | Q232
+Irak | Flag of Iraq.svg | 350 | Q796
+Nigeria | Flag of Nigeria.svg | 350 | Q1033
+Georgien | Flag of Georgia.svg | 350 | Q230
+Äthiopien | Flag of Ethiopia.svg | 349 | Q115
+Bangladesch | Flag of Bangladesh.svg | 349 | Q902
+Rumänien | Flag of Romania.svg | 348 | Q218
+Venezuela | Flag of Venezuela.svg | 347 | Q717
+Vatikanstadt | Flag of Vatican City (2023–present).svg | 345 | Q237
+Irland | Flag of Ireland.svg | 344 | Q27
+Malaysia | Flag of Malaysia.svg | 343 | Q833
+Bosnien und Herzegowina | Flag of Bosnia and Herzegovina.svg | 342 | Q225
+Slowakei | Flag of Slovakia.svg | 340 | Q214
+Kenia | Flag of Kenya.svg | 338 | Q114
+Syrien | Flag of Syria (2025-).svg | 338 | Q858
+Philippinen | Flag of the Philippines.svg | 335 | Q928
+Demokratische Republik Kongo | Flag of the Democratic Republic of the Congo.svg | 335 | Q974
+Marokko | Flag of Morocco.svg | 335 | Q1028
+Lettland | Flag of Latvia.svg | 335 | Q211
+Sudan | Flag of Sudan.svg | 335 | Q1049
+Luxemburg | Flag of Luxembourg.svg | 334 | Q32
+Libyen | Flag of Libya.svg | 334 | Q1016
+Singapur | Flag of Singapore.svg | 333 | Q334
+Peru | Flag of Peru.svg | 333 | Q419
+Kambodscha | Flag of Cambodia.svg | 333 | Q424
+Andorra | Flag of Andorra.svg | 333 | Q228
+Slowenien | Flag of Slovenia.svg | 331 | Q215
+Libanon | Flag of Lebanon.svg | 330 | Q822
+Moldau | Flag of Moldova.svg | 330 | Q217
+Tunesien | Flag of Tunisia.svg | 329 | Q948
+Nordmazedonien | Flag of North Macedonia.svg | 327 | Q221
+Zypern | Flag of Cyprus.svg | 327 | Q229
+Malta | Flag of Malta.svg | 326 | Q233
+Ghana | Flag of Ghana.svg | 326 | Q117
+Somalia | Flag of Somalia.svg | 326 | Q1045
+Angola | Flag of Angola.svg | 326 | Q916
+Uruguay | Flag of Uruguay.svg | 325 | Q77
+Nepal | Flag of Nepal.svg | 325 | Q837
+Mongolei | Flag of Mongolia.svg | 323 | Q711
+Montenegro | Flag of Montenegro.svg | 322 | Q236
+Monaco | Flag of Monaco.svg | 321 | Q235
+Kirgisistan | Flag of Kyrgyzstan.svg | 321 | Q813
+Madagaskar | Flag of Madagascar.svg | 321 | Q1019
+Tansania | Flag of Tanzania.svg | 321 | Q924
+Simbabwe | Flag of Zimbabwe.svg | 320 | Q954
+Tschad | Flag of Chad.svg | 319 | Q657
+Vereinigte Arabische Emirate | Flag of the United Arab Emirates.svg | 319 | Q878
+Laos | Flag of Laos.svg | 318 | Q819
+Myanmar | Flag of Myanmar.svg | 318 | Q836
+Ecuador | Flag of Ecuador.svg | 317 | Q736
+Namibia | Flag of Namibia.svg | 317 | Q1030
+Taiwan | Flag of the Republic of China.svg | 317 | Q865
+Liechtenstein | Flag of Liechtenstein.svg | 315 | Q347
+Botswana | Flag of Botswana.svg | 315 | Q963
+Jemen | Flag of Yemen.svg | 315 | Q805
+Jordanien | Flag of Jordan.svg | 315 | Q810
+Nordkorea | Flag of North Korea (Naenara Oct 2026).svg | 314 | Q423
+Elfenbeinküste | Flag of Côte d'Ivoire.svg | 314 | Q1008
+Kamerun | Flag of Cameroon.svg | 314 | Q1009
+Bolivien | Flag of Bolivia.svg | 314 | Q750
+San Marino | Flag of San Marino.svg | 313 | Q238
+Kuba | Flag of Cuba.svg | 312 | Q241
+Paraguay | Flag of Paraguay.svg | 312 | Q733
+Uganda | Flag of Uganda.svg | 312 | Q1036
+Mali | Flag of Mali.svg | 312 | Q912
+Sri Lanka | Flag of Sri Lanka.svg | 311 | Q854
+Usbekistan | Flag of Uzbekistan.svg | 310 | Q265
+Sambia | Flag of Zambia.svg | 309 | Q953
+Burkina Faso | Flag of Burkina Faso.svg | 309 | Q965
+Eritrea | Flag of Eritrea.svg | 309 | Q986
+Senegal | Flag of Senegal.svg | 309 | Q1041
+Benin | Flag of Benin.svg | 308 | Q962
+Tadschikistan | Flag of Tajikistan.svg | 308 | Q863
+Bahrain | Flag of Bahrain.svg | 307 | Q398
+Mauretanien | Flag of Mauritania.svg | 307 | Q1025
+Kuwait | Flag of Kuwait.svg | 306 | Q817
+Bhutan | Flag of Bhutan.svg | 306 | Q917
+Burundi | Flag of Burundi.svg | 304 | Q967
+Panama | Flag of Panama.svg | 304 | Q804
+Mosambik | Flag of Mozambique.svg | 304 | Q1029
+Ruanda | Flag of Rwanda.svg | 304 | Q1037
+Costa Rica | Flag of Costa Rica.svg | 303 | Q800
+Togo | Flag of Togo (3-2).svg | 302 | Q945
+Zentralafrikanische Republik | Flag of the Central African Republic.svg | 302 | Q929
+Guinea-Bissau | Flag of Guinea-Bissau.svg | 302 | Q1007
+Guinea | Flag of Guinea.svg | 302 | Q1006
+Niger | Flag of Niger.svg | 302 | Q1032
+Honduras | Flag of Honduras (1949–2022, 2026–present).svg | 301 | Q783
+Gambia | Flag of The Gambia.svg | 301 | Q1005
+Republik Kongo | Flag of the Republic of the Congo.svg | 300 | Q971
+Dschibuti | Flag of Djibouti.svg | 300 | Q977
+Turkmenistan | Flag of Turkmenistan.svg | 299 | Q874
+Oman | Flag of Oman.svg | 298 | Q842
+Malawi | Flag of Malawi.svg | 298 | Q1020
+Brunei | Flag of Brunei.svg | 298 | Q921
+Gabun | Flag of Gabon.svg | 296 | Q1000
+Haiti | Flag of Haiti.svg | 294 | Q790
+Kap Verde | Flag of Cape Verde (10-17).svg | 294 | Q1011
+Sierra Leone | Flag of Sierra Leone.svg | 294 | Q1044
+Osttimor | Flag of East Timor.svg | 293 | Q574
+Liberia | Flag of Liberia.svg | 292 | Q1014
+Katar | Flag of Qatar.svg | 291 | Q846
+Malediven | Flag of Maldives.svg | 290 | Q826
+El Salvador | Flag of El Salvador.svg | 289 | Q792
+Papua-Neuguinea | Flag of Papua New Guinea.svg | 289 | Q691
+Suriname | Flag of Suriname.svg | 288 | Q730
+Guyana | Flag of Guyana.svg | 287 | Q734
+Eswatini | Flag of Eswatini.svg | 287 | Q1050
+Äquatorialguinea | Flag of Equatorial Guinea.svg | 285 | Q983
+Mauritius | Flag of Mauritius.svg | 285 | Q1027
+Kosovo | Flag of Kosovo.svg | 285 | Q1246
+Komoren | Flag of the Comoros.svg | 284 | Q970
+Nicaragua | Flag of Nicaragua.svg | 284 | Q811
+Jamaika | Flag of Jamaica.svg | 283 | Q766
+Guatemala | Flag of Guatemala.svg | 283 | Q774
+Südsudan | Flag of South Sudan.svg | 283 | Q958
+Lesotho | Flag of Lesotho.svg | 283 | Q1013
+Belize | Flag of Belize.svg | 282 | Q242
+Dominikanische Republik | Flag of the Dominican Republic.svg | 282 | Q786
+Fidschi | Flag of Fiji.svg | 282 | Q712
+Bahamas | Flag of the Bahamas.svg | 281 | Q778
+Barbados | Flag of Barbados.svg | 278 | Q244
+Seychellen | Flag of Seychelles.svg | 278 | Q1042
+São Tomé und Príncipe | Flag of São Tomé and Príncipe.svg | 275 | Q1039
+Dominica | Flag of Dominica.svg | 268 | Q784
+Antigua und Barbuda | Flag of Antigua and Barbuda.svg | 266 | Q781
+Vanuatu | Flag of Vanuatu.svg | 266 | Q686
+Naoero | Flag of Nauru.svg | 266 | Q697
+Samoa | Flag of Samoa.svg | 264 | Q683
+Tonga | Flag of Tonga.svg | 263 | Q678
+Palau | Flag of Palau.svg | 259 | Q695
+Tuvalu | Flag of Tuvalu.svg | 255 | Q672
+Grenada | Flag of Grenada.svg | 253 | Q769
+Trinidad und Tobago | Flag of Trinidad and Tobago.svg | 251 | Q754
+Kiribati | Flag of Kiribati.svg | 251 | Q710
+Salomonen | Flag of the Solomon Islands.svg | 245 | Q685
+St. Kitts und Nevis | Flag of Saint Kitts and Nevis.svg | 239 | Q763
+St. Vincent und die Grenadinen | Flag of Saint Vincent and the Grenadines.svg | 238 | Q757
+Marshallinseln | Flag of the Marshall Islands.svg | 238 | Q709
+St. Lucia | Flag of Saint Lucia.svg | 237 | Q760
+Palästina | Flag of Palestine.svg | 226 | Q219060
+Föderierte Staaten von Mikronesien | Flag of the Federated States of Micronesia.svg | 225 | Q702
+Aruba | Flag of Aruba.svg | 200 | Q21203
+Cookinseln | Flag of the Cook Islands.svg | 188 | Q26988
+Türkische Republik Nordzypern | Flag of the Turkish Republic of Northern Cyprus.svg | 182 | Q23681
+Niue | Flag of Niue.svg | 180 | Q34020
+Somaliland | Flag of Somaliland.svg | 167 | Q34754
+Curaçao | Flag of Curaçao.svg | 167 | Q25279
+Sint Maarten | Flag of Sint Maarten.svg | 126 | Q26273
+Königreich der Niederlande | Flag of the Netherlands.svg | 107 | Q29999
+Königreich Dänemark | Flag of Denmark.svg | 56 | Q756617
