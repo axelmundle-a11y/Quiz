@@ -480,7 +480,7 @@ window.FIREBASE_CONFIG = {
 </section>
 
 <section id="play" class="view" hidden>
-  <div class="pTop"><span class="pc" id="pCat"></span><b id="pTitle"></b><span class="pr" id="pRound"></span><span class="sp"></span><span class="ptimer" id="pTimer" aria-live="off"></span><button class="ghost" id="pFull">Vollbild</button><button class="ghost" id="pExit">Beenden</button></div>
+  <div class="pTop"><span class="pc" id="pCat"></span><b id="pTitle"></b><span class="pr" id="xRound"></span><span class="sp"></span><span class="ptimer" id="xTimer" aria-live="off"></span><button class="ghost" id="pFull">Vollbild</button><button class="ghost" id="pExit">Beenden</button></div>
   <div id="pMain"></div>
   <div class="pScore" id="pScore"></div>
   <div class="pCtl" id="pCtl"></div>
@@ -2322,17 +2322,17 @@ function renderScore(){
   const t = getTeams(), top = Math.max(...t.map(x => x.p));
   $('#pScore').innerHTML = t.map(x => `<div style="--tc:${esc(x.c)}" class="${x.p === top && top > 0 ? 'lead' : ''}"><span>${esc(x.n)}</span><b>${x.p}</b></div>`).join('');
 }
-function stopTimer(){ clearInterval(PG && PG.t); if (PG) PG.t = null; $('#pTimer').textContent = ''; $('#pTimer').classList.remove('low'); }
+function stopTimer(){ clearInterval(PG && PG.t); if (PG) PG.t = null; $('#xTimer').textContent = ''; $('#xTimer').classList.remove('low'); }
 function runTimer(sec, onEnd){
   stopTimer(); if (!sec) return;
   PG.tEnd = Date.now() + sec * 1000;
-  const tick = () => { const left = Math.max(0, Math.ceil((PG.tEnd - Date.now()) / 1000)); $('#pTimer').textContent = left + ' s'; $('#pTimer').classList.toggle('low', left <= 5);
+  const tick = () => { const left = Math.max(0, Math.ceil((PG.tEnd - Date.now()) / 1000)); $('#xTimer').textContent = left + ' s'; $('#xTimer').classList.toggle('low', left <= 5);
     if (left <= 0) { clearInterval(PG.t); PG.t = null; onEnd && onEnd(); } };
   tick(); PG.t = setInterval(tick, 250);
 }
 function renderRound(){
   const it = PG.items[PG.i], type = PG.type;
-  $('#pRound').textContent = `Runde ${PG.i + 1} / ${PG.items.length}`;
+  $('#xRound').textContent = `Runde ${PG.i + 1} / ${PG.items.length}`;
   renderScore();
   if (type === 'est' || type === 'year' || type === 'pop') return renderEst();
   const dots = () => `<div class="pdots">${[...Array(maxStep() + 1)].map((_, k) => `<i class="${k <= PG.step ? 'on' : ''}"></i>`).join('')}</div>`;
@@ -2342,7 +2342,7 @@ function renderRound(){
     if (PG.rev) main = `<div class="psol">${esc(it.name)}</div>` + (it.e.src && !/^own:/.test(it.e.src) ? `<img class="pthumb" src="${esc(it.e.src)}" alt="">` : '') + main;
     else main += dots();
   } else {
-    main = `<div class="pimg${type === 'zoom' ? ' zoom' : ''}" id="pImg">${type === 'pixel' ? '<canvas id="pCv"></canvas>' : `<img id="pIm" alt="" src="${esc(it.src)}">`}</div>`;
+    main = `<div class="pimg${type === 'zoom' ? ' zoom' : ''}" id="xImg">${type === 'pixel' ? '<canvas id="pCv"></canvas>' : `<img id="pIm" alt="" src="${esc(it.src)}">`}</div>`;
     main += PG.rev ? `<div class="psol">${esc(it.name)}</div>` : dots();
   }
   $('#pMain').innerHTML = main;
@@ -2369,14 +2369,14 @@ function renderCtl(){
   const t = getTeams(), c = $('#pCtl');
   if (!PG.rev) {
     c.innerHTML = (PG.step < maxStep() ? `<button id="pMore">${PG.type === 'hints' ? 'Nächster Hinweis' : 'Mehr zeigen'} <small>(Leertaste)</small></button>` : '') +
-      `<span class="lbl">Jetzt ${pts()} ${pts() === 1 ? 'Punkt' : 'Punkte'}</span><button class="pri" id="pRev">Auflösen <small>(Enter)</small></button>`;
+      `<span class="lbl">Jetzt ${pts()} ${pts() === 1 ? 'Punkt' : 'Punkte'}</span><button class="pri" id="xRev">Auflösen <small>(Enter)</small></button>`;
     return;
   }
   if (PG.awarded == null) {
     c.innerHTML = `<span class="lbl">Wer hatte es? ${PG.pts} ${PG.pts === 1 ? 'Punkt' : 'Punkte'} für</span>` + t.map((x, k) => `<button class="tb" style="--tc:${esc(x.c)}" data-aw="${k}">${esc(x.n)}</button>`).join('') + `<button class="ghost" data-aw="-1">Niemand</button>`;
     return;
   }
-  c.innerHTML = (PG.awarded >= 0 ? `<span class="lbl">+${PG.pts} für ${esc(t[PG.awarded] ? t[PG.awarded].n : '')}</span><button class="ghost" id="pUndo">Rückgängig</button>` : '<span class="lbl">Keine Punkte vergeben</span>') + `<button class="pri" id="pNext">${PG.i + 1 < PG.items.length ? 'Nächste Runde ›' : 'Zum Ergebnis ›'} <small>(Enter)</small></button>`;
+  c.innerHTML = (PG.awarded >= 0 ? `<span class="lbl">+${PG.pts} für ${esc(t[PG.awarded] ? t[PG.awarded].n : '')}</span><button class="ghost" id="pUndo">Rückgängig</button>` : '<span class="lbl">Keine Punkte vergeben</span>') + `<button class="pri" id="xNext">${PG.i + 1 < PG.items.length ? 'Nächste Runde ›' : 'Zum Ergebnis ›'} <small>(Enter)</small></button>`;
 }
 function reveal(){ if (PG.rev) return; PG.pts = pts(); PG.rev = true; PG.awarded = null; stopTimer(); renderRound(); }
 function award(k){
@@ -2395,14 +2395,14 @@ function renderEst(){
   if (!PG.rev) {
     $('#pMain').innerHTML = `<div class="pq">${esc(it.q)}</div><p class="psub">Antwort in ${esc(it.u || 'Zahl')}${it.s ? ' · Stand ' + esc(it.s) : ''}</p>
       <div class="pest">${t.map((x, k) => `<label style="--tc:${esc(x.c)}">${esc(x.n)}<input inputmode="decimal" autocomplete="off" data-ei="${k}" placeholder="Schätzung"></label>`).join('')}</div>`;
-    $('#pCtl').innerHTML = `<button class="pri" id="pRev">Auflösen <small>(Enter)</small></button>`;
+    $('#pCtl').innerHTML = `<button class="pri" id="xRev">Auflösen <small>(Enter)</small></button>`;
     runTimer(PG.cfg.time, null);
     return;
   }
   const r = PG.res;
   $('#pMain').innerHTML = `<div class="pq" style="font-size:clamp(1.2rem,2.6vw,2rem)">${esc(it.q)}</div><div class="psol">${fmtNum(it.a, it.u)} ${esc(it.u === 'Jahr' ? '' : it.u)}<small>${it.s ? 'Stand ' + esc(it.s) + ' · ' : ''}Quelle: ${/^Q\d+$/.test(it.id) ? 'Wikidata' : 'eigene Frage'}</small></div>
     <div class="pres">${r.map(x => `<div class="${x.g ? 'win' : ''}" style="--tc:${esc(x.c)}"><span>${esc(x.n)}: ${isFinite(x.v) ? fmtNum(x.v, it.u) : '–'}</span><span>${isFinite(x.v) ? (it.u === 'Jahr' ? (x.d === 0 ? 'genau!' : x.d + ' Jahre daneben') : (x.rel * 100).toLocaleString('de-DE', {maximumFractionDigits: 1}) + ' % daneben') : ''}${x.g ? ' · +' + x.g : ''}</span></div>`).join('')}</div>`;
-  $('#pCtl').innerHTML = `<button class="pri" id="pNext">${PG.i + 1 < PG.items.length ? 'Nächste Runde ›' : 'Zum Ergebnis ›'} <small>(Enter)</small></button>`;
+  $('#pCtl').innerHTML = `<button class="pri" id="xNext">${PG.i + 1 < PG.items.length ? 'Nächste Runde ›' : 'Zum Ergebnis ›'} <small>(Enter)</small></button>`;
 }
 function revealEst(){
   const it = PG.items[PG.i], t = getTeams();
@@ -2421,7 +2421,7 @@ function finish(){
   const t = getTeams(), rows = t.map((x, k) => ({n: x.n, c: x.c, g: PG.gain[k] || 0, p: x.p})).sort((a, b) => b.g - a.g);
   const top = rows[0] && rows[0].g, winners = rows.filter(r => r.g === top && top > 0).map(r => r.n);
   const log = ls.get('gn-log', []); log.push({t: Date.now(), g: PG.g.name, w: winners.length ? 'Sieg: ' + winners.join(', ') : 'keine Punkte'}); ls.set('gn-log', log.slice(-50));
-  $('#pRound').textContent = 'Ergebnis';
+  $('#xRound').textContent = 'Ergebnis';
   $('#pMain').innerHTML = `<div class="pq">${winners.length ? esc(winners.join(' & ')) + (winners.length > 1 ? ' gewinnen!' : ' gewinnt!') : 'Spiel beendet'}</div>
     <div class="pfin">${rows.map((r, i) => `<div style="--tc:${esc(r.c)}"><span>${i + 1}. ${esc(r.n)}</span><span>+${r.g}</span></div>`).join('')}</div><p class="pnote">Unten: Punkte des ganzen Abends</p>`;
   $('#pCtl').innerHTML = `<button id="pAgain">Nochmal spielen</button><button class="pri" id="pHome">Zur Übersicht</button>`;
@@ -2433,8 +2433,8 @@ $('#play').addEventListener('click', e => {
   const id = (e.target.closest('button') || {}).id, aw = e.target.closest('[data-aw]');
   if (aw) return award(Number(aw.dataset.aw));
   if (id === 'pMore' && PG.step < maxStep()) { PG.step++; renderRound(); }
-  else if (id === 'pRev') PG.items[PG.i].q ? revealEst() : reveal();
-  else if (id === 'pNext') nextRound();
+  else if (id === 'xRev') PG.items[PG.i].q ? revealEst() : reveal();
+  else if (id === 'xNext') nextRound();
   else if (id === 'pUndo') undoAward();
   else if (id === 'pAgain') openSetup(PG.nr);
   else if (id === 'pHome') exitPlay();
