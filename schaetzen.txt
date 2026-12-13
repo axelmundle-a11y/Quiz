@@ -1,0 +1,1476 @@
+# Automatisch erzeugt von tools/schaetzen.py (Daten: Wikidata, CC0).
+# Kategorie | Frage | Antwort | Einheit | Stand | Wikidata-ID
+Länder | Wie viele Einwohner hat Belize? | 411106 | Einwohner | 2023 | Q242
+Länder | Wie viele Einwohner hat San Marino? | 34167 | Einwohner | 2026 | Q238
+Länder | Wie viele Einwohner hat Kanada? | 41798407 | Einwohner | 2026 | Q16
+Länder | Wie viele Einwohner hat Samoa? | 200010 | Einwohner | 2021 | Q683
+Länder | Wie viele Einwohner hat Barbados? | 303431 | Einwohner | 2023 | Q244
+Länder | Wie viele Einwohner hat Irland? | 5149139 | Einwohner | 2022 | Q27
+Länder | Wie viele Einwohner hat Ungarn? | 9489000 | Einwohner | 2025 | Q28
+Länder | Wie viele Einwohner hat Usbekistan? | 34915100 | Einwohner | 2021 | Q265
+Länder | Wie viele Einwohner hat St. Vincent und die Grenadinen? | 109296 | Einwohner | 2023 | Q757
+Länder | Wie viele Einwohner hat Liechtenstein? | 38020 | Einwohner | 2019 | Q347
+Länder | Wie viele Einwohner hat Tschad? | 19319064 | Einwohner | 2023 | Q657
+Länder | Wie viele Einwohner hat St. Lucia? | 167591 | Einwohner | 2023 | Q760
+Länder | Wie viele Einwohner hat Paraguay? | 6811297 | Einwohner | 2017 | Q733
+Länder | Wie viele Einwohner hat Spanien? | 48592909 | Einwohner | 2024 | Q29
+Länder | Wie viele Einwohner hat Schweden? | 10609460 | Einwohner | 2025 | Q34
+Länder | Wie viele Einwohner hat Tuvalu? | 10643 | Einwohner | 2022 | Q672
+Länder | Wie viele Einwohner hat Osttimor? | 1400638 | Einwohner | 2024 | Q574
+Länder | Wie viele Einwohner hat Kuba? | 10985974 | Einwohner | 2023 | Q241
+Länder | Wie viele Einwohner hat Tonga? | 105697 | Einwohner | 2020 | Q678
+Länder | Wie viele Einwohner hat Vereinigte Staaten? | 340110988 | Einwohner | 2024 | Q30
+Länder | Wie viele Einwohner hat Luxemburg? | 690959 | Einwohner | 2026 | Q32
+Länder | Wie viele Einwohner hat Portugal? | 10347892 | Einwohner | 2021 | Q45
+Länder | Wie viele Einwohner hat Niederlande? | 17942942 | Einwohner | 2024 | Q55
+Länder | Wie viele Einwohner hat Ägypten? | 114500000 | Einwohner | 2026 | Q79
+Länder | Wie viele Einwohner hat Salomonen? | 611343 | Einwohner | 2017 | Q685
+Länder | Wie viele Einwohner hat Vanuatu? | 300019 | Einwohner | 2020 | Q686
+Länder | Wie viele Einwohner hat Panama? | 4570133 | Einwohner | 2025 | Q804
+Länder | Wie viele Einwohner hat Ecuador? | 16938986 | Einwohner | 2022 | Q736
+Länder | Wie viele Einwohner hat Norwegen? | 5627400 | Einwohner | 2026 | Q20
+Länder | Wie viele Einwohner hat Bolivien? | 12244159 | Einwohner | 2023 | Q750
+Länder | Wie viele Einwohner hat Jemen? | 34400000 | Einwohner | 2026 | Q805
+Länder | Wie viele Einwohner hat Bahrain? | 2700000 | Einwohner | 2026 | Q398
+Länder | Wie viele Einwohner hat Jordanien? | 11300000 | Einwohner | 2026 | Q810
+Länder | Wie viele Einwohner hat Nordkorea? | 26418204 | Einwohner | 2023 | Q423
+Länder | Wie viele Einwohner hat Kuwait? | 4300000 | Einwohner | 2026 | Q817
+Länder | Wie viele Einwohner hat Nordmazedonien? | 1836713 | Einwohner | 2021 | Q221
+Länder | Wie viele Einwohner hat Laos? | 6858160 | Einwohner | 2017 | Q819
+Länder | Wie viele Einwohner hat Honduras? | 11002356 | Einwohner | 2025 | Q783
+Länder | Wie viele Einwohner hat Japan? | 123802000 | Einwohner | 2024 | Q17
+Länder | Wie viele Einwohner hat Bosnien und Herzegowina? | 3816459 | Einwohner | 2022 | Q225
+Länder | Wie viele Einwohner hat Moldau? | 2409207 | Einwohner | 2024 | Q217
+Länder | Wie viele Einwohner hat Kenia? | 47564296 | Einwohner | 2019 | Q114
+Länder | Wie viele Einwohner hat Andorra? | 89752 | Einwohner | 2026 | Q228
+Länder | Wie viele Einwohner hat Rumänien? | 19053815 | Einwohner | 2022 | Q218
+Länder | Wie viele Einwohner hat Äthiopien? | 128691692 | Einwohner | 2023 | Q115
+Länder | Wie viele Einwohner hat Palau? | 21729 | Einwohner | 2017 | Q695
+Länder | Wie viele Einwohner hat Georgien? | 3929581 | Einwohner | 2024 | Q230
+Länder | Wie viele Einwohner hat Naoero? | 13650 | Einwohner | 2017 | Q697
+Länder | Wie viele Einwohner hat Föderierte Staaten von Mikronesien? | 75817 | Einwohner | 2023 | Q702
+Länder | Wie viele Einwohner hat Zypern? | 1344976 | Einwohner | 2023 | Q229
+Länder | Wie viele Einwohner hat Kasachstan? | 20139914 | Einwohner | 2024 | Q232
+Länder | Wie viele Einwohner hat Myanmar? | 53370609 | Einwohner | 2017 | Q836
+Länder | Wie viele Einwohner hat Malta? | 553214 | Einwohner | 2023 | Q233
+Länder | Wie viele Einwohner hat Italien? | 58850717 | Einwohner | 2023 | Q38
+Länder | Wie viele Einwohner hat Oman? | 5100000 | Einwohner | 2026 | Q842
+Länder | Wie viele Einwohner hat Costa Rica? | 5265575 | Einwohner | 2024 | Q800
+Länder | Wie viele Einwohner hat Litauen? | 2860002 | Einwohner | 2023 | Q37
+Länder | Wie viele Einwohner hat Uruguay? | 3444263 | Einwohner | 2023 | Q77
+Länder | Wie viele Einwohner hat Ghana? | 32833031 | Einwohner | 2021 | Q117
+Länder | Wie viele Einwohner hat Polen? | 37563071 | Einwohner | 2024 | Q36
+Länder | Wie viele Einwohner hat Belgien? | 11825551 | Einwohner | 2025 | Q31
+Länder | Wie viele Einwohner hat Papua-Neuguinea? | 8935000 | Einwohner | 2020 | Q691
+Länder | Wie viele Einwohner hat St. Kitts und Nevis? | 46922 | Einwohner | 2025 | Q763
+Länder | Wie viele Einwohner hat Finnland? | 5652881 | Einwohner | 2025 | Q33
+Länder | Wie viele Einwohner hat Monaco? | 38857 | Einwohner | 2025 | Q235
+Länder | Wie viele Einwohner hat Libanon? | 5300000 | Einwohner | 2026 | Q822
+Länder | Wie viele Einwohner hat Jamaika? | 2734093 | Einwohner | 2019 | Q766
+Länder | Wie viele Einwohner hat Philippinen? | 112729484 | Einwohner | 2024 | Q928
+Länder | Wie viele Einwohner hat Malaysia? | 34231700 | Einwohner | 2025 | Q833
+Länder | Wie viele Einwohner hat Tunesien? | 37100000 | Einwohner | 2026 | Q948
+Länder | Wie viele Einwohner hat Mongolei? | 3409939 | Einwohner | 2021 | Q711
+Länder | Wie viele Einwohner hat Simbabwe? | 15178979 | Einwohner | 2022 | Q954
+Länder | Wie viele Einwohner hat Benin? | 14111034 | Einwohner | 2023 | Q962
+Länder | Wie viele Einwohner hat Botswana? | 2480244 | Einwohner | 2023 | Q963
+Länder | Wie viele Einwohner hat Peru? | 34157732 | Einwohner | 2025 | Q419
+Länder | Wie viele Einwohner hat Venezuela? | 31250306 | Einwohner | 2024 | Q717
+Länder | Wie viele Einwohner hat Schweiz? | 9104063 | Einwohner | 2025 | Q39
+Länder | Wie viele Einwohner hat Kambodscha? | 17423880 | Einwohner | 2023 | Q424
+Länder | Wie viele Einwohner hat Neuseeland? | 5307800 | Einwohner | 2024 | Q664
+Länder | Wie viele Einwohner hat Marshallinseln? | 54366 | Einwohner | 2023 | Q709
+Länder | Wie viele Einwohner hat Türkei? | 85372377 | Einwohner | 2023 | Q43
+Länder | Wie viele Einwohner hat Kiribati? | 134518 | Einwohner | 2024 | Q710
+Länder | Wie viele Einwohner hat Guyana? | 878674 | Einwohner | 2022 | Q734
+Länder | Wie viele Einwohner hat Suriname? | 563402 | Einwohner | 2017 | Q730
+Länder | Wie viele Einwohner hat Trinidad und Tobago? | 1369125 | Einwohner | 2017 | Q754
+Länder | Wie viele Einwohner hat Guatemala? | 17263239 | Einwohner | 2018 | Q774
+Länder | Wie viele Einwohner hat Bahamas? | 399440 | Einwohner | 2023 | Q778
+Länder | Wie viele Einwohner hat Bangladesch? | 175686899 | Einwohner | 2025 | Q902
+Länder | Wie viele Einwohner hat Österreich? | 8979894 | Einwohner | 2022 | Q40
+Länder | Wie viele Einwohner hat Antigua und Barbuda? | 101489 | Einwohner | 2023 | Q781
+Länder | Wie viele Einwohner hat Griechenland? | 10566531 | Einwohner | 2022 | Q41
+Länder | Wie viele Einwohner hat Mali? | 22395489 | Einwohner | 2022 | Q912
+Länder | Wie viele Einwohner hat Angola? | 36749906 | Einwohner | 2023 | Q916
+Länder | Wie viele Einwohner hat Frankreich? | 68605616 | Einwohner | 2025 | Q142
+Länder | Wie viele Einwohner hat Vereinigtes Königreich? | 67326569 | Einwohner | 2021 | Q145
+Länder | Wie viele Einwohner hat Fidschi? | 926276 | Einwohner | 2018 | Q712
+Länder | Wie viele Einwohner hat Mexiko? | 132274416 | Einwohner | 2024 | Q96
+Länder | Wie viele Einwohner hat Singapur? | 5866139 | Einwohner | 2021 | Q334
+Länder | Wie viele Einwohner hat Libyen? | 7100000 | Einwohner | 2026 | Q1016
+Länder | Wie viele Einwohner hat Sri Lanka? | 22037000 | Einwohner | 2023 | Q854
+Länder | Wie viele Einwohner hat Madagaskar? | 31964956 | Einwohner | 2024 | Q1019
+Länder | Wie viele Einwohner hat Tadschikistan? | 9504000 | Einwohner | 2021 | Q863
+Länder | Wie viele Einwohner hat Taiwan? | 23262544 | Einwohner | 2026 | Q865
+Länder | Wie viele Einwohner hat Turkmenistan? | 6117933 | Einwohner | 2021 | Q874
+Länder | Wie viele Einwohner hat Vereinigte Arabische Emirate? | 10100000 | Einwohner | 2026 | Q878
+Länder | Wie viele Einwohner hat Grenada? | 114299 | Einwohner | 2023 | Q769
+Länder | Wie viele Einwohner hat Montenegro? | 617213 | Einwohner | 2022 | Q236
+Länder | Wie viele Einwohner hat Vatikanstadt? | 949 | Einwohner | 2024 | Q237
+Länder | Wie viele Einwohner hat Brunei? | 458949 | Einwohner | 2023 | Q921
+Länder | Wie viele Einwohner hat Dänemark? | 5822863 | Einwohner | 2020 | Q35
+Länder | Wie viele Einwohner hat Zentralafrikanische Republik? | 5152421 | Einwohner | 2023 | Q929
+Länder | Wie viele Einwohner hat Lettland? | 1845096 | Einwohner | 2026 | Q211
+Länder | Wie viele Einwohner hat Slowakei? | 5409407 | Einwohner | 2025 | Q214
+Länder | Wie viele Einwohner hat Kirgisistan? | 7281800 | Einwohner | 2025 | Q813
+Länder | Wie viele Einwohner hat Irak? | 43500000 | Einwohner | 2026 | Q796
+Länder | Wie viele Einwohner hat Slowenien? | 2116972 | Einwohner | 2022 | Q215
+Länder | Wie viele Einwohner hat Volksrepublik China? | 1404890000 | Einwohner | 2025 | Q148
+Länder | Wie viele Einwohner hat Bhutan? | 796682 | Einwohner | 2025 | Q917
+Länder | Wie viele Einwohner hat Brasilien? | 214211951 | Einwohner | 2026 | Q155
+Länder | Wie viele Einwohner hat Serbien? | 6605168 | Einwohner | 2024 | Q403
+Länder | Wie viele Einwohner hat Nepal? | 29164578 | Einwohner | 2021 | Q837
+Länder | Wie viele Einwohner hat Tschechien? | 10909500 | Einwohner | 2025 | Q213
+Länder | Wie viele Einwohner hat Katar? | 2639211 | Einwohner | 2017 | Q846
+Länder | Wie viele Einwohner hat Saudi-Arabien? | 33000000 | Einwohner | 2018 | Q851
+Länder | Wie viele Einwohner hat Bulgarien? | 6423207 | Einwohner | 2025 | Q219
+Länder | Wie viele Einwohner hat Südsudan? | 12575714 | Einwohner | 2017 | Q958
+Länder | Wie viele Einwohner hat Komoren? | 900000 | Einwohner | 2026 | Q970
+Länder | Wie viele Einwohner hat Togo? | 12400000 | Einwohner | 2026 | Q945
+Länder | Wie viele Einwohner hat Estland? | 1369995 | Einwohner | 2025 | Q191
+Länder | Wie viele Einwohner hat Malawi? | 17563749 | Einwohner | 2018 | Q1020
+Länder | Wie viele Einwohner hat Mauretanien? | 4900000 | Einwohner | 2026 | Q1025
+Länder | Wie viele Einwohner hat Ukraine? | 41167335 | Einwohner | 2022 | Q212
+Länder | Wie viele Einwohner hat Nicaragua? | 7005764 | Einwohner | 2025 | Q811
+Länder | Wie viele Einwohner hat Albanien? | 2811655 | Einwohner | 2023 | Q222
+Länder | Wie viele Einwohner hat Malediven? | 436330 | Einwohner | 2017 | Q826
+Länder | Wie viele Einwohner hat Äquatorialguinea? | 1847549 | Einwohner | 2023 | Q983
+Länder | Wie viele Einwohner hat Russland? | 146119928 | Einwohner | 2025 | Q159
+Länder | Wie viele Einwohner hat Deutschland? | 83467117 | Einwohner | 2025 | Q183
+Länder | Wie viele Einwohner hat Nigeria? | 211400708 | Einwohner | 2021 | Q1033
+Länder | Wie viele Einwohner hat Belarus? | 9056080 | Einwohner | 2026 | Q184
+Länder | Wie viele Einwohner hat Somalia? | 18100000 | Einwohner | 2026 | Q1045
+Länder | Wie viele Einwohner hat Syrien? | 23000000 | Einwohner | 2026 | Q858
+Länder | Wie viele Einwohner hat Island? | 376248 | Einwohner | 2022 | Q189
+Länder | Wie viele Einwohner hat Iran? | 92417700 | Einwohner | 2025 | Q794
+Länder | Wie viele Einwohner hat Israel? | 9840000 | Einwohner | 2023 | Q801
+Länder | Wie viele Einwohner hat Pakistan? | 255219554 | Einwohner | 2025 | Q843
+Länder | Wie viele Einwohner hat Dominica? | 74656 | Einwohner | 2023 | Q784
+Länder | Wie viele Einwohner hat Seychellen? | 119773 | Einwohner | 2023 | Q1042
+Länder | Wie viele Einwohner hat Sierra Leone? | 7557212 | Einwohner | 2017 | Q1044
+Länder | Wie viele Einwohner hat Haiti? | 10981229 | Einwohner | 2017 | Q790
+Länder | Wie viele Einwohner hat Dominikanische Republik? | 10760028 | Einwohner | 2022 | Q786
+Länder | Wie viele Einwohner hat Indonesien? | 275439000 | Einwohner | 2021 | Q252
+Länder | Wie viele Einwohner hat Namibia? | 2533794 | Einwohner | 2017 | Q1030
+Länder | Wie viele Einwohner hat Sambia? | 19610769 | Einwohner | 2022 | Q953
+Länder | Wie viele Einwohner hat Südafrika? | 62027503 | Einwohner | 2022 | Q258
+Länder | Wie viele Einwohner hat El Salvador? | 6029976 | Einwohner | 2024 | Q792
+Länder | Wie viele Einwohner hat Algerien? | 45600000 | Einwohner | 2026 | Q262
+Länder | Wie viele Einwohner hat Niger? | 21477348 | Einwohner | 2017 | Q1032
+Länder | Wie viele Einwohner hat Thailand? | 66188503 | Einwohner | 2017 | Q869
+Länder | Wie viele Einwohner hat Demokratische Republik Kongo? | 105789731 | Einwohner | 2023 | Q974
+Länder | Wie viele Einwohner hat Liberia? | 5214030 | Einwohner | 2021 | Q1014
+Länder | Wie viele Einwohner hat Mauritius? | 1264613 | Einwohner | 2017 | Q1027
+Länder | Wie viele Einwohner hat Marokko? | 38300000 | Einwohner | 2026 | Q1028
+Länder | Wie viele Einwohner hat Tansania? | 61741120 | Einwohner | 2022 | Q924
+Länder | Wie viele Einwohner hat Aruba? | 106739 | Einwohner | 2022 | Q21203
+Länder | Wie viele Einwohner hat Aserbaidschan? | 10180770 | Einwohner | 2023 | Q227
+Länder | Wie viele Einwohner hat Burkina Faso? | 23025776 | Einwohner | 2023 | Q965
+Länder | Wie viele Einwohner hat Burundi? | 13689450 | Einwohner | 2023 | Q967
+Länder | Wie viele Einwohner hat São Tomé und Príncipe? | 204327 | Einwohner | 2017 | Q1039
+Länder | Wie viele Einwohner hat Kamerun? | 28372687 | Einwohner | 2023 | Q1009
+Länder | Wie viele Einwohner hat Gabun? | 2300000 | Einwohner | 2023 | Q1000
+Länder | Wie viele Einwohner hat Guinea-Bissau? | 1861283 | Einwohner | 2017 | Q1007
+Länder | Wie viele Einwohner hat Gambia? | 2639916 | Einwohner | 2021 | Q1005
+Länder | Wie viele Einwohner hat Uganda? | 47123531 | Einwohner | 2021 | Q1036
+Länder | Wie viele Einwohner hat Mosambik? | 29668834 | Einwohner | 2017 | Q1029
+Länder | Wie viele Einwohner hat Dschibuti? | 1000000 | Einwohner | 2026 | Q977
+Länder | Wie viele Einwohner hat Elfenbeinküste? | 31165654 | Einwohner | 2023 | Q1008
+Länder | Wie viele Einwohner hat Argentinien? | 47327407 | Einwohner | 2022 | Q414
+Länder | Wie viele Einwohner hat Chile? | 19458000 | Einwohner | 2021 | Q298
+Länder | Wie viele Einwohner hat Armenien? | 2930450 | Einwohner | 2017 | Q399
+Länder | Wie viele Einwohner hat Guinea? | 17521167 | Einwohner | 2025 | Q1006
+Länder | Wie viele Einwohner hat Afghanistan? | 41454761 | Einwohner | 2023 | Q889
+Länder | Wie viele Einwohner hat Kolumbien? | 52321152 | Einwohner | 2023 | Q739
+Länder | Wie viele Einwohner hat Südkorea? | 51628117 | Einwohner | 2022 | Q884
+Länder | Wie viele Einwohner hat Indien? | 1326093247 | Einwohner | 2020 | Q668
+Länder | Wie viele Einwohner hat Eritrea? | 3497000 | Einwohner | 2019 | Q986
+Länder | Wie viele Einwohner hat Ruanda? | 14569341 | Einwohner | 2025 | Q1037
+Länder | Wie viele Einwohner hat Vietnam? | 96208984 | Einwohner | 2019 | Q881
+Länder | Wie viele Einwohner hat Curaçao? | 148925 | Einwohner | 2023 | Q25279
+Länder | Wie viele Einwohner hat Eswatini? | 1230506 | Einwohner | 2023 | Q1050
+Länder | Wie viele Einwohner hat Sint Maarten? | 43847 | Einwohner | 2020 | Q26273
+Länder | Wie viele Einwohner hat Cookinseln? | 14222 | Einwohner | 2023 | Q26988
+Länder | Wie viele Einwohner hat Niue? | 1821 | Einwohner | 2025 | Q34020
+Länder | Wie viele Einwohner hat Palästina? | 5400000 | Einwohner | 2026 | Q219060
+Länder | Wie viele Einwohner hat Somaliland? | 6500000 | Einwohner | 2024 | Q34754
+Länder | Wie viele Einwohner hat Republik Kongo? | 6278845 | Einwohner | 2024 | Q971
+Länder | Wie viele Einwohner hat Kosovo? | 1586659 | Einwohner | 2024 | Q1246
+Länder | Wie viele Einwohner hat Lesotho? | 2233339 | Einwohner | 2017 | Q1013
+Länder | Wie viele Einwohner hat Senegal? | 18100000 | Einwohner | 2026 | Q1041
+Länder | Wie viele Einwohner hat Kroatien? | 3871833 | Einwohner | 2021 | Q224
+Länder | Wie viele Einwohner hat Kap Verde? | 555988 | Einwohner | 2020 | Q1011
+Länder | Wie viele Einwohner hat Australien? | 27614411 | Einwohner | 2025 | Q408
+Länder | Wie viele Einwohner hat Türkische Republik Nordzypern? | 489308 | Einwohner | 2024 | Q23681
+Länder | Wie viele Einwohner hat Sudan? | 48945000 | Einwohner | 2025 | Q1049
+Länder | Wie groß ist die Fläche von Niue? | 260 | km² |  | Q34020
+Länder | Wie groß ist die Fläche von Palästina? | 6020 | km² |  | Q219060
+Länder | Wie groß ist die Fläche von Somaliland? | 177000 | km² |  | Q34754
+Länder | Wie groß ist die Fläche von Angola? | 1246700 | km² |  | Q916
+Länder | Wie groß ist die Fläche von Tansania? | 947303 | km² |  | Q924
+Länder | Wie groß ist die Fläche von Frankreich? | 643801 | km² |  | Q142
+Länder | Wie groß ist die Fläche von Kanada? | 9984670 | km² |  | Q16
+Länder | Wie groß ist die Fläche von San Marino? | 61 | km² |  | Q238
+Länder | Wie groß ist die Fläche von Vereinigtes Königreich? | 242495 | km² |  | Q145
+Länder | Wie groß ist die Fläche von Japan? | 377974 | km² |  | Q17
+Länder | Wie groß ist die Fläche von Barbados? | 439 | km² |  | Q244
+Länder | Wie groß ist die Fläche von Volksrepublik China? | 9562910 | km² |  | Q148
+Länder | Wie groß ist die Fläche von Kuba? | 109884 | km² |  | Q241
+Länder | Wie groß ist die Fläche von Philippinen? | 343448 | km² |  | Q928
+Länder | Wie groß ist die Fläche von Tunesien? | 163610 | km² |  | Q948
+Länder | Wie groß ist die Fläche von Brasilien? | 8509361 | km² |  | Q155
+Länder | Wie groß ist die Fläche von Salomonen? | 28400 | km² |  | Q685
+Länder | Wie groß ist die Fläche von Usbekistan? | 448978 | km² |  | Q265
+Länder | Wie groß ist die Fläche von Simbabwe? | 390757 | km² |  | Q954
+Länder | Wie groß ist die Fläche von Norwegen? | 385207 | km² |  | Q20
+Länder | Wie groß ist die Fläche von Demokratische Republik Kongo? | 2345410 | km² |  | Q974
+Länder | Wie groß ist die Fläche von Naoero? | 21 | km² |  | Q697
+Länder | Wie groß ist die Fläche von Fidschi? | 18274 | km² |  | Q712
+Länder | Wie groß ist die Fläche von Bahamas? | 13878 | km² |  | Q778
+Länder | Wie groß ist die Fläche von Russland? | 17098246 | km² |  | Q159
+Länder | Wie groß ist die Fläche von Libyen? | 1759540 | km² |  | Q1016
+Länder | Wie groß ist die Fläche von Äquatorialguinea? | 28051 | km² |  | Q983
+Länder | Wie groß ist die Fläche von Deutschland? | 357170 | km² |  | Q183
+Länder | Wie groß ist die Fläche von Madagaskar? | 587295 | km² |  | Q1019
+Länder | Wie groß ist die Fläche von Irland? | 69797 | km² |  | Q27
+Länder | Wie groß ist die Fläche von Liechtenstein? | 160 | km² |  | Q347
+Länder | Wie groß ist die Fläche von Luxemburg? | 2593 | km² |  | Q32
+Länder | Wie groß ist die Fläche von Marokko? | 446550 | km² |  | Q1028
+Länder | Wie groß ist die Fläche von Somalia? | 637657 | km² |  | Q1045
+Länder | Wie groß ist die Fläche von Nordkorea? | 120540 | km² |  | Q423
+Länder | Wie groß ist die Fläche von Litauen? | 65300 | km² |  | Q37
+Länder | Wie groß ist die Fläche von Nigeria? | 923768 | km² |  | Q1033
+Länder | Wie groß ist die Fläche von Bahrain? | 786 | km² |  | Q398
+Länder | Wie groß ist die Fläche von Belarus? | 207600 | km² |  | Q184
+Länder | Wie groß ist die Fläche von Uruguay? | 176215 | km² |  | Q77
+Länder | Wie groß ist die Fläche von Ecuador? | 257204 | km² |  | Q736
+Länder | Wie groß ist die Fläche von Paraguay? | 406756 | km² |  | Q733
+Länder | Wie groß ist die Fläche von Sudan? | 1878000 | km² |  | Q1049
+Länder | Wie groß ist die Fläche von Island? | 103004 | km² |  | Q189
+Länder | Wie groß ist die Fläche von Bolivien? | 1098581 | km² |  | Q750
+Länder | Wie groß ist die Fläche von Kenia? | 581309 | km² |  | Q114
+Länder | Wie groß ist die Fläche von Costa Rica? | 51180 | km² |  | Q800
+Länder | Wie groß ist die Fläche von Ghana? | 238535 | km² |  | Q117
+Länder | Wie groß ist die Fläche von Honduras? | 112492 | km² |  | Q783
+Länder | Wie groß ist die Fläche von Ukraine? | 603550 | km² |  | Q212
+Länder | Wie groß ist die Fläche von Albanien? | 28748 | km² |  | Q222
+Länder | Wie groß ist die Fläche von Panama? | 74177 | km² |  | Q804
+Länder | Wie groß ist die Fläche von Estland? | 45335 | km² |  | Q191
+Länder | Wie groß ist die Fläche von Jemen? | 455503 | km² |  | Q805
+Länder | Wie groß ist die Fläche von Bulgarien? | 110994 | km² |  | Q219
+Länder | Wie groß ist die Fläche von Äthiopien? | 1129819 | km² |  | Q115
+Länder | Wie groß ist die Fläche von Tschechien? | 78871 | km² |  | Q213
+Länder | Wie groß ist die Fläche von Kroatien? | 56594 | km² |  | Q224
+Länder | Wie groß ist die Fläche von Aserbaidschan? | 86600 | km² |  | Q227
+Länder | Wie groß ist die Fläche von Lettland? | 64594 | km² |  | Q211
+Länder | Wie groß ist die Fläche von Laos? | 236800 | km² |  | Q819
+Länder | Wie groß ist die Fläche von Jordanien? | 89341 | km² |  | Q810
+Länder | Wie groß ist die Fläche von Kuwait? | 17818 | km² |  | Q817
+Länder | Wie groß ist die Fläche von Indonesien? | 1916907 | km² |  | Q252
+Länder | Wie groß ist die Fläche von Myanmar? | 676577 | km² |  | Q836
+Länder | Wie groß ist die Fläche von Oman? | 309500 | km² |  | Q842
+Länder | Wie groß ist die Fläche von Südafrika? | 1220813 | km² |  | Q258
+Länder | Wie groß ist die Fläche von Sri Lanka? | 65610 | km² |  | Q854
+Länder | Wie groß ist die Fläche von Algerien? | 2381741 | km² |  | Q262
+Länder | Wie groß ist die Fläche von Turkmenistan? | 491210 | km² |  | Q874
+Länder | Wie groß ist die Fläche von Tadschikistan? | 143100 | km² |  | Q863
+Länder | Wie groß ist die Fläche von Slowakei? | 49034 | km² |  | Q214
+Länder | Wie groß ist die Fläche von Chile? | 756102 | km² |  | Q298
+Länder | Wie groß ist die Fläche von Ungarn? | 93011 | km² |  | Q28
+Länder | Wie groß ist die Fläche von Taiwan? | 36197 | km² |  | Q865
+Länder | Wie groß ist die Fläche von Armenien? | 29743 | km² |  | Q399
+Länder | Wie groß ist die Fläche von Vereinigte Arabische Emirate? | 83600 | km² |  | Q878
+Länder | Wie groß ist die Fläche von Australien? | 7688287 | km² |  | Q408
+Länder | Wie groß ist die Fläche von Slowenien? | 20271 | km² |  | Q215
+Länder | Wie groß ist die Fläche von Spanien? | 505990 | km² |  | Q29
+Länder | Wie groß ist die Fläche von Mali? | 1241231 | km² |  | Q912
+Länder | Wie groß ist die Fläche von Bhutan? | 38394 | km² |  | Q917
+Länder | Wie groß ist die Fläche von Moldau? | 33844 | km² |  | Q217
+Länder | Wie groß ist die Fläche von Rumänien? | 238397 | km² |  | Q218
+Länder | Wie groß ist die Fläche von Belgien? | 30528 | km² |  | Q31
+Länder | Wie groß ist die Fläche von Vereinigte Staaten? | 9833517 | km² |  | Q30
+Länder | Wie groß ist die Fläche von Togo? | 56785 | km² |  | Q945
+Länder | Wie groß ist die Fläche von Brunei? | 5765 | km² |  | Q921
+Länder | Wie groß ist die Fläche von Zentralafrikanische Republik? | 622984 | km² |  | Q929
+Länder | Wie groß ist die Fläche von Sambia? | 752618 | km² |  | Q953
+Länder | Wie groß ist die Fläche von Finnland? | 338478 | km² |  | Q33
+Länder | Wie groß ist die Fläche von Nordmazedonien? | 25713 | km² |  | Q221
+Länder | Wie groß ist die Fläche von Bosnien und Herzegowina? | 10 | km² |  | Q225
+Länder | Wie groß ist die Fläche von Benin? | 114763 | km² |  | Q962
+Länder | Wie groß ist die Fläche von Argentinien? | 2780085 | km² |  | Q414
+Länder | Wie groß ist die Fläche von Neuseeland? | 268021 | km² |  | Q664
+Länder | Wie groß ist die Fläche von Botswana? | 581737 | km² |  | Q963
+Länder | Wie groß ist die Fläche von Burkina Faso? | 274200 | km² |  | Q965
+Länder | Wie groß ist die Fläche von Andorra? | 468 | km² |  | Q228
+Länder | Wie groß ist die Fläche von Indien? | 3287593 | km² |  | Q668
+Länder | Wie groß ist die Fläche von Kolumbien? | 1141748 | km² |  | Q739
+Länder | Wie groß ist die Fläche von Iran? | 1648195 | km² |  | Q794
+Länder | Wie groß ist die Fläche von Dschibuti? | 23200 | km² |  | Q977
+Länder | Wie groß ist die Fläche von Republik Kongo? | 342000 | km² |  | Q971
+Länder | Wie groß ist die Fläche von Burundi? | 27834 | km² |  | Q967
+Länder | Wie groß ist die Fläche von Georgien? | 69700 | km² |  | Q230
+Länder | Wie groß ist die Fläche von Kasachstan? | 2724910 | km² |  | Q232
+Länder | Wie groß ist die Fläche von Eritrea? | 117600 | km² |  | Q986
+Länder | Wie groß ist die Fläche von Pakistan? | 881913 | km² |  | Q843
+Länder | Wie groß ist die Fläche von Zypern? | 9242 | km² |  | Q229
+Länder | Wie groß ist die Fläche von Israel? | 20770 | km² |  | Q801
+Länder | Wie groß ist die Fläche von Malta? | 316 | km² |  | Q233
+Länder | Wie groß ist die Fläche von Gabun? | 267667 | km² |  | Q1000
+Länder | Wie groß ist die Fläche von Thailand? | 513120 | km² |  | Q869
+Länder | Wie groß ist die Fläche von Montenegro? | 13883 | km² |  | Q236
+Länder | Wie groß ist die Fläche von Schweden? | 447425 | km² |  | Q34
+Länder | Wie groß ist die Fläche von Guinea? | 245857 | km² |  | Q1006
+Länder | Wie groß ist die Fläche von Gambia? | 11300 | km² |  | Q1005
+Länder | Wie groß ist die Fläche von Vietnam? | 331690 | km² |  | Q881
+Länder | Wie groß ist die Fläche von Monaco? | 2 | km² |  | Q235
+Länder | Wie groß ist die Fläche von Guinea-Bissau? | 36125 | km² |  | Q1007
+Länder | Wie groß ist die Fläche von Afghanistan? | 652230 | km² |  | Q889
+Länder | Wie groß ist die Fläche von Südkorea? | 100295 | km² |  | Q884
+Länder | Wie groß ist die Fläche von Kamerun? | 475442 | km² |  | Q1009
+Länder | Wie groß ist die Fläche von Dänemark? | 42925 | km² |  | Q35
+Länder | Wie groß ist die Fläche von Malawi? | 118484 | km² |  | Q1020
+Länder | Wie groß ist die Fläche von Elfenbeinküste? | 322463 | km² |  | Q1008
+Länder | Wie groß ist die Fläche von Serbien? | 88361 | km² |  | Q403
+Länder | Wie groß ist die Fläche von Polen? | 312683 | km² |  | Q36
+Länder | Wie groß ist die Fläche von Singapur? | 719 | km² |  | Q334
+Länder | Wie groß ist die Fläche von Italien? | 302068 | km² |  | Q38
+Länder | Wie groß ist die Fläche von Schweiz? | 41291 | km² |  | Q39
+Länder | Wie groß ist die Fläche von Mauretanien? | 1030700 | km² |  | Q1025
+Länder | Wie groß ist die Fläche von Peru? | 1285216 | km² |  | Q419
+Länder | Wie groß ist die Fläche von Österreich? | 83879 | km² |  | Q40
+Länder | Wie groß ist die Fläche von Mongolei? | 1564116 | km² |  | Q711
+Länder | Wie groß ist die Fläche von Mosambik? | 801590 | km² |  | Q1029
+Länder | Wie groß ist die Fläche von Tschad? | 1284000 | km² |  | Q657
+Länder | Wie groß ist die Fläche von Venezuela? | 912050 | km² |  | Q717
+Länder | Wie groß ist die Fläche von Griechenland? | 131957 | km² |  | Q41
+Länder | Wie groß ist die Fläche von Türkei? | 783562 | km² |  | Q43
+Länder | Wie groß ist die Fläche von Kambodscha? | 181035 | km² |  | Q424
+Länder | Wie groß ist die Fläche von Libanon? | 10452 | km² |  | Q822
+Länder | Wie groß ist die Fläche von Ägypten? | 1010408 | km² |  | Q79
+Länder | Wie groß ist die Fläche von Irak? | 437072 | km² |  | Q796
+Länder | Wie groß ist die Fläche von Niederlande? | 41543 | km² |  | Q55
+Länder | Wie groß ist die Fläche von Kirgisistan? | 199951 | km² |  | Q813
+Länder | Wie groß ist die Fläche von Nepal? | 147181 | km² |  | Q837
+Länder | Wie groß ist die Fläche von Malaysia? | 330803 | km² |  | Q833
+Länder | Wie groß ist die Fläche von Portugal? | 92225 | km² |  | Q45
+Länder | Wie groß ist die Fläche von Saudi-Arabien? | 2250000 | km² |  | Q851
+Länder | Wie groß ist die Fläche von Mexiko? | 1964375 | km² |  | Q96
+Länder | Wie groß ist die Fläche von Syrien? | 185180 | km² |  | Q858
+Länder | Wie groß ist die Fläche von Belize? | 22966 | km² |  | Q242
+Länder | Wie groß ist die Fläche von Osttimor? | 14919 | km² |  | Q574
+Länder | Wie groß ist die Fläche von Tuvalu? | 26 | km² |  | Q672
+Länder | Wie groß ist die Fläche von Bangladesch? | 147570 | km² |  | Q902
+Länder | Wie groß ist die Fläche von Tonga? | 749 | km² |  | Q678
+Länder | Wie groß ist die Fläche von Samoa? | 2842 | km² |  | Q683
+Länder | Wie groß ist die Fläche von Vanuatu? | 12190 | km² |  | Q686
+Länder | Wie groß ist die Fläche von Papua-Neuguinea? | 462840 | km² |  | Q691
+Länder | Wie groß ist die Fläche von Palau? | 466 | km² |  | Q695
+Länder | Wie groß ist die Fläche von Föderierte Staaten von Mikronesien? | 702 | km² |  | Q702
+Länder | Wie groß ist die Fläche von Marshallinseln? | 181 | km² |  | Q709
+Länder | Wie groß ist die Fläche von Kiribati? | 811 | km² |  | Q710
+Länder | Wie groß ist die Fläche von Suriname? | 163270 | km² |  | Q730
+Länder | Wie groß ist die Fläche von Guyana? | 214970 | km² |  | Q734
+Länder | Wie groß ist die Fläche von Trinidad und Tobago? | 5128 | km² |  | Q754
+Länder | Wie groß ist die Fläche von St. Vincent und die Grenadinen? | 389 | km² |  | Q757
+Länder | Wie groß ist die Fläche von St. Lucia? | 617 | km² |  | Q760
+Länder | Wie groß ist die Fläche von St. Kitts und Nevis? | 272 | km² |  | Q763
+Länder | Wie groß ist die Fläche von Jamaika? | 10992 | km² |  | Q766
+Länder | Wie groß ist die Fläche von Grenada? | 348 | km² |  | Q769
+Länder | Wie groß ist die Fläche von Guatemala? | 108889 | km² |  | Q774
+Länder | Wie groß ist die Fläche von Antigua und Barbuda? | 440 | km² |  | Q781
+Länder | Wie groß ist die Fläche von Dominica? | 751 | km² |  | Q784
+Länder | Wie groß ist die Fläche von Dominikanische Republik? | 48671 | km² |  | Q786
+Länder | Wie groß ist die Fläche von Haiti? | 27750 | km² |  | Q790
+Länder | Wie groß ist die Fläche von El Salvador? | 21041 | km² |  | Q792
+Länder | Wie groß ist die Fläche von Nicaragua? | 120340 | km² |  | Q811
+Länder | Wie groß ist die Fläche von Malediven? | 298 | km² |  | Q826
+Länder | Wie groß ist die Fläche von Katar? | 11437 | km² |  | Q846
+Länder | Wie groß ist die Fläche von Südsudan? | 644329 | km² |  | Q958
+Länder | Wie groß ist die Fläche von Komoren? | 2034 | km² |  | Q970
+Länder | Wie groß ist die Fläche von Kap Verde? | 4033 | km² |  | Q1011
+Länder | Wie groß ist die Fläche von Lesotho? | 30355 | km² |  | Q1013
+Länder | Wie groß ist die Fläche von Liberia? | 111369 | km² |  | Q1014
+Länder | Wie groß ist die Fläche von Mauritius? | 2040 | km² |  | Q1027
+Länder | Wie groß ist die Fläche von Namibia? | 825615 | km² |  | Q1030
+Länder | Wie groß ist die Fläche von Niger? | 1267000 | km² |  | Q1032
+Länder | Wie groß ist die Fläche von Uganda? | 241038 | km² |  | Q1036
+Länder | Wie groß ist die Fläche von Ruanda? | 26338 | km² |  | Q1037
+Länder | Wie groß ist die Fläche von São Tomé und Príncipe? | 1001 | km² |  | Q1039
+Länder | Wie groß ist die Fläche von Senegal? | 196722 | km² |  | Q1041
+Länder | Wie groß ist die Fläche von Seychellen? | 459 | km² |  | Q1042
+Länder | Wie groß ist die Fläche von Sierra Leone? | 71740 | km² |  | Q1044
+Länder | Wie groß ist die Fläche von Eswatini? | 17364 | km² |  | Q1050
+Länder | Wie groß ist die Fläche von Kosovo? | 10909 | km² |  | Q1246
+Länder | Wie groß ist die Fläche von Aruba? | 193 | km² |  | Q21203
+Länder | Wie groß ist die Fläche von Curaçao? | 444 | km² |  | Q25279
+Länder | Wie groß ist die Fläche von Türkische Republik Nordzypern? | 3355 | km² |  | Q23681
+Länder | Wie groß ist die Fläche von Sint Maarten? | 34 | km² |  | Q26273
+Länder | Wie groß ist die Fläche von Cookinseln? | 240 | km² |  | Q26988
+Deutschland | Wie viele Einwohner hat Bonn? | 323587 | Einwohner | 2025 | Q586
+Deutschland | Wie viele Einwohner hat Stuttgart? | 609365 | Einwohner | 2025 | Q1022
+Deutschland | Wie viele Einwohner hat Heilbronn? | 132516 | Einwohner | 2025 | Q715
+Deutschland | Wie viele Einwohner hat Aachen? | 263703 | Einwohner | 2025 | Q1017
+Deutschland | Wie viele Einwohner hat Köln? | 1025523 | Einwohner | 2025 | Q365
+Deutschland | Wie viele Einwohner hat Karlsruhe? | 309247 | Einwohner | 2025 | Q1040
+Deutschland | Wie viele Einwohner hat Hamburg? | 1869473 | Einwohner | 2025 | Q1055
+Deutschland | Wie viele Einwohner hat Mülheim an der Ruhr? | 171674 | Einwohner | 2025 | Q2899
+Deutschland | Wie viele Einwohner hat Herne? | 156266 | Einwohner | 2025 | Q2904
+Deutschland | Wie viele Einwohner hat Oldenburg? | 177055 | Einwohner | 2025 | Q2936
+Deutschland | Wie viele Einwohner hat Dortmund? | 600880 | Einwohner | 2025 | Q1295
+Deutschland | Wie viele Einwohner hat Freiburg im Breisgau? | 238299 | Einwohner | 2025 | Q2833
+Deutschland | Wie viele Einwohner hat Regensburg? | 151517 | Einwohner | 2025 | Q2978
+Deutschland | Wie viele Einwohner hat Leverkusen? | 168299 | Einwohner | 2025 | Q2938
+Deutschland | Wie viele Einwohner hat Bielefeld? | 331419 | Einwohner | 2025 | Q2112
+Deutschland | Wie viele Einwohner hat Ludwigshafen am Rhein? | 177355 | Einwohner | 2025 | Q2910
+Deutschland | Wie viele Einwohner hat Würzburg? | 133753 | Einwohner | 2025 | Q2999
+Deutschland | Wie viele Einwohner hat Mannheim? | 319536 | Einwohner | 2025 | Q2119
+Deutschland | Wie viele Einwohner hat Solingen? | 164621 | Einwohner | 2025 | Q2942
+Deutschland | Wie viele Einwohner hat Oberhausen? | 213178 | Einwohner | 2025 | Q2838
+Deutschland | Wie viele Einwohner hat Essen? | 573618 | Einwohner | 2025 | Q2066
+Deutschland | Wie viele Einwohner hat Halle (Saale)? | 226186 | Einwohner | 2025 | Q2814
+Deutschland | Wie viele Einwohner hat Göttingen? | 130521 | Einwohner | 2025 | Q3033
+Deutschland | Wie viele Einwohner hat Ingolstadt? | 140799 | Einwohner | 2025 | Q3004
+Deutschland | Wie viele Einwohner hat Leipzig? | 633592 | Einwohner | 2025 | Q2079
+Deutschland | Wie viele Einwohner hat Fürth? | 131344 | Einwohner | 2025 | Q3075
+Deutschland | Wie viele Einwohner hat Saarbrücken? | 182859 | Einwohner | 2025 | Q1724
+Deutschland | Wie viele Einwohner hat Lübeck? | 217061 | Einwohner | 2025 | Q2843
+Deutschland | Wie viele Einwohner hat Offenbach am Main? | 133195 | Einwohner | 2025 | Q3042
+Deutschland | Wie viele Einwohner hat Neuss? | 153767 | Einwohner | 2025 | Q2948
+Deutschland | Wie viele Einwohner hat Nürnberg? | 531159 | Einwohner | 2025 | Q2090
+Deutschland | Wie viele Einwohner hat Bremerhaven? | 118502 | Einwohner | 2025 | Q2706
+Deutschland | Wie viele Einwohner hat Pforzheim? | 134422 | Einwohner | 2025 | Q3046
+Deutschland | Wie viele Einwohner hat Heidelberg? | 156092 | Einwohner | 2025 | Q2966
+Deutschland | Wie viele Einwohner hat Kiel? | 251842 | Einwohner | 2025 | Q1707
+Deutschland | Wie viele Einwohner hat Ulm? | 130288 | Einwohner | 2025 | Q3012
+Deutschland | Wie viele Einwohner hat Hannover? | 522803 | Einwohner | 2025 | Q1715
+Deutschland | Wie viele Einwohner hat Gera? | 95162 | Einwohner | 2025 | Q3750
+Deutschland | Wie viele Einwohner hat Wolfsburg? | 129813 | Einwohner | 2025 | Q3014
+Deutschland | Wie viele Einwohner hat Münster? | 306368 | Einwohner | 2025 | Q2742
+Deutschland | Wie viele Einwohner hat Kassel? | 196799 | Einwohner | 2025 | Q2865
+Deutschland | Wie viele Einwohner hat Witten? | 91474 | Einwohner | 2025 | Q3764
+Deutschland | Wie viele Einwohner hat Bremen? | 588413 | Einwohner | 2025 | Q24879
+Deutschland | Wie viele Einwohner hat Hagen? | 189983 | Einwohner | 2025 | Q2871
+Deutschland | Wie viele Einwohner hat Augsburg? | 301786 | Einwohner | 2025 | Q2749
+Deutschland | Wie viele Einwohner hat Schwerin? | 97922 | Einwohner | 2025 | Q1709
+Deutschland | Wie viele Einwohner hat Dresden? | 562764 | Einwohner | 2025 | Q1731
+Deutschland | Wie viele Einwohner hat Magdeburg? | 244494 | Einwohner | 2025 | Q1733
+Deutschland | Wie viele Einwohner hat Mainz? | 223888 | Einwohner | 2025 | Q1720
+Deutschland | Wie viele Einwohner hat Recklinghausen? | 114851 | Einwohner | 2025 | Q3050
+Deutschland | Wie viele Einwohner hat Bottrop? | 118482 | Einwohner | 2025 | Q3069
+Deutschland | Wie viele Einwohner hat Frankfurt am Main? | 760656 | Einwohner | 2025 | Q1794
+Deutschland | Wie viele Einwohner hat Mönchengladbach? | 267176 | Einwohner | 2025 | Q2758
+Deutschland | Wie viele Einwohner hat München? | 1505036 | Einwohner | 2025 | Q1726
+Deutschland | Wie viele Einwohner hat Gelsenkirchen? | 266199 | Einwohner | 2025 | Q2765
+Deutschland | Wie viele Einwohner hat Potsdam? | 185137 | Einwohner | 2025 | Q1711
+Deutschland | Wie viele Einwohner hat Osnabrück? | 166257 | Einwohner | 2025 | Q2916
+Deutschland | Wie viele Einwohner hat Erfurt? | 217159 | Einwohner | 2025 | Q1729
+Deutschland | Wie viele Einwohner hat Hamm? | 179108 | Einwohner | 2025 | Q2880
+Deutschland | Wie viele Einwohner hat Chemnitz? | 247252 | Einwohner | 2025 | Q2795
+Deutschland | Wie viele Einwohner hat Remscheid? | 113333 | Einwohner | 2025 | Q3097
+Deutschland | Wie viele Einwohner hat Koblenz? | 113020 | Einwohner | 2025 | Q3104
+Deutschland | Wie viele Einwohner hat Bergisch Gladbach? | 111174 | Einwohner | 2025 | Q3117
+Deutschland | Wie viele Einwohner hat Bochum? | 358880 | Einwohner | 2025 | Q2103
+Deutschland | Wie viele Einwohner hat Wuppertal? | 357243 | Einwohner | 2025 | Q2107
+Deutschland | Wie viele Einwohner hat Reutlingen? | 119040 | Einwohner | 2025 | Q3085
+Deutschland | Wie viele Einwohner hat Krefeld? | 230738 | Einwohner | 2025 | Q2805
+Deutschland | Wie viele Einwohner hat Duisburg? | 500810 | Einwohner | 2025 | Q2100
+Deutschland | Wie viele Einwohner hat Erlangen? | 116450 | Einwohner | 2025 | Q3126
+Deutschland | Wie viele Einwohner hat Düsseldorf? | 619444 | Einwohner | 2025 | Q1718
+Deutschland | Wie viele Einwohner hat Moers? | 101298 | Einwohner | 2025 | Q3132
+Deutschland | Wie viele Einwohner hat Braunschweig? | 252811 | Einwohner | 2025 | Q2773
+Deutschland | Wie viele Einwohner hat Paderborn? | 155906 | Einwohner | 2025 | Q2971
+Deutschland | Wie viele Einwohner hat Trier? | 105054 | Einwohner | 2025 | Q3138
+Deutschland | Wie viele Einwohner hat Jena? | 109353 | Einwohner | 2025 | Q3150
+Deutschland | Wie viele Einwohner hat Siegen? | 102450 | Einwohner | 2025 | Q3167
+Deutschland | Wie viele Einwohner hat Hildesheim? | 98207 | Einwohner | 2025 | Q3185
+Deutschland | Wie viele Einwohner hat Salzgitter? | 104433 | Einwohner | 2025 | Q3200
+Deutschland | Wie viele Einwohner hat Cottbus? | 95140 | Einwohner | 2025 | Q3214
+Städte der Welt | Wie viele Einwohner hat die Stadt Rostow am Don? | 1143123 | Einwohner | 2025 | Q908
+Städte der Welt | Wie viele Einwohner hat die Stadt Perm? | 1027518 | Einwohner | 2025 | Q915
+Städte der Welt | Wie viele Einwohner hat die Stadt Montevideo? | 1302954 | Einwohner | 2023 | Q1335
+Städte der Welt | Wie viele Einwohner hat die Stadt Krasnodar? | 1154885 | Einwohner | 2025 | Q3646
+Natur | Wie hoch ist der Berg Ponta do Pico? | 2351 | m |  | Q928681
+Natur | Wie hoch ist der Berg Rakaposhi? | 7788 | m |  | Q933778
+Natur | Wie hoch ist der Berg Nevado Ojos del Salado? | 6893 | m |  | Q233836
+Natur | Wie hoch ist der Berg Mount Whitney? | 4421 | m |  | Q235539
+Natur | Wie hoch ist der Berg Kailash? | 6638 | m |  | Q229107
+Natur | Wie hoch ist der Berg Schchara? | 5193 | m |  | Q217457
+Natur | Wie hoch ist der Berg Gangkhar Puensum? | 7570 | m |  | Q219986
+Natur | Wie hoch ist der Berg Paricutín? | 2800 | m |  | Q231620
+Natur | Wie hoch ist der Berg Jamantau? | 1640 | m |  | Q1514176
+Natur | Wie hoch ist der Berg Burchan Chaldun? | 2450 | m |  | Q1010335
+Natur | Wie hoch ist der Berg Bárðarbunga? | 2010 | m |  | Q1018862
+Natur | Wie hoch ist der Berg Jezerca? | 2694 | m |  | Q1032440
+Natur | Wie hoch ist der Berg Belucha? | 4506 | m |  | Q724367
+Natur | Wie hoch ist der Berg Bazardüzü? | 4466 | m |  | Q725591
+Natur | Wie hoch ist der Berg Tubqal? | 4167 | m |  | Q503433
+Natur | Wie hoch ist der Berg Schneekoppe? | 1603 | m |  | Q617511
+Natur | Wie hoch ist der Berg Mount Abu? | 1220 | m |  | Q695221
+Natur | Wie hoch ist der Berg Citlaltépetl? | 5636 | m |  | Q238147
+Natur | Wie hoch ist der Berg Howerla? | 2061 | m |  | Q627508
+Natur | Wie hoch ist der Berg Rysy? | 2501 | m |  | Q672936
+Natur | Wie hoch ist der Berg Carstensz-Pyramide? | 4884 | m |  | Q1045888
+Natur | Wie hoch ist der Berg Namjagbarwa? | 7782 | m |  | Q1050238
+Natur | Wie hoch ist der Berg Machapucharé? | 6993 | m |  | Q1051394
+Natur | Wie hoch ist der Berg Noshak? | 7492 | m |  | Q271700
+Natur | Wie hoch ist der Berg Pumori? | 7161 | m |  | Q1137644
+Natur | Wie hoch ist der Berg Nuptse? | 7861 | m |  | Q1139538
+Natur | Wie hoch ist der Berg Pik Pobedy? | 7439 | m |  | Q332762
+Natur | Wie hoch ist der Berg Sinai? | 2287 | m |  | Q377485
+Natur | Wie hoch ist der Berg Song Shan? | 1516 | m |  | Q1140980
+Natur | Wie hoch ist der Berg Narodnaja? | 1894 | m |  | Q1142817
+Natur | Wie hoch ist der Berg Mount Everest? | 8844 | m |  | Q513
+Natur | Wie hoch ist der Berg Apo? | 2954 | m |  | Q455963
+Natur | Wie hoch ist der Berg Gran Paradiso? | 4061 | m |  | Q1372
+Natur | Wie hoch ist der Berg Sangay? | 5230 | m |  | Q14052
+Natur | Wie hoch ist der Berg Vesuv? | 1297 | m |  | Q524
+Natur | Wie hoch ist der Berg Garizim? | 881 | m |  | Q1288751
+Natur | Wie hoch ist der Berg Snæfellsjökull? | 1446 | m |  | Q1315012
+Natur | Wie hoch ist der Berg Dom? | 4546 | m |  | Q15117
+Natur | Wie hoch ist der Berg Weisshorn? | 4505 | m |  | Q15122
+Natur | Wie hoch ist der Berg Finsteraarhorn? | 4274 | m |  | Q15127
+Natur | Wie hoch ist der Berg Yu Shan? | 3952 | m |  | Q500275
+Natur | Wie hoch ist der Berg Piz Bernina? | 4048 | m |  | Q15132
+Natur | Wie hoch ist der Berg Pilatus? | 2128 | m |  | Q15265
+Natur | Wie hoch ist der Berg Mönch? | 4110 | m |  | Q16525
+Natur | Wie hoch ist der Berg Mont Blanc? | 4806 | m |  | Q583
+Natur | Wie hoch ist der Berg Monte San Giorgio? | 1097 | m |  | Q16648
+Natur | Wie hoch ist der Berg Soufrière? | 1220 | m |  | Q26544
+Natur | Wie hoch ist der Berg Psiloritis? | 2456 | m |  | Q83659
+Natur | Wie hoch ist der Berg Wutai Shan? | 3061 | m |  | Q120314
+Natur | Wie hoch ist der Berg Matterhorn? | 4478 | m |  | Q1374
+Natur | Wie hoch ist der Berg Triglav? | 2864 | m |  | Q1024
+Natur | Wie hoch ist der Berg Huascarán? | 6768 | m |  | Q200935
+Natur | Wie hoch ist der Berg Berg Erciyes? | 3916 | m |  | Q126804
+Natur | Wie hoch ist der Berg Illimani? | 6438 | m |  | Q148521
+Natur | Wie hoch ist der Berg Großglockner? | 3798 | m |  | Q3388
+Natur | Wie hoch ist der Berg Fansipan? | 3147 | m |  | Q123782
+Natur | Wie hoch ist der Berg Montecassino? | 520 | m |  | Q154372
+Natur | Wie hoch ist der Berg Brocken? | 1141 | m |  | Q155721
+Natur | Wie hoch ist der Berg Herzlberg? | 834 | m |  | Q206161
+Natur | Wie hoch ist der Berg Schiwelutsch? | 3283 | m |  | Q48877
+Natur | Wie hoch ist der Berg Comapedrosa? | 2942 | m |  | Q62467
+Natur | Wie hoch ist der Berg Roraima-Tepui? | 2810 | m |  | Q4777
+Natur | Wie hoch ist der Berg Mount Cook? | 3724 | m |  | Q5059
+Natur | Wie hoch ist der Berg Pico Bolívar? | 4978 | m |  | Q213704
+Natur | Wie hoch ist der Berg Fitz Roy? | 3406 | m |  | Q215138
+Natur | Wie hoch ist der Berg Mount Wilhelm? | 4509 | m |  | Q277441
+Natur | Wie hoch ist der Berg Devils Tower? | 1558 | m |  | Q306201
+Natur | Wie hoch ist der Berg Elbrus? | 5642 | m |  | Q43105
+Natur | Wie hoch ist der Berg Phu Bia? | 2819 | m |  | Q239485
+Natur | Wie hoch ist der Berg Parinacota? | 6348 | m |  | Q255010
+Natur | Wie hoch ist der Berg Pinatubo? | 1486 | m |  | Q1451
+Natur | Wie hoch ist der Berg Mayon? | 2462 | m |  | Q1484
+Natur | Wie hoch ist der Berg K2? | 8611 | m |  | Q43512
+Natur | Wie hoch ist der Berg Fuji? | 3777 | m |  | Q39231
+Natur | Wie hoch ist der Berg Helikon? | 1748 | m |  | Q215516
+Natur | Wie hoch ist der Berg Monte Perdido? | 3355 | m |  | Q215662
+Natur | Wie hoch ist der Berg Sajama? | 6542 | m |  | Q272593
+Natur | Wie hoch ist der Berg Ras Daschän? | 4533 | m |  | Q275435
+Natur | Wie hoch ist der Berg Tungurahua? | 5016 | m |  | Q207421
+Natur | Wie hoch ist der Berg Mont Ventoux? | 1910 | m |  | Q209064
+Natur | Wie hoch ist der Berg Sri Pada? | 2243 | m |  | Q60789
+Natur | Wie hoch ist der Berg Dufourspitze? | 4634 | m |  | Q3403
+Natur | Wie hoch ist der Berg Eiger? | 3967 | m |  | Q4425
+Natur | Wie hoch ist der Berg Kinabalu? | 4095 | m |  | Q60967
+Natur | Wie hoch ist der Berg Aconcagua? | 6962 | m |  | Q39739
+Natur | Wie hoch ist der Berg Chimborazo? | 6263 | m |  | Q14081
+Natur | Wie hoch ist der Berg Zugspitze? | 2962 | m |  | Q3375
+Natur | Wie hoch ist der Berg Mount St. Helens? | 2549 | m |  | Q4675
+Natur | Wie hoch ist der Berg Mount Meru? | 4562 | m |  | Q309098
+Natur | Wie hoch ist der Berg Skopus? | 826 | m |  | Q312818
+Natur | Wie hoch ist der Berg Pico Cristóbal Colón? | 5775 | m |  | Q578862
+Natur | Wie hoch ist der Berg Gyachung Kang? | 7952 | m |  | Q582128
+Natur | Wie hoch ist der Berg Ararat? | 5137 | m |  | Q72303
+Natur | Wie hoch ist der Berg Damavand? | 5610 | m |  | Q40758
+Natur | Wie hoch ist der Berg Jungfrau? | 4158 | m |  | Q15312
+Natur | Wie hoch ist der Berg Snowdon? | 1085 | m |  | Q217142
+Natur | Wie hoch ist der Berg Galeras? | 4276 | m |  | Q235062
+Natur | Wie hoch ist der Berg Mount Hood? | 3425 | m |  | Q275662
+Natur | Wie hoch ist der Berg Aiguille du Midi? | 3842 | m |  | Q404728
+Natur | Wie hoch ist der Berg Ama Dablam? | 6814 | m |  | Q451697
+Natur | Wie hoch ist der Berg Ben Nevis? | 1345 | m |  | Q104674
+Natur | Wie hoch ist der Berg Corcovado? | 710 | m |  | Q506938
+Natur | Wie hoch ist der Berg Har Meron? | 1208 | m |  | Q540520
+Natur | Wie hoch ist der Berg Botrange? | 694 | m |  | Q322824
+Natur | Wie hoch ist der Berg Witoscha? | 2292 | m |  | Q378943
+Natur | Wie hoch ist der Berg Olympos? | 1952 | m |  | Q819979
+Natur | Wie hoch ist der Berg Tahat? | 3003 | m |  | Q822326
+Natur | Wie hoch ist der Berg Novarupta? | 841 | m |  | Q692922
+Natur | Wie hoch ist der Berg Montserrat? | 1236 | m |  | Q732115
+Natur | Wie hoch ist der Berg Berg Olymp? | 2918 | m |  | Q80344
+Natur | Wie hoch ist der Berg Pik Kommunisma? | 7495 | m |  | Q41413
+Natur | Wie hoch ist der Berg Carrantuohill? | 1039 | m |  | Q503368
+Natur | Wie hoch ist der Berg Monte Pissis? | 6795 | m |  | Q586212
+Natur | Wie hoch ist der Berg Mount Baker? | 3286 | m |  | Q594387
+Natur | Wie hoch ist der Berg Parnass? | 2455 | m |  | Q105261
+Natur | Wie hoch ist der Berg Paektusan? | 2744 | m |  | Q107635
+Natur | Wie hoch ist der Berg Mount Shasta? | 4322 | m |  | Q748355
+Natur | Wie hoch ist der Berg Suleiman-Too? | 1110 | m |  | Q750190
+Natur | Wie hoch ist der Berg Gerlsdorfer Spitze? | 2654 | m |  | Q81213
+Natur | Wie hoch ist der Berg Dychtau? | 5204 | m |  | Q476313
+Natur | Wie hoch ist der Berg Kŭmgangsan? | 1638 | m |  | Q495501
+Natur | Wie hoch ist der Berg Pico da Neblina? | 2994 | m |  | Q739484
+Natur | Wie hoch ist der Berg Moldoveanu? | 2544 | m |  | Q746524
+Natur | Wie hoch ist der Berg Mauna Kea? | 4207 | m |  | Q131230
+Natur | Wie hoch ist der Berg Montagne Pelée? | 1397 | m |  | Q76309
+Natur | Wie hoch ist der Berg Colima? | 3850 | m |  | Q825347
+Natur | Wie hoch ist der Berg Gunnbjørns Fjeld? | 3694 | m |  | Q825709
+Natur | Wie hoch ist der Berg Lu Shan? | 1474 | m |  | Q622616
+Natur | Wie hoch ist der Berg Muztagata? | 7546 | m |  | Q630579
+Natur | Wie hoch ist der Berg Rinjani? | 3726 | m |  | Q847323
+Natur | Wie hoch ist der Berg Masherbrum? | 7821 | m |  | Q854295
+Natur | Wie hoch ist der Berg Mount Logan? | 5959 | m |  | Q120306
+Natur | Wie hoch ist der Berg Makalu? | 8485 | m |  | Q169986
+Natur | Wie hoch ist der Berg Ol Doinyo Lengai? | 2960 | m |  | Q746787
+Natur | Wie hoch ist der Berg Hiei-zan? | 848 | m |  | Q748040
+Natur | Wie hoch ist der Berg Arenal? | 1670 | m |  | Q641588
+Natur | Wie hoch ist der Berg Emei Shan? | 3099 | m |  | Q134927
+Natur | Wie hoch ist der Berg Agung? | 3031 | m |  | Q158470
+Natur | Wie hoch ist der Berg Awatschinskaja Sopka? | 2741 | m |  | Q791652
+Natur | Wie hoch ist der Berg Mount Saint Elias? | 5491 | m |  | Q770496
+Natur | Wie hoch ist der Berg Manaslu? | 8163 | m |  | Q170070
+Natur | Wie hoch ist der Berg Cho Oyu? | 8188 | m |  | Q170089
+Natur | Wie hoch ist der Berg Titano? | 756 | m |  | Q158526
+Natur | Wie hoch ist der Berg Kangchendzönga? | 8586 | m |  | Q82019
+Natur | Wie hoch ist der Berg Mount Elgon? | 4321 | m |  | Q732838
+Natur | Wie hoch ist der Berg Karisimbi? | 4507 | m |  | Q737859
+Natur | Wie hoch ist der Berg Dhaulagiri? | 8167 | m |  | Q165440
+Natur | Wie hoch ist der Berg Osorno? | 2652 | m |  | Q858808
+Natur | Wie hoch ist der Berg Volcán de Fuego? | 3765 | m |  | Q859376
+Natur | Wie hoch ist der Berg Mount-Kenya-Massiv? | 5199 | m |  | Q172070
+Natur | Wie hoch ist der Berg Kongur? | 7649 | m |  | Q646398
+Natur | Wie hoch ist der Berg Nevado del Huila? | 5364 | m |  | Q648551
+Natur | Wie hoch ist der Berg Bromo? | 2329 | m |  | Q679590
+Natur | Wie hoch ist der Berg Athos? | 2033 | m |  | Q130321
+Natur | Wie hoch ist der Berg Shishapangma? | 8027 | m |  | Q105124
+Natur | Wie hoch ist der Berg Mount Kosciuszko? | 2228 | m |  | Q178167
+Natur | Wie hoch ist der Berg Lhotse? | 8516 | m |  | Q168702
+Natur | Wie hoch ist der Berg Tambora? | 2850 | m |  | Q168714
+Natur | Wie hoch ist der Berg Denali? | 6190 | m |  | Q130018
+Natur | Wie hoch ist der Berg Mount Rushmore? | 1745 | m |  | Q83497
+Natur | Wie hoch ist der Berg Maglić? | 2386 | m |  | Q837723
+Natur | Wie hoch ist der Berg Pik Lenin? | 7134 | m |  | Q838587
+Natur | Wie hoch ist der Berg Broad Peak? | 8051 | m |  | Q180996
+Natur | Wie hoch ist der Berg Cotopaxi? | 5897 | m |  | Q181476
+Natur | Wie hoch ist der Berg Aneto? | 3404 | m |  | Q208081
+Natur | Wie hoch ist der Berg Musala? | 2925 | m |  | Q209341
+Natur | Wie hoch ist der Berg Galdhøpiggen? | 2469 | m |  | Q203942
+Natur | Wie hoch ist der Berg Ölberg? | 826 | m |  | Q205976
+Natur | Wie hoch ist der Berg Nebo? | 808 | m |  | Q680161
+Natur | Wie hoch ist der Berg Dachstein? | 2995 | m |  | Q686841
+Natur | Wie hoch ist der Berg Mount Rainier? | 4389 | m |  | Q194057
+Natur | Wie hoch ist der Berg Korab? | 2764 | m |  | Q912579
+Natur | Wie hoch ist der Berg Kebnekaise? | 2097 | m |  | Q214011
+Natur | Wie hoch ist der Berg Mulhacén? | 3479 | m |  | Q209528
+Natur | Wie hoch ist der Berg Kljutschewskaja Sopka? | 4800 | m |  | Q210252
+Natur | Wie hoch ist der Berg Tirich Mir? | 7708 | m |  | Q207132
+Natur | Wie hoch ist der Berg Hermon? | 2814 | m |  | Q215471
+Natur | Wie hoch ist der Berg Llullaillaco? | 6723 | m |  | Q214916
+Natur | Wie hoch ist der Berg Nanga Parbat? | 8126 | m |  | Q130736
+Natur | Wie hoch ist der Berg Tai Shan? | 1545 | m |  | Q216059
+Natur | Wie hoch ist der Berg Arafat? | 454 | m |  | Q216894
+Natur | Wie hoch ist der Berg Zuckerhut? | 395 | m |  | Q210722
+Natur | Wie hoch ist der Berg Hkakabo Razi? | 5881 | m |  | Q870063
+Natur | Wie hoch ist der Berg Sanqing Shan? | 1817 | m |  | Q873358
+Natur | Wie hoch ist der Berg Grímsvötn? | 1725 | m |  | Q182913
+Natur | Wie hoch ist der Berg Gasherbrum II? | 8034 | m |  | Q186853
+Natur | Wie hoch ist der Berg Khan Tengri? | 7010 | m |  | Q211529
+Natur | Wie hoch ist der Berg Nanda Devi? | 7816 | m |  | Q213262
+Natur | Wie hoch ist der Berg Aragaz? | 4090 | m |  | Q203568
+Natur | Wie hoch ist der Berg Ruapehu? | 2797 | m |  | Q207284
+Natur | Wie hoch ist der Berg Vulcano? | 500 | m |  | Q207323
+Natur | Wie hoch ist der Berg Tafelberg? | 1085 | m |  | Q213360
+Natur | Wie hoch ist der Berg Hidden Peak? | 8080 | m |  | Q187138
+Natur | Wie hoch ist der Berg Kasbek? | 5033 | m |  | Q207680
+Natur | Wie hoch ist der Berg Mount Erebus? | 3794 | m |  | Q188982
+Natur | Wie hoch ist der Berg Nemrut Dağı? | 2150 | m |  | Q207917
+Natur | Wie hoch ist der Berg Kamerunberg? | 4095 | m |  | Q190562
+Natur | Wie hoch ist der Berg Berg Tabor? | 530 | m |  | Q193785
+Natur | Wie lang ist der Fluss Kapuas? | 1143 | km |  | Q841359
+Natur | Wie lang ist der Fluss Kali Gandaki? | 630 | km |  | Q849494
+Natur | Wie lang ist der Fluss Kagera-Nil? | 400 | km |  | Q2750140
+Natur | Wie lang ist der Fluss Murray River? | 2530 | km |  | Q183078
+Natur | Wie lang ist der Fluss Aras? | 1072 | km |  | Q179751
+Natur | Wie lang ist der Fluss Oranje? | 2200 | km |  | Q181475
+Natur | Wie lang ist der Fluss Okavango? | 1600 | km |  | Q188773
+Natur | Wie lang ist der Fluss Godavari? | 1465 | km |  | Q191314
+Natur | Wie lang ist der Fluss Río Magdalena? | 1528 | km |  | Q191829
+Natur | Wie lang ist der Fluss Volta? | 1500 | km |  | Q192415
+Natur | Wie lang ist der Fluss Krishna? | 1280 | km |  | Q193499
+Natur | Wie lang ist der Fluss Perlfluss? | 2400 | km |  | Q201463
+Natur | Wie lang ist der Fluss Syrdarja? | 2212 | km |  | Q483159
+Natur | Wie lang ist der Fluss Weißer Nil? | 2620 | km |  | Q4814791
+Natur | Wie lang ist der Fluss Blauer Nil? | 1783 | km |  | Q882739
+Natur | Wie lang ist der Fluss Oder? | 742 | km |  | Q552
+Natur | Wie lang ist der Fluss Ems? | 371 | km |  | Q1648
+Natur | Wie lang ist der Fluss Weser? | 451 | km |  | Q1650
+Natur | Wie lang ist der Fluss Ruhr? | 217 | km |  | Q1664
+Natur | Wie lang ist der Fluss Weichsel? | 1047 | km |  | Q548
+Natur | Wie lang ist der Fluss Wolga? | 3530 | km |  | Q626
+Natur | Wie lang ist der Fluss Po? | 652 | km |  | Q643
+Natur | Wie lang ist der Fluss Arkansas River? | 2364 | km |  | Q8319
+Natur | Wie lang ist der Fluss Hari Rud? | 1150 | km |  | Q8505
+Natur | Wie lang ist der Fluss Rhein? | 1233 | km |  | Q584
+Natur | Wie lang ist der Fluss Ob? | 3650 | km |  | Q973
+Natur | Wie lang ist der Fluss Newa? | 75 | km |  | Q645
+Natur | Wie lang ist der Fluss Loire? | 1006 | km |  | Q1469
+Natur | Wie lang ist der Fluss Aare? | 295 | km |  | Q1675
+Natur | Wie lang ist der Fluss Saale? | 413 | km |  | Q1678
+Natur | Wie lang ist der Fluss Hilmend? | 1150 | km |  | Q8510
+Natur | Wie lang ist der Fluss Kabul? | 460 | km |  | Q8515
+Natur | Wie lang ist der Fluss Pandsch? | 921 | km |  | Q8542
+Natur | Wie lang ist der Fluss Lausitzer Neiße? | 254 | km |  | Q5602
+Natur | Wie lang ist der Fluss Trent? | 298 | km |  | Q19714
+Natur | Wie lang ist der Fluss Clyde? | 176 | km |  | Q19721
+Natur | Wie lang ist der Fluss Don? | 1870 | km |  | Q1229
+Natur | Wie lang ist der Fluss Havel? | 325 | km |  | Q1682
+Natur | Wie lang ist der Fluss Hangang? | 514 | km |  | Q55500
+Natur | Wie lang ist der Fluss Terek? | 623 | km |  | Q82776
+Natur | Wie lang ist der Fluss Rio Purus? | 2960 | km |  | Q26271
+Natur | Wie lang ist der Fluss Guadiana? | 778 | km |  | Q14305
+Natur | Wie lang ist der Fluss Rhone? | 812 | km |  | Q602
+Natur | Wie lang ist der Fluss Main? | 524 | km |  | Q1670
+Natur | Wie lang ist der Fluss Seine? | 777 | km |  | Q1471
+Natur | Wie lang ist der Fluss Tessin? | 248 | km |  | Q14366
+Natur | Wie lang ist der Fluss Rio Miño? | 315 | km |  | Q14554
+Natur | Wie lang ist der Fluss Río Bío Bío? | 380 | km |  | Q93360
+Natur | Wie lang ist der Fluss Lahn? | 242 | km |  | Q103148
+Natur | Wie lang ist der Fluss Adda? | 313 | km |  | Q63109
+Natur | Wie lang ist der Fluss Selenga? | 1024 | km |  | Q75745
+Natur | Wie lang ist der Fluss Nil? | 6650 | km |  | Q3392
+Natur | Wie lang ist der Fluss Mississippi? | 3766 | km |  | Q1497
+Natur | Wie lang ist der Fluss Indigirka? | 1726 | km |  | Q82207
+Natur | Wie lang ist der Fluss Delaware River? | 579 | km |  | Q143762
+Natur | Wie lang ist der Fluss Donau? | 2850 | km |  | Q1653
+Natur | Wie lang ist der Fluss Anadyr? | 1150 | km |  | Q26390
+Natur | Wie lang ist der Fluss Colorado River? | 2334 | km |  | Q1265
+Natur | Wie lang ist der Fluss Neckar? | 362 | km |  | Q1673
+Natur | Wie lang ist der Fluss Kuban? | 870 | km |  | Q82308
+Natur | Wie lang ist der Fluss Untere Tunguska? | 2989 | km |  | Q26428
+Natur | Wie lang ist der Fluss Wiljui? | 2650 | km |  | Q26433
+Natur | Wie lang ist der Fluss River Severn? | 354 | km |  | Q19682
+Natur | Wie lang ist der Fluss Mosel? | 544 | km |  | Q1667
+Natur | Wie lang ist der Fluss Rio Tocantins? | 2450 | km |  | Q156054
+Natur | Wie lang ist der Fluss Bug? | 772 | km |  | Q156237
+Natur | Wie lang ist der Fluss Darling River? | 1472 | km |  | Q181482
+Natur | Wie lang ist der Fluss Isar? | 292 | km |  | Q106588
+Natur | Wie lang ist der Fluss Tobol? | 1591 | km |  | Q124653
+Natur | Wie lang ist der Fluss Prypjat? | 748 | km |  | Q157042
+Natur | Wie lang ist der Fluss Satluj? | 1450 | km |  | Q171675
+Natur | Wie lang ist der Fluss Spree? | 382 | km |  | Q1684
+Natur | Wie lang ist der Fluss Drau? | 720 | km |  | Q171009
+Natur | Wie lang ist der Fluss Argun? | 1620 | km |  | Q26439
+Natur | Wie lang ist der Fluss Marne? | 514 | km |  | Q41983
+Natur | Wie lang ist der Fluss Elbe? | 368 | km |  | Q1644
+Natur | Wie lang ist der Fluss March? | 269 | km |  | Q179251
+Natur | Wie lang ist der Fluss Schari? | 1400 | km |  | Q135477
+Natur | Wie lang ist der Fluss Niagara River? | 53 | km |  | Q182343
+Natur | Wie lang ist der Fluss Potomac River? | 665 | km |  | Q179444
+Natur | Wie lang ist der Fluss Kongo? | 4700 | km |  | Q3503
+Natur | Wie lang ist der Fluss Columbia River? | 2000 | km |  | Q2251
+Natur | Wie lang ist der Fluss Yalu? | 813 | km |  | Q55498
+Natur | Wie lang ist der Fluss Orontes? | 571 | km |  | Q188871
+Natur | Wie lang ist der Fluss Niger? | 4180 | km |  | Q3542
+Natur | Wie lang ist der Fluss Hudson River? | 492 | km |  | Q3140
+Natur | Wie lang ist der Fluss Pruth? | 953 | km |  | Q182445
+Natur | Wie lang ist der Fluss Garonne? | 647 | km |  | Q5077
+Natur | Wie lang ist der Fluss Ganges? | 2525 | km |  | Q5089
+Natur | Wie lang ist der Fluss Senegal-Strom? | 1050 | km |  | Q3569
+Natur | Wie lang ist der Fluss Amazonas? | 6436 | km |  | Q3783
+Natur | Wie lang ist der Fluss Rio São Francisco? | 2814 | km |  | Q142148
+Natur | Wie lang ist der Fluss Siwerskyj Donez? | 1053 | km |  | Q191238
+Natur | Wie lang ist der Fluss Südlicher Bug? | 806 | km |  | Q188940
+Natur | Wie lang ist der Fluss Vardar? | 388 | km |  | Q189596
+Natur | Wie lang ist der Fluss Mackenzie River? | 1738 | km |  | Q3411
+Natur | Wie lang ist der Fluss Oise? | 341 | km |  | Q200231
+Natur | Wie lang ist der Fluss Ucayali? | 1460 | km |  | Q200952
+Natur | Wie lang ist der Fluss Ohio River? | 1579 | km |  | Q4915
+Natur | Wie lang ist der Fluss Aldan? | 2273 | km |  | Q191832
+Natur | Wie lang ist der Fluss Etsch? | 410 | km |  | Q13696
+Natur | Wie lang ist der Fluss Kasai? | 2272 | km |  | Q186541
+Natur | Wie lang ist der Fluss Belaja? | 1430 | km |  | Q192157
+Natur | Wie lang ist der Fluss Wjatka? | 1314 | km |  | Q192495
+Natur | Wie lang ist der Fluss Ili? | 1439 | km |  | Q192567
+Natur | Wie lang ist der Fluss Ischim? | 2450 | km |  | Q191524
+Natur | Wie lang ist der Fluss Gelber Fluss? | 5464 | km |  | Q7355
+Natur | Wie lang ist der Fluss Neretva? | 225 | km |  | Q190777
+Natur | Wie lang ist der Fluss Tajo? | 1007 | km |  | Q14294
+Natur | Wie lang ist der Fluss Ebro? | 910 | km |  | Q10965
+Natur | Wie lang ist der Fluss Drina? | 346 | km |  | Q186901
+Natur | Wie lang ist der Fluss Saône? | 480 | km |  | Q187834
+Natur | Wie lang ist der Fluss Alasani? | 351 | km |  | Q212795
+Natur | Wie lang ist der Fluss Dordogne? | 483 | km |  | Q208174
+Natur | Wie lang ist der Fluss Bosna? | 282 | km |  | Q208367
+Natur | Wie lang ist der Fluss Benue? | 1370 | km |  | Q204806
+Natur | Wie lang ist der Fluss Indus? | 3180 | km |  | Q7348
+Natur | Wie lang ist der Fluss Tiber? | 405 | km |  | Q13712
+Natur | Wie lang ist der Fluss Warthe? | 808 | km |  | Q201823
+Natur | Wie lang ist der Fluss Rioni? | 327 | km |  | Q203409
+Natur | Wie lang ist der Fluss Desna? | 1130 | km |  | Q202796
+Natur | Wie lang ist der Fluss Jangtsekiang? | 6300 | km |  | Q5413
+Natur | Wie lang ist der Fluss Río Uruguay? | 1790 | km |  | Q18278
+Natur | Wie lang ist der Fluss Nördliche Dwina? | 744 | km |  | Q8187
+Natur | Wie lang ist der Fluss Düna? | 1020 | km |  | Q8197
+Natur | Wie lang ist der Fluss Onon? | 1032 | km |  | Q206694
+Natur | Wie lang ist der Fluss Marañón? | 1737 | km |  | Q200174
+Natur | Wie lang ist der Fluss Mur? | 434 | km |  | Q204040
+Natur | Wie lang ist der Fluss Mariza? | 490 | km |  | Q204347
+Natur | Wie lang ist der Fluss Shannon? | 368 | km |  | Q192820
+Natur | Wie lang ist der Fluss Roter Fluss? | 1149 | km |  | Q206850
+Natur | Wie lang ist der Fluss Ussuri? | 897 | km |  | Q207777
+Natur | Wie lang ist der Fluss Amudarja? | 2620 | km |  | Q8493
+Natur | Wie lang ist der Fluss Missouri? | 3726 | km |  | Q5419
+Natur | Wie lang ist der Fluss Chanab? | 1974 | km |  | Q216875
+Natur | Wie lang ist der Fluss Narmada? | 1315 | km |  | Q234004
+Natur | Wie lang ist der Fluss Guadalquivir? | 657 | km |  | Q14309
+Natur | Wie lang ist der Fluss Sura? | 841 | km |  | Q209891
+Natur | Wie lang ist der Fluss Songhua Jiang? | 1870 | km |  | Q210326
+Natur | Wie lang ist der Fluss Petschora? | 1809 | km |  | Q8168
+Natur | Wie lang ist der Fluss Saluen? | 3200 | km |  | Q26422
+Natur | Wie lang ist der Fluss Themse? | 334 | km |  | Q19686
+Natur | Wie lang ist der Fluss Snake River? | 1735 | km |  | Q272074
+Natur | Wie lang ist der Fluss Memel? | 937 | km |  | Q5622
+Natur | Wie lang ist der Fluss Inn? | 517 | km |  | Q14369
+Natur | Wie lang ist der Fluss Neris? | 510 | km |  | Q207903
+Natur | Wie lang ist der Fluss Save? | 945 | km |  | Q14383
+Natur | Wie lang ist der Fluss Douro? | 897 | km |  | Q14299
+Natur | Wie lang ist der Fluss Tennessee River? | 1049 | km |  | Q193737
+Natur | Wie lang ist der Fluss Jhelam? | 774 | km |  | Q214874
+Natur | Wie lang ist der Fluss Rio Paraná? | 4880 | km |  | Q127892
+Natur | Wie lang ist der Fluss Kızılırmak? | 1355 | km |  | Q257785
+Natur | Wie lang ist der Fluss Dnipro? | 2285 | km |  | Q40855
+Natur | Wie lang ist der Fluss Irrawaddy? | 2170 | km |  | Q26076
+Natur | Wie lang ist der Fluss Kama? | 1805 | km |  | Q79082
+Natur | Wie lang ist der Fluss Ural? | 2428 | km |  | Q80240
+Natur | Wie lang ist der Fluss Jenissei? | 3487 | km |  | Q78707
+Natur | Wie lang ist der Fluss Euphrat? | 2800 | km |  | Q34589
+Natur | Wie lang ist der Fluss Moldau? | 430 | km |  | Q131574
+Natur | Wie lang ist der Fluss Amur? | 2824 | km |  | Q6862
+Natur | Wie lang ist der Fluss Mekong? | 4500 | km |  | Q41179
+Natur | Wie lang ist der Fluss Vaal? | 1120 | km |  | Q209530
+Natur | Wie lang ist der Fluss Narva? | 74 | km |  | Q209031
+Natur | Wie lang ist der Fluss Irtysch? | 4248 | km |  | Q128102
+Natur | Wie lang ist der Fluss Maas? | 950 | km |  | Q41986
+Natur | Wie lang ist der Fluss Schelde? | 355 | km |  | Q37620
+Natur | Wie lang ist der Fluss Jordan? | 252 | km |  | Q40059
+Natur | Wie lang ist der Fluss Ravi? | 720 | km |  | Q317899
+Natur | Wie lang ist der Fluss Beas? | 470 | km |  | Q319590
+Natur | Wie lang ist der Fluss Brahmaputra? | 2900 | km |  | Q45403
+Natur | Wie lang ist der Fluss Orinoco? | 2140 | km |  | Q131792
+Natur | Wie lang ist der Fluss Rio Madeira? | 1450 | km |  | Q118251
+Natur | Wie lang ist der Fluss Liao He? | 1345 | km |  | Q559661
+Natur | Wie lang ist der Fluss Awash? | 1200 | km |  | Q782845
+Natur | Wie lang ist der Fluss Tigris? | 1850 | km |  | Q35591
+Natur | Wie lang ist der Fluss Sankt-Lorenz-Strom? | 1197 | km |  | Q134750
+Natur | Wie lang ist der Fluss Río de la Plata? | 290 | km |  | Q35827
+Natur | Wie lang ist der Fluss Karun? | 950 | km |  | Q461557
+Natur | Wie lang ist der Fluss Mae Nam Chao Phraya? | 372 | km |  | Q118850
+Natur | Wie lang ist der Fluss Oka? | 1500 | km |  | Q172089
+Natur | Wie lang ist der Fluss Dnister? | 1352 | km |  | Q131210
+Natur | Wie lang ist der Fluss Rio Negro? | 2250 | km |  | Q118771
+Natur | Wie lang ist der Fluss Lena? | 4294 | km |  | Q46841
+Natur | Wie lang ist der Fluss Kolyma? | 2129 | km |  | Q78879
+Natur | Wie lang ist der Fluss Limpopo? | 1750 | km |  | Q173017
+Natur | Wie lang ist der Fluss Kura? | 1360 | km |  | Q156557
+Natur | Wie lang ist der Fluss Yamuna? | 1376 | km |  | Q132726
+Natur | Wie lang ist der Fluss Kunene? | 1207 | km |  | Q320649
+Natur | Wie lang ist der Fluss rivière Omo? | 760 | km |  | Q273456
+Natur | Wie lang ist der Fluss Rio Grande? | 3051 | km |  | Q160636
+Natur | Wie lang ist der Fluss Theiß? | 966 | km |  | Q134350
+Natur | Wie lang ist der Fluss Moskwa? | 473 | km |  | Q175117
+Natur | Wie lang ist der Fluss Río Paraguay? | 2621 | km |  | Q179396
+Natur | Wie lang ist der Fluss Gambia? | 1130 | km |  | Q160819
+Natur | Wie lang ist der Fluss Yukon River? | 3190 | km |  | Q104437
+Natur | Wie lang ist der Fluss Angara? | 1779 | km |  | Q162737
+Natur | Wie lang ist der Fluss Schatt al-Arab? | 200 | km |  | Q166966
+Natur | Wie lang ist der Fluss Ubangi? | 1060 | km |  | Q171649
+Natur | Wie groß ist die Fläche des Sees Ontariosee? | 18529 | km² |  | Q1062
+Natur | Wie groß ist die Fläche des Sees Oberer See? | 82350 | km² |  | Q1066
+Natur | Wie groß ist die Fläche des Sees Michigansee? | 57750 | km² |  | Q1169
+Natur | Wie groß ist die Fläche des Sees Huronsee? | 59600 | km² |  | Q1383
+Natur | Wie groß ist die Fläche des Sees Kaspisches Meer? | 386400 | km² |  | Q5484
+Natur | Wie groß ist die Fläche des Sees Eriesee? | 25744 | km² |  | Q5492
+Natur | Wie groß ist die Fläche des Sees Bangweulusee? | 9840 | km² |  | Q673169
+Natur | Wie groß ist die Fläche des Sees Mai-Ndombe-See? | 2300 | km² |  | Q683100
+Natur | Wie groß ist die Fläche des Sees Karakul? | 380 | km² |  | Q720015
+Natur | Wie groß ist die Fläche des Sees Lake St. Clair? | 1114 | km² |  | Q736707
+Natur | Wie groß ist die Fläche des Sees Victoriasee? | 68100 | km² |  | Q5505
+Natur | Wie groß ist die Fläche des Sees Taimyrsee? | 4560 | km² |  | Q845868
+Natur | Wie groß ist die Fläche des Sees Baikalsee? | 31722 | km² |  | Q5513
+Natur | Wie groß ist die Fläche des Sees Lake of the Woods? | 4350 | km² |  | Q845876
+Natur | Wie groß ist die Fläche des Sees Riza-See? | 2 | km² |  | Q946194
+Natur | Wie groß ist die Fläche des Sees Chilwa See? | 1200 | km² |  | Q746975
+Natur | Wie groß ist die Fläche des Sees Pool Malebo? | 400 | km² |  | Q750025
+Natur | Wie groß ist die Fläche des Sees Lago Argentino? | 1415 | km² |  | Q753898
+Natur | Wie groß ist die Fläche des Sees Titicacasee? | 8562 | km² |  | Q35342
+Natur | Wie groß ist die Fläche des Sees Baringosee? | 168 | km² |  | Q790453
+Natur | Wie groß ist die Fläche des Sees Wocheiner See? | 3 | km² |  | Q831903
+Natur | Wie groß ist die Fläche des Sees Tschadsee? | 1540 | km² |  | Q125309
+Natur | Wie groß ist die Fläche des Sees Pangong Tso? | 690 | km² |  | Q1032254
+Natur | Wie groß ist die Fläche des Sees Naivashasee? | 139 | km² |  | Q1365115
+Natur | Wie groß ist die Fläche des Sees Tanganjikasee? | 32900 | km² |  | Q5511
+Natur | Wie groß ist die Fläche des Sees Malawisee? | 29600 | km² |  | Q5532
+Natur | Wie groß ist die Fläche des Sees Balaton? | 592 | km² |  | Q6383
+Natur | Wie groß ist die Fläche des Sees Ladogasee? | 17700 | km² |  | Q15288
+Natur | Wie groß ist die Fläche des Sees Lake Chaubunagungamaug? | 6 | km² |  | Q337
+Natur | Wie groß ist die Fläche des Sees Winnipegsee? | 24400 | km² |  | Q3272
+Natur | Wie groß ist die Fläche des Sees Müritz? | 113 | km² |  | Q3369
+Natur | Wie groß ist die Fläche des Sees Chiemsee? | 80 | km² |  | Q4138
+Natur | Wie groß ist die Fläche des Sees Großer Bärensee? | 31153 | km² |  | Q5525
+Natur | Wie groß ist die Fläche des Sees Gardasee? | 370 | km² |  | Q6414
+Natur | Wie groß ist die Fläche des Sees Texcoco-See? | 2000 | km² |  | Q13700
+Natur | Wie groß ist die Fläche des Sees Neuenburgersee? | 218 | km² |  | Q14375
+Natur | Wie groß ist die Fläche des Sees Lago Maggiore? | 212 | km² |  | Q14379
+Natur | Wie groß ist die Fläche des Sees Vierwaldstättersee? | 114 | km² |  | Q14381
+Natur | Wie groß ist die Fläche des Sees Zürichsee? | 89 | km² |  | Q14407
+Natur | Wie groß ist die Fläche des Sees Zugersee? | 24 | km² |  | Q14436
+Natur | Wie groß ist die Fläche des Sees Bielersee? | 39 | km² |  | Q14429
+Natur | Wie groß ist die Fläche des Sees Luganersee? | 49 | km² |  | Q14418
+Natur | Wie groß ist die Fläche des Sees Thunersee? | 44 | km² |  | Q14426
+Natur | Wie groß ist die Fläche des Sees Brienzersee? | 30 | km² |  | Q14442
+Natur | Wie groß ist die Fläche des Sees Murtensee? | 23 | km² |  | Q14448
+Natur | Wie groß ist die Fläche des Sees Iseosee? | 65 | km² |  | Q15648
+Natur | Wie groß ist die Fläche des Sees Peipussee? | 3543 | km² |  | Q19253
+Natur | Wie groß ist die Fläche des Sees Yssykköl? | 6236 | km² |  | Q42191
+Natur | Wie groß ist die Fläche des Sees Loch Ness? | 56 | km² |  | Q49650
+Natur | Wie groß ist die Fläche des Sees Ortasee? | 18 | km² |  | Q63141
+Natur | Wie groß ist die Fläche des Sees Tanasee? | 3600 | km² |  | Q116685
+Natur | Wie groß ist die Fläche des Sees Lake Champlain? | 1269 | km² |  | Q68467
+Natur | Wie groß ist die Fläche des Sees Eduardsee? | 2150 | km² |  | Q125211
+Natur | Wie groß ist die Fläche des Sees Albertsee? | 5270 | km² |  | Q125888
+Natur | Wie groß ist die Fläche des Sees Starnberger See? | 56 | km² |  | Q131615
+Natur | Wie groß ist die Fläche des Sees Balchaschsee? | 18740 | km² |  | Q134485
+Natur | Wie groß ist die Fläche des Sees Kiwusee? | 2700 | km² |  | Q125912
+Natur | Wie groß ist die Fläche des Sees Tai Hu? | 2250 | km² |  | Q140712
+Natur | Wie groß ist die Fläche des Sees Ohridsee? | 349 | km² |  | Q156258
+Natur | Wie groß ist die Fläche des Sees Königssee? | 5 | km² |  | Q156715
+Natur | Wie groß ist die Fläche des Sees Onegasee? | 9800 | km² |  | Q166162
+Natur | Wie groß ist die Fläche des Sees Dojransee? | 43 | km² |  | Q158077
+Natur | Wie groß ist die Fläche des Sees Vänern? | 5650 | km² |  | Q173596
+Natur | Wie groß ist die Fläche des Sees Nicaraguasee? | 8264 | km² |  | Q173862
+Natur | Wie groß ist die Fläche des Sees Kati Thanda–Lake Eyre? | 9300 | km² |  | Q179970
+Natur | Wie groß ist die Fläche des Sees Sewansee? | 1271 | km² |  | Q181932
+Natur | Wie groß ist die Fläche des Sees Maracaibo-See? | 13210 | km² |  | Q182137
+Natur | Wie groß ist die Fläche des Sees Vättern? | 1893 | km² |  | Q188195
+Natur | Wie groß ist die Fläche des Sees Mälaren? | 1072 | km² |  | Q184492
+Natur | Wie groß ist die Fläche des Sees Lago Trasimeno? | 128 | km² |  | Q188487
+Natur | Wie groß ist die Fläche des Sees Saimaa? | 4400 | km² |  | Q192770
+Natur | Wie groß ist die Fläche des Sees Tonle Sap? | 2700 | km² |  | Q199938
+Natur | Wie groß ist die Fläche des Sees Qinghai-See? | 4400 | km² |  | Q201294
+Natur | Wie groß ist die Fläche des Sees Chankasee? | 4190 | km² |  | Q201843
+Natur | Wie groß ist die Fläche des Sees Okeechobeesee? | 1890 | km² |  | Q202905
+Natur | Wie groß ist die Fläche des Sees Ilmensee? | 982 | km² |  | Q203462
+Natur | Wie groß ist die Fläche des Sees Skutarisee? | 265 | km² |  | Q203811
+Natur | Wie groß ist die Fläche des Sees Inarijärvi? | 1082 | km² |  | Q203137
+Natur | Wie groß ist die Fläche des Sees Prespasee? | 273 | km² |  | Q204392
+Natur | Wie groß ist die Fläche des Sees Lough Neagh? | 392 | km² |  | Q206942
+Natur | Wie groß ist die Fläche des Sees Poyang-See? | 5100 | km² |  | Q207690
+Natur | Wie groß ist die Fläche des Sees Loch Lomond? | 71 | km² |  | Q208926
+Natur | Wie groß ist die Fläche des Sees Mjøsa? | 369 | km² |  | Q212209
+Natur | Wie groß ist die Fläche des Sees Võrtsjärv? | 269 | km² |  | Q211516
+Natur | Wie groß ist die Fläche des Sees Mývatn? | 37 | km² |  | Q212051
+Natur | Wie groß ist die Fläche des Sees Hjälmaren? | 483 | km² |  | Q211425
+Natur | Wie groß ist die Fläche des Sees Saissansee? | 1860 | km² |  | Q216621
+Natur | Wie groß ist die Fläche des Sees Telezker See? | 233 | km² |  | Q217109
+Natur | Wie groß ist die Fläche des Sees Päijänne? | 1083 | km² |  | Q213769
+Natur | Wie groß ist die Fläche des Sees Dongting-See? | 4350 | km² |  | Q216083
+Natur | Wie groß ist die Fläche des Sees Zorkulsee? | 39 | km² |  | Q226748
+Natur | Wie groß ist die Fläche des Sees Manasarovar? | 395 | km² |  | Q233627
+Natur | Wie groß ist die Fläche des Sees Sarykamyschsee? | 3955 | km² |  | Q257416
+Natur | Wie groß ist die Fläche des Sees Managuasee? | 1042 | km² |  | Q272380
+Natur | Wie groß ist die Fläche des Sees Ammersee? | 47 | km² |  | Q265336
+Natur | Wie groß ist die Fläche des Sees Crater Lake? | 53 | km² |  | Q329266
+Natur | Wie groß ist die Fläche des Sees Nyos-See? | 2 | km² |  | Q332628
+Natur | Wie groß ist die Fläche des Sees Athabascasee? | 7850 | km² |  | Q272463
+Natur | Wie groß ist die Fläche des Sees Dal-See? | 20 | km² |  | Q325391
+Natur | Wie groß ist die Fläche des Sees Ülemiste-See? | 9 | km² |  | Q334761
+Natur | Wie groß ist die Fläche des Sees Þingvallavatn? | 83 | km² |  | Q335432
+Natur | Wie groß ist die Fläche des Sees Śniardwy? | 114 | km² |  | Q387256
+Natur | Wie groß ist die Fläche des Sees Poopó-See? | 1340 | km² |  | Q464945
+Natur | Wie groß ist die Fläche des Sees Westsee? | 6 | km² |  | Q502371
+Natur | Wie groß ist die Fläche des Sees Mwerusee? | 4650 | km² |  | Q504433
+Natur | Wie groß ist die Fläche des Sees Hulun-See? | 2399 | km² |  | Q537374
+Natur | Wie groß ist die Fläche des Sees Lago Buenos Aires / Lago General Carrera? | 1850 | km² |  | Q503842
+Natur | Wie groß ist die Fläche des Sees Nam Co? | 1920 | km² |  | Q651294
+Natur | Wie groß ist die Fläche des Sees Lac Alaotra? | 450 | km² |  | Q575679
+Natur | Wie groß ist die Fläche des Sees Bosten-See? | 1010 | km² |  | Q611206
+Natur | Wie groß ist die Fläche des Sees Manitobasee? | 4624 | km² |  | Q645901
+Natur | Wie groß ist die Fläche des Sees Bleder See? | 1 | km² |  | Q648902
+Bauwerke | Wie hoch ist Merdeka 118? | 679 | m |  | Q7969454
+Bauwerke | Wie hoch ist Fernsehturm Baku? | 310 | m |  | Q1407274
+Bauwerke | Wie hoch ist Lakhta Center? | 462 | m |  | Q4255374
+Bauwerke | Wie hoch ist Dharahara-Turm? | 62 | m |  | Q5269090
+Bauwerke | Wie hoch ist Abeno Harukas? | 300 | m |  | Q16318627
+Bauwerke | Wie hoch ist Landmark 81? | 462 | m |  | Q18640924
+Bauwerke | Wie hoch ist Empire State Building? | 457 | m |  | Q9188
+Bauwerke | Wie hoch ist Wells Fargo Plaza? | 302 | m |  | Q57767
+Bauwerke | Wie hoch ist N Seoul Tower? | 237 | m |  | Q69134
+Bauwerke | Wie hoch ist Triumph-Palace? | 264 | m |  | Q80367
+Bauwerke | Wie hoch ist Ocean Heights? | 310 | m |  | Q134124
+Bauwerke | Wie hoch ist Wuhan Greenland Center? | 476 | m |  | Q143235
+Bauwerke | Wie hoch ist Sapphire of Istanbul? | 261 | m |  | Q166882
+Bauwerke | Wie hoch ist Millennium Tower? | 202 | m |  | Q80495
+Bauwerke | Wie hoch ist The Center? | 346 | m |  | Q130478
+Bauwerke | Wie hoch ist Post Tower? | 162 | m |  | Q167195
+Bauwerke | Wie hoch ist Chow Tai Fook Center? | 530 | m |  | Q168575
+Bauwerke | Wie hoch ist Zentraler Fernsehturm Peking? | 405 | m |  | Q190377
+Bauwerke | Wie hoch ist Zhongguo Zun? | 528 | m |  | Q197833
+Bauwerke | Wie hoch ist Bahrain World Trade Center? | 240 | m |  | Q511612
+Bauwerke | Wie hoch ist Torre Moeve? | 248 | m |  | Q519568
+Bauwerke | Wie hoch ist Sieben Schwestern? | 136 | m |  | Q521935
+Bauwerke | Wie hoch ist One Raffles Place? | 280 | m |  | Q333305
+Bauwerke | Wie hoch ist Bank of America Plaza? | 312 | m |  | Q499486
+Bauwerke | Wie hoch ist One Canada Square? | 235 | m |  | Q503477
+Bauwerke | Wie hoch ist Burj Khalifa? | 830 | m |  | Q12495
+Bauwerke | Wie hoch ist 20 Exchange Place? | 226 | m |  | Q212831
+Bauwerke | Wie hoch ist 8 Spruce Street? | 300 | m |  | Q274916
+Bauwerke | Wie hoch ist Main Tower? | 200 | m |  | Q321291
+Bauwerke | Wie hoch ist Chrysler Building? | 252 | m |  | Q11274
+Bauwerke | Wie hoch ist One World Trade Center? | 541 | m |  | Q11245
+Bauwerke | Wie hoch ist Bitexco Financial Tower? | 266 | m |  | Q638512
+Bauwerke | Wie hoch ist Singer Building? | 187 | m |  | Q651362
+Bauwerke | Wie hoch ist Torre PwC? | 236 | m |  | Q651643
+Bauwerke | Wie hoch ist Keangnam Hanoi Landmark Tower? | 346 | m |  | Q609140
+Bauwerke | Wie hoch ist Fernsehturm Kairo? | 187 | m |  | Q614684
+Bauwerke | Wie hoch ist Edifício Copan? | 118 | m |  | Q632566
+Bauwerke | Wie hoch ist Four Times Square? | 246 | m |  | Q687413
+Bauwerke | Wie hoch ist Koryo Hotel? | 143 | m |  | Q702322
+Bauwerke | Wie hoch ist Aspire Tower? | 300 | m |  | Q737602
+Bauwerke | Wie hoch ist Avaz Twist Tower? | 172 | m |  | Q790278
+Bauwerke | Wie hoch ist BMW-Vierzylinder? | 101 | m |  | Q526963
+Bauwerke | Wie hoch ist Palacio Barolo? | 100 | m |  | Q571763
+Bauwerke | Wie hoch ist HSBC Tower? | 200 | m |  | Q572887
+Bauwerke | Wie hoch ist Mercury City Tower? | 339 | m |  | Q59483
+Bauwerke | Wie hoch ist U.S. Bank Tower? | 310 | m |  | Q57900
+Bauwerke | Wie hoch ist Tokyo Skytree? | 634 | m |  | Q57965
+Bauwerke | Wie hoch ist Jin Mao Tower? | 420 | m |  | Q80813
+Bauwerke | Wie hoch ist Petronas Towers? | 452 | m |  | Q83063
+Bauwerke | Wie hoch ist Taipei 101? | 508 | m |  | Q83101
+Bauwerke | Wie hoch ist New York World Building? | 107 | m |  | Q956198
+Bauwerke | Wie hoch ist Grand Lisboa? | 261 | m |  | Q1033099
+Bauwerke | Wie hoch ist 28 Liberty Street? | 248 | m |  | Q1050074
+Bauwerke | Wie hoch ist First Canadian Place? | 298 | m |  | Q1052475
+Bauwerke | Wie hoch ist SEG Plaza? | 292 | m |  | Q1368798
+Bauwerke | Wie hoch ist Fernsehturm Kiew? | 385 | m |  | Q1369185
+Bauwerke | Wie hoch ist Eurasia? | 309 | m |  | Q1374287
+Bauwerke | Wie hoch ist Campanile di Giotto? | 85 | m |  | Q1140023
+Bauwerke | Wie hoch ist Puerta de Europa? | 114 | m |  | Q1141262
+Bauwerke | Wie hoch ist Shimao International Plaza? | 333 | m |  | Q1161278
+Bauwerke | Wie hoch ist BT Tower? | 189 | m |  | Q797085
+Bauwerke | Wie hoch ist Trump World Tower? | 262 | m |  | Q844324
+Bauwerke | Wie hoch ist Hearst Tower? | 182 | m |  | Q859452
+Bauwerke | Wie hoch ist Sears-Tower? | 442 | m |  | Q29294
+Bauwerke | Wie hoch ist Four World Trade Center? | 298 | m |  | Q1351208
+Bauwerke | Wie hoch ist Torre Espacio? | 230 | m |  | Q1364354
+Bauwerke | Wie hoch ist Torre Picasso? | 157 | m |  | Q1364394
+Bauwerke | Wie hoch ist Fernsehturm Tallinn? | 314 | m |  | Q1365010
+Bauwerke | Wie hoch ist The Shard? | 244 | m |  | Q18536
+Bauwerke | Wie hoch ist Two Prudential Plaza? | 303 | m |  | Q1121971
+Bauwerke | Wie hoch ist Two World Trade Center? | 374 | m |  | Q1127212
+Bauwerke | Wie hoch ist Philadelphia City Hall? | 167 | m |  | Q1138183
+Bauwerke | Wie hoch ist Ryugyŏng Hot'el? | 323 | m |  | Q29272
+Bauwerke | Wie hoch ist Galataturm? | 63 | m |  | Q91274
+Bauwerke | Wie hoch ist Central Plaza? | 374 | m |  | Q112640
+Bauwerke | Wie hoch ist Prager Fernsehturm? | 216 | m |  | Q1413217
+Bauwerke | Wie hoch ist Turm Saint-Jacques? | 54 | m |  | Q1431547
+Bauwerke | Wie hoch ist Kingkey 100? | 442 | m |  | Q1470046
+Bauwerke | Wie hoch ist Shanghai World Financial Center? | 492 | m |  | Q80852
+Bauwerke | Wie hoch ist Bloomberg Tower? | 246 | m |  | Q875078
+Bauwerke | Wie hoch ist Vehicle Assembly Building? | 160 | m |  | Q901058
+Bauwerke | Wie hoch ist Mirante do Vale? | 170 | m |  | Q42258
+Bauwerke | Wie hoch ist HHHR Tower? | 317 | m |  | Q1470076
+Bauwerke | Wie hoch ist Tour First? | 231 | m |  | Q1509747
+Bauwerke | Wie hoch ist Gran Torre Santiago? | 300 | m |  | Q1542408
+Bauwerke | Wie hoch ist Al Yaqoub Tower? | 330 | m |  | Q1808295
+Bauwerke | Wie hoch ist The Torch? | 352 | m |  | Q1808317
+Bauwerke | Wie hoch ist Evolution Tower? | 255 | m |  | Q1985903
+Bauwerke | Wie hoch ist One57? | 306 | m |  | Q2023928
+Bauwerke | Wie hoch ist Dream Dubai Marina? | 425 | m |  | Q1165269
+Bauwerke | Wie hoch ist Fernsehturm Avala? | 205 | m |  | Q1258275
+Bauwerke | Wie hoch ist Elite Residence? | 381 | m |  | Q1330847
+Bauwerke | Wie hoch ist CN Tower? | 447 | m |  | Q134883
+Bauwerke | Wie hoch ist Columbia Center? | 295 | m |  | Q908703
+Bauwerke | Wie hoch ist CitySpire Center? | 248 | m |  | Q910101
+Bauwerke | Wie hoch ist Menara Telekom? | 310 | m |  | Q118214
+Bauwerke | Wie hoch ist Q1 Tower? | 322 | m |  | Q125846
+Bauwerke | Wie hoch ist The Plaza? | 76 | m |  | Q1066676
+Bauwerke | Wie hoch ist Comcast Center? | 297 | m |  | Q1113808
+Bauwerke | Wie hoch ist Sendemast Konstantynów? | 646 | m |  | Q1121720
+Bauwerke | Wie hoch ist Sujumbike-Turm? | 58 | m |  | Q2166466
+Bauwerke | Wie hoch ist Cœur Défense? | 161 | m |  | Q2349903
+Bauwerke | Wie hoch ist Tower 42? | 183 | m |  | Q1331574
+Bauwerke | Wie hoch ist 70 Pine Street? | 290 | m |  | Q262041
+Bauwerke | Wie hoch ist 7 World Trade Center? | 225 | m |  | Q270066
+Bauwerke | Wie hoch ist Shanghai Tower? | 632 | m |  | Q18547
+Bauwerke | Wie hoch ist Princess Tower? | 414 | m |  | Q19492
+Bauwerke | Wie hoch ist MetLife Building? | 246 | m |  | Q464482
+Bauwerke | Wie hoch ist Lotte World Tower? | 554 | m |  | Q494895
+Bauwerke | Wie hoch ist Edifício Itália? | 165 | m |  | Q170610
+Bauwerke | Wie hoch ist Fernsehturm Ostankino? | 540 | m |  | Q181324
+Bauwerke | Wie hoch ist Berliner Fernsehturm? | 368 | m |  | Q151356
+Bauwerke | Wie hoch ist Commerzbank Tower? | 300 | m |  | Q151765
+Bauwerke | Wie hoch ist Pirelli-Hochhaus? | 110 | m |  | Q920809
+Bauwerke | Wie hoch ist Texas Commerce Tower? | 305 | m |  | Q935919
+Bauwerke | Wie hoch ist Torre de Cristal? | 249 | m |  | Q953610
+Bauwerke | Wie hoch ist Aon Center? | 346 | m |  | Q271695
+Bauwerke | Wie hoch ist International Commerce Centre? | 484 | m |  | Q317034
+Bauwerke | Wie hoch ist 111 West 57th Street? | 435 | m |  | Q2631268
+Bauwerke | Wie hoch ist Hôtel Concorde La Fayette? | 137 | m |  | Q3142395
+Bauwerke | Wie hoch ist Abradsch al-Bait? | 607 | m |  | Q189476
+Bauwerke | Wie hoch ist Metropolitan Life Tower? | 213 | m |  | Q652452
+Bauwerke | Wie hoch ist Kingdom Centre? | 302 | m |  | Q656743
+Bauwerke | Wie hoch ist Tour Montparnasse? | 209 | m |  | Q323767
+Bauwerke | Wie hoch ist Bank of America Tower? | 366 | m |  | Q328505
+Bauwerke | Wie hoch ist China Central Television Headquarters? | 234 | m |  | Q754321
+Bauwerke | Wie hoch ist Fernsehturm Riga? | 368 | m |  | Q830319
+Bauwerke | Wie hoch ist Messeturm? | 256 | m |  | Q156198
+Bauwerke | Wie hoch ist Torre Glòries? | 144 | m |  | Q336246
+Bauwerke | Wie hoch ist Tuntex Sky Tower? | 323 | m |  | Q337631
+Bauwerke | Wie hoch ist 30 St Mary Axe? | 180 | m |  | Q191161
+Bauwerke | Wie hoch ist New York Times Tower? | 319 | m |  | Q192680
+Bauwerke | Wie hoch ist Trump International Hotel and Tower? | 423 | m |  | Q546221
+Bauwerke | Wie hoch ist Al Hamra Tower? | 412 | m |  | Q557933
+Bauwerke | Wie hoch ist Almas Tower? | 363 | m |  | Q838780
+Bauwerke | Wie hoch ist Zifeng Tower? | 316 | m |  | Q382121
+Bauwerke | Wie hoch ist Kulturpalast? | 230 | m |  | Q167566
+Bauwerke | Wie hoch ist Edifício do Banespa? | 161 | m |  | Q169420
+Bauwerke | Wie hoch ist Trump Tower? | 202 | m |  | Q868772
+Bauwerke | Wie hoch ist Mole Antonelliana? | 168 | m |  | Q201902
+Bauwerke | Wie hoch ist Turning Torso? | 190 | m |  | Q206435
+Bauwerke | Wie hoch ist Comcast Building? | 259 | m |  | Q680614
+Bauwerke | Wie hoch ist Sky Tower? | 328 | m |  | Q722125
+Bauwerke | Wie hoch ist Three World Trade Center? | 329 | m |  | Q941908
+Bauwerke | Wie hoch ist Citigroup Center? | 279 | m |  | Q391243
+Bauwerke | Wie hoch ist Cayan Tower? | 306 | m |  | Q391648
+Bauwerke | Wie hoch ist Guangzhou International Finance Center? | 440 | m |  | Q1043438
+Bauwerke | Wie hoch ist Pingan Finance Center? | 599 | m |  | Q1077308
+Bauwerke | Wie hoch ist Bank of China Tower? | 367 | m |  | Q214855
+Bauwerke | Wie hoch ist 23 Marina? | 392 | m |  | Q216264
+Bauwerke | Wie hoch ist Mode Gakuen Cocoon Tower? | 204 | m |  | Q1030463
+Bauwerke | Wie hoch ist Yokohama Landmark Tower? | 296 | m |  | Q587108
+Bauwerke | Wie hoch ist Gonbad-e Qabus? | 53 | m |  | Q606763
+Bauwerke | Wie hoch ist Rose Tower? | 333 | m |  | Q648338
+Bauwerke | Wie hoch ist Grande Arche? | 111 | m |  | Q216357
+Bauwerke | Wie hoch ist Transamerica Pyramid? | 260 | m |  | Q216865
+Bauwerke | Wie hoch ist Seagram Building? | 157 | m |  | Q737484
+Bauwerke | Wie hoch ist Menara Kuala Lumpur? | 421 | m |  | Q745016
+Bauwerke | Wie hoch ist Woolworth Building? | 241 | m |  | Q217652
+Bauwerke | Wie hoch ist 875 North Michigan Avenue? | 344 | m |  | Q217727
+Bauwerke | Wie hoch ist 40 Wall Street? | 284 | m |  | Q218305
+Bauwerke | Wie hoch ist Oriental Pearl Tower? | 468 | m |  | Q223207
+Bauwerke | Wie hoch ist 432 Park Avenue? | 426 | m |  | Q233940
+Bauwerke | Wie hoch ist Shun Hing Square? | 384 | m |  | Q236201
+Bauwerke | Wie hoch ist CITIC Plaza? | 390 | m |  | Q245246
+Film | In welchem Jahr kam der Film „Die zwölf Geschworenen“ heraus? | 1957 | Jahr |  | Q2345
+Film | In welchem Jahr kam der Film „Slumdog Millionär“ heraus? | 2008 | Jahr |  | Q125076
+Film | In welchem Jahr kam der Film „Star Wars: Das Erwachen der Macht“ heraus? | 2015 | Jahr |  | Q6074
+Film | In welchem Jahr kam der Film „Der Pate III“ heraus? | 1990 | Jahr |  | Q202326
+Film | In welchem Jahr kam der Film „Jäger des verlorenen Schatzes“ heraus? | 1981 | Jahr |  | Q174284
+Film | In welchem Jahr kam der Film „Alice im Wunderland“ heraus? | 2010 | Jahr |  | Q174385
+Film | In welchem Jahr kam der Film „Vom Winde verweht“ heraus? | 1939 | Jahr |  | Q2875
+Film | In welchem Jahr kam der Film „V wie Vendetta“ heraus? | 2005 | Jahr |  | Q5890
+Film | In welchem Jahr kam der Film „Die Mumie“ heraus? | 1999 | Jahr |  | Q202508
+Film | In welchem Jahr kam der Film „James Bond 007: Skyfall“ heraus? | 2012 | Jahr |  | Q4941
+Film | In welchem Jahr kam der Film „Krieg der Sterne“ heraus? | 1977 | Jahr |  | Q17738
+Film | In welchem Jahr kam der Film „Ist das Leben nicht schön?“ heraus? | 1946 | Jahr |  | Q204191
+Film | In welchem Jahr kam der Film „Uhrwerk Orange“ heraus? | 1971 | Jahr |  | Q181086
+Film | In welchem Jahr kam der Film „Der mit dem Wolf tanzt“ heraus? | 1990 | Jahr |  | Q20456
+Film | In welchem Jahr kam der Film „Black Swan“ heraus? | 2010 | Jahr |  | Q180214
+Film | In welchem Jahr kam der Film „Iron Man 2“ heraus? | 2010 | Jahr |  | Q205028
+Film | In welchem Jahr kam der Film „Das Leben ist schön“ heraus? | 1997 | Jahr |  | Q19355
+Film | In welchem Jahr kam der Film „GoodFellas – Drei Jahrzehnte in der Mafia“ heraus? | 1990 | Jahr |  | Q42047
+Film | In welchem Jahr kam der Film „Der Herr der Ringe: Die Rückkehr des Königs“ heraus? | 2003 | Jahr |  | Q131074
+Film | In welchem Jahr kam der Film „Der Herr der Ringe: Die Gefährten“ heraus? | 2001 | Jahr |  | Q127367
+Film | In welchem Jahr kam der Film „Inception“ heraus? | 2010 | Jahr |  | Q25188
+Film | In welchem Jahr kam der Film „Indiana Jones und der Tempel des Todes“ heraus? | 1984 | Jahr |  | Q179215
+Film | In welchem Jahr kam der Film „Ben Hur“ heraus? | 1959 | Jahr |  | Q180098
+Film | In welchem Jahr kam der Film „Avatar – Aufbruch nach Pandora“ heraus? | 2009 | Jahr |  | Q24871
+Film | In welchem Jahr kam der Film „Casablanca“ heraus? | 1942 | Jahr |  | Q132689
+Film | In welchem Jahr kam der Film „Prestige – Die Meister der Magie“ heraus? | 2006 | Jahr |  | Q46551
+Film | In welchem Jahr kam der Film „Star Wars: Episode III – Die Rache der Sith“ heraus? | 2005 | Jahr |  | Q42051
+Film | In welchem Jahr kam der Film „Das Schweigen der Lämmer“ heraus? | 1991 | Jahr |  | Q133654
+Film | In welchem Jahr kam der Film „Zwei glorreiche Halunken“ heraus? | 1966 | Jahr |  | Q41483
+Film | In welchem Jahr kam der Film „Der englische Patient“ heraus? | 1996 | Jahr |  | Q63026
+Film | In welchem Jahr kam der Film „Iron Man 3“ heraus? | 2013 | Jahr |  | Q209538
+Film | In welchem Jahr kam der Film „300“ heraus? | 2007 | Jahr |  | Q131390
+Film | In welchem Jahr kam der Film „Scarface“ heraus? | 1983 | Jahr |  | Q47075
+Film | In welchem Jahr kam der Film „Troja“ heraus? | 2004 | Jahr |  | Q186587
+Film | In welchem Jahr kam der Film „Pirates of the Caribbean – Fremde Gezeiten“ heraus? | 2011 | Jahr |  | Q183555
+Film | In welchem Jahr kam der Film „Reservoir Dogs – Wilde Hunde“ heraus? | 1992 | Jahr |  | Q72962
+Film | In welchem Jahr kam der Film „Brokeback Mountain“ heraus? | 2005 | Jahr |  | Q160618
+Film | In welchem Jahr kam der Film „The Social Network“ heraus? | 2010 | Jahr |  | Q185888
+Film | In welchem Jahr kam der Film „Shining“ heraus? | 1980 | Jahr |  | Q186341
+Film | In welchem Jahr kam der Film „Die Tribute von Panem – The Hunger Games“ heraus? | 2012 | Jahr |  | Q212965
+Film | In welchem Jahr kam der Film „Lawrence von Arabien“ heraus? | 1962 | Jahr |  | Q228186
+Film | In welchem Jahr kam der Film „Der Pate“ heraus? | 1972 | Jahr |  | Q47703
+Film | In welchem Jahr kam der Film „Meine Lieder – meine Träume“ heraus? | 1965 | Jahr |  | Q60072
+Film | In welchem Jahr kam der Film „James Bond – 007 jagt Dr. No“ heraus? | 1962 | Jahr |  | Q102754
+Film | In welchem Jahr kam der Film „Der Hobbit: Eine unerwartete Reise“ heraus? | 2012 | Jahr |  | Q80379
+Film | In welchem Jahr kam der Film „Stirb langsam“ heraus? | 1988 | Jahr |  | Q105598
+Film | In welchem Jahr kam der Film „Die Brücke am Kwai“ heraus? | 1957 | Jahr |  | Q188718
+Film | In welchem Jahr kam der Film „Matrix“ heraus? | 1999 | Jahr |  | Q83495
+Film | In welchem Jahr kam der Film „Die Truman Show“ heraus? | 1998 | Jahr |  | Q214801
+Film | In welchem Jahr kam der Film „Captain America – The First Avenger“ heraus? | 2011 | Jahr |  | Q275120
+Film | In welchem Jahr kam der Film „Fluch der Karibik“ heraus? | 2003 | Jahr |  | Q46717
+Film | In welchem Jahr kam der Film „Der weiße Hai“ heraus? | 1975 | Jahr |  | Q189505
+Film | In welchem Jahr kam der Film „Zurück in die Zukunft“ heraus? | 1985 | Jahr |  | Q91540
+Film | In welchem Jahr kam der Film „Harry Potter und die Heiligtümer des Todes – Teil 1“ heraus? | 2010 | Jahr |  | Q161678
+Film | In welchem Jahr kam der Film „Harry Potter und der Halbblutprinz“ heraus? | 2009 | Jahr |  | Q161687
+Film | In welchem Jahr kam der Film „Harry Potter und der Feuerkelch“ heraus? | 2005 | Jahr |  | Q102225
+Film | In welchem Jahr kam der Film „Zurück in die Zukunft II“ heraus? | 1989 | Jahr |  | Q109331
+Film | In welchem Jahr kam der Film „Pirates of the Caribbean – Fluch der Karibik 2“ heraus? | 2006 | Jahr |  | Q161087
+Film | In welchem Jahr kam der Film „Harry Potter und der Orden des Phönix“ heraus? | 2007 | Jahr |  | Q102235
+Film | In welchem Jahr kam der Film „Die fabelhafte Welt der Amélie“ heraus? | 2001 | Jahr |  | Q484048
+Film | In welchem Jahr kam der Film „Pirates of the Caribbean – Am Ende der Welt“ heraus? | 2007 | Jahr |  | Q54274
+Film | In welchem Jahr kam der Film „Die sieben Samurai“ heraus? | 1954 | Jahr |  | Q189540
+Film | In welchem Jahr kam der Film „Dr. Seltsam oder: Wie ich lernte, die Bombe zu lieben“ heraus? | 1964 | Jahr |  | Q105702
+Film | In welchem Jahr kam der Film „Harry Potter und die Kammer des Schreckens“ heraus? | 2002 | Jahr |  | Q102244
+Film | In welchem Jahr kam der Film „Der Pianist“ heraus? | 2002 | Jahr |  | Q150804
+Film | In welchem Jahr kam der Film „James Bond 007: Casino Royale“ heraus? | 2006 | Jahr |  | Q151904
+Film | In welchem Jahr kam der Film „A Beautiful Mind – Genie und Wahnsinn“ heraus? | 2001 | Jahr |  | Q164103
+Film | In welchem Jahr kam der Film „Star Wars: Episode I – Die dunkle Bedrohung“ heraus? | 1999 | Jahr |  | Q165713
+Film | In welchem Jahr kam der Film „Terminator“ heraus? | 1984 | Jahr |  | Q162255
+Film | In welchem Jahr kam der Film „Harry Potter und der Gefangene von Askaban“ heraus? | 2004 | Jahr |  | Q102448
+Film | In welchem Jahr kam der Film „Der Herr der Ringe: Die zwei Türme“ heraus? | 2002 | Jahr |  | Q164963
+Film | In welchem Jahr kam der Film „Harry Potter und der Stein der Weisen“ heraus? | 2001 | Jahr |  | Q102438
+Film | In welchem Jahr kam der Film „Twilight – Bis(s) zum Morgengrauen“ heraus? | 2008 | Jahr |  | Q160071
+Film | In welchem Jahr kam der Film „Panzerkreuzer Potemkin“ heraus? | 1925 | Jahr |  | Q152350
+Film | In welchem Jahr kam der Film „The King’s Speech“ heraus? | 2010 | Jahr |  | Q160060
+Film | In welchem Jahr kam der Film „Spider-Man 2“ heraus? | 2004 | Jahr |  | Q190145
+Film | In welchem Jahr kam der Film „Der Soldat James Ryan“ heraus? | 1998 | Jahr |  | Q165817
+Film | In welchem Jahr kam der Film „2001: Odyssee im Weltraum“ heraus? | 1968 | Jahr |  | Q103474
+Film | In welchem Jahr kam der Film „Der große Diktator“ heraus? | 1940 | Jahr |  | Q109116
+Film | In welchem Jahr kam der Film „Alien – Das unheimliche Wesen aus einer fremden Welt“ heraus? | 1979 | Jahr |  | Q103569
+Film | In welchem Jahr kam der Film „Sieben“ heraus? | 1995 | Jahr |  | Q190908
+Film | In welchem Jahr kam der Film „Life of Pi: Schiffbruch mit Tiger“ heraus? | 2012 | Jahr |  | Q152780
+Film | In welchem Jahr kam der Film „Psycho“ heraus? | 1960 | Jahr |  | Q163038
+Film | In welchem Jahr kam der Film „Léon – Der Profi“ heraus? | 1994 | Jahr |  | Q484675
+Film | In welchem Jahr kam der Film „Django Unchained“ heraus? | 2012 | Jahr |  | Q571032
+Film | In welchem Jahr kam der Film „Der Club der toten Dichter“ heraus? | 1989 | Jahr |  | Q106316
+Film | In welchem Jahr kam der Film „Ein Herz und eine Krone“ heraus? | 1953 | Jahr |  | Q201293
+Film | In welchem Jahr kam der Film „Kevin – Allein zu Haus“ heraus? | 1990 | Jahr |  | Q105031
+Film | In welchem Jahr kam der Film „Der Hobbit: Smaugs Einöde“ heraus? | 2013 | Jahr |  | Q719915
+Film | In welchem Jahr kam der Film „Terminator 2 – Tag der Abrechnung“ heraus? | 1991 | Jahr |  | Q170564
+Film | In welchem Jahr kam der Film „Einer flog über das Kuckucksnest“ heraus? | 1975 | Jahr |  | Q171669
+Film | In welchem Jahr kam der Film „The Da Vinci Code – Sakrileg“ heraus? | 2006 | Jahr |  | Q160560
+Film | In welchem Jahr kam der Film „Departed – Unter Feinden“ heraus? | 2006 | Jahr |  | Q172975
+Film | In welchem Jahr kam der Film „Das Imperium schlägt zurück“ heraus? | 1980 | Jahr |  | Q181795
+Film | In welchem Jahr kam der Film „Die Verurteilten“ heraus? | 1994 | Jahr |  | Q172241
+Film | In welchem Jahr kam der Film „Star Wars: Episode II – Angriff der Klonkrieger“ heraus? | 2002 | Jahr |  | Q181069
+Film | In welchem Jahr kam der Film „Marvel’s The Avengers“ heraus? | 2012 | Jahr |  | Q182218
+Film | In welchem Jahr kam der Film „Die Rückkehr der Jedi-Ritter“ heraus? | 1983 | Jahr |  | Q181803
+Film | In welchem Jahr kam der Film „Blade Runner“ heraus? | 1982 | Jahr |  | Q184843
+Film | In welchem Jahr kam der Film „Der Pate – Teil II“ heraus? | 1974 | Jahr |  | Q184768
+Film | In welchem Jahr kam der Film „Manche mögen’s heiß“ heraus? | 1959 | Jahr |  | Q190086
+Film | In welchem Jahr kam der Film „Harry Potter und die Heiligtümer des Todes – Teil 2“ heraus? | 2011 | Jahr |  | Q232009
+Film | In welchem Jahr kam der Film „Schindlers Liste“ heraus? | 1993 | Jahr |  | Q483941
+Film | In welchem Jahr kam der Film „Spider-Man“ heraus? | 2002 | Jahr |  | Q484442
+Film | In welchem Jahr kam der Film „Interstellar“ heraus? | 2014 | Jahr |  | Q13417189
+Film | In welchem Jahr kam der Film „Avengers: Endgame“ heraus? | 2019 | Jahr |  | Q23781155
+Film | In welchem Jahr kam der Film „Parasite“ heraus? | 2019 | Jahr |  | Q61448040
+Film | In welchem Jahr kam der Film „Drei Caballeros“ heraus? | 1944 | Jahr |  | Q736731
+Film | In welchem Jahr kam der Film „The Return of the First Avenger“ heraus? | 2014 | Jahr |  | Q1765358
+Film | In welchem Jahr kam der Film „Drei Caballeros im Sambafieber“ heraus? | 1942 | Jahr |  | Q842306
+Film | In welchem Jahr kam der Film „The Revenant – Der Rückkehrer“ heraus? | 2015 | Jahr |  | Q18002795
+Film | In welchem Jahr kam der Film „Birdman oder (Die unverhoffte Macht der Ahnungslosigkeit)“ heraus? | 2014 | Jahr |  | Q13255497
+Film | In welchem Jahr kam der Film „The First Avenger: Civil War“ heraus? | 2016 | Jahr |  | Q18407657
+Film | In welchem Jahr kam der Film „Der Marsianer – Rettet Mark Watney“ heraus? | 2015 | Jahr |  | Q18547944
+Film | In welchem Jahr kam der Film „James Bond 007: Spectre“ heraus? | 2015 | Jahr |  | Q18602670
+Film | In welchem Jahr kam der Film „Deadpool“ heraus? | 2016 | Jahr |  | Q19347291
+Film | In welchem Jahr kam der Film „Thor: Tag der Entscheidung“ heraus? | 2017 | Jahr |  | Q22665878
+Film | In welchem Jahr kam der Film „Shape of Water – Das Flüstern des Wassers“ heraus? | 2017 | Jahr |  | Q26698156
+Film | In welchem Jahr kam der Film „Barbie“ heraus? | 2023 | Jahr |  | Q55436290
+Film | In welchem Jahr kam der Film „Joker“ heraus? | 2019 | Jahr |  | Q42759035
+Film | In welchem Jahr kam der Film „Green Book – Eine besondere Freundschaft“ heraus? | 2018 | Jahr |  | Q48673898
+Wirtschaft | In welchem Jahr wurde das Unternehmen Google gegründet? | 1998 | Jahr |  | Q95
+Wirtschaft | In welchem Jahr wurde das Unternehmen Juventus Turin gegründet? | 1897 | Jahr |  | Q1422
+Wirtschaft | In welchem Jahr wurde das Unternehmen Airbus SE gegründet? | 1998 | Jahr |  | Q2311
+Wirtschaft | In welchem Jahr wurde das Unternehmen Pan Am gegründet? | 1927 | Jahr |  | Q8681
+Wirtschaft | In welchem Jahr wurde das Unternehmen Deutsche Telekom gegründet? | 1995 | Jahr |  | Q9396
+Wirtschaft | In welchem Jahr wurde das Unternehmen BASF gegründet? | 1865 | Jahr |  | Q9401
+Wirtschaft | In welchem Jahr wurde das Unternehmen Amazon.com, Inc. gegründet? | 1994 | Jahr |  | Q3884
+Wirtschaft | In welchem Jahr wurde das Unternehmen Hermès gegründet? | 1837 | Jahr |  | Q843887
+Wirtschaft | In welchem Jahr wurde das Unternehmen Dunkin’ Donuts gegründet? | 1950 | Jahr |  | Q847743
+Wirtschaft | In welchem Jahr wurde das Unternehmen Adidas gegründet? | 1924 | Jahr |  | Q3895
+Wirtschaft | In welchem Jahr wurde das Unternehmen Dacia gegründet? | 1966 | Jahr |  | Q27460
+Wirtschaft | In welchem Jahr wurde das Unternehmen Dodge gegründet? | 1900 | Jahr |  | Q27564
+Wirtschaft | In welchem Jahr wurde das Unternehmen Carl’s Jr. gegründet? | 1941 | Jahr |  | Q1043486
+Wirtschaft | In welchem Jahr wurde das Unternehmen Comcast gegründet? | 1963 | Jahr |  | Q1113804
+Wirtschaft | In welchem Jahr wurde das Unternehmen Oppo Electronics gegründet? | 2004 | Jahr |  | Q2084900
+Wirtschaft | In welchem Jahr wurde das Unternehmen Alibaba Group gegründet? | 1999 | Jahr |  | Q1359568
+Wirtschaft | In welchem Jahr wurde das Unternehmen TV Azteca gegründet? | 1993 | Jahr |  | Q1281055
+Wirtschaft | In welchem Jahr wurde das Unternehmen Walt Disney Studios Motion Pictures gegründet? | 1953 | Jahr |  | Q1323594
+Wirtschaft | In welchem Jahr wurde das Unternehmen Orange gegründet? | 1988 | Jahr |  | Q1431486
+Wirtschaft | In welchem Jahr wurde das Unternehmen Supercell gegründet? | 2010 | Jahr |  | Q1438774
+Wirtschaft | In welchem Jahr wurde das Unternehmen Yandex gegründet? | 2000 | Jahr |  | Q5281
+Wirtschaft | In welchem Jahr wurde das Unternehmen Intel gegründet? | 1968 | Jahr |  | Q248
+Wirtschaft | In welchem Jahr wurde das Unternehmen Adobe gegründet? | 1982 | Jahr |  | Q11463
+Wirtschaft | In welchem Jahr wurde das Unternehmen Audi gegründet? | 1909 | Jahr |  | Q23317
+Wirtschaft | In welchem Jahr wurde das Unternehmen Tencent gegründet? | 1998 | Jahr |  | Q860580
+Wirtschaft | In welchem Jahr wurde das Unternehmen Mercedes-Benz gegründet? | 1926 | Jahr |  | Q36008
+Wirtschaft | In welchem Jahr wurde das Unternehmen Sun Microsystems gegründet? | 1982 | Jahr |  | Q14647
+Wirtschaft | In welchem Jahr wurde das Unternehmen McDonald’s gegründet? | 1940 | Jahr |  | Q38076
+Wirtschaft | In welchem Jahr wurde das Unternehmen Vivendi gegründet? | 1981 | Jahr |  | Q1127887
+Wirtschaft | In welchem Jahr wurde das Unternehmen Industrial and Commercial Bank of China gegründet? | 1984 | Jahr |  | Q26463
+Wirtschaft | In welchem Jahr wurde das Unternehmen Baidu gegründet? | 2000 | Jahr |  | Q14772
+Wirtschaft | In welchem Jahr wurde das Unternehmen AOL gegründet? | 1983 | Jahr |  | Q27585
+Wirtschaft | In welchem Jahr wurde das Unternehmen Google DeepMind gegründet? | 2010 | Jahr |  | Q15733006
+Wirtschaft | In welchem Jahr wurde das Unternehmen Neuralink gegründet? | 2016 | Jahr |  | Q29043471
+Wirtschaft | In welchem Jahr wurde das Unternehmen Alfa Romeo gegründet? | 1910 | Jahr |  | Q26921
+Wirtschaft | In welchem Jahr wurde das Unternehmen GMM Grammy gegründet? | 1983 | Jahr |  | Q4923294
+Wirtschaft | In welchem Jahr wurde das Unternehmen The Coca-Cola Company gegründet? | 1886 | Jahr |  | Q3295867
+Wirtschaft | In welchem Jahr wurde das Unternehmen Virgin Atlantic Airways gegründet? | 1984 | Jahr |  | Q32277
+Wirtschaft | In welchem Jahr wurde das Unternehmen Isuzu gegründet? | 1934 | Jahr |  | Q29803
+Wirtschaft | In welchem Jahr wurde das Unternehmen Carlsberg gegründet? | 1847 | Jahr |  | Q113215
+Wirtschaft | In welchem Jahr wurde das Unternehmen SpaceX gegründet? | 2002 | Jahr |  | Q193701
+Wirtschaft | In welchem Jahr wurde das Unternehmen WWE gegründet? | 1952 | Jahr |  | Q35339
+Wirtschaft | In welchem Jahr wurde das Unternehmen Sony gegründet? | 1946 | Jahr |  | Q41187
+Wirtschaft | In welchem Jahr wurde das Unternehmen Ford gegründet? | 1903 | Jahr |  | Q44294
+Wirtschaft | In welchem Jahr wurde das Unternehmen Kia Motors gegründet? | 1944 | Jahr |  | Q35349
+Wirtschaft | In welchem Jahr wurde das Unternehmen AT&T gegründet? | 2005 | Jahr |  | Q35476
+Wirtschaft | In welchem Jahr wurde das Unternehmen Sony Music gegründet? | 2009 | Jahr |  | Q56760250
+Wirtschaft | In welchem Jahr wurde das Unternehmen Vimeo gegründet? | 2004 | Jahr |  | Q156376
+Wirtschaft | In welchem Jahr wurde das Unternehmen LG Electronics gegründet? | 1958 | Jahr |  | Q162345
+Wirtschaft | In welchem Jahr wurde das Unternehmen ByteDance gegründet? | 2016 | Jahr |  | Q55606242
+Wirtschaft | In welchem Jahr wurde das Unternehmen Realme gegründet? | 2018 | Jahr |  | Q56275466
+Wirtschaft | In welchem Jahr wurde das Unternehmen Hulu gegründet? | 2007 | Jahr |  | Q1630304
+Wirtschaft | In welchem Jahr wurde das Unternehmen Warner Bros. Discovery gegründet? | 2022 | Jahr |  | Q107074885
+Wirtschaft | In welchem Jahr wurde das Unternehmen Samsung Electronics gegründet? | 1969 | Jahr |  | Q20718
+Wirtschaft | In welchem Jahr wurde das Unternehmen UNIQLO gegründet? | 1984 | Jahr |  | Q26070
+Wirtschaft | In welchem Jahr wurde das Unternehmen Jeep gegründet? | 1941 | Jahr |  | Q30113
+Wirtschaft | In welchem Jahr wurde das Unternehmen Dell gegründet? | 1989 | Jahr |  | Q30873
+Wirtschaft | In welchem Jahr wurde das Unternehmen Lenovo gegründet? | 1984 | Jahr |  | Q14799
+Wirtschaft | In welchem Jahr wurde das Unternehmen Tesla, Inc. gegründet? | 2003 | Jahr |  | Q478214
+Wirtschaft | In welchem Jahr wurde das Unternehmen Toyota gegründet? | 1937 | Jahr |  | Q53268
+Wirtschaft | In welchem Jahr wurde das Unternehmen Lamborghini gegründet? | 1948 | Jahr |  | Q35886
+Wirtschaft | In welchem Jahr wurde das Unternehmen Alphabet Inc. gegründet? | 2015 | Jahr |  | Q20800404
+Wirtschaft | In welchem Jahr wurde das Unternehmen Baskin-Robbins gegründet? | 1945 | Jahr |  | Q584601
+Wirtschaft | In welchem Jahr wurde das Unternehmen Oracle gegründet? | 1977 | Jahr |  | Q19900
+Wirtschaft | In welchem Jahr wurde das Unternehmen Mercedes-Benz Group gegründet? | 1998 | Jahr |  | Q27530
+Wirtschaft | In welchem Jahr wurde das Unternehmen Ferrari gegründet? | 1947 | Jahr |  | Q27586
+Wirtschaft | In welchem Jahr wurde das Unternehmen Heineken gegründet? | 1864 | Jahr |  | Q180855
+Wirtschaft | In welchem Jahr wurde das Unternehmen News Corporation gegründet? | 1980 | Jahr |  | Q185278
+Wirtschaft | In welchem Jahr wurde das Unternehmen Bridgestone gegründet? | 1931 | Jahr |  | Q179433
+Wirtschaft | In welchem Jahr wurde das Unternehmen Major League Soccer gegründet? | 1993 | Jahr |  | Q18543
+Wirtschaft | In welchem Jahr wurde das Unternehmen China Airlines gegründet? | 1959 | Jahr |  | Q51756
+Wirtschaft | In welchem Jahr wurde das Unternehmen Sharp gegründet? | 1912 | Jahr |  | Q53227
+Wirtschaft | In welchem Jahr wurde das Unternehmen Hitachi gegründet? | 1910 | Jahr |  | Q53238
+Wirtschaft | In welchem Jahr wurde das Unternehmen Levi Strauss & Co. gegründet? | 1853 | Jahr |  | Q127962
+Wirtschaft | In welchem Jahr wurde das Unternehmen Anthropic gegründet? | 2021 | Jahr |  | Q116758847
+Wirtschaft | In welchem Jahr wurde das Unternehmen Fiat gegründet? | 1899 | Jahr |  | Q27597
+Wirtschaft | In welchem Jahr wurde das Unternehmen WarnerMedia gegründet? | 1990 | Jahr |  | Q191715
+Wirtschaft | In welchem Jahr wurde das Unternehmen Sparta Prag gegründet? | 1893 | Jahr |  | Q193481
+Wirtschaft | In welchem Jahr wurde das Unternehmen Škoda Auto gegründet? | 1895 | Jahr |  | Q29637
+Wirtschaft | In welchem Jahr wurde das Unternehmen Rolex gegründet? | 1905 | Jahr |  | Q62288
+Wirtschaft | In welchem Jahr wurde das Unternehmen Fujitsu gegründet? | 1935 | Jahr |  | Q186394
+Wirtschaft | In welchem Jahr wurde das Unternehmen Xerox gegründet? | 1906 | Jahr |  | Q152433
+Wirtschaft | In welchem Jahr wurde das Unternehmen CSA Czech Airlines gegründet? | 1923 | Jahr |  | Q192653
+Wirtschaft | In welchem Jahr wurde das Unternehmen Norwegischer Rundfunk gegründet? | 1933 | Jahr |  | Q190238
+Wirtschaft | In welchem Jahr wurde das Unternehmen JPMorgan Chase gegründet? | 1968 | Jahr |  | Q192314
+Wirtschaft | In welchem Jahr wurde das Unternehmen Lancia gegründet? | 1906 | Jahr |  | Q35896
+Wirtschaft | In welchem Jahr wurde das Unternehmen Slavia Prag gegründet? | 1892 | Jahr |  | Q194393
+Wirtschaft | In welchem Jahr wurde das Unternehmen Canon gegründet? | 1937 | Jahr |  | Q62621
+Wirtschaft | In welchem Jahr wurde das Unternehmen Land Rover gegründet? | 1978 | Jahr |  | Q35907
+Wirtschaft | In welchem Jahr wurde das Unternehmen Maserati gegründet? | 1914 | Jahr |  | Q35962
+Wirtschaft | In welchem Jahr wurde das Unternehmen Canonical Ltd. gegründet? | 2004 | Jahr |  | Q39064
+Wirtschaft | In welchem Jahr wurde das Unternehmen Volvo Car Corporation gegründet? | 1927 | Jahr |  | Q215293
+Wirtschaft | In welchem Jahr wurde das Unternehmen General Motors gegründet? | 1908 | Jahr |  | Q81965
+Wirtschaft | In welchem Jahr wurde das Unternehmen American Express gegründet? | 1850 | Jahr |  | Q194360
+Wirtschaft | In welchem Jahr wurde das Unternehmen Rotten Tomatoes gegründet? | 1998 | Jahr |  | Q105584
+Wirtschaft | In welchem Jahr wurde das Unternehmen Michelin gegründet? | 1889 | Jahr |  | Q151107
+Wirtschaft | In welchem Jahr wurde das Unternehmen Bayer AG gegründet? | 1863 | Jahr |  | Q152051
+Wirtschaft | In welchem Jahr wurde das Unternehmen Pixar gegründet? | 1986 | Jahr |  | Q127552
+Wirtschaft | In welchem Jahr wurde das Unternehmen Pirelli gegründet? | 1872 | Jahr |  | Q207770
+Wirtschaft | In welchem Jahr wurde das Unternehmen ZTE gegründet? | 1985 | Jahr |  | Q136484
+Wirtschaft | In welchem Jahr wurde das Unternehmen Lidl gegründet? | 1973 | Jahr |  | Q151954
+Wirtschaft | In welchem Jahr wurde das Unternehmen Ericsson gegründet? | 1876 | Jahr |  | Q52618
+Wirtschaft | In welchem Jahr wurde das Unternehmen Texas Instruments gegründet? | 1930 | Jahr |  | Q193412
+Wirtschaft | In welchem Jahr wurde das Unternehmen Hewlett-Packard gegründet? | 1939 | Jahr |  | Q80978
+Wirtschaft | In welchem Jahr wurde das Unternehmen Siemens gegründet? | 1847 | Jahr |  | Q81230
+Wirtschaft | In welchem Jahr wurde das Unternehmen Saab gegründet? | 1937 | Jahr |  | Q219501
+Wirtschaft | In welchem Jahr wurde das Unternehmen Citigroup gegründet? | 1812 | Jahr |  | Q219508
+Wirtschaft | In welchem Jahr wurde das Unternehmen ASUS gegründet? | 1989 | Jahr |  | Q152864
+Wirtschaft | In welchem Jahr wurde das Unternehmen Total gegründet? | 1924 | Jahr |  | Q154037
+Wirtschaft | In welchem Jahr wurde das Unternehmen Viacom gegründet? | 2005 | Jahr |  | Q214346
+Wirtschaft | In welchem Jahr wurde das Unternehmen Berkshire Hathaway gegründet? | 1955 | Jahr |  | Q217583
+Wirtschaft | In welchem Jahr wurde das Unternehmen Vespa gegründet? | 1946 | Jahr |  | Q217673
+Wirtschaft | In welchem Jahr wurde das Unternehmen Televisa gegründet? | 1973 | Jahr |  | Q47099
+Wirtschaft | In welchem Jahr wurde das Unternehmen Huawei gegründet? | 1987 | Jahr |  | Q160120
+Wirtschaft | In welchem Jahr wurde das Unternehmen AMD gegründet? | 1969 | Jahr |  | Q128896
+Wirtschaft | In welchem Jahr wurde das Unternehmen Panasonic gegründet? | 1918 | Jahr |  | Q53247
+Wirtschaft | In welchem Jahr wurde das Unternehmen RCA Records gegründet? | 1901 | Jahr |  | Q202585
+Wirtschaft | In welchem Jahr wurde das Unternehmen Philips gegründet? | 1891 | Jahr |  | Q170416
+Wirtschaft | In welchem Jahr wurde das Unternehmen Bank of England gegründet? | 1694 | Jahr |  | Q183231
+Wirtschaft | In welchem Jahr wurde das Unternehmen Toshiba gegründet? | 1875 | Jahr |  | Q49125
+Wirtschaft | In welchem Jahr wurde das Unternehmen ExxonMobil gegründet? | 1882 | Jahr |  | Q156238
+Wirtschaft | In welchem Jahr wurde das Unternehmen NEC Corporation gegründet? | 1899 | Jahr |  | Q219203
+Wirtschaft | In welchem Jahr wurde das Unternehmen Puma SE gegründet? | 1948 | Jahr |  | Q157064
+Wirtschaft | In welchem Jahr wurde das Unternehmen Niederländische Ostindien-Kompanie gegründet? | 1602 | Jahr |  | Q159766
+Wirtschaft | In welchem Jahr wurde das Unternehmen Lehman Brothers gegründet? | 1850 | Jahr |  | Q212900
+Wirtschaft | In welchem Jahr wurde das Unternehmen Barclays gegründet? | 1690 | Jahr |  | Q245343
+Wirtschaft | In welchem Jahr wurde das Unternehmen Reuters gegründet? | 1851 | Jahr |  | Q130879
+Wirtschaft | In welchem Jahr wurde das Unternehmen 7-Eleven gegründet? | 1927 | Jahr |  | Q259340
+Wirtschaft | In welchem Jahr wurde das Unternehmen Groupe PSA gegründet? | 1976 | Jahr |  | Q275623
+Wirtschaft | In welchem Jahr wurde das Unternehmen Victoria’s Secret gegründet? | 1977 | Jahr |  | Q332477
+Wirtschaft | In welchem Jahr wurde das Unternehmen Gucci gegründet? | 1921 | Jahr |  | Q178516
+Wirtschaft | In welchem Jahr wurde das Unternehmen China Southern Airlines gegründet? | 1988 | Jahr |  | Q291090
+Wirtschaft | In welchem Jahr wurde das Unternehmen Lukoil gegründet? | 1991 | Jahr |  | Q329347
+Wirtschaft | In welchem Jahr wurde das Unternehmen Volvo gegründet? | 1927 | Jahr |  | Q163810
+Wirtschaft | In welchem Jahr wurde das Unternehmen Red Hat gegründet? | 1993 | Jahr |  | Q485593
+Wirtschaft | In welchem Jahr wurde das Unternehmen Wizz Air gegründet? | 2003 | Jahr |  | Q335147
+Wirtschaft | In welchem Jahr wurde das Unternehmen Accenture gegründet? | 2001 | Jahr |  | Q338825
+Wirtschaft | In welchem Jahr wurde das Unternehmen Pfizer gegründet? | 1849 | Jahr |  | Q206921
+Wirtschaft | In welchem Jahr wurde das Unternehmen Logitech gegründet? | 1981 | Jahr |  | Q223127
+Wirtschaft | In welchem Jahr wurde das Unternehmen Box Office Mojo gegründet? | 1999 | Jahr |  | Q223142
+Wirtschaft | In welchem Jahr wurde das Unternehmen BlackRock gegründet? | 1988 | Jahr |  | Q219635
+Wirtschaft | In welchem Jahr wurde das Unternehmen Stellantis North America gegründet? | 2009 | Jahr |  | Q181114
+Wirtschaft | In welchem Jahr wurde das Unternehmen Mitsubishi gegründet? | 1870 | Jahr |  | Q183275
+Wirtschaft | In welchem Jahr wurde das Unternehmen Cisco gegründet? | 1984 | Jahr |  | Q173395
+Wirtschaft | In welchem Jahr wurde das Unternehmen Petrobras gegründet? | 1953 | Jahr |  | Q210047
+Wirtschaft | In welchem Jahr wurde das Unternehmen Credit Suisse gegründet? | 1856 | Jahr |  | Q372657
+Wirtschaft | In welchem Jahr wurde das Unternehmen Air Liquide gegründet? | 1902 | Jahr |  | Q407448
+Wirtschaft | In welchem Jahr wurde das Unternehmen Guinness gegründet? | 1759 | Jahr |  | Q194297
+Wirtschaft | In welchem Jahr wurde das Unternehmen Chanel gegründet? | 1899 | Jahr |  | Q218115
+Wirtschaft | In welchem Jahr wurde das Unternehmen Alexa Internet gegründet? | 1996 | Jahr |  | Q230051
+Wirtschaft | In welchem Jahr wurde das Unternehmen Gazprom gegründet? | 1989 | Jahr |  | Q102673
+Wirtschaft | In welchem Jahr wurde das Unternehmen Volkswagen AG gegründet? | 1937 | Jahr |  | Q156578
+Wirtschaft | In welchem Jahr wurde das Unternehmen Reebok gegründet? | 1895 | Jahr |  | Q466183
+Wirtschaft | In welchem Jahr wurde das Unternehmen Verizon Communications gegründet? | 1983 | Jahr |  | Q467752
+Wirtschaft | In welchem Jahr wurde das Unternehmen Tata Motors gegründet? | 2024 | Jahr |  | Q188514
+Wirtschaft | In welchem Jahr wurde das Unternehmen Johnson & Johnson gegründet? | 1886 | Jahr |  | Q333718
+Wirtschaft | In welchem Jahr wurde das Unternehmen Morgan Stanley gegründet? | 1924 | Jahr |  | Q334204
+Wirtschaft | In welchem Jahr wurde das Unternehmen Nvidia gegründet? | 1993 | Jahr |  | Q182477
+Wirtschaft | In welchem Jahr wurde das Unternehmen Caterpillar gegründet? | 1925 | Jahr |  | Q459965
+Wirtschaft | In welchem Jahr wurde das Unternehmen H&M gegründet? | 1947 | Jahr |  | Q188326
+Wirtschaft | In welchem Jahr wurde das Unternehmen Unilever gegründet? | 1929 | Jahr |  | Q157062
+Wirtschaft | In welchem Jahr wurde das Unternehmen NASCAR gegründet? | 1948 | Jahr |  | Q233929
+Wirtschaft | In welchem Jahr wurde das Unternehmen Procter & Gamble gegründet? | 1837 | Jahr |  | Q212405
+Wirtschaft | In welchem Jahr wurde das Unternehmen Robert Bosch gegründet? | 1886 | Jahr |  | Q234021
+Wirtschaft | In welchem Jahr wurde das Unternehmen Rolls-Royce Motor Cars gegründet? | 1998 | Jahr |  | Q234803
+Wirtschaft | In welchem Jahr wurde das Unternehmen Sony Mobile gegründet? | 2001 | Jahr |  | Q376692
+Wirtschaft | In welchem Jahr wurde das Unternehmen Metro-Goldwyn-Mayer gegründet? | 1924 | Jahr |  | Q179200
+Wirtschaft | In welchem Jahr wurde das Unternehmen Thai Airways International gegründet? | 1960 | Jahr |  | Q188710
+Wirtschaft | In welchem Jahr wurde das Unternehmen Ajinomoto gegründet? | 1917 | Jahr |  | Q412826
+Wirtschaft | In welchem Jahr wurde das Unternehmen Christian Dior gegründet? | 1946 | Jahr |  | Q542767
+Wirtschaft | In welchem Jahr wurde das Unternehmen Nike gegründet? | 1964 | Jahr |  | Q483915
+Wirtschaft | In welchem Jahr wurde das Unternehmen Tesco gegründet? | 1919 | Jahr |  | Q487494
+Wirtschaft | In welchem Jahr wurde das Unternehmen PricewaterhouseCoopers gegründet? | 1998 | Jahr |  | Q488048
+Wirtschaft | In welchem Jahr wurde das Unternehmen Fuji Television gegründet? | 1959 | Jahr |  | Q744800
+Wirtschaft | In welchem Jahr wurde das Unternehmen HSBC gegründet? | 1865 | Jahr |  | Q190464
+Wirtschaft | In welchem Jahr wurde das Unternehmen Goldman Sachs gegründet? | 1869 | Jahr |  | Q193326
+Wirtschaft | In welchem Jahr wurde das Unternehmen Saudi Aramco gegründet? | 1932 | Jahr |  | Q679322
+Wirtschaft | In welchem Jahr wurde das Unternehmen Visa Inc. gegründet? | 1958 | Jahr |  | Q328840
+Wirtschaft | In welchem Jahr wurde das Unternehmen Delta Air Lines gegründet? | 1925 | Jahr |  | Q188920
+Wirtschaft | In welchem Jahr wurde das Unternehmen Domino’s Pizza gegründet? | 1960 | Jahr |  | Q839466
+Wirtschaft | In welchem Jahr wurde das Unternehmen Bank of America gegründet? | 1998 | Jahr |  | Q487907
+Wirtschaft | In welchem Jahr wurde das Unternehmen LVMH gegründet? | 1987 | Jahr |  | Q504998
+Wirtschaft | In welchem Jahr wurde das Unternehmen Qualcomm gegründet? | 1985 | Jahr |  | Q544847
+Wirtschaft | In welchem Jahr wurde das Unternehmen MyHeritage gegründet? | 2003 | Jahr |  | Q589757
+Wirtschaft | In welchem Jahr wurde das Unternehmen AstraZeneca gegründet? | 1913 | Jahr |  | Q731938
+Wirtschaft | In welchem Jahr wurde das Unternehmen DHL gegründet? | 1969 | Jahr |  | Q489815
+Wirtschaft | In welchem Jahr wurde das Unternehmen Southwest Airlines gegründet? | 1967 | Jahr |  | Q503308
+Wirtschaft | In welchem Jahr wurde das Unternehmen Mastercard gegründet? | 1966 | Jahr |  | Q489921
+Wirtschaft | In welchem Jahr wurde das Unternehmen CBC/Radio-Canada gegründet? | 1936 | Jahr |  | Q461761
+Wirtschaft | In welchem Jahr wurde das Unternehmen Eastman Kodak gegründet? | 1880 | Jahr |  | Q486269
