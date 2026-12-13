@@ -175,14 +175,7 @@ def run():
                 add(cat, f'Wie weit ist es Luftlinie von {a[0]} nach {b[0]}?', d, 'km', '', 'geo')
 
     print('Gewichte …')
-    qa = """SELECT ?x ?lab (MAX(?v) AS ?m) WHERE {
-      { SELECT ?x WHERE { hint:Query hint:optimizer "None" . ?x wdt:P171* wd:Q7377 . ?x wdt:P31 wd:Q16521 . ?x wikibase:sitelinks ?l . FILTER(?l >= 60) } ORDER BY DESC(?l) LIMIT 120 }
-      ?x p:P2067 ?st . ?st psn:P2067/wikibase:quantityAmount ?v . FILTER NOT EXISTS { ?st pq:P642 ?of }
-      ?x rdfs:label ?lab . FILTER(LANG(?lab) = "de") } GROUP BY ?x ?lab"""
-    animals = {qid(b['x']['value']): (b['lab']['value'], float(b['m']['value']), '', 0) for b in sparql(qa)}
-    for x, (lab, v, d, _) in animals.items():
-        if label_ok(lab) and 0.05 < v < 200000:
-            add('Gewichte', f'Wie schwer wird ein ausgewachsener {lab} ungefähr?' if False else f'Wie schwer ist ein ausgewachsenes Tier dieser Art: {lab}?', round(v, 1) if v < 10 else round(v), 'kg', '', x)
+    # Tiergewichte bei Wikidata sind oft Geburtsgewichte – deshalb nur Bauwerke und Schiffe.
     for x, (lab, v, d, _) in dated('VALUES ?t { wd:Q11446 wd:Q12518 wd:Q11303 wd:Q2811 wd:Q174736 } ?x wdt:P31 ?t .', 'P2067', 40, 150, normalized=True).items():
         if label_ok(lab) and 100 < v:
             add('Gewichte', f'Wie viel wiegt „{lab}“ ungefähr?', round(v / 1000), 't', '', x)
