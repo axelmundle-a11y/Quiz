@@ -283,10 +283,102 @@ button.mini{min-height:34px;padding:4px 12px;font-size:14px}
 .drange input[type=range]::-webkit-slider-runnable-track{background:none}
 .drange input[type=range]::-moz-range-track{background:none}
 .dscale{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+
+/* ===== GameNight: Navigation, Katalog, Spielabend, Verwaltung, Spielansicht ===== */
+.appbar .gnav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.gnav button{background:transparent;color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:700;min-height:40px;opacity:.85;cursor:pointer}
+.gnav button[aria-current=page]{background:rgba(255,255,255,.22);opacity:1}
+.gnav button:hover{opacity:1;outline:0;background:rgba(255,255,255,.14)}
+@media(max-width:700px){.appbar{flex-wrap:wrap;row-gap:4px}.appbar .s{display:none}.appbar .gnav{width:100%;margin:0;justify-content:space-between}.gnav button{padding:6px 10px;font-size:15px;min-height:38px}}
+.gfilter .chk label{white-space:nowrap}#vCsv{width:100%;font-family:inherit}
+.gfilter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.gfilter input{flex:1 1 220px;min-height:44px}
+.cchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+.cchips button{border:2px solid var(--c);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;min-height:36px;cursor:pointer}
+.cchips button[aria-pressed=true]{background:var(--c);color:#fff}
+.cchips button.all{--c:var(--primary)}
+.gcat{margin:0 0 28px}
+.gcat h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:1.25rem}
+.gcat h2::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c);flex:none}
+.gcat h2 small{font-weight:400;color:var(--mute);font-size:14px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.gt{position:relative;display:grid;gap:4px;align-content:start;text-align:left;padding:12px 12px 12px 16px;border-radius:12px;background:var(--surface);border:1px solid rgba(0,0,0,.08);color:var(--ink);font-weight:400;min-height:96px;cursor:pointer;overflow:hidden}
+.gt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.gt .nr{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.gt b{font-size:1.02rem;line-height:1.25}
+.gt small{font-size:13px;color:var(--mute);line-height:1.35}
+.gt .bd{position:absolute;right:8px;top:8px;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--c);color:#fff}
+.gt.soon{cursor:default;opacity:.62}
+.gt.soon .bd{background:transparent;color:var(--mute);border:1px solid currentColor}
+.gt:not(.soon):hover{outline:2px solid var(--c)}
+.gempty{color:var(--mute)}
+/* Spielabend & Verwaltung (hell, tabellarisch) */
+.ttable{width:100%;border-collapse:collapse;background:var(--surface);border-radius:12px;overflow:hidden}
+.ttable th,.ttable td{padding:10px;border-bottom:1px solid rgba(0,0,0,.08);text-align:left;vertical-align:middle}
+.ttable th{font-size:13px;color:var(--mute);font-weight:700;background:rgba(0,0,0,.03)}
+.ttable td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:1.2rem}
+.ttable input[type=text]{min-height:40px;width:100%}
+.ttable input[type=color]{width:44px;height:40px;padding:2px;border-radius:8px}
+.tbtns{display:flex;gap:6px;flex-wrap:wrap}.tbtns button{min-height:40px;min-width:44px;padding:6px 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.cols2{display:grid;gap:20px}@media(min-width:900px){.cols2{grid-template-columns:1fr 1fr;align-items:start}}
+.chk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 4px}.chk label{display:flex;gap:6px;align-items:center;font-weight:400;margin:0}
+.chk input{width:auto;min-height:0}
+.setgrid{display:grid;gap:4px 16px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.teamchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.teamchips span{background:var(--c);color:#fff;border-radius:999px;padding:4px 12px;font-weight:700}
+.rules{background:var(--card);border-radius:12px;padding:12px 16px;margin:12px 0}.rules ol{margin:6px 0 0;padding-left:20px}
+/* Dunkle Spielansicht */
+body.playing .appbar{display:none}
+body.playing{background:#0d1017}
+#play{min-height:100vh;background:#0d1017;color:#f4f4f6;display:flex;flex-direction:column;padding:12px clamp(12px,3vw,32px) 16px;gap:12px}
+#play .pTop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#play .pTop .pc{background:var(--c);color:#0d1017;font-weight:800;border-radius:999px;padding:4px 12px;font-size:14px}
+#play .pTop b{font-size:clamp(1.2rem,2.5vw,1.8rem)}
+#play .pTop .pr{color:#aab;font-size:1.05rem}
+#play .pTop .sp{flex:1}
+#play button{background:#232838;color:#f4f4f6;border:1px solid #3a4157;border-radius:10px;min-height:48px;padding:8px 16px;font-weight:700;font-size:1rem;cursor:pointer}
+#play button:hover{border-color:#8fa}
+#play button.pri{background:var(--c,#557e76);color:#0d1017;border-color:transparent}
+#play button.ghost{background:transparent}
+.ptimer{font-variant-numeric:tabular-nums;font-weight:800;font-size:clamp(1.4rem,3vw,2.2rem);min-width:3.2em;text-align:center;border-radius:12px;padding:2px 12px;background:#1b2030;border:2px solid #3a4157}
+.ptimer.low{border-color:#ff595e;color:#ff8a8d}
+.ptimer:empty{display:none}
+#pMain{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:0;text-align:center}
+.pq{font-size:clamp(1.6rem,4.2vw,3.4rem);font-weight:800;line-height:1.2;max-width:24em}
+.psub{font-size:clamp(1rem,2vw,1.4rem);color:#aab}
+.pimg{position:relative;width:min(100%,980px);height:min(62vh,760px);border-radius:16px;overflow:hidden;background:#05070b;border:2px solid #2a3044}
+.pimg img,.pimg canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none}
+.pimg canvas{image-rendering:pixelated}
+.pimg.zoom img{transition:transform 1s ease}
+.psol{font-size:clamp(1.8rem,5vw,3.8rem);font-weight:800;color:var(--c,#eca45e)}
+.psol small{display:block;font-size:.4em;color:#aab;font-weight:400}
+.phints{list-style:none;margin:0;padding:0;display:grid;gap:10px;width:min(100%,900px)}
+.phints li{background:#1b2030;border-left:6px solid var(--c);border-radius:10px;padding:14px 18px;font-size:clamp(1.2rem,2.8vw,2rem);text-align:left;animation:pin .35s ease}
+.phints li span{display:block;font-size:.55em;color:#aab;text-transform:uppercase;letter-spacing:.06em}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}}
+.pthumb{height:min(34vh,360px);border-radius:12px;max-width:100%}
+.pdots{display:flex;gap:6px}.pdots i{width:12px;height:12px;border-radius:50%;background:#3a4157}.pdots i.on{background:var(--c)}
+.pScore{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pScore div{background:#1b2030;border-top:5px solid var(--tc);border-radius:10px;padding:8px 18px;text-align:center;min-width:120px}
+.pScore div b{display:block;font-size:clamp(1.6rem,3.4vw,2.6rem);font-variant-numeric:tabular-nums}
+.pScore div span{font-size:15px;color:#cdd}
+.pScore div.lead{box-shadow:0 0 0 2px var(--tc)}
+.pCtl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding-top:10px;border-top:1px solid #262c3d}
+.pCtl .tb{border-color:var(--tc);border-width:2px}
+.pCtl .lbl{align-self:center;color:#aab}
+.pest{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));width:min(100%,900px)}
+.pest label{display:grid;gap:4px;text-align:left;color:#cdd;font-weight:700;border-top:4px solid var(--tc);background:#1b2030;border-radius:10px;padding:8px 10px;margin:0}
+.pest input{background:#0d1017;color:#fff;border:1px solid #3a4157;font-size:1.3rem;min-height:48px;border-radius:8px;padding:6px 10px}
+.pres{display:grid;gap:6px;width:min(100%,760px)}
+.pres div{display:flex;justify-content:space-between;gap:12px;background:#1b2030;border-left:6px solid var(--tc);border-radius:10px;padding:10px 16px;font-size:clamp(1rem,2.2vw,1.4rem)}
+.pres div.win{background:#24302a}
+.pfin{display:grid;gap:8px;width:min(100%,620px)}
+.pfin div{display:flex;justify-content:space-between;background:#1b2030;border-left:8px solid var(--tc);border-radius:10px;padding:12px 18px;font-size:clamp(1.2rem,3vw,2rem);font-weight:800}
+.pnote{color:#aab;font-size:14px}
 </style>
 </head>
 <body>
-<header class="appbar" id="appbar" title="Zur Übersicht" style="cursor:pointer"><img class="ic" src="favicon.svg" alt="" aria-hidden="true"><div><div class="t">Spieleabend</div><div class="s">Ratespiele für die ganze Runde – mitspielen per Handy</div></div></header>
+<header class="appbar" id="appbar" title="Zur Übersicht" style="cursor:pointer"><img class="ic" src="favicon.svg" alt="" aria-hidden="true"><div><div class="t">Spieleabend</div><div class="s">120 Spiele für die ganze Runde</div></div><nav class="gnav" aria-label="Hauptbereiche"><button data-nav="home" aria-current="page">Entdecken</button><button data-nav="abend">Spielabend</button><button data-nav="verw">Verwaltung</button></nav></header>
 
 <!-- ======== CONFIG: hier die Firebase-Daten eintragen ======== -->
 <script>
@@ -307,22 +399,91 @@ window.FIREBASE_CONFIG = {
 <section id="home" class="view wrap">
   <div class="homegrid">
     <div>
-      <h1>Spiele</h1>
-      <p class="lead">Such dir ein Spiel aus. Mitspielen geht ohne App: Die anderen treten mit ihrem Handy über einen QR-Code bei.</p>
-      <div class="games">
-        <button class="gametile" id="gWbi">
-          <img src="favicon.svg" alt="">
-          <span><b>Wer ist das?</b><small>Bilder-Ratespiel: Wer erkennt die Person zuerst? Mit Buzzer oder Antwort eintippen.</small></span>
-          <span class="go" aria-hidden="true">›</span>
-        </button>
-        <div class="gametile soon" aria-disabled="true">
-          <span class="ph2" aria-hidden="true">+</span>
-          <span><b>Weitere Spiele</b><small>folgen</small></span>
-        </div>
-      </div>
+      <h1>Entdecken</h1>
+      <p class="lead">Eine App, 120 Spiele für den Spieleabend. Spiele mit dem Schild <b>Spielbereit</b> kannst du schon starten – die anderen folgen nach und nach.</p>
+      <div class="gfilter"><input id="gSearch" type="search" placeholder="Spiel suchen …" aria-label="Spiel suchen"><span class="chk" style="margin:0"><label><input type="checkbox" id="gOnlyReady"> nur spielbereite</label></span></div>
+      <div class="cchips" id="gChips" role="group" aria-label="Kategorien"></div>
+      <div id="catalog"></div>
+      <button id="gWbi" hidden>Wer ist das?</button>
     </div>
     <aside class="card" id="acctCard" aria-live="polite"></aside>
   </div>
+</section>
+
+<section id="abend" class="view wrap" hidden>
+  <h1 style="color:var(--primary);margin:clamp(10px,3vw,32px) 0 6px">Spielabend</h1>
+  <p class="lead">Teams und Punkte für den ganzen Abend. Alle Spiele, die auf einem Gerät mit Spielleitung laufen, zählen hier zusammen.</p>
+  <div class="cols2">
+    <div class="card">
+      <h2>Teams</h2>
+      <table class="ttable"><thead><tr><th style="width:56px">Farbe</th><th>Name</th><th style="text-align:right">Punkte</th><th>Korrigieren</th></tr></thead><tbody id="teamRows"></tbody></table>
+      <div class="row"><button id="teamAdd">+ Team hinzufügen</button><button id="teamZero">Punkte auf 0</button><button id="teamReset">Neuer Abend</button></div>
+      <p class="note">Tipp: Statt Teams könnt ihr auch einzelne Personen eintragen. Für Spiele mit Handys (z. B. „Wer ist das?“) treten alle einzeln über den QR-Code bei.</p>
+    </div>
+    <div class="card">
+      <h2>Gespielt heute</h2>
+      <ul class="lastg" id="abendLog"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="verw" class="view wrap" hidden>
+  <h1 style="color:var(--primary);margin:clamp(10px,3vw,32px) 0 6px">Verwaltung</h1>
+  <p class="lead">Die Inhaltsbibliothek, aus der alle Spiele schöpfen.</p>
+  <div class="cols2">
+    <div class="card">
+      <h2>Personen &amp; Bilder</h2>
+      <p id="vPers" class="muted">Wird gezählt …</p>
+      <p>Genutzt von: Wer ist das?, Wer bin ich?, Pixelquiz, Bilderzoom. Fotos kommen zur Laufzeit aus Wikipedia (freie Lizenzen), Hinweise aus Wikidata.</p>
+      <div class="row"><button id="vLibReload">Bibliothek neu laden</button></div>
+    </div>
+    <div class="card">
+      <h2>Schätzfragen</h2>
+      <p id="vEst" class="muted">Wird gezählt …</p>
+      <p>Genutzt von: Schätzmeister, Jahreszahlenquiz, Einwohnerquiz. Die Zahlen kommen aus Wikidata und werden jeden Monat automatisch aktualisiert.</p>
+      <label for="vCsv">Eigene Schätzfragen (CSV) – eine Frage pro Zeile: <code>Frage;Antwort;Einheit</code></label>
+      <textarea id="vCsv" rows="6" placeholder="Wie viele Stufen hat der Kirchturm?;84;Stufen&#10;Wann wurde unsere Gemeinde gegründet?;1453;Jahr"></textarea>
+      <div class="row"><button id="vCsvFile">CSV-Datei laden …</button><input type="file" id="vCsvIn" accept=".csv,.txt,text/csv,text/plain" hidden><button class="pri" id="vCsvSave">Speichern</button></div>
+      <p class="note" id="vCsvNote">Eigene Fragen werden nur auf diesem Gerät gespeichert.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <h2>Quellen &amp; Rechte</h2>
+    <table class="ttable"><thead><tr><th>Inhalt</th><th>Quelle</th><th>Lizenz</th></tr></thead><tbody>
+      <tr><td>Personen, Hinweise, Schätzzahlen</td><td>Wikidata</td><td>CC0</td></tr>
+      <tr><td>Fotos</td><td>Wikipedia / Wikimedia Commons (nur zur Laufzeit angezeigt)</td><td>je Bild, meist CC BY-SA</td></tr>
+      <tr><td>Bekanntheit (Schwierigkeit)</td><td>Wikipedia-Seitenaufrufe</td><td>CC0</td></tr>
+      <tr><td>Eigene Fragen</td><td>von dir eingetragen</td><td>deine</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section id="gsetup" class="view wrap" hidden>
+  <p style="margin:12px 0 0"><button class="linkbtn" id="gsBack">‹ Alle Spiele</button></p>
+  <div class="cols2" style="margin-top:8px">
+    <div>
+      <p class="muted" id="gsCat" style="margin:0"></p>
+      <h1 id="gsTitle" style="color:var(--primary);margin:2px 0 6px"></h1>
+      <p class="lead" id="gsDesc"></p>
+      <div class="rules" id="gsRules"></div>
+    </div>
+    <div class="card">
+      <h2>Einstellungen</h2>
+      <div id="gsOpts"></div>
+      <p style="font-weight:700;margin:16px 0 0">Teams</p>
+      <div class="teamchips" id="gsTeams"></div>
+      <button class="linkbtn" id="gsTeamEdit">Teams bearbeiten</button>
+      <button class="pri" id="gsStart" style="width:100%;margin-top:16px;min-height:56px;font-size:1.15rem">Spiel starten</button>
+      <p class="note" id="gsNote" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="play" class="view" hidden>
+  <div class="pTop"><span class="pc" id="pCat"></span><b id="pTitle"></b><span class="pr" id="pRound"></span><span class="sp"></span><span class="ptimer" id="pTimer" aria-live="off"></span><button class="ghost" id="pFull">Vollbild</button><button class="ghost" id="pExit">Beenden</button></div>
+  <div id="pMain"></div>
+  <div class="pScore" id="pScore"></div>
+  <div class="pCtl" id="pCtl"></div>
 </section>
 
 <section id="start" class="view wrap" hidden>
@@ -567,7 +728,7 @@ let room = (params.get('raum') || '').toLowerCase().replace(/[^a-z0-9]/g, '').sl
 const vals = o => o && typeof o === 'object' ? o : {};
 const list = a => Array.isArray(a) ? a.filter(Boolean) : (a && typeof a === 'object' ? Object.values(a) : []);
 
-function show(id){ for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== id; window.scrollTo(0, 0); }
+function show(id){ for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== id; window.scrollTo(0, 0); try { markNav(id); } catch (e) {} }
 function setUrl(){ try { history.replaceState(null, '', base + '?raum=' + room); } catch (e) {} }
 
 let db = null, uid = null, TS = null, ACCT = null;
@@ -1743,6 +1904,552 @@ function paintDiff(){ const [a, b] = diffRange(); $('#diffLbl').textContent = a 
   $('#diffMin').addEventListener('input', () => on('min')); $('#diffMax').addEventListener('input', () => on('max'));
   paintDiff();
 })();
+
+/* =====================================================================
+   GameNight: Katalog (120 Spiele), Spielabend (Teams), Verwaltung,
+   gemeinsame Spielansicht für Spiele auf einem Gerät mit Spielleitung
+   ===================================================================== */
+var GN_CATS = [
+  ['Bilder & Erkennen', '#e76f51', [
+    ['001', 'Wer ist das?', 'Ein Foto wird langsam scharf – wer erkennt die Person zuerst? Buzzer am Handy.'],
+    ['002', 'Wer bin ich?', 'Hinweis für Hinweis zur gesuchten Person. Je früher geraten, desto mehr Punkte.'],
+    ['003', 'Pixelquiz', 'Das Foto startet grob verpixelt und wird Stufe für Stufe feiner.'],
+    ['004', 'Bilderzoom', 'Extremer Ausschnitt eines Fotos – es zoomt langsam heraus.'],
+    ['005', 'Kinderfoto-Quiz', 'Welcher Gast ist auf dem Kinderfoto?'],
+    ['006', 'Augenquiz', 'Nur die Augenpartie ist zu sehen. Wer ist es?'],
+    ['007', 'Logoquiz', 'Ausschnitte von Logos erkennen.'],
+    ['008', 'Flaggenquiz', 'Zu welchem Land gehört die Flagge?'],
+    ['009', 'Sehenswürdigkeiten', 'Bauwerk oder Ort auf dem Foto erkennen.'],
+    ['010', 'Silhouettenquiz', 'Nur der Umriss ist zu sehen.']]],
+  ['Wissen & Quiz', '#2a9d8f', [
+    ['011', 'Allgemeinwissen', 'Klassische Quizfragen aus allen Bereichen.'],
+    ['012', 'Millionenquiz', 'Vier Antworten, steigende Gewinnstufen und Joker.'],
+    ['013', 'Jeopardy', 'Kategorien mit Punktwerten – die Antwort ist gegeben, gesucht ist die Frage.'],
+    ['014', 'Familien-Duell', 'Was hat die Umfrage am häufigsten gesagt?'],
+    ['015', 'Jägerquiz', 'Ein Team gegen den „Jäger“ – wer ist schneller?'],
+    ['016', '1, 2 oder 3', 'Stellt euch auf das richtige Feld.'],
+    ['017', 'Richtig oder falsch', 'Stimmt die Aussage oder nicht?'],
+    ['018', 'Quizduell', 'Runden mit je drei Fragen aus einer Kategorie.'],
+    ['019', 'Buchstabenquiz', 'Die Antwort beginnt mit dem angezeigten Buchstaben.'],
+    ['020', 'Alles oder nichts', 'Punkte setzen – richtig verdoppelt, falsch ist alles weg.']]],
+  ['Schätzen & Zahlen', '#e9c46a', [
+    ['021', 'Schätzmeister', 'Schätzfragen mit Zahlen – das nächste Team gewinnt die Runde.'],
+    ['022', 'Höher oder tiefer', 'Ist der nächste Wert höher oder tiefer?'],
+    ['023', 'Preise schätzen', 'Was kostet das?'],
+    ['024', 'Jahreszahlenquiz', 'In welchem Jahr war das? Wer am nächsten dran ist, punktet.'],
+    ['025', 'Entfernungen', 'Wie weit ist es von A nach B?'],
+    ['026', 'Gewichte schätzen', 'Wie schwer ist das?'],
+    ['027', 'Einwohnerquiz', 'Wie viele Menschen leben in diesem Land oder dieser Stadt?'],
+    ['028', 'Rekordquiz', 'Größer, schneller, weiter – Rekorde schätzen.'],
+    ['029', 'Zeitgefühl', 'Stoppt nach genau 10 Sekunden – ohne Uhr.'],
+    ['030', 'Reihenfolge', 'Bringt die Dinge in die richtige Reihenfolge.']]],
+  ['Musik & Geräusche', '#9b5de5', [
+    ['031', 'Song erraten', 'Ein kurzer Ausschnitt – wie heißt der Titel?'],
+    ['032', 'Interpret erraten', 'Wer singt das?'],
+    ['033', 'Lied weitersingen', 'Die Musik stoppt – singt weiter.'],
+    ['034', 'Musikjahr', 'Aus welchem Jahr stammt der Song?'],
+    ['035', 'Musik-Zeitstrahl', 'Songs zeitlich richtig einordnen.'],
+    ['036', 'Geräuschequiz', 'Was ist das für ein Geräusch?'],
+    ['037', 'Tierstimmenquiz', 'Welches Tier ist das?'],
+    ['038', 'Filmmusikquiz', 'Zu welchem Film gehört die Musik?'],
+    ['039', 'Summen und raten', 'Einer summt, die anderen raten.'],
+    ['040', 'Song rückwärts', 'Ein Lied rückwärts abgespielt erkennen.']]],
+  ['Wort & Sprache', '#4d96ff', [
+    ['041', 'Tabu', 'Begriff erklären, ohne die verbotenen Wörter zu nennen.'],
+    ['042', 'Montagsmaler', 'Zeichnen, die anderen raten.'],
+    ['043', 'Pantomime', 'Darstellen ohne Worte.'],
+    ['044', 'Stadt, Land, Fluss', 'Zu jedem Buchstaben passende Begriffe finden.'],
+    ['045', 'Galgenmännchen', 'Buchstaben raten, bevor das Männchen hängt.'],
+    ['046', 'Worträtsel', 'Gesuchte Wörter knacken.'],
+    ['047', 'Buchstabensalat', 'Die Buchstaben ergeben ein Wort.'],
+    ['048', 'Wortkette', 'Das nächste Wort beginnt mit dem letzten Buchstaben.'],
+    ['049', '5-Sekunden-Regel', 'Drei Dinge in fünf Sekunden nennen.'],
+    ['050', 'Rückwärts sprechen', 'Wörter rückwärts sagen – und verstehen.']]],
+  ['Party & Kreativität', '#f15bb5', [
+    ['051', 'Lustige Antworten', 'Die witzigste Antwort gewinnt.'],
+    ['052', 'Falsche Antwort', 'Erfindet glaubhafte falsche Antworten.'],
+    ['053', 'Zwei Wahrheiten, eine Lüge', 'Welche Aussage ist gelogen?'],
+    ['054', 'Meme-Wettbewerb', 'Die beste Bildunterschrift.'],
+    ['055', 'PowerPoint-Karaoke', 'Unbekannte Folien spontan präsentieren.'],
+    ['056', 'Schlechte Erklärungen', 'Begriffe absichtlich schlecht erklären.'],
+    ['057', 'Emoji-Rätsel', 'Welcher Film oder Begriff steckt in den Emojis?'],
+    ['058', 'Stille Post Zeichnen', 'Abwechselnd zeichnen und beschreiben.'],
+    ['059', 'Ausreden erfinden', 'Die beste Ausrede gewinnt.'],
+    ['060', 'Geschichte weitererzählen', 'Reihum eine Geschichte fortsetzen.']]],
+  ['Gemeinschaft', '#00a6d6', [
+    ['061', 'Wer würde eher?', 'Alle zeigen auf die Person, die es am ehesten tun würde.'],
+    ['062', 'Entweder oder', 'Zwei Möglichkeiten – wofür entscheidet ihr euch?'],
+    ['063', 'Wie gut kennt ihr euch?', 'Was antwortet die andere Person?'],
+    ['064', 'Übereinstimmung', 'Gleiche Antworten geben Punkte.'],
+    ['065', 'Gruppenranking', 'Die Gruppe sortiert sich selbst.'],
+    ['066', 'Gemeinsamkeiten-Bingo', 'Findet Menschen, auf die das zutrifft.'],
+    ['067', 'Wer hat das geschrieben?', 'Anonyme Antworten zuordnen.'],
+    ['068', 'Minderheit gewinnt', 'Wer die seltenste Antwort gibt, punktet.'],
+    ['069', 'Herdentrieb', 'Wer mit der Mehrheit antwortet, punktet.'],
+    ['070', 'Geheime Mission', 'Jeder hat eine geheime Aufgabe für den Abend.']]],
+  ['Strategie & Bluff', '#8d6e9e', [
+    ['071', 'Werwolf', 'Das Dorf sucht die Werwölfe.'],
+    ['072', 'Mafia', 'Wer gehört zur Mafia?'],
+    ['073', 'Impostor', 'Einer kennt das Wort nicht – wer?'],
+    ['074', 'Undercover', 'Fast gleiche Begriffe – wer hat den anderen?'],
+    ['075', 'Spyfall', 'Der Spion kennt den Ort nicht.'],
+    ['076', 'Saboteur', 'Einer arbeitet heimlich gegen das Team.'],
+    ['077', 'Wörter verbinden', 'Ein Hinweis für mehrere Wörter.'],
+    ['078', 'Gefangenendilemma', 'Zusammenarbeiten oder verraten?'],
+    ['079', 'Bluff-Auktion', 'Bieten und bluffen.'],
+    ['080', 'Schatzverteilung', 'Wie wird die Beute verteilt?']]],
+  ['Reaktion & Minispiele', '#ff595e', [
+    ['081', 'Reaktionstest', 'Wer drückt am schnellsten?'],
+    ['082', 'Nicht drücken!', 'Nur beim richtigen Signal drücken.'],
+    ['083', 'Farbenspiel', 'Farbwort oder Schriftfarbe?'],
+    ['084', 'Memory', 'Paare finden.'],
+    ['085', 'Simon Says', 'Reihenfolge nachmachen.'],
+    ['086', 'Unterschiede finden', 'Was ist auf dem zweiten Bild anders?'],
+    ['087', 'Bildergedächtnis', 'Was war auf dem Bild?'],
+    ['088', 'Zahlen merken', 'Zahlenfolgen merken und eintippen.'],
+    ['089', 'Klickduell', 'Wer klickt am meisten?'],
+    ['090', 'Mathe-Blitz', 'Kopfrechnen auf Zeit.']]],
+  ['Themenwelten', '#6aa516', [
+    ['091', 'Fußballspieler-Quiz', 'Spieler erkennen.'],
+    ['092', 'Fußballkarriere', 'Welcher Spieler hatte diese Vereine?'],
+    ['093', 'Bundesliga-Zeitreise', 'Fragen zu früheren Bundesliga-Saisons.'],
+    ['094', 'Vereinswappenquiz', 'Wappen erkennen.'],
+    ['095', 'Geografie-Bilderquiz', 'Wo ist das?'],
+    ['096', 'Deutschlandquiz', 'Fragen rund um Deutschland.'],
+    ['097', 'Film- und Serienquiz', 'Fragen zu Filmen und Serien.'],
+    ['098', 'Videospielequiz', 'Fragen zu Videospielen.'],
+    ['099', 'Bibelquiz', 'Fragen zur Bibel.'],
+    ['100', 'Bibel oder erfunden?', 'Steht das in der Bibel?']]],
+  ['Bewegung & Teams', '#ff924c', [
+    ['101', 'Minute to Win It', 'Kleine Aufgaben in einer Minute.'],
+    ['102', 'Foto-Challenge', 'Fotoaufgaben lösen.'],
+    ['103', 'Schnitzeljagd', 'Hinweise und QR-Codes finden.'],
+    ['104', 'Aufgabenroulette', 'Das Rad bestimmt die Aufgabe.'],
+    ['105', 'Hol den Gegenstand', 'Wer bringt ihn zuerst?'],
+    ['106', 'Schere, Stein, Papier', 'Als Turnier.'],
+    ['107', 'Stopptanz', 'Musik stoppt – alle erstarren.'],
+    ['108', 'Bau-Challenge', 'Bauen nach Aufgabe.'],
+    ['109', 'Team-Olympiade', 'Stationen mit Punktetabelle.'],
+    ['110', 'Das Duell', 'Zwei treten gegeneinander an.']]],
+  ['Rätsel & Logik', '#577590', [
+    ['111', 'Black Stories', 'Rätselhafte Geschichten mit Ja/Nein-Fragen lösen.'],
+    ['112', 'Escape Room', 'Rätselketten mit Codes.'],
+    ['113', 'Logikrätsel', 'Knobeln mit eindeutiger Lösung.'],
+    ['114', 'Bilderrätsel', 'Rebus aus Bildern und Silben.'],
+    ['115', 'Connections', '16 Begriffe, vier Gruppen.'],
+    ['116', 'Welches passt nicht?', 'Das schwarze Schaf finden.'],
+    ['117', 'Was kommt als Nächstes?', 'Folgen fortsetzen.'],
+    ['118', 'Geheimcode', 'Verschlüsselte Nachrichten knacken.'],
+    ['119', 'Detektivspiel', 'Einen Fall lösen.'],
+    ['120', 'Das perfekte Alibi', 'Stimmen die Aussagen überein?']]]
+];
+var GN_READY = {'001': 'wbi', '002': 'hints', '003': 'pixel', '004': 'zoom', '021': 'est', '024': 'year', '027': 'pop'};
+var GN_GAMES = {};
+for (const [cat, col, games] of GN_CATS) for (const [nr, name, desc] of games) GN_GAMES[nr] = {nr, name, desc, cat, col};
+var GN_RULES = {
+  hints: ['Auf dem Bildschirm erscheint ein Hinweis zur gesuchten Person.', 'Wer die Person nennt, bekommt Punkte – nach dem 1. Hinweis 5, danach jeweils einen weniger.', 'Die Spielleitung deckt weitere Hinweise auf, löst auf und gibt die Punkte dem richtigen Team.'],
+  pixel: ['Das Foto startet grob verpixelt und wird immer feiner.', 'Wer die Person zuerst nennt, bekommt Punkte – je gröber das Bild, desto mehr (5 bis 1).', 'Die Spielleitung löst auf und gibt die Punkte dem richtigen Team.'],
+  zoom: ['Zu sehen ist nur ein kleiner Ausschnitt des Fotos – Bild für Bild zoomt es heraus.', 'Wer die Person zuerst nennt, bekommt Punkte – je näher dran, desto mehr (5 bis 1).', 'Die Spielleitung löst auf und gibt die Punkte dem richtigen Team.'],
+  est: ['Eine Frage mit einer Zahl als Antwort erscheint.', 'Jedes Team schätzt – die Spielleitung trägt die Schätzungen ein.', 'Das Team am nächsten dran bekommt 3 Punkte, bei weniger als 5 % Abweichung 2 Bonuspunkte.'],
+  year: ['Gesucht ist eine Jahreszahl.', 'Jedes Team schätzt – die Spielleitung trägt die Jahre ein.', 'Das Team am nächsten dran bekommt 3 Punkte, wer genau trifft 2 Bonuspunkte.'],
+  pop: ['Wie viele Einwohner hat das Land oder die Stadt?', 'Jedes Team schätzt – Eingaben wie „3,5 Mio“ gehen auch.', 'Das Team am nächsten dran bekommt 3 Punkte, bei weniger als 5 % Abweichung 2 Bonuspunkte.']
+};
+var GN_GROUPS = ['Film & TV', 'Musik', 'Sport', 'Politik & Gesellschaft', 'Geschichte', 'Internet & Sonstige'];
+var GN_COLORS = ['#3a86ff', '#ff4d4f', '#2a9d8f', '#f4a261', '#9b5de5', '#f15bb5', '#8ac926', '#00bbf9'];
+
+/* ---------- Navigation ---------- */
+function markNav(id){
+  const map = {home: 'home', start: 'home', gsetup: 'home', abend: 'abend', verw: 'verw'};
+  for (const b of document.querySelectorAll('.gnav button')) b.setAttribute('aria-current', map[id] === b.dataset.nav ? 'page' : 'false');
+  const g = document.querySelector('.gnav'); if (g) g.hidden = !!role || id === 'host' || id === 'player';
+  document.body.classList.toggle('playing', id === 'play');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.gnav button'); if (!b) return;
+  e.stopPropagation();
+  const v = b.dataset.nav;
+  if (v === 'abend') renderTeams();
+  if (v === 'verw') renderVerw();
+  show(v);
+}, true);
+
+/* ---------- Katalog ---------- */
+var gnCat = ls.get('gn-cat', '');
+function renderCatalog(){
+  const q = normA($('#gSearch').value), only = $('#gOnlyReady').checked;
+  $('#gChips').innerHTML = `<button class="all" aria-pressed="${!gnCat}" data-gc="">Alle</button>` + GN_CATS.map(([c, col]) => `<button style="--c:${col}" aria-pressed="${gnCat === c}" data-gc="${esc(c)}">${esc(c)}</button>`).join('');
+  let html = '', n = 0;
+  for (const [cat, col, games] of GN_CATS) {
+    if (gnCat && gnCat !== cat) continue;
+    const list = games.filter(([nr, name, desc]) => (!only || GN_READY[nr]) && (!q || normA(nr + ' ' + name + ' ' + desc).includes(q)));
+    if (!list.length) continue;
+    n += list.length;
+    const ready = games.filter(g => GN_READY[g[0]]).length;
+    html += `<section class="gcat" style="--c:${col}"><h2>${esc(cat)} <small>${ready ? ready + ' von 10 spielbereit' : '10 Spiele'}</small></h2><div class="ggrid">` +
+      list.map(([nr, name, desc]) => { const r = !!GN_READY[nr];
+        return `<button class="gt${r ? '' : ' soon'}" data-g="${nr}" ${r ? '' : 'aria-disabled="true"'}><span class="nr">${nr}</span><b>${esc(name)}</b><small>${esc(desc)}</small><span class="bd">${r ? 'Spielbereit' : 'folgt'}</span></button>`; }).join('') + '</div></section>';
+  }
+  $('#catalog').innerHTML = html || '<p class="gempty">Kein Spiel gefunden.</p>';
+}
+$('#gSearch').addEventListener('input', renderCatalog);
+$('#gOnlyReady').checked = !!ls.get('gn-only', false);
+$('#gOnlyReady').addEventListener('change', e => { ls.set('gn-only', e.target.checked); renderCatalog(); });
+$('#gChips').addEventListener('click', e => { const b = e.target.closest('[data-gc]'); if (!b) return; gnCat = b.dataset.gc; ls.set('gn-cat', gnCat); renderCatalog(); });
+$('#catalog').addEventListener('click', e => {
+  const b = e.target.closest('[data-g]'); if (!b) return;
+  const t = GN_READY[b.dataset.g]; if (!t) return;
+  if (t === 'wbi') { $('#gWbi').click(); return; }
+  openSetup(b.dataset.g);
+});
+renderCatalog();
+
+/* ---------- Spielabend: Teams ---------- */
+function getTeams(){ let t = ls.get('gn-teams', null); if (!Array.isArray(t) || !t.length) t = [{n: 'Team Blau', c: GN_COLORS[0], p: 0}, {n: 'Team Rot', c: GN_COLORS[1], p: 0}]; return t; }
+function setTeams(t){ ls.set('gn-teams', t); }
+function renderTeams(){
+  const t = getTeams();
+  $('#teamRows').innerHTML = t.map((x, i) => `<tr><td><input type="color" value="${esc(x.c)}" data-tc="${i}" aria-label="Farbe"></td><td><input type="text" value="${esc(x.n)}" maxlength="24" data-tn="${i}" aria-label="Name"></td><td class="num">${x.p}</td>
+    <td><div class="tbtns"><button data-tp="${i}" data-d="-1" aria-label="Minus 1">−1</button><button data-tp="${i}" data-d="1" aria-label="Plus 1">+1</button><button data-tp="${i}" data-d="5">+5</button>${t.length > 1 ? `<button data-tdel="${i}" aria-label="Team entfernen">✕</button>` : ''}</div></td></tr>`).join('');
+  const log = ls.get('gn-log', []);
+  $('#abendLog').innerHTML = log.length ? log.slice().reverse().map(l => `<li><span>${new Date(l.t).toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'})} · ${esc(l.g)}</span><span>${esc(l.w)}</span></li>`).join('') : '<li class="muted">Noch nichts gespielt.</li>';
+}
+$('#teamRows').addEventListener('change', e => {
+  const t = getTeams(), i = e.target.dataset.tc ?? e.target.dataset.tn; if (i == null) return;
+  if (e.target.dataset.tc != null) t[i].c = e.target.value; else t[i].n = clean(e.target.value, 24) || t[i].n;
+  setTeams(t); renderTeams();
+});
+$('#teamRows').addEventListener('click', e => {
+  const t = getTeams(), p = e.target.closest('[data-tp]'), d = e.target.closest('[data-tdel]');
+  if (p) { t[p.dataset.tp].p += Number(p.dataset.d); setTeams(t); renderTeams(); }
+  if (d && confirm('Team „' + t[d.dataset.tdel].n + '“ entfernen?')) { t.splice(d.dataset.tdel, 1); setTeams(t); renderTeams(); }
+});
+$('#teamAdd').addEventListener('click', () => { const t = getTeams(); if (t.length >= 8) return; const names = ['Blau', 'Rot', 'Grün', 'Orange', 'Lila', 'Pink', 'Hellgrün', 'Türkis']; t.push({n: 'Team ' + names[t.length], c: GN_COLORS[t.length % 8], p: 0}); setTeams(t); renderTeams(); });
+$('#teamZero').addEventListener('click', () => { if (!confirm('Alle Punkte auf 0 setzen?')) return; const t = getTeams(); for (const x of t) x.p = 0; setTeams(t); renderTeams(); });
+$('#teamReset').addEventListener('click', () => { if (!confirm('Neuen Abend beginnen? Punkte und Liste der gespielten Spiele werden gelöscht, die Teams bleiben.')) return; const t = getTeams(); for (const x of t) x.p = 0; setTeams(t); ls.set('gn-log', []); renderTeams(); });
+
+/* ---------- Schätzfragen ---------- */
+var EST = null;
+function parseNum(s){
+  let t = String(s || '').trim().toLowerCase().replace(/\s+/g, '').replace(/[’']/g, ''), m = 1;
+  const suf = [[/(mrd\.?|milliarden?)$/, 1e9], [/(mio\.?|millionen?)$/, 1e6], [/(tsd\.?|tausend|k)$/, 1e3]];
+  for (const [re, f] of suf) if (re.test(t)) { t = t.replace(re, ''); m = f; break; }
+  t = t.replace(/(km²|km2|m²|km|m|einwohner|jahr)$/, '');
+  if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+  if (!/^-?\d+(\.\d+)?$/.test(t)) return NaN;
+  return Number(t) * m;
+}
+function fmtNum(v, unit){ if (unit === 'Jahr') return String(Math.round(v)); return Number(v).toLocaleString('de-DE', {maximumFractionDigits: Math.abs(v) < 100 ? 1 : 0}); }
+function ownEst(){
+  const out = [];
+  for (const raw of String(ls.get('gn-own-est', '')).split(/\r?\n/)) {
+    const line = raw.trim(); if (!line || line.startsWith('#')) continue;
+    const p = line.split(/\t|;|\|/).map(s => s.trim()); if (p.length < 2) continue;
+    const v = parseNum(p[1]); if (!p[0] || !isFinite(v)) continue;
+    out.push({cat: 'Eigene Fragen', q: clean(p[0], 200), a: v, u: clean(p[2] || '', 20), s: '', id: 'own:' + normA(p[0])});
+  }
+  return out;
+}
+async function loadEst(){
+  if (EST) return EST;
+  let list = [];
+  try { const r = await fetch('schaetzen.txt?t=' + Date.now(), {cache: 'no-store'}); if (r.ok) for (const raw of (await r.text()).split(/\r?\n/)) {
+    const line = raw.trim(); if (!line || line.startsWith('#')) continue;
+    const [cat, q, a, u = '', s = '', id = ''] = line.split('|').map(x => x.trim()); const v = Number(a);
+    if (q && isFinite(v)) list.push({cat, q, a: v, u, s, id: id || q});
+  } } catch (e) {}
+  EST = list; return EST;
+}
+function estPool(type, cats){
+  const all = (EST || []).concat(ownEst());
+  if (type === 'year') return all.filter(x => x.u === 'Jahr');
+  if (type === 'pop') return all.filter(x => x.u === 'Einwohner');
+  return all.filter(x => !cats.length || cats.includes(x.cat));
+}
+
+/* ---------- Verwaltung ---------- */
+async function renderVerw(){
+  $('#vCsv').value = ls.get('gn-own-est', '');
+  if (!LIB.length) { $('#vPers').textContent = 'Bibliothek wird geladen …'; await loadLib(); }
+  const c = Array(11).fill(0); for (const e of LIB) c[e.score || 0]++;
+  $('#vPers').innerHTML = `<b>${LIB.length.toLocaleString('de-DE')}</b> Personen in der Bibliothek. Nach Schwierigkeit: ` + c.slice(1).map((n, i) => `${i + 1}: ${n.toLocaleString('de-DE')}`).join(' · ');
+  await loadEst();
+  const by = {}; for (const x of EST) by[x.cat] = (by[x.cat] || 0) + 1;
+  const own = ownEst().length;
+  $('#vEst').innerHTML = `<b>${(EST.length + own).toLocaleString('de-DE')}</b> Schätzfragen` + (EST.length ? ': ' + Object.entries(by).map(([k, n]) => `${esc(k)} ${n}`).join(' · ') : ' (die Datei aus Wikidata ist noch nicht da)') + (own ? ` · eigene ${own}` : '');
+}
+$('#vLibReload').addEventListener('click', async () => { await loadLib(true); renderVerw(); });
+$('#vCsvFile').addEventListener('click', () => $('#vCsvIn').click());
+$('#vCsvIn').addEventListener('change', async e => { const f = e.target.files[0]; if (f) $('#vCsv').value = (await f.text()).slice(0, 200000); e.target.value = ''; });
+$('#vCsvSave').addEventListener('click', () => { ls.set('gn-own-est', $('#vCsv').value.slice(0, 200000)); const n = ownEst().length; $('#vCsvNote').textContent = n + ' eigene Fragen gespeichert (nur auf diesem Gerät).'; renderVerw(); });
+
+/* ---------- Spiel einrichten ---------- */
+var GS = null;
+const sel = (id, opts, val) => `<select id="${id}">${opts.map(([v, l]) => `<option value="${v}"${String(v) === String(val) ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+function openSetup(nr){
+  const g = GN_GAMES[nr], type = GN_READY[nr], s = ls.get('gn-set-' + type, {});
+  GS = {nr, type};
+  document.querySelector('#gsetup').style.setProperty('--primary', g.col);
+  $('#gsCat').textContent = g.nr + ' · ' + g.cat; $('#gsTitle').textContent = g.name; $('#gsDesc').textContent = g.desc;
+  $('#gsRules').innerHTML = '<b>So geht’s</b><ol>' + GN_RULES[type].map(r => `<li>${esc(r)}</li>`).join('') + '</ol><p class="note" style="margin-bottom:0">Gespielt wird auf einem Gerät – am besten am Fernseher oder Beamer. Die Spielleitung bedient die Knöpfe unten.</p>';
+  const rounds = sel('gsRounds', [[5, '5'], [10, '10'], [15, '15'], [20, '20']], s.rounds || 10);
+  let h;
+  if (['hints', 'pixel', 'zoom'].includes(type)) {
+    const d = s.diff || [1, 4], dopts = [...Array(10)].map((_, i) => [i + 1, String(i + 1)]), grp = s.groups || [];
+    h = `<div class="setgrid"><div><label for="gsDmin">Schwierigkeit von</label>${sel('gsDmin', dopts, d[0])}</div><div><label for="gsDmax">bis</label>${sel('gsDmax', dopts, d[1])}</div>
+      <div><label for="gsRounds">Runden</label>${rounds}</div>
+      <div><label for="gsAuto">${type === 'hints' ? 'Nächster Hinweis' : 'Bild wird schärfer'}</label>${sel('gsAuto', [[0, 'nur per Knopf'], [5, 'alle 5 Sekunden'], [8, 'alle 8 Sekunden'], [12, 'alle 12 Sekunden'], [20, 'alle 20 Sekunden']], s.auto ?? (type === 'hints' ? 12 : 5))}</div></div>
+      <p class="note" style="margin:4px 0 0">1 = kennt jeder, 10 = kaum bekannt</p>
+      <label style="margin-top:12px">Bereiche (keiner angehakt = alle)</label><div class="chk" id="gsGroups">${GN_GROUPS.map(x => `<label><input type="checkbox" value="${esc(x)}"${grp.includes(x) ? ' checked' : ''}> ${esc(x)}</label>`).join('')}</div>`;
+  } else {
+    h = `<div class="setgrid"><div><label for="gsRounds">Runden</label>${rounds}</div><div><label for="gsTime">Zeit zum Schätzen</label>${sel('gsTime', [[0, 'ohne Timer'], [20, '20 Sekunden'], [30, '30 Sekunden'], [45, '45 Sekunden'], [60, '60 Sekunden']], s.time ?? 30)}</div></div>`;
+    if (type === 'est') h += `<label style="margin-top:12px">Kategorien (keine angehakt = alle)</label><div class="chk" id="gsEstCats"><span class="muted">Lade …</span></div>`;
+    loadEst().then(() => { const box = $('#gsEstCats'); if (!box) return; const cats = [...new Set(estPool('est', []).map(x => x.cat))], on = s.cats || [];
+      box.innerHTML = cats.length ? cats.map(c => `<label><input type="checkbox" value="${esc(c)}"${on.includes(c) ? ' checked' : ''}> ${esc(c)}</label>`).join('') : '<span class="muted">Noch keine Fragen da – die Liste aus Wikidata wird gerade erstellt. Eigene Fragen kannst du unter „Verwaltung“ eintragen.</span>'; });
+  }
+  $('#gsOpts').innerHTML = h;
+  renderSetupTeams(); $('#gsNote').textContent = ''; $('#gsStart').disabled = false;
+  show('gsetup');
+}
+function renderSetupTeams(){ $('#gsTeams').innerHTML = getTeams().map(t => `<span style="--c:${esc(t.c)}">${esc(t.n)}</span>`).join(''); }
+$('#gsBack').addEventListener('click', () => show('home'));
+$('#gsTeamEdit').addEventListener('click', () => { renderTeams(); show('abend'); });
+function readSetup(){
+  const t = GS.type, s = {rounds: Number($('#gsRounds').value)};
+  if ($('#gsDmin')) { const a = Number($('#gsDmin').value), b = Number($('#gsDmax').value); s.diff = [Math.min(a, b), Math.max(a, b)]; s.auto = Number($('#gsAuto').value); s.groups = [...document.querySelectorAll('#gsGroups input:checked')].map(i => i.value); }
+  if ($('#gsTime')) s.time = Number($('#gsTime').value);
+  if ($('#gsEstCats')) s.cats = [...document.querySelectorAll('#gsEstCats input:checked')].map(i => i.value);
+  ls.set('gn-set-' + t, s); return s;
+}
+$('#gsStart').addEventListener('click', async () => {
+  const cfg = readSetup(), note = $('#gsNote'), btn = $('#gsStart');
+  btn.disabled = true; note.textContent = 'Bereite das Spiel vor …';
+  try {
+    const items = await prepItems(GS.type, cfg, m => note.textContent = m);
+    if (!items.length) { note.textContent = 'Keine passenden Inhalte gefunden. Ändere die Einstellungen.'; btn.disabled = false; return; }
+    if (items.length < cfg.rounds) note.textContent = `Nur ${items.length} passende Runden gefunden – es geht trotzdem los.`;
+    startPlay(GS.nr, GS.type, cfg, items);
+  } catch (e) { note.textContent = 'Das hat nicht geklappt: ' + (e.message || e); }
+  btn.disabled = false;
+});
+
+/* ---------- Inhalte vorbereiten ---------- */
+function usedSet(){ return new Set(ls.get('gn-used', [])); }
+function markUsed(keys){ const a = ls.get('gn-used', []).concat(keys); ls.set('gn-used', a.slice(-4000)); }
+function personPool(cfg){
+  const [a, b] = cfg.diff, g = new Set(cfg.groups || []);
+  return LIB.filter(e => (e.score ? e.score >= a && e.score <= b : (a === 1 && b === 10))
+    && (!g.size || e.cats.some(c => g.has(c.split('/')[0])))
+    && !(e.src && /^own:/.test(e.src)) && !(e.tried && !e.src));
+}
+function freshFirst(list){ const u = usedSet(); const f = shuffleArr(list.filter(e => !u.has(e.key || e.id))), o = shuffleArr(list.filter(e => u.has(e.key || e.id))); return f.concat(o); }
+async function prepItems(type, cfg, say){
+  const n = cfg.rounds;
+  if (type === 'est' || type === 'year' || type === 'pop') {
+    await loadEst();
+    const pool = freshFirst(estPool(type, cfg.cats || []).map(x => Object.assign({key: x.id}, x)));
+    const out = pool.slice(0, n); markUsed(out.map(x => x.key)); return out;
+  }
+  if (!LIB.length) { say('Lade die Personen-Bibliothek …'); await loadLib(); }
+  const pool = freshFirst(personPool(cfg)), out = [];
+  if (type === 'hints') {
+    for (let i = 0; i < pool.length && out.length < n && i < n * 6; i += 6) {
+      say(`Hole Hinweise aus Wikidata … (${out.length} von ${n})`);
+      const got = await Promise.all(pool.slice(i, i + 6).map(e => wdHints(e).then(h => h && h.length >= 3 ? {e, h} : null).catch(() => null)));
+      for (const x of got) if (x && out.length < n) out.push({key: x.e.key, name: x.e.name, e: x.e, hints: x.h});
+    }
+    say('Suche Fotos für die Auflösung …');
+    try { await ensureImages(out.map(x => x.e)); } catch (e) {}
+  } else {
+    for (let i = 0; i < pool.length && out.length < n && i < n * 8; i += 30) {
+      say(`Suche Fotos … (${out.length} von ${n})`);
+      const chunk = pool.slice(i, i + 30);
+      try { await ensureImages(chunk); } catch (e) {}
+      for (const e of chunk) if (e.src && !/^own:/.test(e.src) && out.length < n) out.push({key: e.key, name: e.name, e, src: e.src, ox: 30 + Math.random() * 40, oy: 18 + Math.random() * 25});
+    }
+  }
+  markUsed(out.map(x => x.key));
+  return out;
+}
+
+/* Hinweise zu einer Person aus Wikidata */
+async function wdApi(params){
+  const u = 'https://www.wikidata.org/w/api.php?' + new URLSearchParams(Object.assign({format: 'json', origin: '*'}, params));
+  const r = await fetch(u); if (!r.ok) throw new Error('Wikidata ' + r.status); return r.json();
+}
+async function wdHints(e){
+  let lang = 'de', title = e.name;
+  if (e.page) [lang, title] = e.page; else if (e.wiki && /^(de|en):/.test(e.wiki)) { lang = e.wiki.slice(0, 2); title = e.wiki.slice(3); }
+  const j = await wdApi({action: 'wbgetentities', sites: lang + 'wiki', titles: title, props: 'claims|descriptions', languages: 'de', normalize: '1'});
+  const ent = Object.values(j.entities || {})[0]; if (!ent || 'missing' in ent) return null;
+  const C = ent.claims || {};
+  const ids = (p, max) => (C[p] || []).filter(s => s.rank !== 'deprecated').map(s => s.mainsnak && s.mainsnak.datavalue && s.mainsnak.datavalue.value && s.mainsnak.datavalue.value.id).filter(Boolean).slice(0, max);
+  const yr = p => { const s = (C[p] || [])[0], v = s && s.mainsnak.datavalue && s.mainsnak.datavalue.value.time, m = v && v.match(/^([+-])0*(\d+)-/); return m ? (m[1] === '-' ? -1 : 1) * Number(m[2]) : null; };
+  if (!(C.P31 || []).some(s => s.mainsnak.datavalue && s.mainsnak.datavalue.value.id === 'Q5')) return null;
+  const want = {sex: ids('P21', 1), nat: ids('P27', 2), occ: ids('P106', 3), born: ids('P19', 1), aw: ids('P166', 2), team: ids('P54', 3), party: ids('P102', 1)};
+  const all = [...new Set(Object.values(want).flat())];
+  const lab = {};
+  if (all.length) { const L = await wdApi({action: 'wbgetentities', ids: all.slice(0, 50).join('|'), props: 'labels', languages: 'de|en'}); for (const [id, x] of Object.entries(L.entities || {})) { const l = x.labels || {}; lab[id] = (l.de || l.en || {}).value || ''; } }
+  const names = n => n.map(id => lab[id]).filter(s => s && !/^Q\d+$/.test(s));
+  const toks = String(e.name).split(/[\s\-.,]+/).filter(t => t.length >= 3);
+  const mask = s => toks.reduce((a, t) => a.replace(new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '…'), s);
+  const by = yr('P569'), dy = yr('P570'), H = [];
+  const sx = want.sex[0] === 'Q6581097' ? 'Mann' : want.sex[0] === 'Q6581072' ? 'Frau' : '';
+  if (by != null) H.push(['Person', (sx ? sx + ', ' : '') + (by < 1900 ? `geboren im ${Math.floor((by - 1) / 100) + 1}. Jahrhundert` : `geboren in den ${Math.floor(by / 10) * 10}er-Jahren`) + (dy ? ' · bereits verstorben' : '')]);
+  if (names(want.nat).length) H.push(['Staatsangehörigkeit', names(want.nat).join(', ')]);
+  if (names(want.occ).length) H.push(['Beruf', names(want.occ).join(', ')]);
+  if (names(want.born).length && by != null) H.push(['Geboren', mask(names(want.born)[0]) + ', ' + (by < 0 ? -by + ' v. Chr.' : by)]);
+  const extra = names(want.team).length ? ['Vereine', names(want.team).join(', ')] : names(want.party).length ? ['Partei', names(want.party)[0]] : names(want.aw).length ? ['Auszeichnungen', names(want.aw).join(', ')] : null;
+  if (extra) H.push([extra[0], mask(extra[1])]);
+  const d = ent.descriptions && ent.descriptions.de && ent.descriptions.de.value;
+  if (d) H.push(['Beschreibung', mask(d)]);
+  return H.slice(0, 6);
+}
+
+/* ---------- Spielansicht ---------- */
+var PG = null;
+const STEPS = {pixel: [6, 10, 16, 28, 48, 0], zoom: [9, 5.5, 3.4, 2.2, 1.45, 1]};
+function startPlay(nr, type, cfg, items){
+  const g = GN_GAMES[nr];
+  PG = {nr, type, cfg, items, i: 0, step: 0, rev: false, done: false, gain: getTeams().map(() => 0), g, t: null, tEnd: 0};
+  $('#play').style.setProperty('--c', g.col);
+  $('#pCat').textContent = g.cat; $('#pTitle').textContent = g.name;
+  show('play'); renderRound();
+}
+function pts(){ return Math.max(1, 5 - PG.step); }
+function maxStep(){ const it = PG.items[PG.i]; return PG.type === 'hints' ? it.hints.length - 1 : STEPS[PG.type] ? STEPS[PG.type].length - 1 : 0; }
+function renderScore(){
+  const t = getTeams(), top = Math.max(...t.map(x => x.p));
+  $('#pScore').innerHTML = t.map(x => `<div style="--tc:${esc(x.c)}" class="${x.p === top && top > 0 ? 'lead' : ''}"><span>${esc(x.n)}</span><b>${x.p}</b></div>`).join('');
+}
+function stopTimer(){ clearInterval(PG && PG.t); if (PG) PG.t = null; $('#pTimer').textContent = ''; $('#pTimer').classList.remove('low'); }
+function runTimer(sec, onEnd){
+  stopTimer(); if (!sec) return;
+  PG.tEnd = Date.now() + sec * 1000;
+  const tick = () => { const left = Math.max(0, Math.ceil((PG.tEnd - Date.now()) / 1000)); $('#pTimer').textContent = left + ' s'; $('#pTimer').classList.toggle('low', left <= 5);
+    if (left <= 0) { clearInterval(PG.t); PG.t = null; onEnd && onEnd(); } };
+  tick(); PG.t = setInterval(tick, 250);
+}
+function renderRound(){
+  const it = PG.items[PG.i], type = PG.type;
+  $('#pRound').textContent = `Runde ${PG.i + 1} / ${PG.items.length}`;
+  renderScore();
+  if (type === 'est' || type === 'year' || type === 'pop') return renderEst();
+  const dots = () => `<div class="pdots">${[...Array(maxStep() + 1)].map((_, k) => `<i class="${k <= PG.step ? 'on' : ''}"></i>`).join('')}</div>`;
+  let main = '';
+  if (type === 'hints') {
+    main = `<p class="psub">Wer bin ich?</p><ul class="phints">${it.hints.slice(0, PG.rev ? it.hints.length : PG.step + 1).map(([k, v]) => `<li><span>${esc(k)}</span>${esc(v)}</li>`).join('')}</ul>`;
+    if (PG.rev) main = `<div class="psol">${esc(it.name)}</div>` + (it.e.src && !/^own:/.test(it.e.src) ? `<img class="pthumb" src="${esc(it.e.src)}" alt="">` : '') + main;
+    else main += dots();
+  } else {
+    main = `<div class="pimg${type === 'zoom' ? ' zoom' : ''}" id="pImg">${type === 'pixel' ? '<canvas id="pCv"></canvas>' : `<img id="pIm" alt="" src="${esc(it.src)}">`}</div>`;
+    main += PG.rev ? `<div class="psol">${esc(it.name)}</div>` : dots();
+  }
+  $('#pMain').innerHTML = main;
+  if (type === 'pixel') drawPixel(); if (type === 'zoom') drawZoom();
+  renderCtl();
+  if (!PG.rev && PG.cfg.auto && PG.step < maxStep()) runTimer(PG.cfg.auto, () => { PG.step++; renderRound(); });
+  else if (!PG.rev) stopTimer();
+}
+var pxImg = null;
+function drawPixel(){
+  const it = PG.items[PG.i], cv = $('#pCv'); if (!cv) return;
+  const paint = im => { const w0 = im.naturalWidth || 1, h0 = im.naturalHeight || 1, k = PG.rev ? 0 : STEPS.pixel[PG.step];
+    const w = k ? k : w0, h = k ? Math.max(1, Math.round(k * h0 / w0)) : h0;
+    cv.width = w; cv.height = h; const c = cv.getContext('2d'); c.imageSmoothingEnabled = true; c.drawImage(im, 0, 0, w, h); };
+  if (pxImg && pxImg.dataset.src === it.src && pxImg.complete && pxImg.naturalWidth) return paint(pxImg);
+  pxImg = new Image(); pxImg.dataset.src = it.src; pxImg.onload = () => { if (PG && PG.items[PG.i] === it) paint(pxImg); }; pxImg.src = it.src;
+}
+function drawZoom(){
+  const it = PG.items[PG.i], im = $('#pIm'); if (!im) return;
+  const s = PG.rev ? 1 : STEPS.zoom[PG.step];
+  im.style.transformOrigin = `${it.ox}% ${it.oy}%`; im.style.transform = `scale(${s})`;
+}
+function renderCtl(){
+  const t = getTeams(), c = $('#pCtl');
+  if (!PG.rev) {
+    c.innerHTML = (PG.step < maxStep() ? `<button id="pMore">${PG.type === 'hints' ? 'Nächster Hinweis' : 'Mehr zeigen'} <small>(Leertaste)</small></button>` : '') +
+      `<span class="lbl">Jetzt ${pts()} ${pts() === 1 ? 'Punkt' : 'Punkte'}</span><button class="pri" id="pRev">Auflösen <small>(Enter)</small></button>`;
+    return;
+  }
+  if (PG.awarded == null) {
+    c.innerHTML = `<span class="lbl">Wer hatte es? ${PG.pts} ${PG.pts === 1 ? 'Punkt' : 'Punkte'} für</span>` + t.map((x, k) => `<button class="tb" style="--tc:${esc(x.c)}" data-aw="${k}">${esc(x.n)}</button>`).join('') + `<button class="ghost" data-aw="-1">Niemand</button>`;
+    return;
+  }
+  c.innerHTML = (PG.awarded >= 0 ? `<span class="lbl">+${PG.pts} für ${esc(t[PG.awarded] ? t[PG.awarded].n : '')}</span><button class="ghost" id="pUndo">Rückgängig</button>` : '<span class="lbl">Keine Punkte vergeben</span>') + `<button class="pri" id="pNext">${PG.i + 1 < PG.items.length ? 'Nächste Runde ›' : 'Zum Ergebnis ›'} <small>(Enter)</small></button>`;
+}
+function reveal(){ if (PG.rev) return; PG.pts = pts(); PG.rev = true; PG.awarded = null; stopTimer(); renderRound(); }
+function award(k){
+  const t = getTeams();
+  if (k >= 0 && t[k]) { t[k].p += PG.pts; PG.gain[k] = (PG.gain[k] || 0) + PG.pts; setTeams(t); }
+  PG.awarded = k; renderScore(); renderCtl();
+}
+function undoAward(){ const k = PG.awarded, t = getTeams(); if (k >= 0 && t[k]) { t[k].p -= PG.pts; PG.gain[k] -= PG.pts; setTeams(t); } PG.awarded = null; renderScore(); renderCtl(); }
+function nextRound(){
+  if (PG.i + 1 >= PG.items.length) return finish();
+  PG.i++; PG.step = 0; PG.rev = false; PG.awarded = null; PG.res = null; renderRound();
+}
+/* Schätzrunden */
+function renderEst(){
+  const it = PG.items[PG.i], t = getTeams();
+  if (!PG.rev) {
+    $('#pMain').innerHTML = `<div class="pq">${esc(it.q)}</div><p class="psub">Antwort in ${esc(it.u || 'Zahl')}${it.s ? ' · Stand ' + esc(it.s) : ''}</p>
+      <div class="pest">${t.map((x, k) => `<label style="--tc:${esc(x.c)}">${esc(x.n)}<input inputmode="decimal" autocomplete="off" data-ei="${k}" placeholder="Schätzung"></label>`).join('')}</div>`;
+    $('#pCtl').innerHTML = `<button class="pri" id="pRev">Auflösen <small>(Enter)</small></button>`;
+    runTimer(PG.cfg.time, null);
+    return;
+  }
+  const r = PG.res;
+  $('#pMain').innerHTML = `<div class="pq" style="font-size:clamp(1.2rem,2.6vw,2rem)">${esc(it.q)}</div><div class="psol">${fmtNum(it.a, it.u)} ${esc(it.u === 'Jahr' ? '' : it.u)}<small>${it.s ? 'Stand ' + esc(it.s) + ' · ' : ''}Quelle: ${/^Q\d+$/.test(it.id) ? 'Wikidata' : 'eigene Frage'}</small></div>
+    <div class="pres">${r.map(x => `<div class="${x.g ? 'win' : ''}" style="--tc:${esc(x.c)}"><span>${esc(x.n)}: ${isFinite(x.v) ? fmtNum(x.v, it.u) : '–'}</span><span>${isFinite(x.v) ? (it.u === 'Jahr' ? (x.d === 0 ? 'genau!' : x.d + ' Jahre daneben') : (x.rel * 100).toLocaleString('de-DE', {maximumFractionDigits: 1}) + ' % daneben') : ''}${x.g ? ' · +' + x.g : ''}</span></div>`).join('')}</div>`;
+  $('#pCtl').innerHTML = `<button class="pri" id="pNext">${PG.i + 1 < PG.items.length ? 'Nächste Runde ›' : 'Zum Ergebnis ›'} <small>(Enter)</small></button>`;
+}
+function revealEst(){
+  const it = PG.items[PG.i], t = getTeams();
+  const guesses = t.map((x, k) => { const inp = document.querySelector(`[data-ei="${k}"]`), v = parseNum(inp ? inp.value : ''); const d = Math.abs(v - it.a); return {k, n: x.n, c: x.c, v, d: it.u === 'Jahr' ? Math.round(d) : d, rel: it.a ? d / Math.abs(it.a) : d, g: 0}; });
+  const valid = guesses.filter(x => isFinite(x.v));
+  if (valid.length) {
+    const best = Math.min(...valid.map(x => x.d));
+    for (const x of valid) if (x.d === best) { x.g = 3 + ((it.u === 'Jahr' ? x.d === 0 : x.rel < 0.05) ? 2 : 0); t[x.k].p += x.g; PG.gain[x.k] = (PG.gain[x.k] || 0) + x.g; }
+    setTeams(t);
+  }
+  PG.res = guesses.sort((a, b) => (isFinite(a.v) ? a.d : Infinity) - (isFinite(b.v) ? b.d : Infinity));
+  PG.rev = true; stopTimer(); renderScore(); renderEst();
+}
+function finish(){
+  stopTimer(); PG.done = true;
+  const t = getTeams(), rows = t.map((x, k) => ({n: x.n, c: x.c, g: PG.gain[k] || 0, p: x.p})).sort((a, b) => b.g - a.g);
+  const top = rows[0] && rows[0].g, winners = rows.filter(r => r.g === top && top > 0).map(r => r.n);
+  const log = ls.get('gn-log', []); log.push({t: Date.now(), g: PG.g.name, w: winners.length ? 'Sieg: ' + winners.join(', ') : 'keine Punkte'}); ls.set('gn-log', log.slice(-50));
+  $('#pRound').textContent = 'Ergebnis';
+  $('#pMain').innerHTML = `<div class="pq">${winners.length ? esc(winners.join(' & ')) + (winners.length > 1 ? ' gewinnen!' : ' gewinnt!') : 'Spiel beendet'}</div>
+    <div class="pfin">${rows.map((r, i) => `<div style="--tc:${esc(r.c)}"><span>${i + 1}. ${esc(r.n)}</span><span>+${r.g}</span></div>`).join('')}</div><p class="pnote">Unten: Punkte des ganzen Abends</p>`;
+  $('#pCtl').innerHTML = `<button id="pAgain">Nochmal spielen</button><button class="pri" id="pHome">Zur Übersicht</button>`;
+  renderScore();
+}
+function exitPlay(){ stopTimer(); PG = null; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); show('home'); }
+$('#play').addEventListener('click', e => {
+  if (!PG) return;
+  const id = (e.target.closest('button') || {}).id, aw = e.target.closest('[data-aw]');
+  if (aw) return award(Number(aw.dataset.aw));
+  if (id === 'pMore' && PG.step < maxStep()) { PG.step++; renderRound(); }
+  else if (id === 'pRev') PG.items[PG.i].q ? revealEst() : reveal();
+  else if (id === 'pNext') nextRound();
+  else if (id === 'pUndo') undoAward();
+  else if (id === 'pAgain') openSetup(PG.nr);
+  else if (id === 'pHome') exitPlay();
+  else if (id === 'pExit') { if (PG.done || confirm('Spiel beenden? Die bisher vergebenen Punkte bleiben erhalten.')) exitPlay(); }
+  else if (id === 'pFull') { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+});
+document.addEventListener('keydown', e => {
+  if (!PG || $('#play').hidden || PG.done) return;
+  const typing = /INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (!PG.rev) PG.items[PG.i].q ? revealEst() : reveal();
+    else if (PG.items[PG.i].q || PG.awarded != null) nextRound();
+  } else if (e.key === ' ' && !typing && !PG.rev && PG.step < maxStep()) { e.preventDefault(); PG.step++; renderRound(); }
+});
 }
 </script>
 </body>
