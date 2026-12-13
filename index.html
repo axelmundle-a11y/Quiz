@@ -4293,7 +4293,7 @@ Object.assign(GN_RULES, {
   _010: R3('Ein schwarzer Umriss erscheint – was ist das?', 'Alle tippen am Handy. Richtig = 2 Punkte, der Schnellste +1.', 'Bei der Auflösung wird das Bild bunt.'),
   _023: R3('Was kostet das? Jedes Team schätzt den Preis.', 'Das Team am nächsten dran bekommt 3 Punkte, unter 5 % Abweichung 2 extra.', 'Preise trägst du selbst unter „Verwaltung“ als Schätzfragen mit der Einheit „€“ ein – dann sind sie immer aktuell.'),
   _025: R3('Wie weit ist es Luftlinie von A nach B?', 'Jedes Team schätzt in Kilometern. Das nächste Team bekommt 3 Punkte, unter 5 % Abweichung 2 extra.', 'Die Entfernungen werden aus den Koordinaten bei Wikidata berechnet.'),
-  _026: R3('Wie schwer ist das? Jedes Team schätzt.', 'Das nächste Team bekommt 3 Punkte, unter 5 % Abweichung 2 extra.', 'Die Gewichte stammen aus Wikidata.'),
+  _026: R3('Wie schwer ist das? Jedes Team schätzt.', 'Das nächste Team bekommt 3 Punkte, unter 5 % Abweichung 2 extra.', 'Einige Gewichte stammen aus Wikidata. Eigene Fragen mit der Einheit kg, g oder t trägst du unter „Verwaltung“ ein.'),
   _015: R3('Erst die Geldrunde: 60 Sekunden so viele Fragen wie möglich – jede richtige bringt einen Punkt aufs Konto.', 'Dann die Jagd: Der Jäger (eine Person aus der Runde) startet hinter dem Team. Wer richtig antwortet, rückt vor.', 'Kommt das Team nach Hause, gibt es das Konto als Punkte. Holt der Jäger es ein, ist alles weg.'),
   _055: R3('Eine Person hält einen Vortrag zu Folien, die sie noch nie gesehen hat.', 'Drei Minuten, Folie für Folie – einfach drauflos erzählen!', 'Am Ende vergibt die Spielleitung Punkte für den besten Vortrag.'),
   _119: R3('Ein Fall mit drei Verdächtigen wird vorgelesen.', 'Hinweis für Hinweis aufdecken und gemeinsam überlegen. Jedes Team legt sich auf einen Täter fest.', 'Richtig getippt = 2 Punkte.'),
@@ -4310,7 +4310,7 @@ Object.assign(GN_RULES, {
 function estPool5(nr, all){
   if (nr === '023') return all.filter(x => /€|euro/i.test(x.u));
   if (nr === '025') return all.filter(x => /^Entfernungen/.test(x.cat));
-  if (nr === '026') return all.filter(x => x.cat === 'Gewichte');
+  if (nr === '026') return all.filter(x => x.cat === 'Gewichte' || (x.cat === 'Eigene Fragen' && /^(kg|g|t|tonnen?|gramm|kilo(gramm)?)$/i.test(x.u)));
   return null;
 }
 
