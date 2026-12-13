@@ -1,0 +1,32 @@
+name: Schätzfragen aktualisieren
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - tools/schaetzen.py
+      - .github/workflows/schaetzen.yml
+  schedule:
+    - cron: '17 3 2 * *'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/schaetzen.py
+      - name: Ergebnis speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add schaetzen.txt
+          git diff --cached --quiet || git commit -m "Schätzfragen aktualisiert"
+          git pull --rebase
+          git push
