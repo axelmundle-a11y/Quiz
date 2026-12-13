@@ -471,6 +471,18 @@ body.playing{background:#0d1017}
 .diffg{display:grid;gap:10px;width:100%}.diffg>div{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:#1b2030;border-radius:10px;padding:4px}.diffg span,#mpPhone .diffg button{font-size:1.5rem;text-align:center;min-height:40px;padding:0;background:transparent;border:0}#mpPhone .diffg button.hit{outline:3px solid #69db7c}
 .bingo{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%}#mpPhone .bingo button{min-height:90px!important;font-size:.72rem!important;font-weight:600;padding:4px;line-height:1.2}#mpPhone .bingo button.on{background:var(--c);color:#0d1017}
 .prog li{align-items:center}
+
+.pq.sil{filter:brightness(0) invert(1)}
+.chase{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;width:min(100%,900px)}.chase div{background:#1b2030;border-radius:10px;min-height:60px;display:grid;place-items:center;font-size:2rem}.chase .me{background:#1d3326}.chase .hun{background:#3a1d22}.chase .home{border:2px dashed var(--c)}
+.chopt{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(100%,900px)}.chopt div{background:#1b2030;border-radius:10px;padding:10px 14px;text-align:left;font-size:clamp(1rem,2vw,1.4rem)}.chopt .right{background:#1d3326}.chopt b{color:var(--c)}
+.clues{text-align:left;max-width:40em;font-size:clamp(1rem,2.2vw,1.5rem)}.clues li{margin:.3em 0}
+.tchain{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;max-width:100%}.tchain figure{margin:0;width:min(42vw,360px)}.tchain .dcv{width:100%}.tchain figcaption{color:#aab}.tchain .tw{background:#1b2030;border-radius:10px;padding:10px 16px;font-size:clamp(1rem,2.2vw,1.5rem)}
+.cgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:min(100%,1100px)}.cgrid.small{gap:4px}.cc{background:#e9dcc3;color:#222;border-radius:8px;padding:12px 6px;font-weight:800;text-align:center;font-size:clamp(.8rem,1.8vw,1.3rem);min-height:56px;display:grid;place-items:center;word-break:break-word}
+.cgrid.small .cc{font-size:.72rem;padding:6px 2px;min-height:44px}#mpPhone button.cc{background:#e9dcc3;color:#222;min-height:44px!important;padding:2px;font-size:.72rem}
+.cc.cr,.cc.kr{background:#e03131;color:#fff}.cc.cb,.cc.kb{background:#1c7ed6;color:#fff}.cc.cn,.cc.kn{background:#a39e8f;color:#fff}.cc.cx,.cc.kx{background:#111;color:#fff}.cc.done{opacity:.35}
+.cteam.t0{color:#ff8787}.cteam.t1{color:#74c0fc}.mprps.wrap{flex-wrap:wrap}#mpPhone .mprps.wrap button{flex:0 0 22%;font-size:1.4rem;min-height:56px}
+.huntsheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;width:100%}.huntcard{background:#fff;color:#111;border-radius:12px;padding:12px;display:grid;justify-items:center;gap:6px}
+@media print{body *{visibility:hidden}.huntsheet,.huntsheet *{visibility:visible}.huntsheet{position:absolute;left:0;top:0;width:100%}.huntcard{break-inside:avoid;border:1px solid #999}}
 </style>
 </head>
 <body>
@@ -2296,6 +2308,7 @@ async function loadEst(){
 }
 function estPool(type, cats){
   const all = (EST || []).concat(ownEst());
+  const p5 = estPool5(GS && GS.nr, all); if (p5) return p5;
   if (type === 'year') return all.filter(x => x.u === 'Jahr');
   if (type === 'pop') return all.filter(x => x.u === 'Einwohner');
   return all.filter(x => !cats.length || cats.includes(x.cat));
@@ -2316,7 +2329,13 @@ async function renderVerw(){
 $('#vLibReload').addEventListener('click', async () => { await loadLib(true); renderVerw(); });
 $('#vCsvFile').addEventListener('click', () => $('#vCsvIn').click());
 $('#vCsvIn').addEventListener('change', async e => { const f = e.target.files[0]; if (f) $('#vCsv').value = (await f.text()).slice(0, 200000); e.target.value = ''; });
-$('#vCsvSave').addEventListener('click', () => { ls.set('gn-own-est', $('#vCsv').value.slice(0, 200000)); const n = ownEst().length; $('#vCsvNote').textContent = n + ' eigene Fragen gespeichert (nur auf diesem Gerät).'; renderVerw(); });
+$('#vCsvSave').addEventListener('click', () => {
+  const txt0 = $('#vCsv').value.slice(0, 200000), errs = [];
+  txt0.split(/\r?\n/).forEach((raw, k) => { const l = raw.trim(); if (!l || l.startsWith('#')) return; const p = l.split(/\t|;|\|/).map(x => x.trim());
+    if (p.length < 2 || !p[0]) errs.push(`Zeile ${k + 1}: Frage und Antwort fehlen (Format: Frage;Antwort;Einheit)`); else if (!isFinite(parseNum(p[1]))) errs.push(`Zeile ${k + 1}: „${p[1].slice(0, 30)}“ ist keine Zahl`); });
+  ls.set('gn-own-est', txt0); const n = ownEst().length;
+  $('#vCsvNote').innerHTML = esc(n + ' eigene Fragen gespeichert (nur auf diesem Gerät).') + (errs.length ? `<br><b style="color:#b00020">${errs.length} Zeile(n) übersprungen:</b><br>` + errs.slice(0, 20).map(esc).join('<br>') : '');
+  renderVerw(); });
 
 /* ---------- Spiel einrichten ---------- */
 var GS = null;
@@ -2339,7 +2358,7 @@ function openSetup(nr){
       <label style="margin-top:12px">Bereiche (keiner angehakt = alle)</label><div class="chk" id="gsGroups">${GN_GROUPS.map(x => `<label><input type="checkbox" value="${esc(x)}"${grp.includes(x) ? ' checked' : ''}> ${esc(x)}</label>`).join('')}</div>`;
   } else {
     h = `<div class="setgrid"><div><label for="gsRounds">Runden</label>${rounds}</div><div><label for="gsTime">Zeit zum Schätzen</label>${sel('gsTime', [[0, 'ohne Timer'], [20, '20 Sekunden'], [30, '30 Sekunden'], [45, '45 Sekunden'], [60, '60 Sekunden']], s.time ?? 30)}</div></div>`;
-    if (type === 'est') h += `<label style="margin-top:12px">Kategorien (keine angehakt = alle)</label><div class="chk" id="gsEstCats"><span class="muted">Lade …</span></div>`;
+    if (type === 'est' && !['023', '025', '026'].includes(nr)) h += `<label style="margin-top:12px">Kategorien (keine angehakt = alle)</label><div class="chk" id="gsEstCats"><span class="muted">Lade …</span></div>`;
     loadEst().then(() => { const box = $('#gsEstCats'); if (!box) return; const cats = [...new Set(estPool('est', []).map(x => x.cat))], on = s.cats || [];
       box.innerHTML = cats.length ? cats.map(c => `<label><input type="checkbox" value="${esc(c)}"${on.includes(c) ? ' checked' : ''}> ${esc(c)}</label>`).join('') : '<span class="muted">Noch keine Fragen da – die Liste aus Wikidata wird gerade erstellt. Eigene Fragen kannst du unter „Verwaltung“ eintragen.</span>'; });
   }
@@ -2349,7 +2368,7 @@ function openSetup(nr){
   $('#gsStart').textContent = MP_TYPES.includes(type) ? 'Spielraum öffnen' : 'Spiel starten';
   $('#gsOpts').innerHTML = h;
   for (const el of [$('#gsTeams'), $('#gsTeamEdit'), $('#gsTeams').previousElementSibling]) el.hidden = MP_TYPES.includes(type);
-  if ((nr === '091' || nr === '092' || nr === '005') && $('#gsGroups')) { $('#gsGroups').previousElementSibling.remove(); $('#gsGroups').remove(); }
+  if ((nr === '091' || nr === '092' || OWN_CAT[nr]) && $('#gsGroups')) { $('#gsGroups').previousElementSibling.remove(); $('#gsGroups').remove(); }
   renderSetupTeams(); $('#gsNote').textContent = ''; $('#gsStart').disabled = false;
   show('gsetup');
 }
@@ -2382,9 +2401,9 @@ $('#gsStart').addEventListener('click', async () => {
 function usedSet(){ return new Set(ls.get('gn-used', [])); }
 function markUsed(keys){ const a = ls.get('gn-used', []).concat(keys); ls.set('gn-used', a.slice(-4000)); }
 function personPool(cfg){
-  const [a, b] = cfg.diff, k5 = GS && GS.nr === '005', fb = GS && (GS.nr === '091' || GS.nr === '092' || k5), g = new Set(fb ? [] : cfg.groups || []);
+  const [a, b] = cfg.diff, k5 = GS && OWN_CAT[GS.nr], fb = GS && (GS.nr === '091' || GS.nr === '092' || k5), g = new Set(fb ? [] : cfg.groups || []);
   return LIB.filter(e => (k5 || (e.score ? e.score >= a && e.score <= b : (a === 1 && b === 10)))
-    && (!k5 || e.cats.some(c => /kinderfoto/i.test(c)))
+    && (!k5 || e.cats.some(c => k5.test(c)))
     && (!g.size || e.cats.some(c => g.has(c.split('/')[0])))
     && (!fb || (GS.nr === '092' ? !!careerHints(e) : e.cats.some(c => /^Fußball/.test(c))))
     && !(e.src && /^own:/.test(e.src)) && !(e.tried && !e.src));
@@ -2636,6 +2655,7 @@ async function loadWoe(){ if (WOE) return WOE; WOE = lines(await txt('woerter.tx
 
 /* ---------- Einstellungen (in openSetup eingeklinkt) ---------- */
 function mpSetupHtml(type, s){
+  const h5 = mpSetup5(type, s); if (h5) return h5;
   const h4 = mpSetup4(type, s); if (h4) return h4;
   const R = (id, l, opts, v) => `<div><label for="${id}">${l}</label>${sel(id, opts, v)}</div>`;
   let h = '<div class="setgrid">';
@@ -2700,6 +2720,7 @@ function mpBoot(){
   const g = (params.get('spiel') || '').toLowerCase().replace(/[^a-z0-9]/g, ''), l = (params.get('leitung') || '').toLowerCase().replace(/[^a-z0-9]/g, ''), b = (params.get('bildschirm') || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   const neu = params.get('neu');
   if (neu && GN_READY[neu] && !g && !l && !b) { history.replaceState(null, '', base); openSetup(neu); return true; }
+  if (huntBoot()) return true;
   if (!g && !l && !b) return false;
   MP.code = g || l || b;
   if (l) { MP.key = String(params.get('k') || (ls.get('gn-host', {}) || {}).key || '').replace(/[^a-f0-9]/g, ''); mpEnter('host-check'); }
@@ -2731,7 +2752,7 @@ function mpWatchAns(){
   const rk = MP.pub.rk; if (rk === ansRk) return;
   if (ansRk) MPR('ans/' + ansRk).off();
   ansRk = rk; MP.ans = {};
-  MPR('ans/' + rk).on('value', s => { MP.ans = s.val() || {}; mpRender(); mpMaybeAutoClose(); draw4Check(); });
+  MPR('ans/' + rk).on('value', s => { MP.ans = s.val() || {}; mpRender(); mpMaybeAutoClose(); draw4Check(); codes4Check(); });
 }
 
 /* ---------- Handy: beitreten ---------- */
@@ -2799,6 +2820,7 @@ async function mpAction(act, arg){
   const P = MP.pub, V = MP.priv || {}, cfg = V.cfg || {}, ty = P.ty, nextRk = 'r' + ((P.r || 0) + 1);
   const loc = (o, up) => { for (const [k, v] of Object.entries(up)) { const ks = k.split('/'); let n = o; for (const x of ks.slice(0, -1)) { if (!n[x] || typeof n[x] !== 'object') n[x] = {}; n = n[x]; } n[ks[ks.length - 1]] = v; } };
   const pub = up => { loc(MP.pub, up); return MPR('pub').update(up); }, priv = up => { MP.priv = MP.priv || {}; loc(MP.priv, up); return MPR('priv').update(up); };
+  const h5 = await mp5(act, arg, {P, V, cfg, ty, nextRk, pub, priv}); if (h5 !== false) return h5;
   const h4 = await mp4(act, arg, {P, V, cfg, ty, nextRk, pub, priv}); if (h4 !== false) return h4;
   if (act === 'start') {
     if (!(await once('start'))) return;
@@ -2809,7 +2831,7 @@ async function mpAction(act, arg){
       const SRC = await qdPool(P.g);
       let pool = SRC.filter(x => x.d >= a && x.d <= b && (!cats.length || cats.includes(x.cat)));
       if (pool.length < cfg.rounds) pool = SRC.filter(x => !cats.length || cats.includes(x.cat));
-      const deck = shuf(pool).slice(0, cfg.rounds).map(x => { const o = x.typed ? null : x.fixed ? x.fixed.slice() : shuf([x.a, ...x.w]); return {q: x.q, cat: x.cat, o, a: o ? o.indexOf(x.a) : -1, ans: x.a, typed: x.typed || false, img: x.img || null, big: !!x.big, list: x.list || null, x: x.x || ''}; });
+      const deck = shuf(pool).slice(0, cfg.rounds).map(x => { const o = x.typed ? null : x.fixed ? x.fixed.slice() : shuf([x.a, ...x.w]); return {q: x.q, cat: x.cat, o, a: o ? o.indexOf(x.a) : -1, ans: x.a, typed: x.typed || false, img: x.img || null, big: x.sil ? 'sil' : !!x.big, list: x.list || null, x: x.x || ''}; });
       await priv({deck}); return mpAction('qnext');
     }
     if (ty === 'jeop') {
@@ -2830,7 +2852,7 @@ async function mpAction(act, arg){
   if (act === 'qnext') {
     const i = P.ph === 'lobby' ? 0 : (P.i || 0) + 1, d = (V.deck || [])[i];
     if (!d) return mpAction('end');
-    return pub({ph: 'q', i, n: V.deck.length, q: d.q, cat: d.cat, o: d.o || null, a: null, cnt: null, x: '', img: d.img || null, big: !!d.big, list: d.list || null, typed: d.typed || false, sol: null, open: true, t0: TS, dur: cfg.time || 20, r: (P.r || 0) + 1, rk: nextRk, best: null});
+    return pub({ph: 'q', i, n: V.deck.length, q: d.q, cat: d.cat, o: d.o || null, a: null, cnt: null, x: '', img: d.img || null, big: d.big || false, list: d.list || null, typed: d.typed || false, sol: null, open: true, t0: TS, dur: cfg.time || 20, r: (P.r || 0) + 1, rk: nextRk, best: null});
   }
   if (act === 'close') {
     if (!(await once('close-' + P.rk))) return;
@@ -2941,10 +2963,10 @@ function stageHtml(){
   if (P.ph === 'end') { const rows = plist().map(p => ({n: p.n, s: (P.ty === 'fam' && P.ts ? P.ts[(P.tm || {})[p.u] || 0] : (P.sc || {})[p.u] || 0)})).sort((a, b) => b.s - a.s);
     const title = P.ty === 'fam' && P.ts ? (P.ts[0] === P.ts[1] ? 'Unentschieden!' : esc(P.tn[P.ts[0] > P.ts[1] ? 0 : 1]) + ' gewinnt!') : rows[0] ? esc(rows[0].n) + ' gewinnt!' : 'Spiel beendet';
     return `<div class="pq">${title}</div><div class="pfin">${rows.slice(0, 10).map((r, i) => `<div style="--tc:var(--c)"><span>${i + 1}. ${esc(r.n)}</span><span>${r.s}</span></div>`).join('')}</div>`; }
-  { const s4 = stage4(); if (s4 != null) return s4; }
+  { const s5 = stage5(); if (s5 != null) return s5; const s4 = stage4(); if (s4 != null) return s4; }
   if (ty === 'qd') {
     const rev = P.ph === 'qrev', tot = (P.cnt || []).reduce((a, b) => a + b, 0) || 1;
-    return `<p class="psub">${esc(P.cat)} · Frage ${P.i + 1} / ${P.n} ${rev ? '' : timer}</p>${P.img ? `<img class="qdimg" src="${esc(P.img)}" alt="">` : ''}<div class="pq${P.big ? ' huge' : ''}">${esc(P.q)}</div>${P.list ? `<div class="pres">${P.list.map(x => `<div style="--tc:var(--c)"><span>${esc(x)}</span></div>`).join('')}</div>` : ''}${P.typed ? (rev ? `<div class="psol">${esc(P.sol)}</div>` : '<p class="psub">Tippt die Antwort ins Handy!</p>') : ''}
+    return `<p class="psub">${esc(P.cat)} · Frage ${P.i + 1} / ${P.n} ${rev ? '' : timer}</p>${P.img ? `<img class="qdimg" src="${esc(P.img)}" alt="">` : ''}<div class="pq${P.big ? ' huge' : ''}${P.big === 'sil' && !rev ? ' sil' : ''}">${esc(P.q)}</div>${P.list ? `<div class="pres">${P.list.map(x => `<div style="--tc:var(--c)"><span>${esc(x)}</span></div>`).join('')}</div>` : ''}${P.typed ? (rev ? `<div class="psol">${esc(P.sol)}</div>` : '<p class="psub">Tippt die Antwort ins Handy!</p>') : ''}
       <div class="mpopts">${(P.o || []).map((o, k) => `<div class="o${k}${rev ? (k === P.a ? ' right' : ' wrong') : ''}"><i>${'ABCD'[k]}</i><span>${esc(o)}</span>${rev ? `<em style="width:${Math.round((P.cnt[k] || 0) / tot * 100)}%"></em><b>${P.cnt[k] || 0}</b>` : ''}</div>`).join('')}</div>
       ${rev && P.x ? `<p class="psub">${P.g === '100' ? 'Herkunft' : 'Bibelstelle'}: ${esc(P.x)}</p>` : ''}${rev && P.best ? `<p class="psub">Am schnellsten richtig: <b>${esc(pname(P.best))}</b> (+1)</p>` : count}`;
   }
@@ -2979,7 +3001,7 @@ function stageHtml(){
 function ctlHtml(){
   const P = MP.pub, V = MP.priv || {}, ty = P.ty, B = (id, l, cls) => `<button ${cls ? `class="${cls}"` : ''} data-act="${id}">${l}</button>`;
   let sol = '', btn = '';
-  const c4 = (P.ph === 'lobby' || P.ph === 'end') ? null : ctl4(B);
+  const c4 = (P.ph === 'lobby' || P.ph === 'end') ? null : (ctl5(B) || ctl4(B));
   if (c4) { sol = c4.sol || ''; btn = c4.btn; }
   else if (P.ph === 'lobby') btn = B('start', 'Spiel starten', 'pri') + `<button data-ctlqr>Spielleitung aufs Handy</button>`;
   else if (P.ph === 'end') btn = `<button data-again>Nochmal</button><button class="pri" data-leave>Zur Übersicht</button>`;
@@ -3024,7 +3046,7 @@ function mpRender(){
   $('#mpCat').textContent = g.cat || ''; $('#mpTitle').textContent = g.name || '';
   $('#mpCode').textContent = P.ph === 'lobby' ? '' : 'Code ' + MP.code;
   const st = stageHtml();
-  if (MP.role !== 'ctl' || P.ph === 'lobby' || P.ty === 'jeop' && P.ph === 'board') { if ($('#mpStage').dataset.sig !== st) { $('#mpStage').innerHTML = st; $('#mpStage').dataset.sig = st; if (P.ph === 'lobby') qrInto($('#mpQr'), joinUrl(), 240); } }
+  if (MP.role !== 'ctl' || P.ph === 'lobby' || P.ty === 'jeop' && P.ph === 'board' || P.ty === 'codes' || P.ty === 'tele' && P.ph === 'tshow') { if ($('#mpStage').dataset.sig !== st) { $('#mpStage').innerHTML = st; $('#mpStage').dataset.sig = st; if (P.ph === 'lobby') qrInto($('#mpQr'), joinUrl(), 240); } }
   else { $('#mpStage').innerHTML = `<div class="pq" style="font-size:1.3rem">${esc(P.q || P.c || '')}</div>`; $('#mpStage').dataset.sig = ''; }
   $('#mpScore').innerHTML = P.ph === 'lobby' ? '' : scoreHtml(MP.role === 'ctl' ? 30 : 10);
   $('#mpCtl').innerHTML = isHost() ? ctlHtml() : '';
@@ -3060,6 +3082,7 @@ function phoneRender(){
   let body = '';
   if (P.ph === 'lobby') body = `<div class="mpbig">👋</div><p>Du bist dabei, <b>${esc(me.n)}</b>!</p><p class="mpmuted">Gleich geht’s los – schau auf den großen Bildschirm.</p>`;
   else if (P.ph === 'end') { body = `<div class="mpbig">🏁</div><p>Spiel vorbei! Du hast <b>${sc}</b> Punkte.</p>`; saveMpStats(sc); }
+  else if ((body = phone5(P, me, mine, timer))) {}
   else if ((body = phone4(P, me, mine, timer))) {}
   else if (P.ty === 'qd') {
     if (P.ph === 'q' && P.typed) body = `<p class="mpmuted">Frage ${P.i + 1} / ${P.n} ${timer}</p><p class="mpq">${esc(P.q)}</p>${P.list ? P.list.map(x => `<p class="mpmuted" style="margin:0">${esc(x)}</p>`).join('') : ''}<input id="mpTxt" maxlength="60" autocomplete="off" autocapitalize="off" placeholder="${P.typed === 'order' ? 'z. B. CADB' : 'Deine Antwort'}" value="${esc(mine ? mine.v : '')}"><button class="pri" id="mpSendTxt" style="width:100%;margin-top:10px">${mine ? 'Ändern' : 'Abschicken'}</button>${mine ? `<p class="mpmuted">Gespeichert: „${esc(mine.v)}“</p>` : ''}`;
@@ -3274,15 +3297,16 @@ function renderMusic(){
     <td><div class="tbtns">${t.src !== 'manual' ? `<button data-mu="play" aria-label="Anhören">▶</button><button data-mu="stop" aria-label="Stopp">■</button>` : ''}<button data-mu="mb" title="Jahr bei MusicBrainz suchen">MB</button><button data-mu="del" aria-label="Löschen">✕</button></div><div class="mumb"></div></td></tr>`).join('');
 }
 async function addFiles(files){
-  const tr = getTracks(), note = $('#muNote'); let n = 0;
+  const tr = getTracks(), note = $('#muNote'), bad = []; let n = 0;
   for (const f of files) {
-    if (!/^audio\//.test(f.type) && !/\.(mp3|m4a|aac|wav|ogg|oga|flac|opus)$/i.test(f.name)) continue;
+    if (!/^audio\//.test(f.type) && !/\.(mp3|m4a|aac|wav|ogg|oga|flac|opus)$/i.test(f.name)) { bad.push(f.name + ' (keine Audiodatei)'); continue; }
+    if (f.size > 60 * 1024 * 1024) { bad.push(f.name + ' (größer als 60 MB)'); continue; }
     note.textContent = `Lese ${f.name} …`;
     const id = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), tags = await readTags(f).catch(() => ({t: f.name}));
     try { await IDB.put(id, f); } catch (e) { note.textContent = 'Speichern fehlgeschlagen: ' + (e.message || e); break; }
     tr.push({id, src: 'file', kind: $('#muKind').value || 'song', t: tags.t || f.name, a: tags.a || '', y: tags.y || '', start: 0, rights: '', name: f.name}); n++;
   }
-  setTracks(tr); note.textContent = n ? `${n} Datei(en) hinzugefügt. Bitte bei jeder Datei die Rechte auswählen.` : 'Keine Audiodateien gefunden.'; renderMusic();
+  setTracks(tr); note.textContent = (n ? `${n} Datei(en) hinzugefügt. Bitte bei jeder Datei die Rechte auswählen.` : 'Keine Audiodateien hinzugefügt.') + (bad.length ? ' Übersprungen: ' + bad.join(', ') : ''); renderMusic();
 }
 document.addEventListener('change', e => {
   if (e.target.id === 'muFiles') { addFiles([...e.target.files]); e.target.value = ''; return; }
@@ -3419,6 +3443,7 @@ document.addEventListener('click', async e => {
 /* ---------- Quizpakete für Quizduell-Spiele (Bibel, Fußball) ---------- */
 var BIB = null, BIBE = null;
 async function qdPool(nr){
+  const p5 = await qdPool5(nr); if (p5) return p5;
   const p4 = await qdPool4(nr); if (p4) return p4;
   if (nr === '099') { if (!BIB) BIB = lines(await txt('bibelquiz.txt')).map(l => { const p = l.split('|').map(s => s.trim()); return {cat: p[0], q: p[1], a: p[2], w: [p[3], p[4], p[5]], d: Number(p[6]) || 2, x: p[7] && p[7] !== '–' ? p[7] : ''}; }).filter(x => x.q && x.a && x.w.every(Boolean)); return BIB; }
   if (nr === '100') { if (!BIBE) BIBE = lines(await txt('bibel-erfunden.txt')).map(l => { const p = l.split('|').map(s => s.trim()); const bib = /^bibel$/i.test(p[1]); return {cat: 'Redewendungen', q: `„${p[0]}“`, a: bib ? 'Bibel' : 'Erfunden', w: [bib ? 'Erfunden' : 'Bibel'], fixed: ['Bibel', 'Erfunden'], d: 2, x: p[2] || ''}; }).filter(x => x.q); return BIBE; }
@@ -3658,6 +3683,7 @@ function mpSetup4(type, s){
 const MINI_LOW = ['081', '084', '029', '066'];
 const MINI_DUR = {'081': 40, '082': 40, '083': 35, '084': 130, '085': 120, '086': 55, '087': 50, '088': 120, '089': 25, '090': 45, '029': 40, '066': 900};
 function needAns4(P){
+  const n5 = needAns5(P); if (n5 != null) return n5;
   if (!P || !P.open) return null;
   const alive = plist().filter(p => !(P.dead || {})[p.u]).length, n = plist().length;
   if (P.ty === 'vote') { if (P.ph === 'vsubj' || P.ph === 'vstory') return 1; if (P.ph === 'vwrite' || P.ph === 'vask') return n; if (P.ph === 'vvote') return P.g === '053' || P.g === '063' ? n - 1 : n; }
@@ -4111,6 +4137,7 @@ async function soloStart(nr, type, cfg){
   if (type === 'million') { const q = await loadQuiz(); CG.levels = [1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 5].map(d => shufR(q.filter(x => x.d === d), Math.random)[0]).map(x => ({q: x.q, o: shufR([x.a, ...x.w], Math.random), a: x.a})); CG.lv = 0; CG.jok = {f: 1, p: 1, t: 1}; CG.hide = []; }
   if (type === 'conn') { const W = await loadWoe(), cats = shufR([...new Set(W.map(x => x.c))], Math.random).slice(0, 4); CG.groups = cats.map(c => ({c, ws: shufR(W.filter(x => x.c === c).map(x => x.w), Math.random).slice(0, 4)})); CG.tiles = shufR(CG.groups.flatMap(gr => gr.ws), Math.random); CG.sel = []; CG.solved = []; }
   if (type === 'escape') { CG.puz = escapePuzzles(); CG.lv = 0; CG.start = Date.now(); CG.pen = 0; CG.hint = false; }
+  if (['chase', 'karaoke', 'detect', 'hunt'].includes(type)) await solo5Start(nr, type, cfg);
   $('#play').style.setProperty('--c', g.col); $('#pCat').textContent = g.cat; $('#pTitle').textContent = g.name;
   PG = {solo: true, nr, items: [], i: 0, g, gain: CG.gain, done: false, type: 'solo'};
   show('play'); soloRender();
@@ -4118,6 +4145,7 @@ async function soloStart(nr, type, cfg){
 function soloTimer(sec, onEnd){ clearInterval(CG.iv); if (!sec) { $('#xTimer').textContent = ''; return; } CG.tEnd = Date.now() + sec * 1000; const tick = () => { const l = Math.max(0, Math.ceil((CG.tEnd - Date.now()) / 1000)); $('#xTimer').textContent = l >= 120 ? Math.floor(l / 60) + ':' + String(l % 60).padStart(2, '0') : l + ' s'; $('#xTimer').classList.toggle('low', l <= 5); if (!l) { clearInterval(CG.iv); onEnd && onEnd(); } }; tick(); CG.iv = setInterval(tick, 250); }
 function soloPts(k, n){ const t = getTeams(); if (!t[k]) return; t[k].p += n; CG.gain[k] = (CG.gain[k] || 0) + n; setTeams(t); renderScore(); }
 function soloRender(){
+  if (['chase', 'karaoke', 'detect', 'hunt'].includes(CG.type)) { renderScore(); $('#xRound').textContent = ''; return solo5Render(); }
   const t = getTeams(), T = t[CG.team % t.length], main = $('#pMain'), ctl = $('#pCtl'), ty = CG.type, c = CG.c || {};
   renderScore(); $('#xRound').textContent = '';
   if (ty === 'card') {
@@ -4245,9 +4273,391 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 
 function qdTypedOk(v, d){ return d.typed === 'order' ? String(v).toUpperCase().replace(/[^A-D]/g, '') === d.ans : typedOk(v, d.ans); }
 function soloSetupHtml(type, s){
+  const h5 = soloSetup5(type, s); if (h5) return h5;
   const c = CARD[GS.nr] || {}, lbl = type === 'card' ? (['turn', 'turn1', 'sing'].includes(c.mode) ? 'Runden pro Team' : c.mode === 'kette' ? 'Runden' : null) : type === 'galgen' ? 'Wörter' : type === 'conn' ? 'Spielfelder' : null;
   return lbl ? `<div class="setgrid"><div><label for="gsRounds">${lbl}</label>${sel('gsRounds', [[1, '1'], [2, '2'], [3, '3'], [5, '5'], [8, '8']], s.rounds || 3)}</div></div>` : '<p class="note">Beenden mit „Zum Ergebnis“ oder „Beenden“.</p>';
 }
+/* =====================================================================
+   Stufe 5: die letzten 16 Spiele + Abnahme-Verbesserungen
+   ===================================================================== */
+Object.assign(GN_READY, {'007': 'zoom', '094': 'zoom', '010': 'qd', '023': 'est', '025': 'est', '026': 'est',
+  '015': 'chase', '055': 'karaoke', '119': 'detect', '103': 'hunt',
+  '020': 'aon', '058': 'tele', '076': 'sabo', '077': 'codes', '079': 'auction', '080': 'ult'});
+MP_TYPES.push('aon', 'tele', 'sabo', 'codes', 'auction', 'ult');
+P4_SOLO.push('chase', 'karaoke', 'detect', 'hunt');
+Object.assign(MP_MIN, {aon: 1, tele: 3, sabo: 4, codes: 4, auction: 2, ult: 2});
+var OWN_CAT = {'005': /kinderfoto/i, '007': /logo/i, '094': /wappen/i};
+Object.assign(GN_RULES, {
+  _007: R3('Ein Logo zoomt langsam heraus – wer erkennt es zuerst?', 'Punkte 5 bis 1, je früher desto mehr.', 'Logos sind geschützt: Lade nur Bilder hoch, die du nutzen darfst, in den Ordner bilder/Logos (Dateiname = Lösung).'),
+  _094: R3('Ein Vereinswappen zoomt langsam heraus – welcher Verein ist es?', 'Punkte 5 bis 1, je früher desto mehr.', 'Wappen sind geschützt: Lade nur Bilder hoch, die du nutzen darfst, in den Ordner bilder/Wappen (Dateiname = Lösung).'),
+  _010: R3('Ein schwarzer Umriss erscheint – was ist das?', 'Alle tippen am Handy. Richtig = 2 Punkte, der Schnellste +1.', 'Bei der Auflösung wird das Bild bunt.'),
+  _023: R3('Was kostet das? Jedes Team schätzt den Preis.', 'Das Team am nächsten dran bekommt 3 Punkte, unter 5 % Abweichung 2 extra.', 'Preise trägst du selbst unter „Verwaltung“ als Schätzfragen mit der Einheit „€“ ein – dann sind sie immer aktuell.'),
+  _025: R3('Wie weit ist es Luftlinie von A nach B?', 'Jedes Team schätzt in Kilometern. Das nächste Team bekommt 3 Punkte, unter 5 % Abweichung 2 extra.', 'Die Entfernungen werden aus den Koordinaten bei Wikidata berechnet.'),
+  _026: R3('Wie schwer ist das? Jedes Team schätzt.', 'Das nächste Team bekommt 3 Punkte, unter 5 % Abweichung 2 extra.', 'Die Gewichte stammen aus Wikidata.'),
+  _015: R3('Erst die Geldrunde: 60 Sekunden so viele Fragen wie möglich – jede richtige bringt einen Punkt aufs Konto.', 'Dann die Jagd: Der Jäger (eine Person aus der Runde) startet hinter dem Team. Wer richtig antwortet, rückt vor.', 'Kommt das Team nach Hause, gibt es das Konto als Punkte. Holt der Jäger es ein, ist alles weg.'),
+  _055: R3('Eine Person hält einen Vortrag zu Folien, die sie noch nie gesehen hat.', 'Drei Minuten, Folie für Folie – einfach drauflos erzählen!', 'Am Ende vergibt die Spielleitung Punkte für den besten Vortrag.'),
+  _119: R3('Ein Fall mit drei Verdächtigen wird vorgelesen.', 'Hinweis für Hinweis aufdecken und gemeinsam überlegen. Jedes Team legt sich auf einen Täter fest.', 'Richtig getippt = 2 Punkte.'),
+  _103: R3('Schreib die Hinweise für deine Stationen auf – je ein Rätsel oder Versteck.', 'Die App macht daraus QR-Codes zum Ausdrucken. Wer einen Code scannt, sieht den Hinweis zur nächsten Station.', 'Häng die Zettel auf – fertig ist die Schnitzeljagd.'),
+  _020: R3('Alle starten mit 10 Punkten.', 'Vor jeder Frage setzt jede Person geheim einen Teil ihrer Punkte – oder alles.', 'Richtig: Einsatz dazu. Falsch: Einsatz weg.'),
+  _058: R3('Alle bekommen ein geheimes Wort und zeichnen es am Handy.', 'Die Zeichnung wandert weiter: Die nächste Person rät, was es ist, die übernächste zeichnet das Geratene …', 'Am Ende werden alle Ketten gezeigt. Jeder richtige Tipp gibt dem Ratenden und dem Zeichnenden je 1 Punkt.'),
+  _076: R3('Alle beantworten gemeinsam Quizfragen – die Mehrheit entscheidet.', 'Aber eine Person ist geheim der Saboteur und will, dass das Team verliert!', 'Am Ende wird abgestimmt, wer es war. Schafft das Team 60 %, bekommen alle Ehrlichen 2 Punkte.'),
+  _077: R3('25 Wörter liegen auf der Tafel. Zwei Teams, jedes hat eine Person, die am Handy sieht, welche Wörter zum Team gehören.', 'Sie nennt einen Hinweis aus einem Wort und einer Zahl. Das Team tippt am Handy die passenden Wörter.', 'Falsches Wort: Der Zug endet. Das schwarze Wort verliert sofort. Gewinner-Team: 3 Punkte für alle.'),
+  _079: R3('Die Kategorie der nächsten Frage wird gezeigt. Alle bieten geheim 0 bis 5 Punkte.', 'Wer am meisten bietet, muss antworten.', 'Richtig: Gebot dazu. Falsch: Gebot weg.'),
+  _080: R3('Ihr spielt paarweise. Eine Person teilt 10 Goldstücke auf.', 'Die andere nimmt an oder lehnt ab – dann bekommen beide nichts.', 'Jede Runde wechseln die Rollen und die Paare.')
+});
+
+/* ---------- Schätzspiele mit eigenen Daten ---------- */
+function estPool5(nr, all){
+  if (nr === '023') return all.filter(x => /€|euro/i.test(x.u));
+  if (nr === '025') return all.filter(x => /^Entfernungen/.test(x.cat));
+  if (nr === '026') return all.filter(x => x.cat === 'Gewichte');
+  return null;
+}
+
+/* ---------- Silhouetten ---------- */
+async function qdPool5(nr){
+  if (nr === '010') { const I = await loadInh(), e = I.silhouette || []; return e.map(p => ({cat: 'Silhouetten', q: p[0], big: true, sil: true, a: p[1], w: shufR(e.filter(y => y[1] !== p[1]), Math.random).slice(0, 3).map(y => y[1]), d: 2, x: ''})); }
+  return null;
+}
+
+/* ---------- Einstellungen ---------- */
+function mpSetup5(type, s){
+  const R = (id, l, opts, v) => `<div><label for="${id}">${l}</label>${sel(id, opts, v).replace(`<select id="${id}"`, `<select id="${id}" data-set="${id.slice(1).toLowerCase()}"`)}</div>`;
+  const note = '<p class="note">Mitspielen geht mit jedem Handy über einen QR-Code – ohne App und ohne Anmeldung.</p>';
+  if (type === 'aon' || type === 'auction') return `<div class="setgrid">${R('mRounds', 'Fragen', [[5, '5'], [8, '8'], [10, '10'], [15, '15']], s.rounds || 8)}${R('mTime', 'Antwortzeit', [[15, '15 s'], [20, '20 s'], [30, '30 s']], s.time || 20)}</div>` + note;
+  if (type === 'sabo') return `<div class="setgrid">${R('mRounds', 'Fragen', [[5, '5'], [8, '8'], [10, '10']], s.rounds || 8)}${R('mTime', 'Antwortzeit', [[20, '20 s'], [30, '30 s'], [45, '45 s']], s.time || 30)}</div><p class="note">Ab 4 Personen.</p>` + note;
+  if (type === 'tele') return `<div class="setgrid">${R('mTime', 'Zeit pro Zeichnung', [[45, '45 s'], [60, '60 s'], [90, '90 s']], s.time || 60)}</div><p class="note">Ab 3 Personen. Jede Kette hat bis zu 5 Schritte.</p>` + note;
+  if (type === 'codes') return '<p class="note">Ab 4 Personen. Die Teams werden automatisch gebildet, pro Team sieht eine Person die geheime Karte.</p>' + note;
+  if (type === 'ult') return `<div class="setgrid">${R('mRounds', 'Runden', [[4, '4'], [6, '6'], [8, '8']], s.rounds || 6)}</div>` + note;
+  return null;
+}
+function soloSetup5(type, s){
+  if (type === 'hunt') return `<label for="huntTxt">Hinweise für die Stationen – eine Zeile pro Station</label><textarea id="huntTxt" rows="8" placeholder="Station 1: Schau unter dem Sofa!&#10;Station 2: Wo die Milch kalt bleibt …&#10;Ziel: Der Schatz liegt im Kofferraum.">${esc(ls.get('gn-hunt', ''))}</textarea><p class="note">Beim Start erscheinen die QR-Codes zum Ausdrucken. Die Hinweise stehen nur im QR-Code, nirgends sonst gespeichert.</p>`;
+  if (type === 'chase') return `<p class="note">Ein Team spielt gegen den Jäger. Wähle unten das Team, das antritt – der Jäger kann jede Person aus der Runde sein.</p><label for="chTeam">Team</label>${sel('chTeam', getTeams().map((t, k) => [k, t.n]), 0)}`;
+  if (type === 'karaoke' || type === 'detect') return '<p class="note">Beenden mit „Zum Ergebnis“.</p>';
+  return null;
+}
+
+/* ---------- Ablauf (Spielleitung) ---------- */
+function needAns5(P){
+  if (!P || !P.open) return null; const n = plist().length;
+  if (P.ty === 'aon' || P.ty === 'sabo' || P.ty === 'tele') return n;
+  if (P.ty === 'auction') return P.ph === 'bid' ? n : 1;
+  if (P.ty === 'ult') return (P.pairs || []).length;
+  if (P.ty === 'codes') return 0;
+  return null;
+}
+async function mp5(act, arg, X){
+  const {P, V, cfg, ty, nextRk, pub, priv} = X, nr = P.g, pl = plist(), R = () => (P.r || 0) + 1, Q = async () => { await loadQuiz(); return QZ; };
+  if (act === 'start' && ['aon', 'tele', 'sabo', 'codes', 'auction', 'ult'].includes(ty)) {
+    if (!(await once('start'))) return;
+    if (ty === 'aon' || ty === 'auction' || ty === 'sabo') {
+      const qs = shufR((await Q()).filter(x => x.d <= 4), Math.random).slice(0, cfg.rounds || 8).map(x => { const o = shufR([x.a, ...x.w], Math.random); return {q: x.q, cat: x.cat, o, a: o.indexOf(x.a)}; });
+      await priv({qs});
+      if (ty === 'aon') { const sc = {}; for (const p of pl) sc[p.u] = 10; await pub({sc}); }
+      if (ty === 'sabo') { const sab = pl[rnd(pl.length)].u, sec = {}; for (const p of pl) sec[p.u] = {sabo: p.u === sab}; await MPR('sec').set(sec); await priv({sab}); await pub({ok: 0}); }
+      return mp5(ty === 'aon' ? 'abet' : ty === 'auction' ? 'bid' : 'sq', null, Object.assign({}, X, {P: Object.assign({}, MP.pub, {ph: 'lobby'}), V: MP.priv}));
+    }
+    if (ty === 'ult') return mp5('uoffer', null, Object.assign({}, X, {P: Object.assign({}, P, {ph: 'lobby'})}));
+    if (ty === 'tele') {
+      const W = await loadWoe(), words = shufR(W, Math.random).slice(0, pl.length).map(x => x.w), order = shufR(pl.map(p => p.u), Math.random), N = order.length, S = Math.min(N, 5);
+      const chains = order.map((u, c) => ({w: words[c], st: []}));
+      await priv({order, chains, S}); return mp5('tstep', 0, Object.assign({}, X, {V: MP.priv}));
+    }
+    if (ty === 'codes') {
+      const W = shufR([...new Set((await loadWoe()).map(x => x.w))], Math.random).slice(0, 25), first = rnd(2);
+      const key = shufR([...Array(9)].map(() => first ? 'b' : 'r').concat([...Array(8)].map(() => first ? 'r' : 'b'), [...Array(7)].map(() => 'n'), ['x']), Math.random);
+      const sh = shufR(pl.map(p => p.u), Math.random), tm = {}; sh.forEach((u, k) => tm[u] = k % 2);
+      const spy = [sh[0], sh[1]], sec = {}; for (const p of pl) sec[p.u] = spy.includes(p.u) ? {key, spy: true} : {spy: false};
+      await MPR('sec').set(sec); await priv({key});
+      return pub({ph: 'cturn', words: W, rev: {}, tm, spy, turn: first ? 1 : 0, open: true, t0: TS, dur: 0, r: R(), rk: nextRk, win: null});
+    }
+  }
+  /* Alles oder nichts */
+  if (act === 'abet') { const i = P.ph === 'lobby' ? 0 : (P.i || 0) + 1, q = (V.qs || [])[i]; if (!q) return mp4('end4', null, X); return pub({ph: 'abet', i, n: V.qs.length, cat: q.cat, q: null, o: null, a: null, open: true, t0: TS, dur: 20, r: R(), rk: nextRk, res: null}); }
+  if (act === 'close' && ty === 'aon') {
+    if (!(await once('close-' + P.rk))) return;
+    if (P.ph === 'abet') { const bets = {}; for (const p of pl) { const a = (MP.ans || {})[p.u], mx = Math.max(0, (P.sc || {})[p.u] || 0); bets[p.u] = Math.min(mx, Math.max(0, Math.floor(Number(a ? a.v : 0) || 0))); } await priv({['bets/' + P.i]: bets}); const q = V.qs[P.i]; return pub({ph: 'aq', q: q.q, o: q.o, open: true, t0: TS, dur: cfg.time || 20, r: R(), rk: nextRk, bets}); }
+    const q = V.qs[P.i], bets = (V.bets || {})[P.i] || P.bets || {}, m = {}, res = [];
+    for (const p of pl) { const a = (MP.ans || {})[p.u], ok = a && Number(a.v) === q.a, b = bets[p.u] || 0; if (b) m[p.u] = ok ? b : -b; res.push([p.u, b, !!ok]); }
+    return pub(Object.assign({ph: 'ares', open: false, a: q.a, res}, addPts(m)));
+  }
+  /* Bluff-Auktion */
+  if (act === 'bid') { const i = P.ph === 'lobby' ? 0 : (P.i || 0) + 1, q = (V.qs || [])[i]; if (!q) return mp4('end4', null, X); return pub({ph: 'bid', i, n: V.qs.length, cat: q.cat, q: null, o: null, a: null, win: null, open: true, t0: TS, dur: 20, r: R(), rk: nextRk, res: null}); }
+  if (act === 'close' && ty === 'auction') {
+    if (!(await once('close-' + P.rk))) return;
+    if (P.ph === 'bid') {
+      const bids = Object.entries(MP.ans || {}).map(([u, a]) => [u, Math.min(5, Math.max(0, Math.floor(Number(a.v) || 0))), a.t]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || a[2] - b[2]);
+      if (!bids.length) return pub({ph: 'ares', open: false, res: null, win: null, bid: 0});
+      const q = V.qs[P.i]; return pub({ph: 'aqa', q: q.q, o: q.o, win: bids[0][0], bid: bids[0][1], bids: Object.fromEntries(bids.map(b => [b[0], b[1]])), open: true, t0: TS, dur: cfg.time || 20, r: R(), rk: nextRk});
+    }
+    const q = V.qs[P.i], a = (MP.ans || {})[P.win], ok = a && Number(a.v) === q.a;
+    return pub(Object.assign({ph: 'ares', open: false, a: q.a, res: {ok: !!ok}}, addPts({[P.win]: ok ? P.bid : -P.bid})));
+  }
+  /* Saboteur */
+  if (act === 'sq') { const i = P.ph === 'lobby' ? 0 : (P.i || 0) + 1, q = (V.qs || [])[i]; if (!q) return pub({ph: 'svote', open: true, t0: TS, dur: 60, r: R(), rk: nextRk, q: null, o: null}); return pub({ph: 'sq', i, n: V.qs.length, q: q.q, o: q.o, cat: q.cat, a: null, pick: null, open: true, t0: TS, dur: cfg.time || 30, r: R(), rk: nextRk}); }
+  if (act === 'close' && ty === 'sabo') {
+    if (!(await once('close-' + P.rk))) return;
+    if (P.ph === 'sq') { const q = V.qs[P.i], cnt = [0, 0, 0, 0]; for (const a of Object.values(MP.ans || {})) { const v = Number(a.v); if (v >= 0 && v < 4) cnt[v]++; } const mx = Math.max(...cnt), top = cnt.map((c, k) => [c, k]).filter(x => x[0] === mx && mx > 0).map(x => x[1]), pick5 = top.length ? top[rnd(top.length)] : -1; return pub({ph: 'srev', open: false, a: q.a, pick: pick5, cnt, ok: (P.ok || 0) + (pick5 === q.a ? 1 : 0)}); }
+    const cnt = {}; for (const a of Object.values(MP.ans || {})) cnt[a.v] = (cnt[a.v] || 0) + 1;
+    const mx = Math.max(0, ...Object.values(cnt)), top = Object.keys(cnt).filter(k => cnt[k] === mx), caught = mx > 0 && top.length === 1 && top[0] === V.sab, team = (P.ok || 0) >= Math.ceil(((V.qs || []).length) * 0.6), m = {};
+    for (const p of pl) { if (p.u === V.sab) m[p.u] = (team ? 0 : 2) + (caught ? 0 : 2); else m[p.u] = (team ? 2 : 0) + (caught ? 1 : 0); }
+    return pub(Object.assign({ph: 'send', open: false, res: {sab: V.sab, caught, team, cnt}}, addPts(m)));
+  }
+  /* Schatzverteilung */
+  if (act === 'uoffer') {
+    const i = P.ph === 'lobby' ? 0 : (P.i || 0) + 1; if (i >= (cfg.rounds || 6)) return mp4('end4', null, X);
+    const sh = shufR(pl.map(p => p.u), Math.random), pairs = []; for (let k = 0; k + 1 < sh.length; k += 2) pairs.push([sh[k], sh[k + 1]]);
+    return pub({ph: 'uoffer', i, n: cfg.rounds || 6, pairs, offers: null, open: true, t0: TS, dur: 30, r: R(), rk: nextRk, res: null});
+  }
+  if (act === 'close' && ty === 'ult') {
+    if (!(await once('close-' + P.rk))) return;
+    if (P.ph === 'uoffer') { const offers = {}; for (const [a] of P.pairs) { const x = (MP.ans || {})[a]; offers[a] = Math.min(10, Math.max(0, Math.round(Number(x ? x.v : 5)))); } return pub({ph: 'uresp', offers, open: true, t0: TS, dur: 30, r: R(), rk: nextRk}); }
+    const m = {}, res = [];
+    for (const [a, b] of P.pairs) { const r = (MP.ans || {})[b], acc = !r || Number(r.v) === 1, x = P.offers[a]; if (acc) { m[a] = 10 - x; m[b] = x; } res.push([a, b, x, acc]); }
+    return pub(Object.assign({ph: 'ures', open: false, res}, addPts(m)));
+  }
+  /* Stille Post Zeichnen */
+  if (act === 'tstep') {
+    const s = Number(arg) || 0, ord = V.order, N = ord.length, S = V.S, sec = {};
+    if (s >= S) return pub({ph: 'tshow', open: false, show: 0, chains: V.chains});
+    for (let p = 0; p < N; p++) { const c = (p - s + N * 10) % N, ch = V.chains[c], prev = ch.st[s - 1];
+      sec[ord[p]] = s % 2 === 0 ? {task: 'draw', text: s === 0 ? ch.w : (prev && prev.t) || '???', s} : {task: 'guess', from: prev ? prev.k : null, fu: prev ? prev.u : null, s}; }
+    await MPR('sec').set(sec);
+    return pub({ph: 'tstep', s, S, open: true, t0: TS, dur: s % 2 === 0 ? (cfg.time || 60) : 40, r: R(), rk: nextRk});
+  }
+  if (act === 'close' && ty === 'tele') {
+    if (!(await once('close-' + P.rk))) return;
+    const s = P.s, ord = V.order, N = ord.length, chains = V.chains;
+    for (let p = 0; p < N; p++) { const c = (p - s + N * 10) % N, a = (MP.ans || {})[ord[p]]; chains[c].st[s] = s % 2 === 0 ? {u: ord[p], k: P.rk} : {u: ord[p], t: a ? clean(String(a.v), 40) : '–'}; }
+    await priv({chains}); return mp5('tstep', s + 1, Object.assign({}, X, {V: Object.assign({}, MP.priv, {chains})}));
+  }
+  if (act === 'tnext') {
+    const c = (P.show || 0) + 1;
+    if (c >= (P.chains || []).length) {
+      if (!(await once('tscore'))) return;
+      const m = {}; for (const ch of P.chains) ch.st.forEach((st, k) => { if (k % 2 === 1 && st && typedOk(st.t, (k === 1 ? ch.w : (ch.st[k - 2] || {}).t) || '')) { m[st.u] = (m[st.u] || 0) + 1; const d = ch.st[k - 1]; if (d) m[d.u] = (m[d.u] || 0) + 1; } });
+      await pub(addPts(m)); return mp4('end4', null, X);
+    }
+    return pub({show: c});
+  }
+  /* Wörter verbinden */
+  if (act === 'cend') return pub({turn: 1 - (P.turn || 0), r: R(), rk: nextRk});
+  if (act === 'adj' || act === 'end' || act === 'kick') return false;
+  return false;
+}
+var codesDone = {};
+function codes4Check(){
+  const P = MP.pub; if (!isHost() || !P || P.ty !== 'codes' || P.ph !== 'cturn' || P.win != null) return;
+  const key = (MP.priv || {}).key; if (!key) return;
+  const tries = Object.entries(MP.ans || {}).filter(([u]) => (P.tm || {})[u] === P.turn && !(P.spy || []).includes(u)).sort((a, b) => a[1].t - b[1].t);
+  if (!tries.length || codesDone[P.rk]) return;
+  const [u, a] = tries[0], k = Number(a.v); codesDone[P.rk] = true;
+  once('c-' + P.rk).then(ok => {
+    if (!ok) return; const R = (P.r || 0) + 1, nk = 'r' + R;
+    if (k < 0) return MPR('pub').update({turn: 1 - P.turn, r: R, rk: nk});
+    if ((P.rev || {})[k] != null) return MPR('pub').update({r: R, rk: nk});
+    const col = key[k], mine = P.turn ? 'b' : 'r', rev = Object.assign({}, P.rev, {[k]: col}), up = {['rev/' + k]: col, r: R, rk: nk};
+    const left = c => key.filter((x, i) => x === c && rev[i] == null).length;
+    let win = null; if (col === 'x') win = 1 - P.turn; else if (!left('r')) win = 0; else if (!left('b')) win = 1;
+    if (win != null) { up.win = win; up.ph = 'cend'; const sc = Object.assign({}, MP.pub.sc || {}); for (const p of plist()) if ((P.tm || {})[p.u] === win) { sc[p.u] = (sc[p.u] || 0) + 3; up['sc/' + p.u] = sc[p.u]; } }
+    else if (col !== mine) up.turn = 1 - P.turn;
+    MPR('pub').update(up);
+  });
+}
+
+/* ---------- Bildschirm ---------- */
+function stage5(){
+  const P = MP.pub, ty = P.ty, nr = P.g, timer = '<span class="ptimer" data-left></span>', np = plist().length, ans = Object.keys(MP.ans || {}).length;
+  const count = isHost() && P.open ? `<p class="psub">${ans} von ${needAns5(P) || np} fertig</p>` : '';
+  const opts = (rev) => `<div class="mpopts">${(P.o || []).map((o, k) => `<div class="o${k}${rev ? (k === P.a ? ' right' : ' wrong') : ''}"><i>${'ABCD'[k]}</i><span>${esc(o)}</span></div>`).join('')}</div>`;
+  if (ty === 'aon') {
+    if (P.ph === 'abet') return `<p class="psub">Frage ${P.i + 1} / ${P.n} ${timer}</p><div class="pq">Kategorie: ${esc(P.cat)}</div><p class="psub">Wie viel setzt ihr? Tippt euren Einsatz ins Handy.</p>` + count;
+    if (P.ph === 'aq') return `<p class="psub">${esc(P.cat)} · Frage ${P.i + 1} / ${P.n} ${timer}</p><div class="pq">${esc(P.q)}</div>${opts(false)}` + count;
+    return `<div class="pq">${esc(P.q)}</div>${opts(true)}<div class="pres">${(P.res || []).filter(r => r[1]).map(r => `<div class="${r[2] ? 'win' : ''}" style="--tc:var(--c)"><span>${esc(pname(r[0]))}</span><span>${r[2] ? '+' : '−'}${r[1]}</span></div>`).join('')}</div>`;
+  }
+  if (ty === 'auction') {
+    if (P.ph === 'bid') return `<p class="psub">Runde ${P.i + 1} / ${P.n} ${timer}</p><div class="pq">Kategorie: ${esc(P.cat)}</div><p class="psub">Wer bietet am meisten (0–5 Punkte)?</p>` + count;
+    if (P.ph === 'aqa') return `<p class="psub">${esc(pname(P.win))} hat mit ${P.bid} Punkten gewonnen und antwortet ${timer}</p><div class="pq">${esc(P.q)}</div>${opts(false)}`;
+    if (!P.win) return '<div class="pq">Niemand hat geboten.</div>';
+    return `<div class="pq">${esc(P.q)}</div>${opts(true)}<div class="psol">${esc(pname(P.win))} ${P.res && P.res.ok ? '+' : '−'}${P.bid}</div>`;
+  }
+  if (ty === 'sabo') {
+    if (P.ph === 'sq') return `<p class="psub">Teamfrage ${P.i + 1} / ${P.n} · bisher richtig: ${P.ok || 0} ${timer}</p><div class="pq">${esc(P.q)}</div>${opts(false)}` + count;
+    if (P.ph === 'srev') return `<div class="pq">${esc(P.q)}</div>${opts(true)}<p class="psub">${P.pick < 0 ? 'Keine Antwort.' : 'Das Team hat ' + 'ABCD'[P.pick] + ' gewählt – ' + (P.pick === P.a ? 'richtig!' : 'falsch!')} Stand: ${P.ok} richtig</p>`;
+    if (P.ph === 'svote') return `<div class="pq">Wer ist der Saboteur?</div><p class="psub">Das Team hat ${P.ok || 0} von ${P.n} richtig. Stimmt am Handy ab! ${timer}</p>` + count;
+    const r = P.res || {}; return `<div class="pq">${esc(pname(r.sab))} war der Saboteur – ${r.caught ? 'erwischt!' : 'nicht erwischt!'}</div><p class="psub">${r.team ? 'Das Team hat genug Fragen geschafft.' : 'Das Team hat zu wenige Fragen geschafft.'}</p>`;
+  }
+  if (ty === 'ult') {
+    if (P.ph === 'uoffer') return `<div class="pq">Wer teilt, bietet am Handy an</div><p class="psub">Runde ${P.i + 1} / ${P.n} – 10 Goldstücke pro Paar ${timer}</p><div class="pres">${(P.pairs || []).map(([a, b]) => `<div style="--tc:var(--c)"><span>${esc(pname(a))} teilt</span><span>${esc(pname(b))} entscheidet</span></div>`).join('')}</div>` + count;
+    if (P.ph === 'uresp') return `<div class="pq">Annehmen oder ablehnen?</div><p class="psub">${timer}</p>` + count;
+    return `<div class="pq">Ergebnis</div><div class="pres">${(P.res || []).map(([a, b, x, acc]) => `<div class="${acc ? 'win' : ''}" style="--tc:var(--c)"><span>${esc(pname(a))} ${acc ? '+' + (10 - x) : '0'}</span><span>${acc ? 'angenommen' : 'abgelehnt'}</span><span>${esc(pname(b))} ${acc ? '+' + x : '0'}</span></div>`).join('')}</div>`;
+  }
+  if (ty === 'tele') {
+    if (P.ph === 'tstep') return `<div class="pbig">${P.s % 2 ? '🤔' : '✏️'}</div><div class="pq">${P.s % 2 ? 'Alle raten' : 'Alle zeichnen'}</div><p class="psub">Schritt ${P.s + 1} / ${P.S} ${timer}</p>` + count;
+    const ch = (P.chains || [])[P.show || 0]; if (!ch) return '';
+    setTimeout(teleShowAll, 0);
+    return `<p class="psub">Kette ${(P.show || 0) + 1} / ${P.chains.length}</p><div class="tchain"><div class="tw">Start: <b>${esc(ch.w)}</b></div>${ch.st.map(st => st.k ? `<figure><canvas class="dcv tcv" width="1000" height="750" data-tk="${esc(st.k)}" data-tu="${esc(st.u)}"></canvas><figcaption>${esc(pname(st.u))}</figcaption></figure>` : `<div class="tw">${esc(pname(st.u))}: <b>${esc(st.t)}</b></div>`).join('')}</div>`;
+  }
+  if (ty === 'codes') {
+    const key = isHost() && MP.role === 'ctl' ? (MP.priv || {}).key : null, rev = P.rev || {}, tn = ['Rot', 'Blau'];
+    return `<p class="psub">${P.win != null ? `<b>Team ${tn[P.win]} gewinnt!</b>` : `Am Zug: <b class="cteam t${P.turn}">Team ${tn[P.turn]}</b> · Hinweisgeber: ${esc(pname((P.spy || [])[0]))} (Rot), ${esc(pname((P.spy || [])[1]))} (Blau)`}</p><div class="cgrid">${(P.words || []).map((w, k) => `<div class="cc ${rev[k] != null ? 'c' + rev[k] : key ? 'k' + key[k] : ''}">${esc(w)}</div>`).join('')}</div>`;
+  }
+  return null;
+}
+function ctl5(B){
+  const P = MP.pub, V = MP.priv || {}, ty = P.ty, nx = (a, last) => B(a, last ? 'Zum Ergebnis ›' : 'Weiter ›', 'pri');
+  if (ty === 'aon') return P.open ? {btn: B('close', P.ph === 'abet' ? 'Einsätze schließen' : 'Auflösen', 'pri'), sol: P.ph === 'aq' ? 'Lösung: ' + esc(P.o[V.qs[P.i].a]) : ''} : {btn: nx('abet', P.i + 1 >= P.n)};
+  if (ty === 'auction') return P.open ? {btn: B('close', P.ph === 'bid' ? 'Gebote schließen' : 'Auflösen', 'pri'), sol: P.ph === 'aqa' ? 'Lösung: ' + esc(P.o[V.qs[P.i].a]) : ''} : {btn: nx('bid', P.i + 1 >= P.n)};
+  if (ty === 'sabo') { const sol = 'Saboteur: ' + esc(pname(V.sab)) + (P.ph === 'sq' ? ' · Lösung: ' + esc(P.o[V.qs[P.i].a]) : ''); if (P.open) return {sol, btn: B('close', P.ph === 'svote' ? 'Abstimmung beenden' : 'Auflösen', 'pri')}; if (P.ph === 'srev') return {sol, btn: B('sq', P.i + 1 >= P.n ? 'Zur Abstimmung ›' : 'Weiter ›', 'pri')}; return {btn: B('end', 'Beenden', 'pri')}; }
+  if (ty === 'ult') return P.open ? {btn: B('close', 'Weiter', 'pri')} : {btn: nx('uoffer', P.i + 1 >= P.n)};
+  if (ty === 'tele') return P.open ? {btn: B('close', 'Schritt beenden', 'pri')} : {btn: B('tnext', (P.show || 0) + 1 >= (P.chains || []).length ? 'Zum Ergebnis ›' : 'Nächste Kette ›', 'pri')};
+  if (ty === 'codes') return {sol: MP.role === 'ctl' ? '' : '', btn: P.win != null ? B('end', 'Beenden', 'pri') : B('cend', 'Zug beenden – anderes Team', '')};
+  return null;
+}
+/* ---------- Handy ---------- */
+function phone5(P, me, mine, timer){
+  const ty = P.ty, s = MP.sec || {};
+  const btnOpts = (dis) => `<div class="mpbtns">${(P.o || []).map((o, k) => `<button class="o${k}${mine && Number(mine.v) === k ? ' sel' : ''}" data-pick="${k}" ${dis ? 'disabled' : ''}><i>${'ABCD'[k]}</i>${esc(o)}</button>`).join('')}</div>`;
+  if (ty === 'aon') {
+    const my = (P.sc || {})[uid] || 0;
+    if (P.ph === 'abet') return `<p class="mpq">Kategorie: ${esc(P.cat)}</p><p class="mpmuted">Du hast ${my} Punkte. Wie viel setzt du? ${timer}</p><input id="mpBet" type="number" inputmode="numeric" min="0" max="${my}" value="${mine ? esc(mine.v) : Math.min(my, 3)}"><div class="mpbtns two2"><button data-bet="0">0</button><button data-bet="${Math.floor(my / 2)}">Hälfte</button><button data-bet="${my}">Alles</button><button class="pri" data-bet="input">Setzen</button></div>${mine ? `<p class="mpmuted">Einsatz: ${esc(mine.v)}</p>` : ''}`;
+    if (P.ph === 'aq') return `<p class="mpmuted">Einsatz: ${(P.bets || {})[uid] || 0} ${timer}</p><p class="mpq">${esc(P.q)}</p>${btnOpts(!!mine)}`;
+    const r = (P.res || []).find(x => x[0] === uid); return `<div class="mpbig">${r && r[1] ? (r[2] ? '🤑' : '💸') : '😌'}</div><p>${r && r[1] ? (r[2] ? '+' : '−') + r[1] : 'Kein Einsatz.'}</p>`;
+  }
+  if (ty === 'auction') {
+    if (P.ph === 'bid') return `<p class="mpq">Kategorie: ${esc(P.cat)}</p><p class="mpmuted">Dein Gebot (0–5): ${timer}</p><div class="mprps">${[0, 1, 2, 3, 4, 5].map(k => `<button data-bid="${k}" class="${mine && Number(mine.v) === k ? 'sel' : ''}" style="font-size:1.6rem">${k}</button>`).join('')}</div>`;
+    if (P.ph === 'aqa') return P.win === uid ? `<p class="mpmuted">Du antwortest! ${timer}</p><p class="mpq">${esc(P.q)}</p>${btnOpts(!!mine)}` : `<p>${esc(pname(P.win))} antwortet …</p>`;
+    return '<p class="mpmuted">Schau auf den Bildschirm.</p>';
+  }
+  if (ty === 'sabo') {
+    const card = `<button class="mpcard" id="mpCard"><span class="hidden">Tippen für deine Rolle</span><span class="shown">${s.sabo ? 'Du bist der <b>Saboteur</b>!<small>Lass das Team verlieren – ohne aufzufliegen.</small>' : 'Du bist <b>ehrlich</b>.<small>Helft zusammen und findet den Saboteur.</small>'}</span></button>`;
+    if (P.ph === 'sq') return card + `<p class="mpq">${esc(P.q)}</p><p class="mpmuted">${timer}</p><div class="mpbtns">${P.o.map((o, k) => `<button class="o${k}${mine && Number(mine.v) === k ? ' sel' : ''}" data-vote="${k}"><i>${'ABCD'[k]}</i>${esc(o)}</button>`).join('')}</div>`;
+    if (P.ph === 'svote') return card + `<p class="mpq">Wer ist der Saboteur?</p><div class="mpbtns one">${plist().filter(p => p.u !== uid).map(p => `<button data-vote="${esc(p.u)}" class="${mine && mine.v === p.u ? 'sel' : ''}">${esc(p.n)}</button>`).join('')}</div>`;
+    return card + '<p class="mpmuted">Schau auf den Bildschirm.</p>';
+  }
+  if (ty === 'ult') {
+    const pair = (P.pairs || []).find(p => p.includes(uid));
+    if (!pair) return '<p>Du setzt diese Runde aus.</p>';
+    const giver = pair[0] === uid, other = giver ? pair[1] : pair[0];
+    if (P.ph === 'uoffer') return giver ? `<p class="mpq">Du teilst 10 Goldstücke mit ${esc(pname(other))}.</p><p class="mpmuted">Wie viele bekommt ${esc(pname(other))}? ${timer}</p><div class="mprps wrap">${[...Array(11).keys()].map(k => `<button data-vote="${k}" class="${mine && Number(mine.v) === k ? 'sel' : ''}">${k}</button>`).join('')}</div>` : `<p>${esc(pname(other))} überlegt, wie geteilt wird …</p>`;
+    if (P.ph === 'uresp') { const x = (P.offers || {})[other]; return giver ? `<p>Du hast ${(P.offers || {})[uid]} angeboten. ${esc(pname(other))} entscheidet …</p>` : `<p class="mpq">${esc(pname(other))} bietet dir <b>${x}</b> von 10 Goldstücken.</p><div class="mpbtns one"><button data-vote="1" class="${mine && Number(mine.v) === 1 ? 'sel' : ''}">Annehmen</button><button data-vote="0" class="${mine && Number(mine.v) === 0 ? 'sel' : ''}">Ablehnen – keiner bekommt etwas</button></div>`; }
+    return '<p class="mpmuted">Schau auf den Bildschirm.</p>';
+  }
+  if (ty === 'tele') {
+    if (P.ph !== 'tstep') return '<p class="mpmuted">Schau auf den Bildschirm.</p>';
+    if (s.s !== P.s) return '<p class="mpmuted">Einen Moment …</p>';
+    if (mine) return '<div class="mpbig">✅</div><p>Fertig! Warte auf die anderen …</p>';
+    if (s.task === 'draw') { setTimeout(teleBind, 0); return `<p class="mpq">Zeichne: <b>${esc(s.text)}</b></p><p class="mpmuted">${timer}</p><canvas id="myTele" class="dcv mine" width="1000" height="750"></canvas><div class="mpdraw"><button data-tundo>↶</button><button class="pri" id="mpTeleDone">Fertig</button></div>`; }
+    setTimeout(() => teleShow($('#tGuess'), P.rk && s.from, s.fu), 0);
+    return `<p class="mpq">Was ist das?</p><canvas id="tGuess" class="dcv" width="1000" height="750"></canvas><input id="mpTxt" maxlength="40" placeholder="Dein Tipp" autocomplete="off"><button class="pri" id="mpSendTxt" style="width:100%;margin-top:8px">Abschicken</button><p class="mpmuted">${timer}</p>`;
+  }
+  if (ty === 'codes') {
+    const rev = P.rev || {}, myT = (P.tm || {})[uid], tn = ['Rot', 'Blau'];
+    if (P.win != null) return `<div class="mpbig">${P.win === myT ? '🎉' : '😢'}</div><p>Team ${tn[P.win]} gewinnt!</p>`;
+    if (s.spy) return `<p class="mpq">Du gibst die Hinweise für Team ${tn[myT]}.</p><p class="mpmuted">Ein Wort + eine Zahl, z. B. „Tier, 2“. Schwarz = verloren!</p><div class="cgrid small">${(P.words || []).map((w, k) => `<div class="cc k${s.key[k]}${rev[k] != null ? ' done' : ''}">${esc(w)}</div>`).join('')}</div>`;
+    if (myT !== P.turn) return `<p>Team ${tn[P.turn]} ist am Zug.</p><p class="mpmuted">Du bist in Team ${tn[myT]}.</p>`;
+    return `<p class="mpq">Team ${tn[myT]}: Tippt ein Wort an!</p><div class="cgrid small">${(P.words || []).map((w, k) => rev[k] != null ? `<div class="cc c${rev[k]}">${esc(w)}</div>` : `<button class="cc" data-vote="${k}">${esc(w)}</button>`).join('')}</div><button id="mpCEnd" style="width:100%;margin-top:8px" data-vote="-1">Zug beenden</button>`;
+  }
+  return '';
+}
+document.addEventListener('click', e => {
+  if ($('#mpPhone').hidden || !MP.pub) return;
+  const b = e.target.closest('[data-bet]'); if (b) { const my = (MP.pub.sc || {})[uid] || 0; let v = b.dataset.bet === 'input' ? Number($('#mpBet').value) : Number(b.dataset.bet); v = Math.max(0, Math.min(my, Math.floor(v || 0))); mpSend(v); }
+  const bd = e.target.closest('[data-bid]'); if (bd) mpSend(Number(bd.dataset.bid));
+  if (e.target.id === 'mpTeleDone') mpSend('done');
+  if (e.target.closest('[data-tundo]')) { const ks = Object.keys(TELE.mine || {}).sort(); if (ks.length) MPR('tele/' + MP.pub.rk + '/' + uid + '/' + ks[ks.length - 1]).remove(); }
+});
+/* Stille Post: Zeichnen und Anzeigen */
+var TELE = {mine: {}, ref: null, rk: null, cur: null};
+function paintStrokes(cv, strokes, cur){
+  if (!cv) return; const c = cv.getContext('2d'), w = cv.width, h = cv.height; c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.lineCap = c.lineJoin = 'round';
+  const one = st => { const pts = Array.isArray(st.pts) ? st.pts : String(st.p || '').split(';').map(x => x.split(',').map(Number)).filter(x => x.length === 2); if (!pts.length) return; c.strokeStyle = st.c || '#111'; c.lineWidth = (st.w || 5) * w / 600; c.beginPath(); pts.forEach(([x, y], k) => k ? c.lineTo(x * w / 1000, y * h / 750) : c.moveTo(x * w / 1000, y * h / 750)); if (pts.length === 1) c.lineTo(pts[0][0] * w / 1000 + 0.1, pts[0][1] * h / 750); c.stroke(); };
+  Object.keys(strokes || {}).sort().forEach(k => one(strokes[k])); if (cur) one(cur);
+}
+function teleBind(){
+  const cv = $('#myTele'); if (!cv || cv.dataset.bound) return; cv.dataset.bound = '1';
+  const rk = MP.pub.rk; if (TELE.rk !== rk) { if (TELE.ref) TELE.ref.off(); TELE.rk = rk; TELE.mine = {}; TELE.ref = MPR('tele/' + rk + '/' + uid); TELE.ref.on('value', s => { TELE.mine = s.val() || {}; paintStrokes($('#myTele'), TELE.mine); }); }
+  paintStrokes(cv, TELE.mine);
+  const pos = e => { const r = cv.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * 1000), Math.round((e.clientY - r.top) / r.height * 750)]; };
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); TELE.cur = {pts: [pos(e)], c: '#111', w: 5}; });
+  cv.addEventListener('pointermove', e => { if (!TELE.cur) return; e.preventDefault(); TELE.cur.pts.push(pos(e)); paintStrokes(cv, TELE.mine, TELE.cur); });
+  if (!TELE.up) { TELE.up = true; window.addEventListener('pointerup', () => { if (!TELE.cur) return; const st = TELE.cur; TELE.cur = null; Promise.resolve(MPR('tele/' + TELE.rk + '/' + uid).push({p: st.pts.map(p => p.join(',')).join(';').slice(0, 9000), c: st.c, w: st.w})).catch(() => {}); }); }
+  cv.addEventListener('touchstart', e => e.preventDefault(), {passive: false});
+}
+function teleShow(cv, rk, u){ if (!cv || !rk || !u) return; MPR('tele/' + rk + '/' + u).once('value').then(s => paintStrokes(cv, s.val() || {})); }
+function teleShowAll(){ for (const cv of document.querySelectorAll('canvas.tcv')) teleShow(cv, cv.dataset.tk, cv.dataset.tu); }
+
+/* ---------- Ein-Gerät-Spiele: Jäger, Karaoke, Detektiv, Schnitzeljagd ---------- */
+async function solo5Start(nr, type, cfg){
+  const I = await loadInh();
+  if (type === 'chase') { const q = await loadQuiz(); CG.q = shufR(q.filter(x => x.d <= 3), Math.random).map(x => ({q: x.q, o: shufR([x.a, ...x.w], Math.random), a: x.a})); CG.team = Number(cfg.chteam || ($('#chTeam') || {}).value || 0); CG.ph = 'cashready'; CG.bank = 0; CG.k = 0; }
+  if (type === 'karaoke') { const o = await loadOrte(), f = await loadFlags(); CG.title = pick(I.karaoke || [['Ein spannendes Thema']])[0]; CG.slides = [{t: CG.title}].concat(shufR(o.concat(f.map(x => ({n: x.n, f: x.f}))), Math.random).slice(0, 5).map((x, k) => ({img: commons(x.f), cap: ['Abbildung 1: Die Ausgangslage', 'Zahlen, Daten, Fakten', 'Ein überraschender Zusammenhang', 'Was das für uns bedeutet', 'Fazit und Ausblick'][k]}))); CG.k = 0; }
+  if (type === 'detect') { CG.cases = shufR(I.detektiv || [], Math.random); CG.k = 0; CG.h = 0; CG.ph = null; }
+  if (type === 'hunt') { const t = ($('#huntTxt') || {}).value || ''; ls.set('gn-hunt', t); CG.st = t.split(/\r?\n/).map(x => x.trim()).filter(Boolean).slice(0, 30); if (!CG.st.length) throw new Error('Bitte mindestens eine Station eintragen.'); }
+}
+function solo5Render(){
+  const t = getTeams(), main = $('#pMain'), ctl = $('#pCtl'), ty = CG.type;
+  if (ty === 'chase') {
+    const T = t[CG.team] || t[0], q = CG.q[CG.k % CG.q.length];
+    if (CG.ph === 'cashready') { main.innerHTML = `<div class="pq">${esc(T.n)} gegen den Jäger</div><p class="psub">Geldrunde: 60 Sekunden, jede richtige Antwort = 1 Punkt aufs Konto.</p>`; ctl.innerHTML = '<button class="pri" id="chGo">Geldrunde starten</button>'; return; }
+    if (CG.ph === 'cash') { main.innerHTML = `<p class="psub">Konto: <b>${CG.bank}</b></p><div class="pq">${esc(q.q)}</div><p class="psub">Antwort: ${esc(q.a)}</p>`; ctl.innerHTML = '<button class="pri" id="chYes">✓ Richtig</button><button id="chNo">✗ Falsch / weiter</button>'; return; }
+    if (CG.ph === 'offer') { main.innerHTML = `<div class="pq">Konto: ${CG.bank}</div><p class="psub">Wo startet das Team? Näher am Jäger heißt mehr Punkte.</p>`; ctl.innerHTML = `<button data-off="2">Mutig: ${CG.bank * 2} Punkte (Start 2)</button><button class="pri" data-off="3">Normal: ${CG.bank} Punkte (Start 3)</button><button data-off="4">Sicher: ${Math.ceil(CG.bank / 2)} Punkte (Start 4)</button>`; return; }
+    if (CG.ph === 'run' || CG.ph === 'res') {
+      const steps = [...Array(8).keys()].map(k => `<div class="${k === CG.pos ? 'me' : ''}${k === CG.hun ? ' hun' : ''}${k === 7 ? ' home' : ''}">${k === 7 ? '🏠' : k === CG.pos ? '🙋' : k === CG.hun ? '🦹' : ''}</div>`).join('');
+      main.innerHTML = `<div class="chase">${steps}</div><p class="psub">Einsatz: ${CG.prize} Punkte</p><div class="pq">${esc(q.q)}</div><div class="chopt">${q.o.map((o, k) => `<div class="${CG.ph === 'res' && o === q.a ? 'right' : ''}">${'ABCD'[k]}: ${esc(o)}${CG.tp === k ? ' <b>Team</b>' : ''}${CG.hp === k ? ' <b>Jäger</b>' : ''}</div>`).join('')}</div>`;
+      ctl.innerHTML = CG.ph === 'res' ? '<button class="pri" id="chNext">Weiter ›</button>' : `<span class="lbl">Team:</span>${q.o.map((o, k) => `<button data-tp="${k}" class="${CG.tp === k ? 'pri' : ''}">${'ABCD'[k]}</button>`).join('')}<span class="lbl">Jäger:</span>${q.o.map((o, k) => `<button data-hp="${k}" class="${CG.hp === k ? 'pri' : ''}">${'ABCD'[k]}</button>`).join('')}<button class="pri" id="chRev" ${CG.tp != null && CG.hp != null ? '' : 'disabled'}>Auflösen</button>`;
+      return;
+    }
+    main.innerHTML = `<div class="pbig">${CG.ph === 'home' ? '🏠' : '🦹'}</div><div class="pq">${CG.ph === 'home' ? esc(T.n) + ' ist zu Hause: +' + CG.prize : 'Der Jäger hat ' + esc(T.n) + ' erwischt!'}</div>`; ctl.innerHTML = `<button class="pri" id="cEnd">Zum Ergebnis</button>`; return;
+  }
+  if (ty === 'karaoke') {
+    const sl = CG.slides[CG.k];
+    main.innerHTML = sl.t ? `<p class="psub">Vortrag</p><div class="pq" style="font-size:clamp(2rem,5vw,4rem)">${esc(sl.t)}</div><p class="psub">Vortragende Person: Los geht’s!</p>` : `<img class="qdimg" src="${esc(sl.img)}" alt=""><div class="pq" style="font-size:clamp(1.3rem,3vw,2.2rem)">${esc(sl.cap)}</div><p class="pnote">Bild: Wikimedia Commons</p>`;
+    ctl.innerHTML = (CG.k + 1 < CG.slides.length ? '<button class="pri" id="kNext">Nächste Folie ›</button>' : '<span class="lbl">Bester Vortrag:</span>' + t.map((x, k) => `<button class="tb" style="--tc:${esc(x.c)}" data-cp="${k}">+2 ${esc(x.n)}</button>`).join('')) + '<button id="kNew">Neuer Vortrag</button><button id="cEnd">Zum Ergebnis</button>';
+    if (CG.k === 0 && !CG.tOn) { CG.tOn = true; soloTimer(180, () => $('#pMain').insertAdjacentHTML('beforeend', '<div class="pq" style="color:#ff8a8d">Zeit um!</div>')); }
+    return;
+  }
+  if (ty === 'detect') {
+    const c = CG.cases[CG.k % CG.cases.length]; if (!c) { main.innerHTML = '<p>Keine Fälle gefunden.</p>'; return; }
+    const sus = (c[2] || '').split(';'), clues = (c[3] || '').split(';');
+    main.innerHTML = `<div class="pq">${esc(c[0])}</div><p class="psub" style="max-width:40em">${esc(c[1])}</p><div class="pres">${sus.map(x => `<div style="--tc:var(--c)"><span>Verdächtig: ${esc(x)}</span></div>`).join('')}</div><ol class="clues">${clues.slice(0, CG.h).map(x => `<li>${esc(x)}</li>`).join('')}</ol>${CG.ph === 'sol' ? `<div class="psol" style="font-size:clamp(1.4rem,3vw,2.4rem)">${esc(c[4])}<small>${esc(c[5] || '')}</small></div>` : ''}`;
+    ctl.innerHTML = CG.ph === 'sol' ? `<span class="lbl">Richtig getippt? +2 für</span>${t.map((x, k) => `<button class="tb" style="--tc:${esc(x.c)}" data-cp2="${k}">${esc(x.n)}</button>`).join('')}<button class="pri" id="dNext">Nächster Fall ›</button><button id="cEnd">Zum Ergebnis</button>` : (CG.h < clues.length ? '<button class="pri" id="dHint">Nächster Hinweis</button>' : '') + '<button id="dSol">Auflösen</button>';
+    return;
+  }
+  if (ty === 'hunt') {
+    const url = k => base + '?station=' + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({k: k + 1, n: CG.st.length, t: CG.st[k]})))));
+    main.innerHTML = `<div class="huntsheet">${CG.st.map((s, k) => `<div class="huntcard"><b>Station ${k + 1}</b><div class="huntqr" data-u="${esc(url(k))}"></div><small>Scannen für den Hinweis</small></div>`).join('')}</div>`;
+    ctl.innerHTML = '<button class="pri" id="hPrint">Drucken</button><button id="cEnd">Fertig</button>';
+    setTimeout(() => document.querySelectorAll('.huntqr').forEach(el => qrInto(el, el.dataset.u, 180)), 0);
+  }
+}
+document.addEventListener('click', e => {
+  if (!CG || !PG || !PG.solo || $('#play').hidden || !['chase', 'karaoke', 'detect', 'hunt'].includes(CG.type)) return;
+  const id = (e.target.closest('button') || {}).id, t = getTeams();
+  if (id === 'chGo') { CG.ph = 'cash'; solo5Render(); soloTimer(60, () => { CG.ph = 'offer'; solo5Render(); }); return; }
+  if (id === 'chYes' || id === 'chNo') { if (id === 'chYes') CG.bank++; CG.k++; solo5Render(); return; }
+  const off = e.target.closest('[data-off]'); if (off) { const s = Number(off.dataset.off); CG.pos = s; CG.hun = 0; CG.prize = s === 2 ? CG.bank * 2 : s === 4 ? Math.ceil(CG.bank / 2) : CG.bank; CG.ph = 'run'; CG.k++; CG.tp = CG.hp = null; solo5Render(); return; }
+  const tp = e.target.closest('[data-tp]'), hp = e.target.closest('[data-hp]'); if (tp) { CG.tp = Number(tp.dataset.tp); solo5Render(); return; } if (hp) { CG.hp = Number(hp.dataset.hp); solo5Render(); return; }
+  if (id === 'chRev') { const q = CG.q[CG.k % CG.q.length]; if (q.o[CG.tp] === q.a) CG.pos++; if (q.o[CG.hp] === q.a) CG.hun++; CG.ph = 'res'; solo5Render(); return; }
+  if (id === 'chNext') { if (CG.hun >= CG.pos) CG.ph = 'caught'; else if (CG.pos >= 7) { CG.ph = 'home'; soloPts(CG.team, CG.prize); } else { CG.ph = 'run'; CG.k++; CG.tp = CG.hp = null; } solo5Render(); return; }
+  if (id === 'kNext') { CG.k++; solo5Render(); return; }
+  if (id === 'kNew') { solo5Start(CG.nr, 'karaoke', CG.cfg).then(() => { CG.tOn = false; solo5Render(); }); return; }
+  if (id === 'dHint') { CG.h++; solo5Render(); return; }
+  if (id === 'dSol') { CG.ph = 'sol'; CG.h = 99; solo5Render(); return; }
+  if (id === 'dNext') { CG.k++; CG.h = 0; CG.ph = null; solo5Render(); return; }
+  const c2 = e.target.closest('[data-cp2]'); if (c2) { soloPts(Number(c2.dataset.cp2), 2); c2.disabled = true; return; }
+  const cp = e.target.closest('[data-cp]'); if (cp && CG.type === 'karaoke') { soloPts(Number(cp.dataset.cp), 2); cp.disabled = true; e.stopImmediatePropagation(); return; }
+  if (id === 'hPrint') window.print();
+}, true);
+/* Schnitzeljagd: Station anzeigen, wenn ein QR-Code gescannt wurde */
+function huntBoot(){
+  const s = params.get('station'); if (!s) return false;
+  let d = null; try { d = JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) {}
+  show('mpPhone'); $('#mpPh').innerHTML = d ? `<div class="mpbig">🗺️</div><p class="mpmuted">Station ${Number(d.k) || '?'} von ${Number(d.n) || '?'}</p><p class="mpq" style="font-size:1.6rem">${esc(String(d.t || ''))}</p>` : '<p>Dieser Code ist ungültig.</p>';
+  return true;
+}
+
 renderCatalog();
 }
 </script>
