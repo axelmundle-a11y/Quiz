@@ -1,0 +1,66 @@
+# Bibelquiz – Kategorie | Frage | Richtig | Falsch | Falsch | Falsch | Schwierigkeit 1–5 | Bibelstelle. Eigene Fragen einfach ergänzen.
+Altes Testament | Wer baute die Arche? | Noah | Mose | Abraham | David | 1 | 1. Mose 6
+Altes Testament | Wie heißt der erste Mann in der Bibel? | Adam | Abel | Kain | Set | 1 | 1. Mose 2
+Altes Testament | Wer erschlug seinen Bruder Abel? | Kain | Set | Esau | Ismael | 1 | 1. Mose 4
+Altes Testament | Wer besiegte den Riesen Goliat? | David | Saul | Simson | Josua | 1 | 1. Samuel 17
+Altes Testament | Wer empfing am Berg Sinai die Zehn Gebote? | Mose | Aaron | Elia | Josua | 1 | 2. Mose 20
+Altes Testament | Wie viele Gebote stehen auf den Tafeln? | 10 | 7 | 12 | 5 | 1 | 2. Mose 34,28
+Altes Testament | Wer wurde von einem großen Fisch verschluckt? | Jona | Jesaja | Hiob | Daniel | 1 | Jona 2
+Altes Testament | Wer überlebte eine Nacht in der Löwengrube? | Daniel | Jona | Elia | Josef | 1 | Daniel 6
+Altes Testament | Wer bekam von seinem Vater einen bunten Rock? | Josef | Benjamin | Ruben | Juda | 2 | 1. Mose 37
+Altes Testament | Wer war der erste König Israels? | Saul | David | Salomo | Samuel | 2 | 1. Samuel 10
+Altes Testament | Welcher König war für seine Weisheit berühmt? | Salomo | Saul | Ahab | Hiskia | 1 | 1. Könige 3
+Altes Testament | Wessen Kraft lag in seinen Haaren? | Simson | Samuel | Gideon | Absalom | 1 | Richter 16
+Altes Testament | Wie hieß die Frau Abrahams? | Sara | Rebekka | Rahel | Lea | 2 | 1. Mose 17
+Altes Testament | Wie hieß der Sohn von Abraham und Sara? | Isaak | Ismael | Jakob | Esau | 2 | 1. Mose 21
+Altes Testament | Wer verkaufte sein Erstgeburtsrecht für ein Linsengericht? | Esau | Jakob | Ruben | Kain | 2 | 1. Mose 25
+Altes Testament | Welchen neuen Namen bekam Jakob? | Israel | Abraham | Juda | Josua | 3 | 1. Mose 32
+Altes Testament | Wie viele Söhne hatte Jakob? | 12 | 10 | 7 | 3 | 2 | 1. Mose 35
+Altes Testament | Wer führte das Volk Israel nach Moses Tod ins verheißene Land? | Josua | Aaron | Kaleb | Gideon | 2 | Josua 1
+Altes Testament | Welche Stadt fiel nach dem Blasen der Posaunen? | Jericho | Jerusalem | Ninive | Babylon | 2 | Josua 6
+Altes Testament | Wer fuhr in einem feurigen Wagen in den Himmel? | Elia | Elisa | Mose | Henoch | 2 | 2. Könige 2
+Altes Testament | Wie viele Tage regnete es bei der Sintflut? | 40 | 7 | 100 | 12 | 2 | 1. Mose 7,12
+Altes Testament | Wie viele Jahre zog Israel durch die Wüste? | 40 | 7 | 12 | 70 | 2 | 4. Mose 14,33
+Altes Testament | Wie hieß das Brot, das Israel in der Wüste vom Himmel bekam? | Manna | Matze | Ysop | Honigbrot | 2 | 2. Mose 16
+Altes Testament | Welcher Moabiterin ist ein eigenes Buch gewidmet? | Rut | Ester | Debora | Noomi | 3 | Rut 1
+Altes Testament | Wer verlor alles und blieb Gott dennoch treu? | Hiob | Jona | Hosea | Amos | 2 | Hiob 1
+Altes Testament | Welches Buch ist das längste der Bibel? | Psalmen | Jesaja | 1. Mose | Jeremia | 3 | –
+Altes Testament | Wer war Moses Bruder? | Aaron | Josua | Levi | Hur | 2 | 2. Mose 4
+Altes Testament | In welcher Stadt wurde der Turm gebaut, der bis zum Himmel reichen sollte? | Babel | Ninive | Sodom | Ur | 2 | 1. Mose 11
+Altes Testament | Wessen Frau erstarrte zur Salzsäule? | Lot | Abraham | Noah | Isaak | 2 | 1. Mose 19
+Altes Testament | Welche Königin rettete ihr Volk am persischen Hof? | Ester | Rut | Isebel | Batseba | 3 | Ester 7
+Neues Testament | In welcher Stadt wurde Jesus geboren? | Bethlehem | Nazaret | Jerusalem | Kapernaum | 1 | Lukas 2
+Neues Testament | Wie hieß die Mutter von Jesus? | Maria | Elisabeth | Marta | Anna | 1 | Lukas 1
+Neues Testament | Wer taufte Jesus im Jordan? | Johannes der Täufer | Petrus | Andreas | Paulus | 1 | Markus 1
+Neues Testament | Wie viele Jünger berief Jesus? | 12 | 7 | 10 | 40 | 1 | Markus 3
+Neues Testament | Wer verriet Jesus? | Judas | Petrus | Thomas | Matthäus | 1 | Matthäus 26
+Neues Testament | Wer verleugnete Jesus dreimal? | Petrus | Judas | Johannes | Jakobus | 1 | Lukas 22
+Neues Testament | Was verwandelte Jesus bei der Hochzeit zu Kana? | Wasser in Wein | Steine in Brot | Wein in Wasser | Öl in Wein | 1 | Johannes 2
+Neues Testament | Welcher Jünger zweifelte an der Auferstehung? | Thomas | Petrus | Andreas | Philippus | 2 | Johannes 20
+Neues Testament | Was war der Beruf von Matthäus, bevor Jesus ihn berief? | Zöllner | Fischer | Zimmermann | Hirte | 2 | Matthäus 9
+Neues Testament | Was war der Beruf von Petrus? | Fischer | Zöllner | Zeltmacher | Arzt | 1 | Markus 1
+Neues Testament | Welchen Beruf hatte Paulus neben seiner Missionsarbeit? | Zeltmacher | Fischer | Zimmermann | Arzt | 3 | Apostelgeschichte 18
+Neues Testament | Wie hieß Paulus vor seiner Bekehrung? | Saulus | Silas | Stephanus | Barnabas | 1 | Apostelgeschichte 9
+Neues Testament | Auf dem Weg in welche Stadt wurde Saulus bekehrt? | Damaskus | Jerusalem | Antiochia | Rom | 2 | Apostelgeschichte 9
+Neues Testament | Wie viele Brote hatte der Junge bei der Speisung der 5000? | 5 | 2 | 7 | 12 | 2 | Johannes 6,9
+Neues Testament | Wie viele Fische gab es bei der Speisung der 5000? | 2 | 5 | 7 | 12 | 2 | Johannes 6,9
+Neues Testament | Wer kletterte auf einen Baum, um Jesus zu sehen? | Zachäus | Nikodemus | Bartimäus | Lazarus | 2 | Lukas 19
+Neues Testament | Wen erweckte Jesus nach vier Tagen im Grab vom Tod? | Lazarus | Jairus | Zachäus | Simon | 2 | Johannes 11
+Neues Testament | Welcher römische Statthalter verurteilte Jesus? | Pontius Pilatus | Herodes | Kaiphas | Augustus | 2 | Matthäus 27
+Neues Testament | Welcher Kaiser ordnete die Volkszählung bei Jesu Geburt an? | Augustus | Nero | Tiberius | Julius Cäsar | 2 | Lukas 2,1
+Neues Testament | Wer half dem Überfallenen im Gleichnis Jesu? | Ein Samariter | Ein Priester | Ein Levit | Ein Zöllner | 1 | Lukas 10
+Neues Testament | Welches Fest feiert die Ausgießung des Heiligen Geistes? | Pfingsten | Ostern | Himmelfahrt | Weihnachten | 1 | Apostelgeschichte 2
+Neues Testament | Am wievielten Tag ist Jesus auferstanden? | Am dritten Tag | Am zweiten Tag | Am siebten Tag | Am vierzigsten Tag | 1 | 1. Korinther 15,4
+Neues Testament | Wie viele Bücher hat das Neue Testament? | 27 | 39 | 22 | 66 | 3 | –
+Neues Testament | Welches ist das letzte Buch der Bibel? | Offenbarung | Judas | Maleachi | Apostelgeschichte | 2 | –
+Neues Testament | Welches Evangelium ist das kürzeste? | Markus | Matthäus | Lukas | Johannes | 3 | –
+Neues Testament | Wer schrieb die meisten Briefe im Neuen Testament? | Paulus | Petrus | Johannes | Jakobus | 2 | –
+Neues Testament | Welcher Jünger war ein Bruder von Petrus? | Andreas | Johannes | Jakobus | Philippus | 3 | Johannes 1,40
+Neues Testament | Wer war der erste christliche Märtyrer? | Stephanus | Petrus | Jakobus | Paulus | 4 | Apostelgeschichte 7
+Neues Testament | Was brachten die Weisen aus dem Morgenland? | Gold, Weihrauch und Myrrhe | Gold, Silber und Edelsteine | Brot, Wein und Öl | Wolle, Leinen und Seide | 1 | Matthäus 2,11
+Neues Testament | Wie oft soll man nach Jesu Worten an Petrus vergeben? | 70-mal 7-mal | 7-mal | 3-mal | 12-mal | 3 | Matthäus 18,22
+Allgemein | Wie viele Bücher hat das Alte Testament in der Lutherbibel (ohne Apokryphen)? | 39 | 27 | 46 | 66 | 4 | –
+Allgemein | Wer übersetzte die Bibel auf der Wartburg ins Deutsche? | Martin Luther | Philipp Melanchthon | Johannes Calvin | Huldrych Zwingli | 1 | –
+Allgemein | Mit welchem Buch beginnt die Bibel? | 1. Mose (Genesis) | Psalmen | Matthäus | 2. Mose (Exodus) | 1 | –
+Allgemein | In welcher Sprache wurde das Neue Testament ursprünglich geschrieben? | Griechisch | Hebräisch | Latein | Aramäisch | 3 | –
+Allgemein | In welcher Sprache ist der größte Teil des Alten Testaments geschrieben? | Hebräisch | Griechisch | Latein | Arabisch | 2 | –
