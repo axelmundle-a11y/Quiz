@@ -8,6 +8,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Spieleabend</title>
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -447,6 +448,29 @@ body.playing{background:#0d1017}
 .mutable tr.muwarn td{background:#fff4e5}
 .muhit{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.08)}
 .mumb{font-size:13px;margin-top:4px}.mutable .tbtns{flex-wrap:nowrap}.mutable .tbtns button{min-height:34px;min-width:34px;padding:2px 8px}.muways{margin:6px 0 12px;padding-left:20px}
+
+.qdimg{max-height:46vh;max-width:min(100%,900px);border-radius:12px;background:#fff}.qdimg.small{max-height:28vh}
+.pq.huge{font-size:clamp(2.6rem,8vw,6rem);letter-spacing:.05em}
+.pstory{max-width:40em;text-align:left;font-size:clamp(1.1rem,2.4vw,1.7rem);line-height:1.5}.pstory p{margin:0 0 .4em}.pstory.small{font-size:1rem;color:#cdd}
+.ptabu{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.ptabu span{background:#3a1d22;color:#ffb3b8;border-radius:8px;padding:6px 14px;font-size:clamp(1rem,2.4vw,1.6rem);text-decoration:line-through}
+.hang{width:clamp(110px,16vw,180px);height:auto;color:#f4f4f6}.pword{font-size:clamp(2rem,6vw,4.4rem);font-weight:800;letter-spacing:.12em}
+.abc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:900px}#play .abc button{min-width:52px;min-height:52px;font-size:1.3rem;padding:4px}
+.conn{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,900px)}#play .conn button{min-height:70px;font-size:clamp(.95rem,2vw,1.3rem)}#play .conn button.sel{background:var(--c);color:#0d1017}
+.connsol{display:grid;gap:6px;width:min(100%,900px)}.connsol div{background:#24302a;border-radius:10px;padding:8px 14px;text-align:left}
+#play .mio{display:flex;align-items:center;gap:14px;text-align:left;font-size:clamp(1rem,2.2vw,1.6rem);min-height:64px}#play .mio.sel{outline:3px solid #f2c200}#play .mio.right{background:#1d3326;border-color:#69db7c}#play .mio.wrong{background:#3a1d22}
+.slft{border-collapse:collapse;margin:0 auto;font-size:clamp(.85rem,1.6vw,1.1rem)}.slft th,.slft td{border:1px solid #2a3044;padding:6px 10px;text-align:left}.slft td[data-slfrej]{cursor:pointer}.slft td.rej{text-decoration:line-through;color:#ff8a8d}.slft small{display:block;color:#69db7c}
+.dcv{background:#fff;border-radius:12px;width:min(100%,900px);aspect-ratio:4/3;touch-action:none;height:auto;max-height:62vh}
+.mpph .dcv{width:100%;max-height:none}.mpdraw{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}#mpPhone .mpdraw button{min-width:40px;min-height:40px;padding:4px 10px}
+.mprps{display:flex;gap:10px;justify-content:center}#mpPhone .mprps button{font-size:3rem;min-height:90px;flex:1}#mpPhone .mprps button.sel,#mpPhone .mpbtns button.sel{outline:3px solid var(--c)}
+.slfl{display:grid;text-align:left;color:#cdd;margin:4px 0}.mptwo{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;text-align:left;color:#aab;margin:6px 0}
+.mpbtns.one{grid-template-columns:1fr}.mpbtns.two2{grid-template-columns:1fr 1fr;display:grid}
+.minibox{display:grid;gap:12px;justify-items:center}#mpPhone .minibig{width:min(80vw,300px);height:min(80vw,300px);border-radius:24px;font-size:2rem;background:#232838}#mpPhone .minibig.go{background:#2f9e44}#mpPhone .minibig.stop{background:#c92a2a}#mpPhone .minibig.wait{background:#5c3c00}
+.stroop{font-size:3rem;font-weight:900}
+.memo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}#mpPhone .memo button{min-height:64px!important;font-size:1.8rem;background:#2c3550}#mpPhone .memo button.up{background:#f4f4f6}
+.simon{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}#mpPhone .simon button{min-height:110px;opacity:.45;border:0}#mpPhone .simon button.lit{opacity:1}
+.diffg{display:grid;gap:10px;width:100%}.diffg>div{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:#1b2030;border-radius:10px;padding:4px}.diffg span,#mpPhone .diffg button{font-size:1.5rem;text-align:center;min-height:40px;padding:0;background:transparent;border:0}#mpPhone .diffg button.hit{outline:3px solid #69db7c}
+.bingo{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%}#mpPhone .bingo button{min-height:90px!important;font-size:.72rem!important;font-weight:600;padding:4px;line-height:1.2}#mpPhone .bingo button.on{background:var(--c);color:#0d1017}
+.prog li{align-items:center}
 </style>
 </head>
 <body>
@@ -495,6 +519,9 @@ window.FIREBASE_CONFIG = {
     <div class="card">
       <h2>Gespielt heute</h2>
       <ul class="lastg" id="abendLog"></ul>
+      <h2 style="margin-top:20px">Abendprogramm</h2>
+      <p class="muted" style="margin-top:0">Plane die Spiele für heute Abend in der richtigen Reihenfolge.</p>
+      <ul class="lastg prog" id="progList"></ul>
     </div>
   </div>
 </section>
@@ -571,6 +598,7 @@ window.FIREBASE_CONFIG = {
       <div class="teamchips" id="gsTeams"></div>
       <button class="linkbtn" id="gsTeamEdit">Teams bearbeiten</button>
       <button class="pri" id="gsStart" style="width:100%;margin-top:16px;min-height:56px;font-size:1.15rem">Spiel starten</button>
+      <button id="gsProg" style="width:100%;margin-top:8px">Zum Abendprogramm hinzufügen</button>
       <p class="note" id="gsNote" aria-live="polite"></p>
     </div>
   </div>
@@ -2212,6 +2240,7 @@ renderCatalog();
 function getTeams(){ let t = ls.get('gn-teams', null); if (!Array.isArray(t) || !t.length) t = [{n: 'Team Blau', c: GN_COLORS[0], p: 0}, {n: 'Team Rot', c: GN_COLORS[1], p: 0}]; return t; }
 function setTeams(t){ ls.set('gn-teams', t); }
 function renderTeams(){
+  renderProg();
   const t = getTeams();
   $('#teamRows').innerHTML = t.map((x, i) => `<tr><td><input type="color" value="${esc(x.c)}" data-tc="${i}" aria-label="Farbe"></td><td><input type="text" value="${esc(x.n)}" maxlength="24" data-tn="${i}" aria-label="Name"></td><td class="num">${x.p}</td>
     <td><div class="tbtns"><button data-tp="${i}" data-d="-1" aria-label="Minus 1">−1</button><button data-tp="${i}" data-d="1" aria-label="Plus 1">+1</button><button data-tp="${i}" data-d="5">+5</button>${t.length > 1 ? `<button data-tdel="${i}" aria-label="Team entfernen">✕</button>` : ''}</div></td></tr>`).join('');
@@ -2316,10 +2345,11 @@ function openSetup(nr){
   }
   if (MP_TYPES.includes(type)) h = mpSetupHtml(type, s);
   if (AUD_TYPES.includes(type)) h = audSetupHtml(type, s);
+  if (P4_SOLO.includes(type)) h = soloSetupHtml(type, s);
   $('#gsStart').textContent = MP_TYPES.includes(type) ? 'Spielraum öffnen' : 'Spiel starten';
   $('#gsOpts').innerHTML = h;
   for (const el of [$('#gsTeams'), $('#gsTeamEdit'), $('#gsTeams').previousElementSibling]) el.hidden = MP_TYPES.includes(type);
-  if ((nr === '091' || nr === '092') && $('#gsGroups')) { $('#gsGroups').previousElementSibling.remove(); $('#gsGroups').remove(); }
+  if ((nr === '091' || nr === '092' || nr === '005') && $('#gsGroups')) { $('#gsGroups').previousElementSibling.remove(); $('#gsGroups').remove(); }
   renderSetupTeams(); $('#gsNote').textContent = ''; $('#gsStart').disabled = false;
   show('gsetup');
 }
@@ -2327,7 +2357,7 @@ function renderSetupTeams(){ $('#gsTeams').innerHTML = getTeams().map(t => `<spa
 $('#gsBack').addEventListener('click', () => show('home'));
 $('#gsTeamEdit').addEventListener('click', () => { renderTeams(); show('abend'); });
 function readSetup(){
-  const t = GS.type, s = {rounds: Number($('#gsRounds').value)};
+  const t = GS.type, s = {rounds: Number(($('#gsRounds') || {}).value) || 0};
   if ($('#gsDmin')) { const a = Number($('#gsDmin').value), b = Number($('#gsDmax').value); s.diff = [Math.min(a, b), Math.max(a, b)]; s.auto = Number($('#gsAuto').value); s.groups = [...document.querySelectorAll('#gsGroups input:checked')].map(i => i.value); }
   if ($('#gsTime')) s.time = Number($('#gsTime').value);
   if ($('#gsEstCats')) s.cats = [...document.querySelectorAll('#gsEstCats input:checked')].map(i => i.value);
@@ -2339,6 +2369,7 @@ $('#gsStart').addEventListener('click', async () => {
   const cfg = readSetup(), note = $('#gsNote'), btn = $('#gsStart');
   btn.disabled = true; note.textContent = 'Bereite das Spiel vor …';
   try {
+    if (P4_SOLO.includes(GS.type)) { await soloStart(GS.nr, GS.type, cfg); note.textContent = ''; btn.disabled = false; return; }
     const items = await prepItems(GS.type, cfg, m => note.textContent = m);
     if (!items.length) { note.textContent = 'Keine passenden Inhalte gefunden. Ändere die Einstellungen.'; btn.disabled = false; return; }
     if (items.length < cfg.rounds) note.textContent = `Nur ${items.length} passende Runden gefunden – es geht trotzdem los.`;
@@ -2351,8 +2382,9 @@ $('#gsStart').addEventListener('click', async () => {
 function usedSet(){ return new Set(ls.get('gn-used', [])); }
 function markUsed(keys){ const a = ls.get('gn-used', []).concat(keys); ls.set('gn-used', a.slice(-4000)); }
 function personPool(cfg){
-  const [a, b] = cfg.diff, fb = GS && (GS.nr === '091' || GS.nr === '092'), g = new Set(fb ? [] : cfg.groups || []);
-  return LIB.filter(e => (e.score ? e.score >= a && e.score <= b : (a === 1 && b === 10))
+  const [a, b] = cfg.diff, k5 = GS && GS.nr === '005', fb = GS && (GS.nr === '091' || GS.nr === '092' || k5), g = new Set(fb ? [] : cfg.groups || []);
+  return LIB.filter(e => (k5 || (e.score ? e.score >= a && e.score <= b : (a === 1 && b === 10)))
+    && (!k5 || e.cats.some(c => /kinderfoto/i.test(c)))
     && (!g.size || e.cats.some(c => g.has(c.split('/')[0])))
     && (!fb || (GS.nr === '092' ? !!careerHints(e) : e.cats.some(c => /^Fußball/.test(c))))
     && !(e.src && /^own:/.test(e.src)) && !(e.tried && !e.src));
@@ -2381,7 +2413,7 @@ async function prepItems(type, cfg, say){
       say(`Suche Fotos … (${out.length} von ${n})`);
       const chunk = pool.slice(i, i + 30);
       try { await ensureImages(chunk); } catch (e) {}
-      for (const e of chunk) if (e.src && !/^own:/.test(e.src) && out.length < n) out.push({key: e.key, name: e.name, e, src: e.src, ox: 30 + Math.random() * 40, oy: 18 + Math.random() * 25});
+      for (const e of chunk) if (e.src && !/^own:/.test(e.src) && out.length < n) out.push({key: e.key, name: e.name, e, src: e.src, ox: GS && GS.nr === '006' ? 50 : 30 + Math.random() * 40, oy: GS && GS.nr === '006' ? 30 : 18 + Math.random() * 25});
     }
   }
   markUsed(out.map(x => x.key));
@@ -2546,7 +2578,7 @@ function finish(){
   $('#pCtl').innerHTML = `<button id="pAgain">Nochmal spielen</button><button class="pri" id="pHome">Zur Übersicht</button>`;
   renderScore();
 }
-function exitPlay(){ auStop(); stopTimer(); PG = null; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); show('home'); }
+function exitPlay(){ auStop(); stopTimer(); if (window.CG) { clearInterval(CG.iv); clearTimeout(CG.tStop); } PG = null; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); show('home'); }
 $('#play').addEventListener('click', e => {
   if (!PG) return;
   const id = (e.target.closest('button') || {}).id, aw = e.target.closest('[data-aw]');
@@ -2561,7 +2593,7 @@ $('#play').addEventListener('click', e => {
   else if (id === 'pFull') { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
 });
 document.addEventListener('keydown', e => {
-  if (!PG || $('#play').hidden || PG.done) return;
+  if (!PG || $('#play').hidden || PG.done || PG.solo) return;
   const typing = /INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
   if (e.key === 'Enter') {
     e.preventDefault();
@@ -2604,6 +2636,7 @@ async function loadWoe(){ if (WOE) return WOE; WOE = lines(await txt('woerter.tx
 
 /* ---------- Einstellungen (in openSetup eingeklinkt) ---------- */
 function mpSetupHtml(type, s){
+  const h4 = mpSetup4(type, s); if (h4) return h4;
   const R = (id, l, opts, v) => `<div><label for="${id}">${l}</label>${sel(id, opts, v)}</div>`;
   let h = '<div class="setgrid">';
   if (type === 'qd') h += R('mRounds', 'Fragen', [[5, '5'], [10, '10'], [15, '15'], [20, '20']], s.rounds || 10) + R('mTime', 'Antwortzeit', [[10, '10 s'], [15, '15 s'], [20, '20 s'], [30, '30 s']], s.time || 20) + R('mDiff', 'Schwierigkeit', [['1-5', 'gemischt'], ['1-2', 'leicht'], ['2-4', 'mittel'], ['4-5', 'schwer']], s.diff || '1-5');
@@ -2621,7 +2654,8 @@ function mpSetupHtml(type, s){
   return h;
 }
 function mpReadSetup(){
-  const s = {}, n = id => $(id) ? Number($(id).value) : undefined;
+  const s = {}; for (const el of document.querySelectorAll('#gsOpts [data-set]')) s[el.dataset.set] = el.type === 'checkbox' ? el.checked : (isFinite(Number(el.value)) && el.value !== '' ? Number(el.value) : el.value);
+  const s0 = s, n = id => $(id) ? Number($(id).value) : undefined;
   s.rounds = n('#mRounds'); s.time = n('#mTime'); s.cols = n('#mCols'); s.minus = n('#mMinus'); s.slots = n('#mSlots');
   if ($('#mDiff')) s.diff = $('#mDiff').value;
   s.cats = [...document.querySelectorAll('#mCats input:checked')].map(i => i.value);
@@ -2697,7 +2731,7 @@ function mpWatchAns(){
   const rk = MP.pub.rk; if (rk === ansRk) return;
   if (ansRk) MPR('ans/' + ansRk).off();
   ansRk = rk; MP.ans = {};
-  MPR('ans/' + rk).on('value', s => { MP.ans = s.val() || {}; mpRender(); mpMaybeAutoClose(); });
+  MPR('ans/' + rk).on('value', s => { MP.ans = s.val() || {}; mpRender(); mpMaybeAutoClose(); draw4Check(); });
 }
 
 /* ---------- Handy: beitreten ---------- */
@@ -2743,8 +2777,9 @@ setInterval(() => {
 }, 250);
 function mpMaybeAutoClose(){
   if (!isHost() || !MP.pub || !MP.pub.open) return;
+  if (ansRk !== MP.pub.rk) { mpWatchAns(); return; }
   const l = left(), ty = MP.pub.ty, n = plist().length, got = Object.keys(MP.ans || {}).length;
-  const allIn = n > 0 && got >= n && ['qd', 'herd', 'fam', 'imp'].includes(ty) && MP.pub.ph !== 'talk';
+  const need = needAns4(MP.pub), allIn = need != null ? (need > 0 && got >= need) : (n > 0 && got >= n && ['qd', 'herd', 'fam', 'imp'].includes(ty) && MP.pub.ph !== 'talk');
   if ((l === 0 && MP.pub.dur) || allIn) mpAction('close');
 }
 
@@ -2764,6 +2799,7 @@ async function mpAction(act, arg){
   const P = MP.pub, V = MP.priv || {}, cfg = V.cfg || {}, ty = P.ty, nextRk = 'r' + ((P.r || 0) + 1);
   const loc = (o, up) => { for (const [k, v] of Object.entries(up)) { const ks = k.split('/'); let n = o; for (const x of ks.slice(0, -1)) { if (!n[x] || typeof n[x] !== 'object') n[x] = {}; n = n[x]; } n[ks[ks.length - 1]] = v; } };
   const pub = up => { loc(MP.pub, up); return MPR('pub').update(up); }, priv = up => { MP.priv = MP.priv || {}; loc(MP.priv, up); return MPR('priv').update(up); };
+  const h4 = await mp4(act, arg, {P, V, cfg, ty, nextRk, pub, priv}); if (h4 !== false) return h4;
   if (act === 'start') {
     if (!(await once('start'))) return;
     const pl = plist();
@@ -2773,7 +2809,7 @@ async function mpAction(act, arg){
       const SRC = await qdPool(P.g);
       let pool = SRC.filter(x => x.d >= a && x.d <= b && (!cats.length || cats.includes(x.cat)));
       if (pool.length < cfg.rounds) pool = SRC.filter(x => !cats.length || cats.includes(x.cat));
-      const deck = shuf(pool).slice(0, cfg.rounds).map(x => { const o = x.fixed ? x.fixed.slice() : shuf([x.a, ...x.w]); return {q: x.q, cat: x.cat, o, a: o.indexOf(x.a), x: x.x || ''}; });
+      const deck = shuf(pool).slice(0, cfg.rounds).map(x => { const o = x.typed ? null : x.fixed ? x.fixed.slice() : shuf([x.a, ...x.w]); return {q: x.q, cat: x.cat, o, a: o ? o.indexOf(x.a) : -1, ans: x.a, typed: x.typed || false, img: x.img || null, big: !!x.big, list: x.list || null, x: x.x || ''}; });
       await priv({deck}); return mpAction('qnext');
     }
     if (ty === 'jeop') {
@@ -2794,15 +2830,15 @@ async function mpAction(act, arg){
   if (act === 'qnext') {
     const i = P.ph === 'lobby' ? 0 : (P.i || 0) + 1, d = (V.deck || [])[i];
     if (!d) return mpAction('end');
-    return pub({ph: 'q', i, n: V.deck.length, q: d.q, cat: d.cat, o: d.o, a: null, cnt: null, x: '', open: true, t0: TS, dur: cfg.time || 20, r: (P.r || 0) + 1, rk: nextRk, best: null});
+    return pub({ph: 'q', i, n: V.deck.length, q: d.q, cat: d.cat, o: d.o || null, a: null, cnt: null, x: '', img: d.img || null, big: !!d.big, list: d.list || null, typed: d.typed || false, sol: null, open: true, t0: TS, dur: cfg.time || 20, r: (P.r || 0) + 1, rk: nextRk, best: null});
   }
   if (act === 'close') {
     if (!(await once('close-' + P.rk))) return;
     if (ty === 'qd') {
       const d = V.deck[P.i], cnt = [0, 0, 0, 0], right = [];
-      for (const [u, a] of Object.entries(MP.ans || {})) { const v = Number(a.v); if (v >= 0 && v < 4) cnt[v]++; if (v === d.a) right.push([u, a.t]); }
+      for (const [u, a] of Object.entries(MP.ans || {})) { const v = Number(a.v); if (v >= 0 && v < 4) cnt[v]++; if (d.typed ? qdTypedOk(a.v, d) : v === d.a) right.push([u, a.t]); }
       right.sort((x, y) => x[1] - y[1]); const m = {}; for (const [u] of right) m[u] = 2; if (right[0]) m[right[0][0]] += 1;
-      return pub(Object.assign({ph: 'qrev', open: false, a: d.a, cnt, best: right[0] ? right[0][0] : null, x: d.x || ''}, addPts(m)));
+      return pub(Object.assign({ph: 'qrev', open: false, a: d.a, cnt, best: right[0] ? right[0][0] : null, x: d.x || '', sol: d.typed ? d.ans : null}, addPts(m)));
     }
     if (ty === 'herd') return pub({ph: 'hgroup', open: false});
     if (ty === 'fam') return pub({open: false, ph: 'fgroup'});
@@ -2819,7 +2855,8 @@ async function mpAction(act, arg){
   if (act === 'hscore') {
     if (!(await once('score-' + P.rk))) return;
     const g = groupAns(), top = g[0], tie = g[1] && g[1].us.length === top.us.length, m = {};
-    if (top && !tie) for (const u of top.us) m[u] = 1;
+    if (P.g === '064') { for (const x of g) if (x.us.length > 1) for (const u of x.us) m[u] = x.us.length - 1; }
+    else if (top && !tie) for (const u of top.us) m[u] = 1;
     return pub(Object.assign({ph: 'hrev', groups: g.slice(0, 12).map(x => ({l: x.label, n: x.us.length, us: x.us})), win: top && !tie ? top.label : ''}, addPts(m)));
   }
   /* Familien-Duell */
@@ -2853,10 +2890,9 @@ async function mpAction(act, arg){
     await loadWoe(); const i = P.ph === 'lobby' ? 0 : (P.i || 0) + 1, pl = plist();
     if (i >= (cfg.rounds || 5)) return mpAction('end');
     if (pl.length < 3) { alert('Für Impostor braucht ihr mindestens 3 Mitspieler.'); return; }
-    const cats = cfg.cats || [], pool = WOE.filter(x => !cats.length || cats.includes(x.c)), w = pool[rnd(pool.length)], imp = pl[rnd(pl.length)].u;
-    const sec = {}; for (const p of pl) sec[p.u] = p.u === imp ? {imp: true, c: w.c, r: i} : {w: w.w, c: w.c, r: i};
-    await MPR('sec').set(sec); await priv({['imp/' + i]: {imp, w: w.w}});
-    return pub({ph: 'talk', i, n: cfg.rounds || 5, c: w.c, open: false, t0: TS, dur: cfg.time || 120, r: (P.r || 0) + 1, rk: nextRk, res: null, start: pl[rnd(pl.length)].u});
+    const D = await impDeal(P.g, pl, cfg, i);
+    await MPR('sec').set(D.sec); await priv({['imp/' + i]: D.info});
+    return pub({ph: 'talk', i, n: cfg.rounds || 5, c: D.c, open: false, t0: TS, dur: cfg.time || 120, r: (P.r || 0) + 1, rk: nextRk, res: null, start: pl[rnd(pl.length)].u});
   }
   if (act === 'ivote') return pub({ph: 'vote', open: true, t0: TS, dur: 45});
   if (act === 'ireveal') {
@@ -2905,9 +2941,10 @@ function stageHtml(){
   if (P.ph === 'end') { const rows = plist().map(p => ({n: p.n, s: (P.ty === 'fam' && P.ts ? P.ts[(P.tm || {})[p.u] || 0] : (P.sc || {})[p.u] || 0)})).sort((a, b) => b.s - a.s);
     const title = P.ty === 'fam' && P.ts ? (P.ts[0] === P.ts[1] ? 'Unentschieden!' : esc(P.tn[P.ts[0] > P.ts[1] ? 0 : 1]) + ' gewinnt!') : rows[0] ? esc(rows[0].n) + ' gewinnt!' : 'Spiel beendet';
     return `<div class="pq">${title}</div><div class="pfin">${rows.slice(0, 10).map((r, i) => `<div style="--tc:var(--c)"><span>${i + 1}. ${esc(r.n)}</span><span>${r.s}</span></div>`).join('')}</div>`; }
+  { const s4 = stage4(); if (s4 != null) return s4; }
   if (ty === 'qd') {
     const rev = P.ph === 'qrev', tot = (P.cnt || []).reduce((a, b) => a + b, 0) || 1;
-    return `<p class="psub">${esc(P.cat)} · Frage ${P.i + 1} / ${P.n} ${rev ? '' : timer}</p><div class="pq">${esc(P.q)}</div>
+    return `<p class="psub">${esc(P.cat)} · Frage ${P.i + 1} / ${P.n} ${rev ? '' : timer}</p>${P.img ? `<img class="qdimg" src="${esc(P.img)}" alt="">` : ''}<div class="pq${P.big ? ' huge' : ''}">${esc(P.q)}</div>${P.list ? `<div class="pres">${P.list.map(x => `<div style="--tc:var(--c)"><span>${esc(x)}</span></div>`).join('')}</div>` : ''}${P.typed ? (rev ? `<div class="psol">${esc(P.sol)}</div>` : '<p class="psub">Tippt die Antwort ins Handy!</p>') : ''}
       <div class="mpopts">${(P.o || []).map((o, k) => `<div class="o${k}${rev ? (k === P.a ? ' right' : ' wrong') : ''}"><i>${'ABCD'[k]}</i><span>${esc(o)}</span>${rev ? `<em style="width:${Math.round((P.cnt[k] || 0) / tot * 100)}%"></em><b>${P.cnt[k] || 0}</b>` : ''}</div>`).join('')}</div>
       ${rev && P.x ? `<p class="psub">${P.g === '100' ? 'Herkunft' : 'Bibelstelle'}: ${esc(P.x)}</p>` : ''}${rev && P.best ? `<p class="psub">Am schnellsten richtig: <b>${esc(pname(P.best))}</b> (+1)</p>` : count}`;
   }
@@ -2942,9 +2979,11 @@ function stageHtml(){
 function ctlHtml(){
   const P = MP.pub, V = MP.priv || {}, ty = P.ty, B = (id, l, cls) => `<button ${cls ? `class="${cls}"` : ''} data-act="${id}">${l}</button>`;
   let sol = '', btn = '';
-  if (P.ph === 'lobby') btn = B('start', 'Spiel starten', 'pri') + `<button data-ctlqr>Spielleitung aufs Handy</button>`;
+  const c4 = (P.ph === 'lobby' || P.ph === 'end') ? null : ctl4(B);
+  if (c4) { sol = c4.sol || ''; btn = c4.btn; }
+  else if (P.ph === 'lobby') btn = B('start', 'Spiel starten', 'pri') + `<button data-ctlqr>Spielleitung aufs Handy</button>`;
   else if (P.ph === 'end') btn = `<button data-again>Nochmal</button><button class="pri" data-leave>Zur Übersicht</button>`;
-  else if (ty === 'qd') { if (P.ph === 'q') { sol = 'Lösung: ' + esc(P.o[V.deck[P.i].a]); btn = B('close', 'Auflösen', 'pri'); } else btn = B('qnext', P.i + 1 < P.n ? 'Nächste Frage ›' : 'Zum Ergebnis ›', 'pri'); }
+  else if (ty === 'qd') { if (P.ph === 'q') { sol = 'Lösung: ' + esc(V.deck[P.i].ans || P.o[V.deck[P.i].a]); btn = B('close', 'Auflösen', 'pri'); } else btn = B('qnext', P.i + 1 < P.n ? 'Nächste Frage ›' : 'Zum Ergebnis ›', 'pri'); }
   else if (ty === 'herd') {
     if (P.ph === 'hask') btn = B('close', 'Antworten schließen', 'pri');
     else if (P.ph === 'hgroup') { btn = mergeHtml() + B('hscore', 'Auswerten', 'pri'); }
@@ -3001,7 +3040,7 @@ document.addEventListener('click', e => {
   if (mg && isHost()) { const k = mg.dataset.merge; if (!mergeSel) mergeSel = k; else { if (mergeSel !== k) mpAction('merge', [mergeSel, k]); mergeSel = null; } mpRender(); return; }
   if (kick && isHost() && confirm('Diese Person aus dem Raum entfernen?')) { mpAction('kick', kick.dataset.kick); return; }
   if (e.target.closest('[data-peek]')) { const s = e.target.closest('[data-peek]'); const P = MP.pub, V = MP.priv || {};
-    const sol = P.ty === 'qd' ? P.o[V.deck[P.i].a] : P.ty === 'jeop' ? V.board[P.jc].qs[P.jk].a : ((V.imp || {})[P.i] || {}).w; s.textContent = sol; clearTimeout(peekT); peekT = setTimeout(mpRender, 2500); return; }
+    const sol = P.ty === 'qd' ? (V.deck[P.i].ans || P.o[V.deck[P.i].a]) : P.ty === 'jeop' ? V.board[P.jc].qs[P.jk].a : ((V.imp || {})[P.i] || {}).w; s.textContent = sol; clearTimeout(peekT); peekT = setTimeout(mpRender, 2500); return; }
   if (e.target.closest('[data-ctlqr]')) { $('#mpOverlay').hidden = false; qrInto($('#mpOvQr'), base + '?leitung=' + MP.code + '&k=' + MP.key, 260); $('#mpOvUrl').textContent = 'Öffnet die Spielleitung mit Lösungen – nur für dich!'; return; }
   if (e.target.closest('[data-leave]') || e.target.id === 'mpExit') { if (e.target.id === 'mpExit' && MP.pub.ph !== 'end' && !confirm('Spielraum verlassen? Über denselben Link kommst du wieder rein.')) return; location.href = base; return; }
   if (e.target.closest('[data-again]')) { const nr = MP.pub.g; location.href = base + '?neu=' + nr; return; }
@@ -3021,9 +3060,11 @@ function phoneRender(){
   let body = '';
   if (P.ph === 'lobby') body = `<div class="mpbig">👋</div><p>Du bist dabei, <b>${esc(me.n)}</b>!</p><p class="mpmuted">Gleich geht’s los – schau auf den großen Bildschirm.</p>`;
   else if (P.ph === 'end') { body = `<div class="mpbig">🏁</div><p>Spiel vorbei! Du hast <b>${sc}</b> Punkte.</p>`; saveMpStats(sc); }
+  else if ((body = phone4(P, me, mine, timer))) {}
   else if (P.ty === 'qd') {
-    if (P.ph === 'q') body = `<p class="mpmuted">Frage ${P.i + 1} / ${P.n} ${timer}</p><p class="mpq">${esc(P.q)}</p><div class="mpbtns">${P.o.map((o, k) => `<button class="o${k}${mine && Number(mine.v) === k ? ' sel' : ''}" data-pick="${k}" ${mine ? 'disabled' : ''}><i>${'ABCD'[k]}</i>${esc(o)}</button>`).join('')}</div>${mine ? '<p class="mpmuted">Antwort gespeichert.</p>' : ''}`;
-    else { const ok = mine && Number(mine.v) === P.a; body = `<div class="mpbig">${mine ? (ok ? '✅' : '❌') : '⌛'}</div><p>${mine ? (ok ? 'Richtig!' + (P.best === uid ? ' Und am schnellsten (+1)!' : '') : 'Leider falsch.') : 'Keine Antwort.'}</p><p class="mpmuted">Richtig war: ${esc(P.o[P.a])}${P.x ? ' · ' + esc(P.x) : ''}</p>`; }
+    if (P.ph === 'q' && P.typed) body = `<p class="mpmuted">Frage ${P.i + 1} / ${P.n} ${timer}</p><p class="mpq">${esc(P.q)}</p>${P.list ? P.list.map(x => `<p class="mpmuted" style="margin:0">${esc(x)}</p>`).join('') : ''}<input id="mpTxt" maxlength="60" autocomplete="off" autocapitalize="off" placeholder="${P.typed === 'order' ? 'z. B. CADB' : 'Deine Antwort'}" value="${esc(mine ? mine.v : '')}"><button class="pri" id="mpSendTxt" style="width:100%;margin-top:10px">${mine ? 'Ändern' : 'Abschicken'}</button>${mine ? `<p class="mpmuted">Gespeichert: „${esc(mine.v)}“</p>` : ''}`;
+    else if (P.ph === 'q') body = `<p class="mpmuted">Frage ${P.i + 1} / ${P.n} ${timer}</p><p class="mpq">${esc(P.q)}</p><div class="mpbtns">${P.o.map((o, k) => `<button class="o${k}${mine && Number(mine.v) === k ? ' sel' : ''}" data-pick="${k}" ${mine ? 'disabled' : ''}><i>${'ABCD'[k]}</i>${esc(o)}</button>`).join('')}</div>${mine ? '<p class="mpmuted">Antwort gespeichert.</p>' : ''}`;
+    else { const ok = mine && (P.typed ? qdTypedOk(mine.v, {typed: P.typed, ans: P.sol}) : Number(mine.v) === P.a); body = `<div class="mpbig">${mine ? (ok ? '✅' : '❌') : '⌛'}</div><p>${mine ? (ok ? 'Richtig!' + (P.best === uid ? ' Und am schnellsten (+1)!' : '') : 'Leider falsch.') : 'Keine Antwort.'}</p><p class="mpmuted">Richtig war: ${esc(P.typed ? P.sol : P.o[P.a])}${P.x ? ' · ' + esc(P.x) : ''}</p>`; }
   }
   else if (P.ty === 'herd' || (P.ty === 'fam' && P.ph === 'fsurvey')) {
     if (P.open) body = `<p class="mpmuted">${P.ty === 'fam' ? 'Umfrage' : 'Herdentrieb'} ${timer}</p><p class="mpq">${esc(P.q)}</p><input id="mpTxt" maxlength="40" placeholder="Deine Antwort" value="${esc(mine ? mine.v : '')}" autocomplete="off"><button class="pri" id="mpSendTxt" style="width:100%;margin-top:10px">${mine ? 'Antwort ändern' : 'Abschicken'}</button>${mine ? `<p class="mpmuted">Gespeichert: „${esc(mine.v)}“</p>` : ''}`;
@@ -3378,6 +3419,7 @@ document.addEventListener('click', async e => {
 /* ---------- Quizpakete für Quizduell-Spiele (Bibel, Fußball) ---------- */
 var BIB = null, BIBE = null;
 async function qdPool(nr){
+  const p4 = await qdPool4(nr); if (p4) return p4;
   if (nr === '099') { if (!BIB) BIB = lines(await txt('bibelquiz.txt')).map(l => { const p = l.split('|').map(s => s.trim()); return {cat: p[0], q: p[1], a: p[2], w: [p[3], p[4], p[5]], d: Number(p[6]) || 2, x: p[7] && p[7] !== '–' ? p[7] : ''}; }).filter(x => x.q && x.a && x.w.every(Boolean)); return BIB; }
   if (nr === '100') { if (!BIBE) BIBE = lines(await txt('bibel-erfunden.txt')).map(l => { const p = l.split('|').map(s => s.trim()); const bib = /^bibel$/i.test(p[1]); return {cat: 'Redewendungen', q: `„${p[0]}“`, a: bib ? 'Bibel' : 'Erfunden', w: [bib ? 'Erfunden' : 'Bibel'], fixed: ['Bibel', 'Erfunden'], d: 2, x: p[2] || ''}; }).filter(x => x.q); return BIBE; }
   if (nr === '093') return fbQuestions();
@@ -3403,6 +3445,809 @@ function careerHints(e){
   return H.slice(0, 6).map((h, i) => [`Station ${i + 1}`, `${h.c} (${h.y1}${h.y2 > h.y1 ? '–' + (h.y2 + 1) : '/' + String(h.y1 + 1).slice(2)}, ${h.lg})`]);
 }
 
+renderCatalog();
+
+/* =====================================================================
+   GameNight Phase 4: Zeichnen, geheime Rollen, Rätsel, Minispiele,
+   Turnier, Karten- und Partyspiele, Abendprogramm, Offline (PWA)
+   ===================================================================== */
+Object.assign(GN_READY, {
+  '005': 'zoom', '006': 'zoom', '008': 'qd', '009': 'qd', '011': 'qd', '012': 'million', '016': 'qd', '017': 'qd', '019': 'qd', '022': 'qd', '028': 'qd', '030': 'qd',
+  '033': 'card', '039': 'card', '041': 'card', '042': 'draw', '043': 'card', '044': 'slf', '045': 'galgen', '046': 'qd', '047': 'qd', '048': 'card', '049': 'card', '050': 'card',
+  '051': 'vote', '052': 'vote', '053': 'vote', '054': 'vote', '056': 'vote', '057': 'qd', '059': 'vote', '060': 'vote',
+  '061': 'vote', '062': 'vote', '063': 'vote', '064': 'herd', '065': 'vote', '066': 'mini', '067': 'vote', '068': 'vote', '070': 'mission',
+  '071': 'wolf', '072': 'wolf', '074': 'imp', '075': 'imp', '078': 'pd',
+  '081': 'mini', '082': 'mini', '083': 'mini', '084': 'mini', '085': 'mini', '086': 'mini', '087': 'mini', '088': 'mini', '089': 'mini', '090': 'mini', '029': 'mini',
+  '095': 'qd', '096': 'qd', '097': 'qd', '098': 'qd',
+  '101': 'card', '102': 'card', '104': 'card', '105': 'card', '106': 'rps', '107': 'card', '108': 'card', '109': 'card', '110': 'card',
+  '111': 'card', '112': 'escape', '113': 'qd', '114': 'qd', '115': 'conn', '116': 'qd', '117': 'qd', '118': 'qd', '120': 'card'});
+MP_TYPES.push('vote', 'mini', 'pd', 'rps', 'slf', 'draw', 'wolf', 'mission');
+Object.assign(MP_MIN, {vote: 2, mini: 1, pd: 2, rps: 2, slf: 1, draw: 2, wolf: 5, mission: 2});
+var P4_SOLO = ['card', 'galgen', 'million', 'conn', 'escape'];
+const R3 = (a, b, c) => [a, b, c];
+Object.assign(GN_RULES, {
+  _005: R3('Kinderfotos aus eurer Runde: Das Bild zoomt langsam heraus.', 'Wer die Person zuerst erkennt, bekommt Punkte (5 bis 1).', 'Lade die Fotos bei GitHub in den Ordner bilder/Kinderfotos hoch – der Dateiname ist die Lösung.'),
+  _006: R3('Nur die Augenpartie eines Fotos ist zu sehen, dann zoomt es heraus.', 'Wer die Person zuerst erkennt, bekommt Punkte (5 bis 1).', 'Die Fotos kommen aus der Personen-Bibliothek.'),
+  _008: R3('Eine Flagge erscheint auf dem Bildschirm, vier Länder auf den Handys.', 'Richtig = 2 Punkte, der Schnellste +1.', 'Flaggen: Wikimedia Commons.'),
+  _009: R3('Ein Foto einer Sehenswürdigkeit erscheint, vier Namen auf den Handys.', 'Richtig = 2 Punkte, der Schnellste +1.', 'Fotos: Wikimedia Commons.'),
+  _095: R3('Ein Foto einer Sehenswürdigkeit erscheint: In welchem Land liegt sie?', 'Richtig = 2 Punkte, der Schnellste +1.', 'Fotos: Wikimedia Commons.'),
+  _011: R3('Quizfragen aus allen Bereichen, Antworten am Handy.', 'Richtig = 2 Punkte, der Schnellste +1.', 'Die Fragen stammen aus Wikidata.'),
+  _016: R3('Drei Antworten – 1, 2 oder 3?', 'Alle tippen am Handy. Richtig = 2 Punkte, der Schnellste +1.', 'Die Fragen stammen aus Wikidata.'),
+  _017: R3('Eine Frage mit einer Antwort erscheint: Stimmt die Antwort?', 'Alle tippen „Richtig“ oder „Falsch“. Richtig = 2 Punkte, der Schnellste +1.', 'Die Fragen stammen aus Wikidata.'),
+  _019: R3('Eine Frage, dazu der Anfangsbuchstabe der Antwort.', 'Alle tippen die Antwort ins Handy. Kleine Tippfehler zählen trotzdem.', 'Richtig = 2 Punkte, der Schnellste +1.'),
+  _022: R3('Zwei Dinge erscheinen – welches hat mehr Einwohner, ist höher, länger oder älter?', 'Alle tippen am Handy. Richtig = 2 Punkte, der Schnellste +1.', 'Die Zahlen stammen aus Wikidata.'),
+  _028: R3('Vier Dinge erscheinen – welches ist der Rekordhalter?', 'Richtig = 2 Punkte, der Schnellste +1.', 'Die Zahlen stammen aus Wikidata.'),
+  _030: R3('Vier Dinge (A–D) sollen sortiert werden, z. B. nach Einwohnern.', 'Tippt die Reihenfolge ins Handy, z. B. „CADB“.', 'Nur die ganz richtige Reihenfolge zählt: 2 Punkte, der Schnellste +1.'),
+  _046: R3('Ein Wort mit Lücken erscheint, z. B. „K_RCH_“.', 'Tippt das ganze Wort ins Handy.', 'Richtig = 2 Punkte, der Schnellste +1.'),
+  _047: R3('Die Buchstaben eines Wortes sind durcheinander.', 'Tippt das richtige Wort ins Handy.', 'Richtig = 2 Punkte, der Schnellste +1.'),
+  _057: R3('Emojis beschreiben einen Film oder ein Märchen.', 'Alle tippen am Handy die richtige Lösung.', 'Richtig = 2 Punkte, der Schnellste +1.'),
+  _114: R3('Emojis ergeben zusammen ein Wort.', 'Alle tippen am Handy die richtige Lösung.', 'Richtig = 2 Punkte, der Schnellste +1.'),
+  _096: R3('Fragen rund um Deutschland, Antworten am Handy.', 'Richtig = 2 Punkte, der Schnellste +1.', 'Die Daten stammen aus Wikidata.'),
+  _097: R3('Fragen zu Filmen und Serien, Antworten am Handy.', 'Richtig = 2 Punkte, der Schnellste +1.', 'Die Daten stammen aus Wikidata.'),
+  _098: R3('Fragen zu Videospielen, Antworten am Handy.', 'Richtig = 2 Punkte, der Schnellste +1.', 'Die Daten stammen aus Wikidata.'),
+  _113: R3('Ein kleines Logikrätsel erscheint auf dem Bildschirm.', 'Alle tippen am Handy die Lösung. Richtig = 2 Punkte, der Schnellste +1.', 'Die Rätsel werden jedes Mal neu erzeugt.'),
+  _116: R3('Vier Begriffe – einer passt nicht dazu.', 'Alle tippen am Handy. Richtig = 2 Punkte, der Schnellste +1.', 'Bei der Auflösung steht die Begründung.'),
+  _117: R3('Eine Zahlenfolge erscheint – welche Zahl kommt als Nächstes?', 'Richtig = 2 Punkte, der Schnellste +1.', 'Bei der Auflösung steht die Regel.'),
+  _118: R3('Ein geheimes Wort ist verschlüsselt: Jeder Buchstabe ist im Alphabet verschoben.', 'Tippt das entschlüsselte Wort ins Handy.', 'Richtig = 2 Punkte, der Schnellste +1.'),
+  _012: R3('Eine Person oder ein Team spielt sich durch 15 Fragen nach oben.', 'Drei Joker: 50:50, Publikum fragen (alle im Raum zeigen) und Telefonjoker (30 Sekunden).', 'Falsche Antwort: zurück auf die letzte Sicherheitsstufe. Aussteigen geht jederzeit.'),
+  _033: R3('Ein Song aus deiner Musikliste läuft und stoppt plötzlich.', 'Das Team am Zug singt an der Stelle weiter.', 'Stimmt der Text, gibt die Spielleitung einen Punkt.'),
+  _039: R3('Eine Person bekommt einen Liedtitel gezeigt und summt das Lied.', 'Das eigene Team rät. Pro richtigem Titel ein Punkt, dann ist das nächste Team dran.', 'Das Gerät hält nur, wer summt!'),
+  _041: R3('Eine Person erklärt den Begriff, ohne die verbotenen Wörter zu sagen.', 'Das eigene Team rät. Pro richtigem Begriff ein Punkt, eine Minute pro Team.', 'Das Gerät hält nur, wer erklärt!'),
+  _042: R3('Eine Person bekommt ein geheimes Wort und zeichnet es auf ihrem Handy.', 'Die Zeichnung erscheint live auf dem Bildschirm, alle anderen tippen ihren Tipp ins Handy.', 'Schnell richtig = 3, 2 oder 1 Punkt. Die zeichnende Person bekommt pro richtigem Tipp 1 Punkt.'),
+  _043: R3('Eine Person stellt den Begriff ohne Worte dar.', 'Das eigene Team rät. Pro richtigem Begriff ein Punkt, eine Minute pro Team.', 'Das Gerät hält nur, wer darstellt!'),
+  _044: R3('Ein Buchstabe wird gezogen. Alle füllen am Handy Stadt, Land, Fluss, Name, Tier und Beruf aus.', 'Wer fertig ist, kann „Stopp“ drücken.', 'Gültig und einzigartig = 10 Punkte, doppelt = 5. Die Spielleitung kann ungültige Antworten streichen.'),
+  _045: R3('Ein Wort wird gesucht. Die Teams nennen abwechselnd Buchstaben.', 'Die Spielleitung tippt die Buchstaben an. Nach 8 Fehlern ist das Männchen fertig.', 'Wer das Wort löst, bekommt so viele Punkte, wie noch Fehler übrig sind (mindestens 1).'),
+  _048: R3('Ein Startwort erscheint. Reihum nennt jedes Team ein Wort, das mit dem letzten Buchstaben anfängt.', 'Jedes Team hat 10 Sekunden.', 'Wer nichts weiß oder ein Wort doppelt nennt, gibt dem anderen Team einen Punkt.'),
+  _049: R3('Eine Aufgabe erscheint: „Nenne drei …“.', 'Das Team am Zug hat 5 Sekunden.', 'Geschafft = 1 Punkt.'),
+  _050: R3('Ein Wort steht rückwärts da. Eine Person liest es laut vor.', 'Das eigene Team rät das eigentliche Wort. Pro Treffer ein Punkt, eine Minute pro Team.', 'Das Gerät hält nur, wer vorliest!'),
+  _051: R3('Ein Satz mit Lücke erscheint. Alle schreiben die lustigste Ergänzung ins Handy.', 'Dann wird anonym abgestimmt (nicht für die eigene Antwort).', 'Jede Stimme = 1 Punkt.'),
+  _052: R3('Eine knifflige Quizfrage erscheint. Alle erfinden eine glaubhafte falsche Antwort.', 'Dann stehen alle Antworten plus die richtige zur Wahl.', 'Richtige gefunden = 2 Punkte. Für jede Person, die auf deine Erfindung hereinfällt, 1 Punkt.'),
+  _053: R3('Eine Person schreibt drei Aussagen über sich – zwei wahr, eine gelogen.', 'Alle anderen tippen, welche gelogen ist.', 'Richtig getippt = 1 Punkt. Die Person bekommt 1 Punkt für jeden, den sie getäuscht hat.'),
+  _054: R3('Ein Foto erscheint. Alle schreiben die lustigste Bildunterschrift.', 'Dann wird anonym abgestimmt.', 'Jede Stimme = 1 Punkt.'),
+  _056: R3('Ein Begriff erscheint. Alle schreiben die schlechteste Erklärung dafür.', 'Dann wird anonym abgestimmt.', 'Jede Stimme = 1 Punkt.'),
+  _059: R3('Eine Situation erscheint. Alle erfinden die beste Ausrede.', 'Dann wird anonym abgestimmt.', 'Jede Stimme = 1 Punkt.'),
+  _060: R3('Ein Satzanfang erscheint. Reihum schreibt jede Person einen Satz dazu.', 'Die Geschichte wächst live auf dem Bildschirm.', 'Ohne Punkte – nur zum Spaß.'),
+  _061: R3('„Wer würde eher …?“ – alle stimmen am Handy für eine Person.', 'Wer für die Person mit den meisten Stimmen gestimmt hat, bekommt 1 Punkt.', 'Es gibt kein Falsch – nur Lachen.'),
+  _062: R3('Zwei Möglichkeiten – wofür entscheidest du dich?', 'Wer mit der Mehrheit stimmt, bekommt 1 Punkt.', 'Bei Gleichstand gibt es keine Punkte.'),
+  _063: R3('Eine Person beantwortet geheim eine Entweder-oder-Frage über sich.', 'Alle anderen tippen, was sie gewählt hat.', 'Richtig getippt = 1 Punkt. Die Person bekommt 1 Punkt für jeden richtigen Tipp.'),
+  _064: R3('Alle tippen eine Antwort zur Frage ins Handy.', 'Für jede andere Person mit derselben Antwort bekommst du 1 Punkt.', 'Die Spielleitung kann ähnliche Antworten zusammenfassen.'),
+  _065: R3('„Wer ist am …?“ – alle stimmen am Handy für eine Person.', 'Wer für die Person mit den meisten Stimmen gestimmt hat, bekommt 1 Punkt.', 'Die Person mit den meisten Stimmen bekommt ein Krönchen.'),
+  _066: R3('Jedes Handy zeigt ein eigenes Bingo-Feld: „Finde jemanden, der …“.', 'Sprich mit den anderen und tippe ein Feld an, wenn du jemanden gefunden hast.', 'Wer zuerst eine Reihe voll hat, gewinnt (3, 2, 1 Punkte).'),
+  _067: R3('Alle beantworten eine persönliche Frage am Handy.', 'Dann erscheint eine Antwort – wer hat sie geschrieben?', 'Richtig getippt = 1 Punkt.'),
+  _068: R3('Zwei Möglichkeiten – aber gewinnen tut die Minderheit!', 'Wer mit der kleineren Gruppe stimmt, bekommt 1 Punkt.', 'Bei Gleichstand gibt es keine Punkte.'),
+  _070: R3('Alle bekommen geheim am Handy eine harmlose Mission für den Abend.', 'Erfüllt sie unauffällig, ohne aufzufliegen.', 'Am Ende deckt die Spielleitung auf und vergibt Punkte für geschaffte Missionen.'),
+  _071: R3('Geheime Rollen: Werwölfe, eine Seherin und Dorfbewohner (ab 5 Personen).', 'Nachts wählen die Werwölfe am Handy ein Opfer, die Seherin prüft eine Person. Tagsüber stimmt das Dorf ab.', 'Die Spielleitung erzählt und klickt weiter. Gewinner-Team: 3 Punkte für alle.'),
+  _072: R3('Geheime Rollen: Mafia, ein Detektiv und Bürger (ab 5 Personen).', 'Nachts wählt die Mafia am Handy ein Opfer, der Detektiv prüft eine Person. Tagsüber stimmen alle ab.', 'Die Spielleitung erzählt und klickt weiter. Gewinner-Team: 3 Punkte für alle.'),
+  _074: R3('Alle bekommen geheim ein Wort – eine Person ein sehr ähnliches, ohne es zu wissen.', 'Reihum sagt jede Person ein Wort dazu. Dann wird abgestimmt.', 'Undercover erwischt: alle anderen +1. Sonst bekommt Undercover +3.'),
+  _075: R3('Alle kennen den geheimen Ort und ihre Rolle – nur der Spion nicht.', 'Stellt euch reihum Fragen. Dann wird abgestimmt.', 'Spion erwischt: alle anderen +1. Sonst +3 für den Spion. Errät er den Ort: +2.'),
+  _078: R3('Ihr spielt paarweise: Zusammenhalten oder Verraten?', 'Beide halten zusammen: je 3. Beide verraten: je 1. Einer verrät: Verräter 5, der andere 0.', 'Jede Runde neue Paare.'),
+  _081: R3('Auf dem Handy wird der Kreis grün – so schnell wie möglich tippen!', 'Drei Versuche, der beste zählt. Zu früh getippt gibt eine Strafe.', 'Die Schnellsten bekommen 3, 2 und 1 Punkte.'),
+  _082: R3('Signale blinken am Handy: Bei Grün tippen, bei Rot auf keinen Fall!', 'Richtig getippt +1, bei Rot getippt −2.', 'Die Besten bekommen 3, 2 und 1 Punkte.'),
+  _083: R3('Ein Farbwort erscheint in einer anderen Farbe. Tippe die Schriftfarbe, nicht das Wort!', '20 Sekunden Zeit. Richtig +1, falsch −1.', 'Die Besten bekommen 3, 2 und 1 Punkte.'),
+  _084: R3('Memory am eigenen Handy: Finde alle 6 Paare.', 'Wer am schnellsten fertig ist, gewinnt.', 'Die Schnellsten bekommen 3, 2 und 1 Punkte.'),
+  _085: R3('Vier Farbfelder leuchten in einer Reihenfolge auf – tippe sie nach.', 'Die Reihe wird jedes Mal länger.', 'Die längste Reihe gewinnt (3, 2, 1 Punkte).'),
+  _086: R3('Zwei Bilder aus Emojis – im rechten sind drei Unterschiede.', 'Tippe sie im rechten Bild an. 40 Sekunden Zeit.', 'Die Schnellsten bekommen 3, 2 und 1 Punkte.'),
+  _087: R3('Für ein paar Sekunden erscheinen 8 Bilder. Merk sie dir!', 'Dann tippe sie aus 16 Bildern wieder an.', 'Richtig +1, falsch −1. Die Besten bekommen 3, 2 und 1 Punkte.'),
+  _088: R3('Eine Zahl erscheint kurz – tippe sie danach ein.', 'Sie wird jedes Mal eine Ziffer länger.', 'Die längste Zahl gewinnt (3, 2, 1 Punkte).'),
+  _089: R3('Tippe in 10 Sekunden so oft wie möglich auf den Knopf.', 'Am Handy, alle gleichzeitig.', 'Die Besten bekommen 3, 2 und 1 Punkte.'),
+  _090: R3('30 Sekunden Kopfrechnen am Handy.', 'Jede richtige Aufgabe zählt.', 'Die Besten bekommen 3, 2 und 1 Punkte.'),
+  _029: R3('Drück „Start“ und dann „Stopp“, wenn du glaubst, dass genau 10 Sekunden um sind.', 'Ohne Uhr!', 'Wer am nächsten dran ist, gewinnt (3, 2, 1 Punkte).'),
+  _101: R3('Eine kleine Aufgabe, eine Minute Zeit.', 'Ein Team nach dem anderen oder alle gleichzeitig.', 'Die Spielleitung gibt dem besten Team die Punkte.'),
+  _102: R3('Eine Fotoaufgabe erscheint.', 'Jedes Team macht ein Foto mit dem eigenen Handy (3 Minuten).', 'Die Spielleitung kürt das beste Foto.'),
+  _104: R3('Das Rad wählt eine Person und eine kleine Aufgabe.', 'Ohne Punkte – oder die Spielleitung vergibt einen.', 'Die Aufgaben kannst du in inhalte.txt anpassen.'),
+  _105: R3('Ein Gegenstand wird genannt.', 'Welches Team bringt ihn zuerst?', 'Das schnellste Team bekommt einen Punkt.'),
+  _106: R3('Schere, Stein, Papier als Turnier am Handy.', 'Jede Runde werden Paare ausgelost, Gleichstand wird wiederholt.', 'Sieger 5 Punkte, Finalist 3 Punkte.'),
+  _107: R3('Musik läuft – alle tanzen. Stoppt die Musik, erstarren alle!', 'Wer sich bewegt, scheidet aus.', 'Musik aus deiner Musikliste oder einer anderen App.'),
+  _108: R3('Eine Bauaufgabe erscheint, jedes Team baut mit dem, was da ist.', 'Drei Minuten Zeit.', 'Die Spielleitung gibt dem besten Bauwerk die Punkte.'),
+  _109: R3('Eine Disziplin nach der anderen.', 'Die Spielleitung gibt dem Siegerteam jeder Disziplin die Punkte.', 'Am Ende gewinnt das Team mit den meisten Punkten.'),
+  _110: R3('Zwei Teams werden ausgelost und treten in einem kleinen Duell an.', 'Die Spielleitung gibt dem Sieger einen Punkt.', 'Jede Runde ein neues Duell.'),
+  _111: R3('Eine rätselhafte Geschichte wird vorgelesen.', 'Die anderen stellen Ja/Nein-Fragen, bis jemand die Lösung hat.', 'Die Spielleitung gibt dem Team, das löst, einen Punkt.'),
+  _112: R3('Fünf Rätsel hintereinander – jedes liefert einen Teil des Codes.', 'Ihr spielt gemeinsam gegen die Uhr (20 Minuten).', 'Ein Hinweis kostet eine Minute.'),
+  _115: R3('16 Begriffe, vier Gruppen à vier.', 'Das Team am Zug tippt vier Begriffe an, die zusammengehören. Richtig = 1 Punkt.', 'Falsch – dann ist das nächste Team dran.'),
+  _120: R3('Zwei Personen verlassen den Raum und überlegen sich ein gemeinsames Alibi.', 'Dann werden beide einzeln befragt.', 'Widersprechen sie sich, gewinnt die Gruppe. Sonst bekommt das Alibi-Team einen Punkt.')
+});
+
+/* ---------- Inhalte ---------- */
+var INH = null;
+async function loadInh(){
+  if (INH) return INH; INH = {}; let sec = '';
+  for (const raw of (await txt('inhalte.txt')).split(/\r?\n/)) { const l = raw.trim(); if (!l || l.startsWith('#')) continue; const m = l.match(/^\[(\w+)\]$/); if (m) { sec = m[1]; INH[sec] = []; continue; } if (sec) INH[sec].push(l.split('|').map(s => s.trim())); }
+  return INH;
+}
+const pick = a => a[rnd(a.length)];
+function seeded(seed){ let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const shufR = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function lev(a, b){ const m = a.length, n = b.length; if (!m || !n) return m + n; let p = [...Array(n + 1).keys()]; for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
+const typedOk = (v, a) => { const x = normAns(v), y = normAns(a); return !!x && (x === y || (y.length >= 5 && lev(x, y) <= 1)); };
+
+/* ---------- weitere Fragenpakete (Quizduell-Technik) ---------- */
+var FLAG = null, ORTE = null;
+async function loadFlags(){ if (!FLAG) FLAG = lines(await txt('flaggen.txt')).map(l => { const p = l.split('|').map(s => s.trim()); return {n: p[0], f: p[1], k: Number(p[2]) || 0}; }).filter(x => x.n && x.f); return FLAG; }
+async function loadOrte(){ if (!ORTE) ORTE = lines(await txt('orte.txt')).map(l => { const p = l.split('|').map(s => s.trim()); return {n: p[0], c: p[1], f: p[2], k: Number(p[3]) || 0}; }).filter(x => x.n && x.f); return ORTE; }
+const commons = f => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(String(f).replace(/ /g, '_')) + '?width=800';
+const diffOf = (k, i, n) => Math.min(5, 1 + Math.floor(i * 5 / Math.max(1, n)));
+const estName = q => q.replace(/^(Wie viele Einwohner hat( die Stadt)?|Wie groß ist die Fläche (von|des Sees)|Wie hoch ist( der Berg)?|Wie lang ist der Fluss|In welchem Jahr kam der Film|In welchem Jahr wurde das Unternehmen) /, '').replace(/( heraus| gegründet)?\?$/, '').replace(/^„|“$/g, '');
+function estKind(x){
+  if (x.u === 'Einwohner') return ['mehr Einwohner', 'die meisten Einwohner', 'nach Einwohnern, die meisten zuerst', 1];
+  if (x.u === 'km²') return ['größer', 'am größten', 'nach Fläche, die größte zuerst', 1];
+  if (x.u === 'km') return ['länger', 'am längsten', 'nach Länge, die längste zuerst', 1];
+  if (x.u === 'm') return ['höher', 'am höchsten', 'nach Höhe, die höchste zuerst', 1];
+  if (x.u === 'Jahr') return ['älter', 'am ältesten', 'nach Alter, das älteste zuerst', -1];
+  return null;
+}
+function estGroups(){ const g = {}; for (const x of (EST || [])) { const k = estKind(x); if (!k) continue; const key = x.cat + '|' + x.u; (g[key] = g[key] || []).push(x); } return Object.values(g).filter(a => a.length >= 6); }
+const L4 = 'ABCD';
+async function qdPool4(nr){
+  if (['011', '016', '017', '019', '096', '097', '098'].includes(nr)) {
+    let l = await loadQuiz();
+    if (nr === '097') l = l.filter(x => x.cat === 'Film & TV');
+    if (nr === '098') l = l.filter(x => x.cat === 'Videospiele');
+    if (nr === '096') { l = l.filter(x => x.cat === 'Deutschland' || /Deutschland/.test(x.a) && false); await loadEst();
+      const de = (EST || []).filter(x => x.cat === 'Deutschland');
+      for (let i = 0; i < 60 && de.length > 2; i++) { const [a, b] = shufR(de, Math.random).slice(0, 2); if (a.a === b.a) continue; const w = a.a > b.a ? a : b; l.push({cat: 'Deutschland', q: `Welche Stadt hat mehr Einwohner: ${estName(a.q)} oder ${estName(b.q)}?`, a: estName(w.q), w: [estName(w === a ? b.q : a.q)], fixed: [estName(a.q), estName(b.q)], d: 3, x: `${estName(a.q)}: ${fmtNum(a.a)} · ${estName(b.q)}: ${fmtNum(b.a)}`}); } }
+    if (nr === '016') return l.map(x => Object.assign({}, x, {w: x.w.slice(0, 2)}));
+    if (nr === '017') return l.map(x => { const ok = Math.random() < 0.5, ans = ok ? x.a : x.w[0]; return {cat: x.cat, q: `${x.q} – Antwort: „${ans}“`, a: ok ? 'Richtig' : 'Falsch', w: [ok ? 'Falsch' : 'Richtig'], fixed: ['Richtig', 'Falsch'], d: x.d, x: ok ? '' : 'Richtig wäre: ' + x.a}; });
+    if (nr === '019') return l.filter(x => x.a.length <= 24).map(x => ({cat: x.cat, q: `${x.q} (Anfangsbuchstabe: ${x.a[0].toUpperCase()})`, a: x.a, w: [], typed: true, d: x.d, x: ''}));
+    return l;
+  }
+  if (nr === '022' || nr === '028' || nr === '030') {
+    await loadEst(); const out = [];
+    for (const g of estGroups()) for (let i = 0; i < Math.min(40, g.length); i++) {
+      const k = estKind(g[0]), r = Math.random, n = nr === '022' ? 2 : 4, set = shufR(g, r).slice(0, n);
+      if (new Set(set.map(x => x.a)).size < n) continue;
+      const sorted = set.slice().sort((a, b) => k[3] * (b.a - a.a)), names = set.map(x => estName(x.q)), info = sorted.map(x => `${estName(x.q)}: ${fmtNum(x.a, x.u)}${x.u === 'Jahr' ? '' : ' ' + x.u}`).join(' · ');
+      if (nr === '022') out.push({cat: g[0].cat, q: `Was hat ${k[0] === 'mehr Einwohner' ? 'mehr Einwohner' : 'ist ' + k[0]}?`.replace('Was hat ist ', 'Was ist '), a: estName(sorted[0].q), w: [estName(sorted[1].q)], fixed: names, d: 3, x: info});
+      else if (nr === '028') out.push({cat: g[0].cat, q: `Was ${k[0] === 'mehr Einwohner' ? 'hat die meisten Einwohner' : 'ist ' + k[1]}?`, a: estName(sorted[0].q), w: sorted.slice(1).map(x => estName(x.q)), d: 3, x: info});
+      else out.push({cat: g[0].cat, q: `Sortiere ${k[2]}:`, list: names.map((n2, j) => L4[j] + ': ' + n2), a: sorted.map(x => L4[set.indexOf(x)]).join(''), w: [], typed: 'order', d: 4, x: info});
+    }
+    return out;
+  }
+  if (nr === '008') { const f = await loadFlags(); return f.map((x, i) => ({cat: 'Flaggen', q: 'Zu welchem Land gehört diese Flagge?', img: commons(x.f), a: x.n, w: shufR(f.filter(y => y.n !== x.n), Math.random).slice(0, 3).map(y => y.n), d: diffOf(x.k, i, f.length), x: ''})); }
+  if (nr === '009') { const o = await loadOrte(); return o.map((x, i) => ({cat: 'Sehenswürdigkeiten', q: 'Was ist auf dem Foto zu sehen?', img: commons(x.f), a: x.n, w: shufR(o.filter(y => y.n !== x.n), Math.random).slice(0, 3).map(y => y.n), d: diffOf(x.k, i, o.length), x: x.c})); }
+  if (nr === '095') { const o = await loadOrte(), lands = [...new Set(o.map(x => x.c))]; return o.filter(() => lands.length >= 4).map((x, i) => ({cat: 'Geografie', q: 'In welchem Land wurde dieses Foto aufgenommen?', img: commons(x.f), a: x.c, w: shufR(lands.filter(c => c !== x.c), Math.random).slice(0, 3), d: diffOf(x.k, i, o.length), x: x.n})); }
+  if (nr === '057' || nr === '114') { const I = await loadInh(), e = (I.emoji || []).filter(p => p[1] && (nr === '057' ? /\s/.test(p[1]) : !/\s/.test(p[1]))); return e.map(p => ({cat: nr === '057' ? 'Filme & Märchen' : 'Begriffe', q: p[0], big: true, a: p[1], w: shufR(e.filter(y => y[1] !== p[1]), Math.random).slice(0, 3).map(y => y[1]), d: 2, x: ''})); }
+  if (nr === '046' || nr === '047' || nr === '116' || nr === '118') {
+    const W = await loadWoe(), words = W.filter(x => /^[A-Za-zÄÖÜäöüß]{4,10}$/.test(x.w));
+    if (nr === '046') return words.map(x => { const w = x.w.toUpperCase(), r = seeded(w.length * 7 + w.charCodeAt(0)); const hide = new Set(shufR([...w.keys()].slice(1), r).slice(0, Math.max(1, Math.floor(w.length / 3)))); return {cat: x.c, q: 'Welches Wort ist das? ' + [...w].map((ch, i) => hide.has(i) ? '_' : ch).join(' '), a: x.w, w: [], typed: true, d: 2, x: 'Kategorie: ' + x.c}; });
+    if (nr === '047') return words.map(x => { let s = x.w.toUpperCase(); for (let i = 0; i < 5 && s === x.w.toUpperCase(); i++) s = shufR([...x.w.toUpperCase()], Math.random).join(''); return {cat: x.c, q: 'Buchstabensalat: ' + [...s].join(' '), a: x.w, w: [], typed: true, d: 2, x: 'Kategorie: ' + x.c}; });
+    if (nr === '118') return words.filter(x => /^[A-Za-z]+$/.test(x.w)).map(x => { const k = 1 + rnd(5), enc = x.w.toUpperCase().replace(/[A-Z]/g, ch => String.fromCharCode((ch.charCodeAt(0) - 65 + k) % 26 + 65)); return {cat: 'Geheimcode', q: `Entschlüssle: ${enc} (jeder Buchstabe ist um ${k} nach hinten verschoben)`, a: x.w, w: [], typed: true, d: 3, x: `Verschiebung um ${k}: ${enc} → ${x.w.toUpperCase()}`}; });
+    const cats = [...new Set(W.map(x => x.c))], out = [];
+    for (let i = 0; i < 60; i++) { const [c1, c2] = shufR(cats, Math.random); const three = shufR(W.filter(x => x.c === c1), Math.random).slice(0, 3), odd = pick(W.filter(x => x.c === c2)); out.push({cat: 'Rätsel', q: 'Welcher Begriff passt nicht dazu?', a: odd.w, w: three.map(x => x.w), d: 2, x: `Die anderen gehören zu „${c1}“, „${odd.w}“ zu „${c2}“.`}); }
+    return out;
+  }
+  if (nr === '117') { const out = []; for (let i = 0; i < 80; i++) out.push(seqPuzzle()); return out; }
+  if (nr === '113') { const out = []; for (let i = 0; i < 80; i++) out.push(logicPuzzle()); return out; }
+  return null;
+}
+function seqPuzzle(){
+  const t = rnd(7), a = 1 + rnd(9), d = 2 + rnd(8); let s = [], rule = '';
+  if (t === 0) { for (let i = 0; i < 6; i++) s.push(a + i * d); rule = `immer +${d}`; }
+  else if (t === 1) { const r = 2 + rnd(2); for (let i = 0; i < 6; i++) s.push(a * r ** i); rule = `immer ×${r}`; }
+  else if (t === 2) { for (let i = 1; i <= 6; i++) s.push((i + a) ** 2); rule = 'Quadratzahlen'; }
+  else if (t === 3) { let x = a, y = a + 1 + rnd(3); s = [x, y]; for (let i = 0; i < 4; i++) { [x, y] = [y, x + y]; s.push(y); } rule = 'die Summe der beiden vorigen'; }
+  else if (t === 4) { const e = 1 + rnd(4); let x = 20 + a; for (let i = 0; i < 6; i++) { s.push(x); x += i % 2 ? -e : d; } rule = `abwechselnd +${d} und −${e}`; }
+  else if (t === 5) { let x = a; for (let i = 0; i < 6; i++) { s.push(x); x = x * 2 + 1; } rule = 'immer ×2 +1'; }
+  else { let x = a; for (let i = 1; i <= 6; i++) { s.push(x); x += i; } rule = 'der Abstand wächst jedes Mal um 1'; }
+  const ans = s.pop(), opts = new Set([ans]); for (const k of [1, -1, 2, d, -d, 3, 5]) { if (opts.size >= 4) break; if (ans + k > 0) opts.add(ans + k); }
+  return {cat: 'Zahlenfolgen', q: s.join(', ') + ', …?', big: true, a: String(ans), w: [...opts].filter(x => x !== ans).slice(0, 3).map(String), d: 3, x: 'Regel: ' + rule};
+}
+function logicPuzzle(){
+  const N = shufR(['Anna', 'Ben', 'Cleo', 'David', 'Emma', 'Finn', 'Greta', 'Hannes'], Math.random).slice(0, 4), A = pick([['größer', 'kleiner', 'am größten', 'am kleinsten'], ['älter', 'jünger', 'am ältesten', 'am jüngsten'], ['schneller', 'langsamer', 'am schnellsten', 'am langsamsten']]);
+  const facts = shufR([0, 1, 2].map(i => Math.random() < 0.5 ? `${N[i]} ist ${A[0]} als ${N[i + 1]}.` : `${N[i + 1]} ist ${A[1]} als ${N[i]}.`), Math.random);
+  const top = Math.random() < 0.5;
+  return {cat: 'Logik', q: facts.join(' ') + ` Wer ist ${top ? A[2] : A[3]}?`, a: top ? N[0] : N[3], w: top ? N.slice(1) : N.slice(0, 3), d: 3, x: 'Reihenfolge: ' + N.join(' > ')};
+}
+
+/* ---------- Einstellungen für die neuen Handyspiele ---------- */
+function mpSetup4(type, s){
+  const nr = GS && GS.nr, R = (id, l, opts, v) => `<div><label for="${id}">${l}</label>${sel(id, opts, v).replace(`<select id="${id}"`, `<select id="${id}" data-set="${id.slice(1).toLowerCase()}"`)}</div>`;
+  const rounds = (d, o) => R('mRounds', 'Runden', (o || [3, 5, 8, 10]).map(x => [x, String(x)]), s.rounds || d);
+  const note = '<p class="note">Mitspielen geht mit jedem Handy über einen QR-Code – ohne App und ohne Anmeldung.</p>';
+  if (type === 'vote') return `<div class="setgrid">${rounds(['053', '060'].includes(nr) ? 8 : 5, ['060'].includes(nr) ? [5, 8, 10, 15] : [3, 5, 8, 10])}${R('mTime', 'Zeit zum Schreiben/Abstimmen', [[30, '30 s'], [45, '45 s'], [60, '60 s'], [90, '90 s']], s.time || 45)}</div>` + note;
+  if (type === 'mini') return `<div class="setgrid">${rounds(3, [1, 2, 3, 5])}</div>` + note;
+  if (type === 'pd') return `<div class="setgrid">${rounds(5, [3, 5, 8, 10])}</div>` + note;
+  if (type === 'rps' || type === 'mission') return note;
+  if (type === 'slf') return `<div class="setgrid">${rounds(3, [1, 2, 3, 5, 8])}${R('mTime', 'Zeit pro Runde', [[60, '60 s'], [90, '90 s'], [120, '120 s'], [180, '180 s']], s.time || 120)}</div>` + note;
+  if (type === 'draw') return `<div class="setgrid">${rounds(1, [1, 2, 3])}${R('mTime', 'Zeit pro Bild', [[60, '60 s'], [80, '80 s'], [100, '100 s']], s.time || 80)}</div><p class="note">„Runden“ = wie oft jede Person einmal zeichnet.</p>` + note;
+  if (type === 'wolf') return `<div class="setgrid">${R('mTime', 'Zeit zum Reden am Tag', [[60, '1 Minute'], [120, '2 Minuten'], [180, '3 Minuten'], [300, '5 Minuten']], s.time || 180)}</div><p class="note">Ab 5 Personen. Die Spielleitung spielt nicht mit, sondern erzählt.</p>` + note;
+  if (type === 'imp' && (nr === '074' || nr === '075')) return `<div class="setgrid">${rounds(5, [3, 5, 8])}${R('mTime', 'Zeit zum Reden', [[60, '1 Minute'], [120, '2 Minuten'], [180, '3 Minuten'], [300, '5 Minuten']], s.time || (nr === '075' ? 300 : 120))}</div>` + note;
+  return null;
+}
+
+/* ---------- Ablauf der neuen Handyspiele (Spielleitung) ---------- */
+const MINI_LOW = ['081', '084', '029', '066'];
+const MINI_DUR = {'081': 40, '082': 40, '083': 35, '084': 130, '085': 120, '086': 55, '087': 50, '088': 120, '089': 25, '090': 45, '029': 40, '066': 900};
+function needAns4(P){
+  if (!P || !P.open) return null;
+  const alive = plist().filter(p => !(P.dead || {})[p.u]).length, n = plist().length;
+  if (P.ty === 'vote') { if (P.ph === 'vsubj' || P.ph === 'vstory') return 1; if (P.ph === 'vwrite' || P.ph === 'vask') return n; if (P.ph === 'vvote') return P.g === '053' || P.g === '063' ? n - 1 : n; }
+  if (P.ty === 'mini' || P.ty === 'slf' || P.ty === 'pd') return n;
+  if (P.ty === 'rps') return (P.pairs || []).flat().filter(Boolean).length;
+  if (P.ty === 'wolf') return alive;
+  if (P.ty === 'draw' || P.ty === 'mission') return 0;
+  return null;
+}
+async function mp4(act, arg, X){
+  const {P, V, cfg, ty, nextRk, pub, priv} = X, nr = P.g, pl = plist(), I = await loadInh();
+  const R = () => (P.r || 0) + 1;
+  /* --- Start --- */
+  if (act === 'start' && ['vote', 'mini', 'pd', 'rps', 'slf', 'draw', 'wolf', 'mission'].includes(ty)) {
+    if (!(await once('start'))) return;
+    if (ty === 'vote') {
+      const src = {'051': 'lustig', '054': null, '056': 'erklaeren', '059': 'ausreden', '060': 'geschichte', '061': 'wereher', '062': 'entwederoder', '063': 'entwederoder', '065': 'ranking', '067': 'persoenlich', '068': 'entwederoder'}[nr];
+      let qs = [];
+      if (nr === '054') qs = shufR(await loadOrte(), Math.random).slice(0, cfg.rounds || 5).map(o => ['Bildunterschrift gesucht!', commons(o.f)]);
+      else if (nr === '052') { await loadQuiz(); qs = shufR(QZ.filter(x => x.d >= 3 && x.a.length <= 40), Math.random).slice(0, cfg.rounds || 5).map(x => [x.q, x.a]); }
+      else if (nr === '053') qs = shufR(pl, Math.random).slice(0, cfg.rounds || 5).map(p => ['', p.u]);
+      else if (nr === '060') qs = [pick(I.geschichte || [['Es war einmal …']])];
+      else qs = shufR(I[src] || [], Math.random).slice(0, cfg.rounds || 5);
+      if (nr === '063') qs = qs.map((q, k) => [q[0], q[1], pl[k % pl.length].u]);
+      await priv({qs}); return mp4('vnext', null, Object.assign({}, X, {P: Object.assign({}, P, {ph: 'lobby'})}));
+    }
+    if (ty === 'mini' || ty === 'pd' || ty === 'slf') return mp4(ty + 'next', null, Object.assign({}, X, {P: Object.assign({}, P, {ph: 'lobby'})}));
+    if (ty === 'rps') { const alive = {}; for (const p of pl) alive[p.u] = true; await pub({alive, out: {}}); return mp4('rpsnext', null, Object.assign({}, X, {P: Object.assign({}, MP.pub, {ph: 'lobby'})})); }
+    if (ty === 'draw') { const order = []; for (let k = 0; k < (cfg.rounds || 1); k++) order.push(...shufR(pl.map(p => p.u), Math.random)); await priv({order}); return mp4('dnext', null, Object.assign({}, X, {P: Object.assign({}, P, {ph: 'lobby'}), V: Object.assign({}, MP.priv)})); }
+    if (ty === 'mission') { const ms = shufR(I.mission || [], Math.random), sec = {}, all = {}; pl.forEach((p, k) => { sec[p.u] = {m: ms[k % ms.length][0], r: 0}; all[p.u] = sec[p.u].m; }); await MPR('sec').set(sec); await priv({ms: all}); return pub({ph: 'mtalk', i: 0, n: 1, open: false, r: R(), rk: nextRk}); }
+    if (ty === 'wolf') {
+      const mafia = nr === '072', sh = shufR(pl.map(p => p.u), Math.random), nw = Math.max(1, Math.floor(pl.length / 4)), roles = {};
+      sh.forEach((u, k) => roles[u] = k < nw ? 'w' : k === nw && pl.length >= 5 ? 's' : 'd');
+      const names = mafia ? {w: 'Mafia', s: 'Detektiv', d: 'Bürger'} : {w: 'Werwolf', s: 'Seherin', d: 'Dorfbewohner'};
+      const sec = {}; for (const p of pl) sec[p.u] = {role: roles[p.u], name: names[roles[p.u]], mates: roles[p.u] === 'w' ? sh.slice(0, nw).filter(u => u !== p.u).map(pname) : [], see: {}};
+      await MPR('sec').set(sec); await priv({roles, names});
+      return pub({ph: 'wnight', day: 1, dead: {}, nm: names, open: true, t0: TS, dur: 60, r: R(), rk: nextRk, last: null, lynch: null, win: null});
+    }
+  }
+  /* --- Abstimmspiele --- */
+  if (act === 'vnext') {
+    const i = P.ph === 'lobby' ? 0 : (P.i || 0) + 1, qs = V.qs || (MP.priv || {}).qs || [];
+    if (nr === '060') { if (i >= (cfg.rounds || 8)) return mp4('end4', null, X); const who = pl[i % pl.length]; return pub({ph: 'vstory', i, n: cfg.rounds || 8, q: (P.story ? '' : qs[0][0]), story: P.story || [qs[0][0]], who: who.u, open: true, t0: TS, dur: cfg.time || 45, r: R(), rk: nextRk}); }
+    const q = qs[i]; if (!q) return mp4('end4', null, X);
+    const base4 = {i, n: qs.length, open: true, t0: TS, dur: cfg.time || 45, r: R(), rk: nextRk, opts: null, res: null, img: null};
+    if (['061', '065'].includes(nr)) return pub(Object.assign(base4, {ph: 'vask', q: q[0], kind: 'player'}));
+    if (['062', '068'].includes(nr)) return pub(Object.assign(base4, {ph: 'vask', q: 'Was ist dir lieber?', opts: [q[0], q[1]], kind: 'opt'}));
+    if (nr === '063') return pub(Object.assign(base4, {ph: 'vsubj', q: 'Was ist ' + pname(q[2]) + ' lieber?', opts: [q[0], q[1]], subj: q[2], kind: 'opt'}));
+    if (nr === '053') return pub(Object.assign(base4, {ph: 'vsubj', q: pname(q[1]) + ' schreibt drei Aussagen – zwei wahr, eine gelogen.', subj: q[1], dur: 120, kind: 'three'}));
+    return pub(Object.assign(base4, {ph: 'vwrite', q: q[0], img: q[1] && /^https?:/.test(q[1]) ? q[1] : null, kind: 'text'}));
+  }
+  if (act === 'close' && ty === 'vote') {
+    if (!(await once('close-' + P.rk))) return;
+    const A = MP.ans || {};
+    if (P.ph === 'vstory') { const t = A[P.who] ? clean(String(A[P.who].v), 200) : ''; const story = (P.story || []).concat(t ? [t] : []); await pub({story, open: false}); return mp4('vnext', null, Object.assign({}, X, {P: Object.assign({}, MP.pub)})); }
+    if (P.ph === 'vask') {
+      const cnt = {}; for (const a of Object.values(A)) cnt[a.v] = (cnt[a.v] || 0) + 1;
+      const ks = Object.keys(cnt), max = Math.max(0, ...Object.values(cnt)), min = Math.min(...Object.values(cnt).concat([Infinity])), m = {};
+      let win = null;
+      if (nr === '068') { const lo = ks.filter(k => cnt[k] === min); if (lo.length === 1 && ks.length === 2) win = lo[0]; }
+      else { const hi = ks.filter(k => cnt[k] === max); if (hi.length === 1 && (P.kind === 'player' || ks.length >= 1)) win = hi[0]; if (P.kind === 'opt' && ks.length === 2 && cnt[ks[0]] === cnt[ks[1]]) win = null; }
+      if (win != null) for (const [u, a] of Object.entries(A)) if (String(a.v) === String(win)) m[u] = 1;
+      return pub(Object.assign({ph: 'vres', open: false, res: {cnt, win}}, addPts(m)));
+    }
+    if (P.ph === 'vsubj') {
+      const a = A[P.subj]; if (!a) return pub({ph: 'vres', open: false, res: {skip: true}});
+      if (P.kind === 'three') { let st; try { st = JSON.parse(a.v); } catch (e) { st = null; } if (!st) return pub({ph: 'vres', open: false, res: {skip: true}}); await priv({['lie/' + P.rk]: st[3]}); return pub({ph: 'vvote', opts: st.slice(0, 3), open: true, t0: TS, dur: cfg.time || 45, r: R(), rk: nextRk, src: P.rk}); }
+      await priv({['subj/' + P.rk]: a.v}); return pub({ph: 'vvote', open: true, t0: TS, dur: cfg.time || 45, r: R(), rk: nextRk, src: P.rk});
+    }
+    if (P.ph === 'vwrite') {
+      const ents = Object.entries(A).map(([u, a]) => ({u, t: clean(String(a.v), 120)})).filter(x => x.t);
+      if (nr === '067') { if (!ents.length) return pub({ph: 'vres', open: false, res: {skip: true}}); const e = pick(ents); await priv({['auth/' + P.rk]: e.u}); return pub({ph: 'vvote', opts: [e.t], kind: 'player', open: true, t0: TS, dur: cfg.time || 45, r: R(), rk: nextRk, src: P.rk}); }
+      let list = ents.slice();
+      if (nr === '052') { const truth = (V.qs || [])[P.i][1]; list = list.filter(x => normAns(x.t) !== normAns(truth)); list.push({u: '*', t: truth}); }
+      list = shufR(list, Math.random);
+      await priv({['auth/' + P.rk]: list.map(x => x.u)});
+      return pub({ph: 'vvote', opts: list.map(x => x.t), kind: 'pickopt', open: true, t0: TS, dur: cfg.time || 45, r: R(), rk: nextRk, src: P.rk, mine: null});
+    }
+    if (P.ph === 'vvote') {
+      const m = {}, cnt = {};
+      for (const a of Object.values(A)) cnt[a.v] = (cnt[a.v] || 0) + 1;
+      if (nr === '063') { const truth = (V.subj || {})[P.src]; let c = 0; for (const [u, a] of Object.entries(A)) if (u !== P.subj && String(a.v) === String(truth)) { m[u] = 1; c++; } if (c) m[P.subj] = c; return pub(Object.assign({ph: 'vres', open: false, res: {cnt, truth}}, addPts(m))); }
+      if (nr === '053') { const lie = (V.lie || {})[P.src]; let c = 0; for (const [u, a] of Object.entries(A)) if (u !== P.subj) { if (Number(a.v) === Number(lie)) m[u] = 1; else c++; } if (c) m[P.subj] = c; return pub(Object.assign({ph: 'vres', open: false, res: {cnt, truth: lie}}, addPts(m))); }
+      if (nr === '067') { const au = (V.auth || {})[P.src]; for (const [u, a] of Object.entries(A)) if (a.v === au && u !== au) m[u] = 1; return pub(Object.assign({ph: 'vres', open: false, res: {cnt, author: au}}, addPts(m))); }
+      const auth = (V.auth || {})[P.src] || [];
+      for (const [u, a] of Object.entries(A)) { const k = Number(a.v), au = auth[k]; if (au == null || au === u) continue; if (au === '*') m[u] = (m[u] || 0) + 2; else m[au] = (m[au] || 0) + 1; }
+      return pub(Object.assign({ph: 'vres', open: false, res: {cnt, auth}}, addPts(m)));
+    }
+  }
+  /* --- Minispiele am Handy --- */
+  if (act === 'mininext') {
+    const i = P.ph === 'lobby' ? 0 : (P.i || 0) + 1; if (i >= (cfg.rounds || 3)) return mp4('end4', null, X);
+    return pub({ph: 'mini', i, n: cfg.rounds || 3, seed: 1 + rnd(1e9), open: true, t0: TS, dur: MINI_DUR[nr] || 60, r: R(), rk: nextRk, res: null});
+  }
+  if (act === 'close' && ty === 'mini') {
+    if (!(await once('close-' + P.rk))) return;
+    const low = MINI_LOW.includes(nr), rows = Object.entries(MP.ans || {}).map(([u, a]) => [u, Number(a.v)]).filter(r => isFinite(r[1])).sort((a, b) => low ? a[1] - b[1] : b[1] - a[1]), m = {};
+    rows.slice(0, 3).forEach(([u], k) => m[u] = 3 - k);
+    return pub(Object.assign({ph: 'minires', open: false, res: rows}, addPts(m)));
+  }
+  /* --- Gefangenendilemma --- */
+  if (act === 'pdnext') {
+    const i = P.ph === 'lobby' ? 0 : (P.i || 0) + 1; if (i >= (cfg.rounds || 5)) return mp4('end4', null, X);
+    const sh = shufR(pl.map(p => p.u), Math.random), pairs = []; for (let k = 0; k + 1 < sh.length; k += 2) pairs.push([sh[k], sh[k + 1]]);
+    return pub({ph: 'pd', i, n: cfg.rounds || 5, pairs, bye: sh.length % 2 ? sh[sh.length - 1] : null, open: true, t0: TS, dur: 30, r: R(), rk: nextRk, res: null});
+  }
+  if (act === 'close' && ty === 'pd') {
+    if (!(await once('close-' + P.rk))) return;
+    const A = MP.ans || {}, m = {}, res = [];
+    for (const [a, b] of P.pairs || []) { const x = A[a] ? Number(A[a].v) : 1, y = A[b] ? Number(A[b].v) : 1; const pa = x === 0 && y === 0 ? 3 : x === 1 && y === 1 ? 1 : x === 1 ? 5 : 0, pb = x === 0 && y === 0 ? 3 : x === 1 && y === 1 ? 1 : y === 1 ? 5 : 0; m[a] = pa; m[b] = pb; res.push([a, x, pa, b, y, pb]); }
+    return pub(Object.assign({ph: 'pdres', open: false, res}, addPts(m)));
+  }
+  /* --- Schere, Stein, Papier --- */
+  if (act === 'rpsnext') {
+    const alive = Object.keys(P.alive || MP.pub.alive || {}).filter(u => (P.alive || MP.pub.alive)[u] && MP.players[u]);
+    if (alive.length <= 1) { const m = {}; if (alive[0]) m[alive[0]] = 5; if (P.final) for (const u of P.final) if (u !== alive[0]) m[u] = 3; return pub(Object.assign({ph: 'end', open: false, champ: alive[0] || null}, addPts(m))); }
+    const sh = shufR(alive, Math.random), pairs = []; for (let k = 0; k + 1 < sh.length; k += 2) pairs.push([sh[k], sh[k + 1]]);
+    return pub({ph: 'rps', pairs, bye: sh.length % 2 ? sh[sh.length - 1] : null, open: true, t0: TS, dur: 15, r: R(), rk: nextRk, res: null, final: alive.length === 2 ? alive : null});
+  }
+  if (act === 'close' && ty === 'rps') {
+    if (!(await once('close-' + P.rk))) return;
+    const A = MP.ans || {}, alive = Object.assign({}, P.alive), res = [];
+    for (const [a, b] of P.pairs || []) {
+      const x = A[a] ? Number(A[a].v) : -1, y = A[b] ? Number(A[b].v) : -1;
+      let w = null; if (x < 0 && y >= 0) w = b; else if (y < 0 && x >= 0) w = a; else if (x >= 0 && x !== y) w = (x - y + 3) % 3 === 1 ? a : b;
+      if (w) alive[w === a ? b : a] = false; res.push([a, x, b, y, w]);
+    }
+    return pub({ph: 'rpsres', open: false, res, alive});
+  }
+  /* --- Stadt, Land, Fluss --- */
+  if (act === 'slfnext') {
+    const i = P.ph === 'lobby' ? 0 : (P.i || 0) + 1; if (i >= (cfg.rounds || 3)) return mp4('end4', null, X);
+    const used = new Set(P.used || []), letters = [...'ABDEFGHIKLMNOPRSTUW'].filter(l => !used.has(l)), L = pick(letters.length ? letters : [...'ABDEFGHIKLMNOPRSTUW']);
+    return pub({ph: 'slf', i, n: cfg.rounds || 3, L, used: [...used, L], open: true, t0: TS, dur: cfg.time || 120, r: R(), rk: nextRk, res: null, rej: null});
+  }
+  if (act === 'slfstop') return pub({dur: Math.min(P.dur || 120, Math.ceil((now2() - P.t0) / 1000) + 5)});
+  if (act === 'close' && ty === 'slf') { if (!(await once('close-' + P.rk))) return; const tab = {}; for (const [u, a] of Object.entries(MP.ans || {})) { try { tab[u] = JSON.parse(a.v); } catch (e) {} } await priv({['slf/' + P.rk]: tab}); return pub({ph: 'slfcheck', open: false, rej: {}}); }
+  if (act === 'slfrej') { const k = arg; return pub({['rej/' + k]: !(P.rej || {})[k]}); }
+  if (act === 'slfscore') {
+    if (!(await once('score-' + P.rk))) return;
+    const tab = (V.slf || {})[P.rk] || {}, rej = P.rej || {}, m = {}, out = {};
+    for (let c = 0; c < SLF_CATS.length; c++) {
+      const valid = Object.entries(tab).map(([u, a]) => [u, String((a || [])[c] || '').trim()]).filter(([u, t]) => t && normA(t)[0] === normA(P.L)[0] && !rej[u + '_' + c]);
+      const cnt = {}; for (const [, t] of valid) cnt[normAns(t)] = (cnt[normAns(t)] || 0) + 1;
+      for (const [u, t] of valid) { const p = valid.length === 1 ? 20 : cnt[normAns(t)] > 1 ? 5 : 10; m[u] = (m[u] || 0) + p; out[u + '_' + c] = p; }
+    }
+    return pub(Object.assign({ph: 'slfres', pts: out}, addPts(m)));
+  }
+  /* --- Montagsmaler --- */
+  if (act === 'dnext') {
+    const order = V.order || (MP.priv || {}).order || [], i = P.ph === 'lobby' ? 0 : (P.i || 0) + 1;
+    let k = i; while (k < order.length && !MP.players[order[k]]) k++;
+    if (k >= order.length) return mp4('end4', null, X);
+    const W = await loadWoe(), w = pick(W).w;
+    await MPR('sec/' + order[k]).set({draw: w, r: k}); await priv({['dw/' + nextRk]: w});
+    return pub({ph: 'draw', i: k, n: order.length, drawer: order[k], open: true, t0: TS, dur: cfg.time || 80, r: R(), rk: nextRk, got: {}, word: null, len: w.length});
+  }
+  if (act === 'close' && ty === 'draw') { if (!(await once('close-' + P.rk))) return; return pub({ph: 'dres', open: false, word: (V.dw || {})[P.rk] || ''}); }
+  /* --- Werwolf / Mafia --- */
+  if (act === 'close' && ty === 'wolf') {
+    if (!(await once('close-' + P.rk))) return;
+    const A = MP.ans || {}, roles = V.roles || {}, dead = Object.assign({}, P.dead || {});
+    if (P.ph === 'wnight') {
+      const cnt = {}; for (const [u, a] of Object.entries(A)) if (roles[u] === 'w' && !dead[u] && a.v && !dead[a.v] && roles[a.v] !== 'w') cnt[a.v] = (cnt[a.v] || 0) + 1;
+      const max = Math.max(0, ...Object.values(cnt)), cand = Object.keys(cnt).filter(k => cnt[k] === max), victim = cand.length ? pick(cand) : null;
+      for (const [u, a] of Object.entries(A)) if (roles[u] === 's' && !dead[u] && a.v && MP.players[a.v]) await MPR('sec/' + u + '/see/' + a.v).set(roles[a.v] === 'w');
+      if (victim) dead[victim] = true;
+      const win = wolfWin(roles, dead);
+      return pub({ph: win ? 'wend' : 'wday', dead, last: victim, open: false, win, dur: 0});
+    }
+    if (P.ph === 'wvote') {
+      const cnt = {}; for (const [u, a] of Object.entries(A)) if (!dead[u] && a.v && !dead[a.v]) cnt[a.v] = (cnt[a.v] || 0) + 1;
+      const max = Math.max(0, ...Object.values(cnt)), cand = Object.keys(cnt).filter(k => cnt[k] === max), lynch = cand.length === 1 ? cand[0] : null;
+      if (lynch) dead[lynch] = true;
+      const win = wolfWin(roles, dead);
+      return pub({ph: win ? 'wend' : 'wlynch', dead, lynch, lynchRole: lynch ? (V.names || {})[roles[lynch]] : null, cnt, open: false, win, dur: 0});
+    }
+  }
+  if (act === 'wtalk') return pub({ph: 'wtalk', open: false, t0: TS, dur: cfg.time || 180});
+  if (act === 'wvote') return pub({ph: 'wvote', open: true, t0: TS, dur: 60, r: R(), rk: nextRk});
+  if (act === 'wnight') return pub({ph: 'wnight', day: (P.day || 1) + 1, open: true, t0: TS, dur: 60, r: R(), rk: nextRk, last: null, lynch: null});
+  if (act === 'wfinish') { const roles = V.roles || {}, m = {}; for (const p of pl) if ((P.win === 'w') === (roles[p.u] === 'w')) m[p.u] = 3; await pub(Object.assign({roles}, addPts(m))); return pub({ph: 'end', open: false}); }
+  /* --- Geheime Mission --- */
+  if (act === 'mreveal') return pub({ph: 'mrev', res: V.ms || {}});
+  if (act === 'end4') return pub({ph: 'end', open: false, dur: 0});
+  return false;
+}
+function wolfWin(roles, dead){ const alive = Object.keys(roles).filter(u => !dead[u] && MP.players[u]), w = alive.filter(u => roles[u] === 'w').length; if (!w) return 'd'; if (w >= alive.length - w) return 'w'; return null; }
+var SLF_CATS = ['Stadt', 'Land', 'Fluss', 'Name', 'Tier', 'Beruf'];
+
+/* Impostor-Varianten: Undercover (074) und Spyfall (075) */
+async function impDeal(nr, pl, cfg, i){
+  const imp = pl[rnd(pl.length)].u, sec = {}, I = await loadInh();
+  if (nr === '074') { const pr = pick(I.undercover || [['Kaffee', 'Tee']]), [w, w2] = Math.random() < 0.5 ? pr : [pr[1], pr[0]]; for (const p of pl) sec[p.u] = {w: p.u === imp ? w2 : w, c: 'Wörter', r: i}; return {sec, info: {imp, w: `${w} (Undercover hatte: ${w2})`}, c: 'Fast alle haben dasselbe Wort'}; }
+  if (nr === '075') { const row = pick(I.spyfall || [['Schule', 'Lehrer, Schüler']]), roles = shufR(row[1].split(',').map(s => s.trim()), Math.random); pl.forEach((p, k) => sec[p.u] = p.u === imp ? {imp: true, spy: true, c: 'Ort', r: i} : {w: row[0], lbl: 'Deine Rolle: ' + roles[k % roles.length], c: 'Ort', r: i}); return {sec, info: {imp, w: row[0]}, c: 'Geheimer Ort – wer ist der Spion?'}; }
+  const cats = cfg.cats || [], pool = WOE.filter(x => !cats.length || cats.includes(x.c)), w = pool[rnd(pool.length)];
+  for (const p of pl) sec[p.u] = p.u === imp ? {imp: true, c: w.c, r: i} : {w: w.w, c: w.c, r: i};
+  return {sec, info: {imp, w: w.w}, c: w.c};
+}
+
+/* Montagsmaler: Tipps automatisch prüfen (Spielleitung) */
+var drawOk = {};
+function draw4Check(){
+  const P = MP.pub; if (!isHost() || !P || P.ty !== 'draw' || P.ph !== 'draw' || !P.open) return;
+  const w = ((MP.priv || {}).dw || {})[P.rk]; if (!w) return;
+  for (const [u, a] of Object.entries(MP.ans || {})) {
+    if (u === P.drawer || (P.got || {})[u] || drawOk[P.rk + u] || !typedOk(a.v, w)) continue;
+    drawOk[P.rk + u] = true;
+    once('dg-' + P.rk + '-' + u).then(ok => { if (!ok) return; const n = Object.keys(MP.pub.got || {}).length, sc = Object.assign({}, MP.pub.sc || {}); sc[u] = (sc[u] || 0) + Math.max(1, 3 - n); sc[P.drawer] = (sc[P.drawer] || 0) + 1;
+      const up = {['got/' + u]: n + 1, ['sc/' + u]: sc[u], ['sc/' + P.drawer]: sc[P.drawer]}; MPR('pub').update(up);
+      if (n + 2 >= plist().length) mpAction('close'); });
+  }
+}
+/* Zeichnung: Striche speichern und anzeigen */
+var DRAW = {strokes: {}, cur: null, buf: [], t: null, ref: null, rk: null};
+function drawWatch(){
+  const P = MP.pub; if (!P || P.ty !== 'draw') return;
+  if (DRAW.rk === P.rk) return; if (DRAW.ref) DRAW.ref.off(); DRAW.rk = P.rk; DRAW.strokes = {};
+  DRAW.ref = MPR('draw/' + P.rk); DRAW.ref.on('value', s => { DRAW.strokes = s.val() || {}; paintDraw(); });
+}
+function paintDraw(){
+  for (const cv of document.querySelectorAll('canvas.dcv')) {
+    const c = cv.getContext('2d'), w = cv.width, h = cv.height; c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.lineCap = c.lineJoin = 'round';
+    for (const st of Object.values(DRAW.strokes || {})) { const pts = String(st.p || '').split(';').map(x => x.split(',').map(Number)).filter(x => x.length === 2); if (!pts.length) continue; c.strokeStyle = st.c || '#111'; c.lineWidth = (st.w || 4) * w / 600; c.beginPath(); c.moveTo(pts[0][0] * w / 1000, pts[0][1] * h / 750); for (const [x, y] of pts.slice(1)) c.lineTo(x * w / 1000, y * h / 750); if (pts.length === 1) c.lineTo(pts[0][0] * w / 1000 + 0.1, pts[0][1] * h / 750); c.stroke(); }
+    if (DRAW.cur && cv.id === 'myDraw') { const pts = DRAW.cur.pts; c.strokeStyle = DRAW.cur.c; c.lineWidth = DRAW.cur.w * w / 600; c.beginPath(); pts.forEach(([x, y], k) => k ? c.lineTo(x * w / 1000, y * h / 750) : c.moveTo(x * w / 1000, y * h / 750)); c.stroke(); }
+  }
+}
+function drawBind(){
+  const cv = $('#myDraw'); if (!cv || cv.dataset.bound) return; cv.dataset.bound = '1';
+  const pos = e => { const r = cv.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return [Math.round((t.clientX - r.left) / r.width * 1000), Math.round((t.clientY - r.top) / r.height * 750)]; };
+  const down = e => { e.preventDefault(); DRAW.cur = {pts: [pos(e)], c: DRAW.col || '#111', w: DRAW.wid || 4}; paintDraw(); };
+  const move = e => { if (!DRAW.cur) return; e.preventDefault(); DRAW.cur.pts.push(pos(e)); paintDraw(); };
+  const up = () => { if (!DRAW.cur) return; const st = DRAW.cur; DRAW.cur = null; if (st.pts.length) Promise.resolve(MPR('draw/' + MP.pub.rk).push({p: st.pts.map(p => p.join(',')).join(';').slice(0, 9000), c: st.c, w: st.w})).catch(() => {}); };
+  cv.addEventListener('pointerdown', down); cv.addEventListener('pointermove', move); window.addEventListener('pointerup', up); cv.addEventListener('touchstart', e => e.preventDefault(), {passive: false});
+}
+
+/* ---------- Anzeige der neuen Handyspiele (Bildschirm) ---------- */
+function stage4(){
+  const P = MP.pub, ty = P.ty, nr = P.g, timer = '<span class="ptimer" data-left></span>', ans = Object.keys(MP.ans || {}).length, np = plist().length;
+  const count = isHost() && P.open ? `<p class="psub">${ans} von ${needAns4(P) || np} fertig</p>` : '';
+  if (ty === 'vote') {
+    const head = `<p class="psub">${esc((GN_GAMES[nr] || {}).name)} · Runde ${(P.i || 0) + 1} / ${P.n} ${P.open ? timer : ''}</p>`;
+    if (P.ph === 'vstory') return head + `<div class="pstory">${(P.story || []).map(s => `<p>${esc(s)}</p>`).join('')}</div><p class="psub">Jetzt schreibt: <b>${esc(pname(P.who))}</b></p>`;
+    if (P.ph === 'vask') return head + `<div class="pq">${esc(P.q)}</div>${P.opts ? `<div class="mpopts two">${P.opts.map((o, k) => `<div class="o${k}"><i>${'AB'[k]}</i><span>${esc(o)}</span></div>`).join('')}</div>` : '<p class="psub">Stimmt am Handy ab!</p>'}` + count;
+    if (P.ph === 'vsubj') return head + `<div class="pq">${esc(P.q)}</div>${P.opts ? `<div class="mpopts two">${P.opts.map((o, k) => `<div class="o${k}"><i>${'AB'[k]}</i><span>${esc(o)}</span></div>`).join('')}</div>` : ''}<p class="psub">${esc(pname(P.subj))} antwortet geheim am Handy …</p>`;
+    if (P.ph === 'vwrite') return head + (P.img ? `<img class="qdimg" src="${esc(P.img)}" alt="">` : '') + `<div class="pq">${esc(P.q)}</div><p class="psub">Alle schreiben am Handy.</p>` + count;
+    if (P.ph === 'vvote') {
+      if (nr === '067') return head + `<p class="psub">Wer hat das geschrieben?</p><div class="pq">„${esc(P.opts[0])}“</div>` + count;
+      if (nr === '063') return head + `<div class="pq">${esc(P.q)}</div><div class="mpopts two">${P.opts.map((o, k) => `<div class="o${k}"><i>${'AB'[k]}</i><span>${esc(o)}</span></div>`).join('')}</div><p class="psub">Was hat ${esc(pname(P.subj))} gewählt? Tippt am Handy!</p>` + count;
+      if (nr === '053') return head + `<p class="psub">Welche Aussage von ${esc(pname(P.subj))} ist gelogen?</p><div class="mpopts">${P.opts.map((o, k) => `<div class="o${k}"><i>${k + 1}</i><span>${esc(o)}</span></div>`).join('')}</div>` + count;
+      return head + (P.img ? `<img class="qdimg small" src="${esc(P.img)}" alt="">` : '') + `<div class="pq" style="font-size:clamp(1.1rem,2.4vw,1.8rem)">${esc(P.q)}</div><div class="mpopts">${P.opts.map((o, k) => `<div class="o${k % 4}"><i>${k + 1}</i><span>${esc(o)}</span></div>`).join('')}</div><p class="psub">Stimmt am Handy ab!</p>` + count;
+    }
+    if (P.ph === 'vres') {
+      const r = P.res || {}; if (r.skip) return head + '<div class="pq">Diesmal gab es keine Antwort.</div>';
+      const c = r.cnt || {};
+      if (P.kind === 'player' && nr !== '067') { const rows = Object.entries(c).sort((a, b) => b[1] - a[1]); return head + `<div class="pq">${esc(P.q)}</div><div class="pres">${rows.map(([u, n]) => `<div class="${u === r.win ? 'win' : ''}" style="--tc:var(--c)"><span>${u === r.win ? '👑 ' : ''}${esc(pname(u))}</span><span>${n} ${n === 1 ? 'Stimme' : 'Stimmen'}</span></div>`).join('') || '<div><span>Keine Stimmen</span></div>'}</div>`; }
+      if (nr === '067') return head + `<div class="pq">„${esc(P.opts[0])}“</div><div class="psol">${esc(pname(r.author))}<small>hat das geschrieben</small></div>`;
+      if (P.opts && (P.kind === 'opt' || nr === '053')) return head + `<div class="pq">${esc(P.q)}</div><div class="pres">${P.opts.map((o, k) => `<div class="${String(k) === String(r.win) || Number(r.truth) === k ? 'win' : ''}" style="--tc:var(--c)"><span>${esc(o)}${nr === '053' && Number(r.truth) === k ? ' – gelogen!' : ''}${nr === '063' && Number(r.truth) === k ? ' – gewählt' : ''}</span><span>${c[k] || 0}</span></div>`).join('')}</div>${nr === '068' ? '<p class="psub">Die Minderheit gewinnt!</p>' : ''}`;
+      const auth = r.auth || []; return head + `<div class="pq" style="font-size:clamp(1.1rem,2.4vw,1.8rem)">${esc(P.q)}</div><div class="pres">${(P.opts || []).map((o, k) => `<div class="${auth[k] === '*' ? 'win' : ''}" style="--tc:var(--c)"><span>${esc(o)}</span><span>${auth[k] === '*' ? 'richtig' : esc(pname(auth[k]))} · ${c[k] || 0} ${c[k] === 1 ? 'Stimme' : 'Stimmen'}</span></div>`).join('')}</div>`;
+    }
+  }
+  if (ty === 'mini') {
+    const g = GN_GAMES[nr] || {};
+    if (P.ph === 'mini') return `<div class="pbig">📱</div><div class="pq">${esc(g.name)}</div><p class="psub">Runde ${P.i + 1} / ${P.n} · Alle spielen jetzt am eigenen Handy! ${timer}</p>` + count;
+    const low = MINI_LOW.includes(nr), fmt = v => nr === '081' || nr === '029' ? (v / 1000).toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' s' + (nr === '029' ? ' daneben' : '') : nr === '084' || nr === '066' ? Math.round(v / 1000) + ' s' : nr === '086' ? Math.floor(v / 100) + ' gefunden' : String(v);
+    return `<div class="pq">${esc(g.name)} – Ergebnis</div><div class="pres">${(P.res || []).map(([u, v], k) => `<div class="${k < 3 ? 'win' : ''}" style="--tc:var(--c)"><span>${k + 1}. ${esc(pname(u))}</span><span>${fmt(v)}${k < 3 ? ' · +' + (3 - k) : ''}</span></div>`).join('') || '<div><span>Keine Ergebnisse</span></div>'}</div><p class="psub">${low ? 'Weniger ist besser.' : ''}</p>`;
+  }
+  if (ty === 'pd') {
+    if (P.ph === 'pd') return `<div class="pq">Zusammenhalten oder Verraten?</div><p class="psub">Runde ${P.i + 1} / ${P.n} ${timer}</p><div class="pres">${(P.pairs || []).map(([a, b]) => `<div style="--tc:var(--c)"><span>${esc(pname(a))}</span><span>${esc(pname(b))}</span></div>`).join('')}</div>${P.bye ? `<p class="psub">${esc(pname(P.bye))} setzt aus.</p>` : ''}` + count;
+    const W = ['🤝', '🗡️']; return `<div class="pq">Ergebnis</div><div class="pres">${(P.res || []).map(r => `<div style="--tc:var(--c)"><span>${esc(pname(r[0]))} ${W[r[1]]} +${r[2]}</span><span>${W[r[4]]} ${esc(pname(r[3]))} +${r[5]}</span></div>`).join('')}</div>`;
+  }
+  if (ty === 'rps') {
+    const S = ['✊', '✋', '✌️'];
+    if (P.ph === 'rps') return `<div class="pq">${P.final ? 'Finale!' : 'Schere, Stein, Papier'}</div><p class="psub">${timer}</p><div class="pres">${(P.pairs || []).map(([a, b]) => `<div style="--tc:var(--c)"><span>${esc(pname(a))}</span><span>gegen</span><span>${esc(pname(b))}</span></div>`).join('')}</div>${P.bye ? `<p class="psub">${esc(pname(P.bye))} hat ein Freilos.</p>` : ''}` + count;
+    return `<div class="pq">Ergebnis</div><div class="pres">${(P.res || []).map(([a, x, b, y, w]) => `<div class="${w ? '' : ''}" style="--tc:var(--c)"><span>${w === a ? '🏆 ' : ''}${esc(pname(a))} ${S[x] || '–'}</span><span>${w ? '' : 'Gleichstand – nochmal'}</span><span>${S[y] || '–'} ${esc(pname(b))}${w === b ? ' 🏆' : ''}</span></div>`).join('')}</div><p class="psub">Noch dabei: ${Object.keys(P.alive || {}).filter(u => P.alive[u]).map(pname).map(esc).join(', ')}</p>`;
+  }
+  if (ty === 'slf') {
+    if (P.ph === 'slf') return `<p class="psub">Runde ${P.i + 1} / ${P.n} ${timer}</p><div class="pbig" style="color:var(--c)">${esc(P.L)}</div><p class="psub">${SLF_CATS.join(' · ')}</p>` + count;
+    const tab = ((MP.priv || {}).slf || {})[P.rk] || {}, us = Object.keys(tab);
+    if (!isHost() && P.ph === 'slfcheck') return `<div class="pbig" style="color:var(--c)">${esc(P.L)}</div><p class="psub">Die Spielleitung prüft die Antworten …</p>`;
+    return `<p class="psub">Buchstabe ${esc(P.L)}${P.ph === 'slfcheck' ? ' – ungültige Antworten antippen zum Streichen' : ''}</p><div style="overflow:auto;width:100%"><table class="slft"><tr><th></th>${SLF_CATS.map(c => `<th>${c}</th>`).join('')}</tr>${us.map(u => `<tr><th>${esc(pname(u))}</th>${SLF_CATS.map((c, k) => { const t = String((tab[u] || [])[k] || ''), key = u + '_' + k, rj = (P.rej || {})[key], pt = (P.pts || {})[key]; return `<td class="${rj ? 'rej' : ''}" ${P.ph === 'slfcheck' && isHost() && t ? `data-slfrej="${esc(key)}"` : ''}>${esc(t)}${P.ph === 'slfres' && t ? `<small>${pt ? '+' + pt : '0'}</small>` : ''}</td>`; }).join('')}</tr>`).join('')}</table></div>`;
+  }
+  if (ty === 'draw') {
+    drawWatch(); setTimeout(paintDraw, 0);
+    const got = Object.entries(P.got || {}).sort((a, b) => a[1] - b[1]).map(([u]) => pname(u));
+    return `<p class="psub">${esc(pname(P.drawer))} zeichnet · Bild ${P.i + 1} / ${P.n} ${P.open ? timer : ''}</p><canvas class="dcv" width="1000" height="750"></canvas><p class="psub">${P.ph === 'dres' ? `Das Wort war: <b>${esc(P.word)}</b>` : `Wort mit ${P.len} Buchstaben`}${got.length ? ' · Erraten: ' + got.map(esc).join(', ') : ''}</p>`;
+  }
+  if (ty === 'wolf') {
+    const nm = P.nm || {w: 'Werwolf'}, alive = plist().filter(p => !(P.dead || {})[p.u]), wolfy = nm.w === 'Werwolf';
+    if (P.ph === 'wnight') return `<div class="pbig">${wolfy ? '🌙' : '🌃'}</div><div class="pq">Nacht ${P.day}</div><p class="psub">Alle schließen die Augen und tippen am Handy. ${wolfy ? 'Die Werwölfe' : 'Die Mafia'} wählt ein Opfer.</p>${timer}` + count;
+    if (P.ph === 'wday') return `<div class="pbig">☀️</div><div class="pq">${P.last ? esc(pname(P.last)) + ' wurde in der Nacht erwischt.' : 'Niemand wurde in der Nacht erwischt.'}</div><p class="psub">Noch im Spiel: ${alive.map(p => esc(p.n)).join(', ')}</p>`;
+    if (P.ph === 'wtalk') return `<div class="pq">Diskussion</div><p class="psub">Wer ist verdächtig? ${timer}</p><p class="psub">Noch im Spiel: ${alive.map(p => esc(p.n)).join(', ')}</p>`;
+    if (P.ph === 'wvote') return `<div class="pq">Abstimmung</div><p class="psub">Wen schickt das ${wolfy ? 'Dorf' : 'Viertel'} aus dem Spiel? ${timer}</p>` + count;
+    if (P.ph === 'wlynch') return `<div class="pq">${P.lynch ? esc(pname(P.lynch)) + ' muss gehen.' : 'Gleichstand – niemand muss gehen.'}</div>${P.lynch ? `<p class="psub">Rolle: <b>${esc(P.lynchRole)}</b></p>` : ''}`;
+    if (P.ph === 'wend') return `<div class="pbig">${P.win === 'w' ? (wolfy ? '🐺' : '🕶️') : '🎉'}</div><div class="pq">${P.win === 'w' ? (wolfy ? 'Die Werwölfe' : 'Die Mafia') + ' gewinnt!' : (wolfy ? 'Das Dorf' : 'Die Bürger') + ' gewinnt!'}</div>`;
+  }
+  if (ty === 'mission') {
+    if (P.ph === 'mtalk') return `<div class="pbig">🕵️</div><div class="pq">Alle haben eine geheime Mission!</div><p class="psub">Schaut kurz aufs Handy und spielt dann ganz normal weiter …</p>`;
+    return `<div class="pq">Die Missionen</div><div class="pres">${Object.entries(P.res || {}).map(([u, m]) => `<div style="--tc:var(--c)"><span><b>${esc(pname(u))}</b>: ${esc(m)}</span></div>`).join('')}</div>`;
+  }
+  return null;
+}
+function ctl4(B){
+  const P = MP.pub, V = MP.priv || {}, ty = P.ty, nr = P.g, nxt = (a, last) => B(a, last ? 'Zum Ergebnis ›' : 'Weiter ›', 'pri');
+  if (ty === 'vote') {
+    if (P.open) return {btn: B('close', P.ph === 'vstory' ? 'Weiter' : 'Abschließen', 'pri')};
+    return {btn: nxt('vnext', nr === '060' ? (P.i + 1 >= P.n) : (P.i + 1 >= P.n))};
+  }
+  if (ty === 'mini') return {btn: P.open ? B('close', 'Auswerten', 'pri') : nxt('mininext', P.i + 1 >= P.n)};
+  if (ty === 'pd') return {btn: P.open ? B('close', 'Auflösen', 'pri') : nxt('pdnext', P.i + 1 >= P.n)};
+  if (ty === 'rps') return {btn: P.open ? B('close', 'Auflösen', 'pri') : B('rpsnext', 'Nächste Runde ›', 'pri')};
+  if (ty === 'slf') { if (P.ph === 'slf') return {btn: B('close', 'Runde beenden', 'pri')}; if (P.ph === 'slfcheck') return {btn: B('slfscore', 'Werten', 'pri')}; return {btn: nxt('slfnext', P.i + 1 >= P.n)}; }
+  if (ty === 'draw') return {sol: P.ph === 'draw' ? 'Wort: ' + esc((V.dw || {})[P.rk] || '') : '', btn: P.ph === 'draw' ? B('close', 'Auflösen', 'pri') : nxt('dnext', P.i + 1 >= P.n)};
+  if (ty === 'wolf') {
+    const roles = V.roles || {}, names = V.names || {}, sol = Object.entries(roles).map(([u, r]) => `${esc(pname(u))}: ${esc(names[r])}${(P.dead || {})[u] ? ' †' : ''}`).join(' · ');
+    if (P.ph === 'wnight') return {sol, btn: B('close', 'Nacht beenden', 'pri')};
+    if (P.ph === 'wday') return {sol, btn: B('wtalk', 'Diskussion starten', 'pri') + B('wvote', 'Gleich abstimmen')};
+    if (P.ph === 'wtalk') return {sol, btn: B('wvote', 'Zur Abstimmung', 'pri')};
+    if (P.ph === 'wvote') return {sol, btn: B('close', 'Abstimmung beenden', 'pri')};
+    if (P.ph === 'wlynch') return {sol, btn: B('wnight', 'Nächste Nacht', 'pri')};
+    if (P.ph === 'wend') return {sol, btn: B('wfinish', 'Punkte vergeben und beenden', 'pri')};
+  }
+  if (ty === 'mission') {
+    if (P.ph === 'mtalk') return {sol: Object.entries(V.ms || {}).map(([u, m]) => `${esc(pname(u))}: ${esc(m)}`).join('<br>'), btn: B('mreveal', 'Missionen aufdecken', 'pri')};
+    return {btn: `<span class="lbl">Mission geschafft? +2 für</span>${plist().map(p => `<button data-act="adj" data-arg="${esc(p.u)},2">${esc(p.n)}</button>`).join('')}` + B('end', 'Beenden', 'pri')};
+  }
+  return null;
+}
+
+/* ---------- Handy-Ansicht der neuen Spiele ---------- */
+function phone4(P, me, mine, timer){
+  const ty = P.ty, nr = P.g;
+  if (ty === 'vote') {
+    const sent = '<p class="mpmuted">Gespeichert – du kannst noch ändern.</p>';
+    if (P.ph === 'vstory') return P.who === uid ? `<p class="mpmuted">Du bist dran! ${timer}</p><div class="pstory small">${(P.story || []).slice(-2).map(s => `<p>${esc(s)}</p>`).join('')}</div><textarea id="mpTxt" maxlength="200" rows="3" placeholder="Dein Satz …">${esc(mine ? mine.v : '')}</textarea><button class="pri" id="mpSendTxt" style="width:100%;margin-top:8px">Abschicken</button>` : `<p class="mpmuted">${esc(pname(P.who))} schreibt gerade …</p><div class="pstory small">${(P.story || []).slice(-3).map(s => `<p>${esc(s)}</p>`).join('')}</div>`;
+    if (P.ph === 'vask') return `<p class="mpq">${esc(P.q)}</p><p class="mpmuted">${timer}</p><div class="mpbtns one">${P.opts ? P.opts.map((o, k) => `<button data-vote="${k}" class="${mine && String(mine.v) === String(k) ? 'sel' : ''}">${esc(o)}</button>`).join('') : plist().map(p => `<button data-vote="${esc(p.u)}" class="${mine && mine.v === p.u ? 'sel' : ''}">${esc(p.n)}</button>`).join('')}</div>${mine ? sent : ''}`;
+    if (P.ph === 'vsubj') {
+      if (P.subj !== uid) return `<div class="mpbig">🤫</div><p>${esc(pname(P.subj))} antwortet gerade geheim …</p>`;
+      if (P.kind === 'three') return `<p class="mpq">Schreib drei Aussagen über dich – eine davon gelogen.</p>${[0, 1, 2].map(k => `<label class="mptwo"><input type="radio" name="mpLie" value="${k}" ${k === 2 ? 'checked' : ''}> gelogen<input id="mpS${k}" maxlength="120" placeholder="Aussage ${k + 1}"></label>`).join('')}<button class="pri" id="mpSend3" style="width:100%;margin-top:8px">Abschicken</button>${mine ? '<p class="mpmuted">Gespeichert.</p>' : ''}`;
+      return `<p class="mpq">Was ist dir lieber?</p><div class="mpbtns one">${P.opts.map((o, k) => `<button data-vote="${k}" class="${mine && String(mine.v) === String(k) ? 'sel' : ''}">${esc(o)}</button>`).join('')}</div>${mine ? sent : ''}`;
+    }
+    if (P.ph === 'vwrite') return `<p class="mpq">${esc(P.q)}</p><p class="mpmuted">${timer}</p><textarea id="mpTxt" maxlength="120" rows="3" placeholder="${nr === '052' ? 'Erfinde eine glaubhafte falsche Antwort' : 'Deine Antwort'}">${esc(mine ? mine.v : '')}</textarea><button class="pri" id="mpSendTxt" style="width:100%;margin-top:8px">${mine ? 'Ändern' : 'Abschicken'}</button>${mine ? sent : ''}`;
+    if (P.ph === 'vvote') {
+      if (nr === '067') return `<p class="mpq">Wer hat das geschrieben?</p><p>„${esc(P.opts[0])}“</p><div class="mpbtns one">${plist().map(p => `<button data-vote="${esc(p.u)}" class="${mine && mine.v === p.u ? 'sel' : ''}">${esc(p.n)}</button>`).join('')}</div>${mine ? sent : ''}`;
+      if ((nr === '063' || nr === '053') && P.subj === uid) return '<div class="mpbig">😏</div><p>Jetzt raten die anderen …</p>';
+      return `<p class="mpq">${nr === '063' ? 'Was hat ' + esc(pname(P.subj)) + ' gewählt?' : nr === '053' ? 'Welche Aussage ist gelogen?' : 'Welche Antwort ist die beste?'}</p><div class="mpbtns one">${P.opts.map((o, k) => `<button data-vote="${k}" class="${mine && String(mine.v) === String(k) ? 'sel' : ''}">${esc(o)}</button>`).join('')}</div>${mine ? sent : ''}`;
+    }
+    if (P.ph === 'vres') return '<div class="mpbig">👀</div><p class="mpmuted">Schau auf den Bildschirm.</p>';
+  }
+  if (ty === 'mini') { if (P.ph === 'mini') return miniHtml(P, mine); return '<div class="mpbig">🏁</div><p class="mpmuted">Ergebnis auf dem Bildschirm.</p>'; }
+  if (ty === 'pd') {
+    if (P.ph === 'pd') { const pair = (P.pairs || []).find(p => p.includes(uid)); if (!pair) return '<p>Du setzt diese Runde aus.</p>'; const other = pair[0] === uid ? pair[1] : pair[0]; return `<p class="mpq">Du spielst mit ${esc(pname(other))}.</p><p class="mpmuted">${timer}</p><div class="mpbtns one"><button data-vote="0" class="${mine && Number(mine.v) === 0 ? 'sel' : ''}">🤝 Zusammenhalten</button><button data-vote="1" class="${mine && Number(mine.v) === 1 ? 'sel' : ''}">🗡️ Verraten</button></div>${mine ? '<p class="mpmuted">Gewählt – geheim!</p>' : ''}`; }
+    const r = (P.res || []).find(x => x[0] === uid || x[3] === uid); return r ? `<div class="mpbig">${(r[0] === uid ? r[2] : r[5]) >= 3 ? '😄' : '😬'}</div><p>Du bekommst +${r[0] === uid ? r[2] : r[5]}.</p>` : '<p class="mpmuted">Schau auf den Bildschirm.</p>';
+  }
+  if (ty === 'rps') {
+    if (!(P.alive || {})[uid]) return '<div class="mpbig">👋</div><p>Du bist ausgeschieden – feuer die anderen an!</p>';
+    if (P.ph === 'rps') { if (P.bye === uid) return '<p>Freilos – du bist automatisch weiter.</p>'; return `<p class="mpq">Schere, Stein oder Papier?</p><p class="mpmuted">${timer}</p><div class="mprps">${['✊', '✋', '✌️'].map((s, k) => `<button data-vote="${k}" class="${mine && Number(mine.v) === k ? 'sel' : ''}">${s}</button>`).join('')}</div>`; }
+    return '<p class="mpmuted">Schau auf den Bildschirm.</p>';
+  }
+  if (ty === 'slf') {
+    if (P.ph === 'slf') { let prev = []; try { prev = mine ? JSON.parse(mine.v) : []; } catch (e) {} return `<div class="mphead"><span>Buchstabe <b style="font-size:1.6em;color:var(--c)">${esc(P.L)}</b></span><span>${timer}</span></div>${SLF_CATS.map((c, k) => `<label class="slfl">${c}<input data-slf="${k}" maxlength="40" value="${esc(prev[k] || '')}" autocomplete="off"></label>`).join('')}<button class="pri" id="mpSlf" style="width:100%;margin-top:8px">Speichern</button><button id="mpSlfStop" style="width:100%;margin-top:8px">Fertig – Stopp für alle!</button>${mine ? '<p class="mpmuted">Gespeichert.</p>' : ''}`; }
+    return '<p class="mpmuted">Schau auf den Bildschirm.</p>';
+  }
+  if (ty === 'draw') {
+    drawWatch(); setTimeout(() => { paintDraw(); drawBind(); }, 0);
+    if (P.drawer === uid && P.ph === 'draw') { const s = MP.sec || {}; return `<p class="mpq">Zeichne: <b>${esc(s.draw || '')}</b></p><p class="mpmuted">${timer}</p><canvas id="myDraw" class="dcv mine" width="1000" height="750"></canvas><div class="mpdraw">${['#111', '#e03131', '#1971c2', '#2f9e44', '#f08c00'].map(c => `<button data-col="${c}" style="background:${c}"></button>`).join('')}<button data-wid="4">dünn</button><button data-wid="12">dick</button><button data-undo>↶</button><button data-clear>Leeren</button></div>`; }
+    if (P.ph === 'draw') return (P.got || {})[uid] ? '<div class="mpbig">✅</div><p>Richtig! Warte auf die anderen …</p>' : `<p class="mpmuted">Was zeichnet ${esc(pname(P.drawer))}? (${P.len} Buchstaben) ${timer}</p><input id="mpTxt" maxlength="40" placeholder="Dein Tipp" autocomplete="off"><button class="pri" id="mpSendTxt" style="width:100%;margin-top:8px">Tipp abschicken</button>${mine && !(P.got || {})[uid] ? `<p class="mpmuted">„${esc(mine.v)}“ war es nicht – versuch's nochmal!</p>` : ''}`;
+    return `<p>Das Wort war: <b>${esc(P.word)}</b></p>`;
+  }
+  if (ty === 'wolf') {
+    const s = MP.sec || {}, dead = (P.dead || {})[uid], nm = P.nm || {};
+    const card = `<button class="mpcard" id="mpCard"><span class="hidden">Tippen für deine Rolle</span><span class="shown">Du bist: <b>${esc(s.name || '')}</b>${s.mates && s.mates.length ? `<small>Mit dir: ${s.mates.map(esc).join(', ')}</small>` : ''}${Object.keys(s.see || {}).length ? `<small>${Object.entries(s.see).map(([u, w]) => `${esc(pname(u))}: ${w ? esc(nm.w) : 'harmlos'}`).join('<br>')}</small>` : ''}</span></button>`;
+    if (dead) return card + '<p>Du bist ausgeschieden. Bitte nichts verraten!</p>';
+    const alive = plist().filter(p => !(P.dead || {})[p.u] && p.u !== uid);
+    if (P.ph === 'wnight') { const t = s.role === 'w' ? 'Wen wählt ihr als Opfer?' : s.role === 's' ? 'Wen willst du prüfen?' : 'Tippe auf irgendwen (zur Tarnung).'; return card + `<p class="mpq">${t}</p><div class="mpbtns one">${alive.filter(p => s.role !== 'w' || !(s.mates || []).includes(p.n)).map(p => `<button data-vote="${esc(p.u)}" class="${mine && mine.v === p.u ? 'sel' : ''}">${esc(p.n)}</button>`).join('')}</div>`; }
+    if (P.ph === 'wvote') return card + `<p class="mpq">Wer soll gehen?</p><div class="mpbtns one">${alive.map(p => `<button data-vote="${esc(p.u)}" class="${mine && mine.v === p.u ? 'sel' : ''}">${esc(p.n)}</button>`).join('')}</div>`;
+    return card + '<p class="mpmuted">Schau auf den Bildschirm.</p>';
+  }
+  if (ty === 'mission') { const s = MP.sec || {}; if (P.ph === 'mtalk') return `<button class="mpcard" id="mpCard"><span class="hidden">Tippen für deine Mission</span><span class="shown">Deine geheime Mission:<b style="font-size:1.2rem">${esc(s.m || '')}</b></span></button><p class="mpmuted">Unauffällig bleiben!</p>`; return '<p class="mpmuted">Schau auf den Bildschirm.</p>'; }
+  if (ty === 'imp' && P.ph === 'talk') {
+    const s = MP.sec && MP.sec.r === P.i ? MP.sec : null; if (!s) return '<p class="mpmuted">Du bist in dieser Runde nicht dabei.</p>';
+    if (nr === '075') return `<p class="mpmuted">Runde ${P.i + 1} / ${P.n} ${timer}</p><button class="mpcard" id="mpCard"><span class="hidden">Tippen zum Aufdecken</span><span class="shown">${s.spy ? 'Du bist der <b>Spion</b>!<small>Finde heraus, wo ihr seid – ohne aufzufliegen.</small>' : `Ort:<b>${esc(s.w)}</b><small>${esc(s.lbl || '')}</small>`}</span></button><p class="mpmuted">${esc(pname(P.start))} fängt an.</p>`;
+    if (nr === '074') return `<p class="mpmuted">Runde ${P.i + 1} / ${P.n} ${timer}</p><button class="mpcard" id="mpCard"><span class="hidden">Tippen zum Aufdecken</span><span class="shown">Dein Wort:<b>${esc(s.w)}</b><small>Achtung: Eine Person hat ein ähnliches Wort.</small></span></button><p class="mpmuted">${esc(pname(P.start))} fängt an.</p>`;
+  }
+  return '';
+}
+document.addEventListener('click', e => {
+  if ($('#mpPhone').hidden || !MP.pub) return;
+  if (e.target.id === 'mpSend3') { const st = [0, 1, 2].map(k => clean($('#mpS' + k).value, 120)); if (st.some(x => !x)) { alert('Bitte alle drei Aussagen ausfüllen.'); return; } const lie = Number((document.querySelector('input[name=mpLie]:checked') || {}).value || 2); mpSend(JSON.stringify(st.concat([lie]))); }
+  if (e.target.id === 'mpSlf' || e.target.id === 'mpSlfStop') { const v = SLF_CATS.map((_, k) => clean(($(`[data-slf="${k}"]`) || {}).value || '', 40)); mpSend(JSON.stringify(v)); if (e.target.id === 'mpSlfStop') MPR('ans/' + MP.pub.rk + '/' + uid).once('value').then(() => {}); }
+  const col = e.target.closest('[data-col]'), wid = e.target.closest('[data-wid]');
+  if (col) DRAW.col = col.dataset.col; if (wid) DRAW.wid = Number(wid.dataset.wid);
+  if (e.target.closest('[data-clear]') && confirm('Bild leeren?')) MPR('draw/' + MP.pub.rk).remove();
+  if (e.target.closest('[data-undo]')) { const ks = Object.keys(DRAW.strokes || {}).sort(); if (ks.length) MPR('draw/' + MP.pub.rk + '/' + ks[ks.length - 1]).remove(); }
+});
+document.addEventListener('click', e => {
+  if ($('#mp').hidden || !MP.pub || !isHost()) return;
+  const r = e.target.closest('[data-slfrej]'); if (r) mpAction('slfrej', r.dataset.slfrej);
+});
+
+/* ---------- Minispiele auf dem Handy ---------- */
+var MINI = {rk: null, st: null};
+function miniHtml(P, mine){
+  if (mine) return `<div class="mpbig">✅</div><p>Fertig! Dein Ergebnis ist gespeichert.</p>`;
+  if (MINI.rk !== P.rk) { MINI.rk = P.rk; MINI.st = {nr: P.g, seed: P.seed, r: seeded(P.seed), phase: 'ready'}; }
+  setTimeout(miniMount, 0);
+  return `<div id="miniBox" class="minibox"></div>`;
+}
+function miniDone(v){ MINI.st.phase = 'done'; clearTimeout(MINI.st.t); clearInterval(MINI.st.iv); mpSend(Math.round(v)); }
+function miniMount(){
+  const box = $('#miniBox'); if (!box || box.dataset.rk === MINI.rk) return; box.dataset.rk = MINI.rk;
+  const S = MINI.st, r = S.r, nr = S.nr, EM = ['🍎', '🍌', '🍇', '🍓', '🍒', '🥕', '🌽', '🍋', '🐶', '🐱', '🐭', '🐰', '🦊', '🐻', '🐼', '🐸', '⚽', '🎈', '🎁', '⭐', '🌙', '☀️', '🚗', '🚲'];
+  const H = h => { box.innerHTML = h; };
+  if (nr === '081') { let tries = 0, best = Infinity; const go = () => { H('<button class="minibig wait">Warten …</button>'); const t0 = performance.now(), d = 1500 + r() * 2500; let green = false, tGreen = 0; S.t = setTimeout(() => { green = true; tGreen = performance.now(); box.firstChild.className = 'minibig go'; box.firstChild.textContent = 'JETZT!'; }, d); box.firstChild.onclick = () => { clearTimeout(S.t); const ms = green ? performance.now() - tGreen : 1000 + (d - (performance.now() - t0)); best = Math.min(best, green ? ms : 1500); tries++; H(`<p>${green ? Math.round(ms) + ' ms' : 'Zu früh!'}</p><p class="mpmuted">Versuch ${tries} von 3</p>`); if (tries < 3) setTimeout(go, 1200); else setTimeout(() => miniDone(best), 800); }; }; go(); }
+  if (nr === '082') { let i = 0, sc = 0; const sig = [...Array(16)].map(() => r() < 0.6); const step = () => { if (i >= sig.length) return miniDone(sc); const g = sig[i], k = i; let tapped = false; H(`<button class="minibig ${g ? 'go' : 'stop'}">${g ? 'TIPPEN!' : 'NICHT!'}</button><p class="mpmuted">${sc} Punkte</p>`); box.firstChild.onclick = () => { if (tapped || k !== i) return; tapped = true; sc += g ? 1 : -2; box.firstChild.textContent = g ? '✓' : '✗'; }; S.t = setTimeout(() => { i++; H('<div class="minibig">·</div>'); S.t = setTimeout(step, 300 + r() * 500); }, 900); }; step(); }
+  if (nr === '083') { const C = [['Rot', '#e03131'], ['Blau', '#1c7ed6'], ['Grün', '#2f9e44'], ['Gelb', '#f2c200']]; let sc = 0; const end = Date.now() + 20000; const q = () => { if (Date.now() > end) return miniDone(sc); const w = Math.floor(r() * 4); let c = Math.floor(r() * 4); if (r() < 0.75) while (c === w) c = Math.floor(r() * 4); S.c = c; H(`<div class="stroop" style="color:${C[c][1]}">${C[w][0]}</div><div class="mpbtns two2">${C.map((x, k) => `<button data-sc="${k}" style="background:${x[1]};color:#fff">${x[0]}</button>`).join('')}</div><p class="mpmuted">${sc} Punkte · ${Math.max(0, Math.ceil((end - Date.now()) / 1000))} s</p>`); box.querySelectorAll('[data-sc]').forEach(b => b.onclick = () => { sc += Number(b.dataset.sc) === S.c ? 1 : -1; q(); }); }; q(); }
+  if (nr === '084') { const em = shufR(EM, r).slice(0, 6), cards = shufR(em.concat(em), r), open = [], done = new Set(), t0 = Date.now(); let lock = false; const draw = () => H(`<div class="memo">${cards.map((c, k) => `<button data-m="${k}" class="${done.has(k) || open.includes(k) ? 'up' : ''}">${done.has(k) || open.includes(k) ? c : ''}</button>`).join('')}</div>`) || box.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const k = Number(b.dataset.m); if (lock || done.has(k) || open.includes(k)) return; open.push(k); draw(); if (open.length === 2) { lock = true; setTimeout(() => { if (cards[open[0]] === cards[open[1]]) { done.add(open[0]); done.add(open[1]); } open.length = 0; lock = false; draw(); if (done.size === cards.length) miniDone(Date.now() - t0); }, 600); } }); draw(); }
+  if (nr === '085') { const seq = [], COL = ['#e03131', '#1c7ed6', '#2f9e44', '#f2c200']; let best = 0; const round = () => { seq.push(Math.floor(r() * 4)); let k = 0; H(`<div class="simon">${COL.map((c, i) => `<button data-s="${i}" style="background:${c}"></button>`).join('')}</div><p class="mpmuted">Schau zu …</p>`); const pads = box.querySelectorAll('[data-s]'); const show = () => { if (k >= seq.length) { box.lastChild.textContent = 'Jetzt du!'; let j = 0; pads.forEach(p => p.onclick = () => { p.classList.add('lit'); setTimeout(() => p.classList.remove('lit'), 200); if (Number(p.dataset.s) !== seq[j]) return miniDone(best); j++; if (j === seq.length) { best = seq.length; setTimeout(round, 600); } }); return; } const p = pads[seq[k]]; p.classList.add('lit'); S.t = setTimeout(() => { p.classList.remove('lit'); k++; S.t = setTimeout(show, 250); }, 500); }; S.t = setTimeout(show, 600); }; if (seq.length < 2) { seq.push(Math.floor(r() * 4)); seq.push(Math.floor(r() * 4)); } round(); }
+  if (nr === '086') { const N = 25, a = [...Array(N)].map(() => EM[Math.floor(r() * EM.length)]), diff = new Set(shufR([...Array(N).keys()], r).slice(0, 3)), b = a.map((x, k) => diff.has(k) ? EM.filter(y => y !== x)[Math.floor(r() * (EM.length - 1))] : x), found = new Set(), t0 = Date.now(); const draw = () => { H(`<div class="diffg"><div>${a.map(x => `<span>${x}</span>`).join('')}</div><div>${b.map((x, k) => `<button data-d="${k}" class="${found.has(k) ? 'hit' : ''}">${x}</button>`).join('')}</div></div><p class="mpmuted">${found.size} / 3 gefunden</p>`); box.querySelectorAll('[data-d]').forEach(btn => btn.onclick = () => { const k = Number(btn.dataset.d); if (diff.has(k) && !found.has(k)) { found.add(k); if (found.size === 3) return miniDone(300 + Math.max(0, 40 - (Date.now() - t0) / 1000)); draw(); } }); }; draw(); S.t = setTimeout(() => miniDone(found.size * 100), 40000); }
+  if (nr === '087') { const pool = shufR(EM, r).slice(0, 16), seen = new Set(pool.slice(0, 8)), sel2 = new Set(); H(`<div class="memo">${shufR(pool.slice(0, 8), r).map(x => `<button class="up">${x}</button>`).join('')}</div><p class="mpmuted">Merk dir die Bilder!</p>`); S.t = setTimeout(() => { const all = shufR(pool, r); const draw = () => { H(`<div class="memo four">${all.map((x, k) => `<button data-p="${k}" class="${sel2.has(x) ? 'up' : ''}">${x}</button>`).join('')}</div><button class="pri" id="miniOk" style="width:100%;margin-top:8px">Fertig</button>`); box.querySelectorAll('[data-p]').forEach(b2 => b2.onclick = () => { const x = all[Number(b2.dataset.p)]; sel2.has(x) ? sel2.delete(x) : sel2.add(x); draw(); }); $('#miniOk').onclick = () => { let sc = 0; for (const x of sel2) sc += seen.has(x) ? 1 : -1; miniDone(sc); }; }; draw(); }, 6000); }
+  if (nr === '088') { let n = 4, best = 0; const round = () => { const num = [...Array(n)].map((_, k) => Math.floor(r() * 10) || (k ? 0 : 1)).join(''); H(`<div class="stroop" style="letter-spacing:.1em">${num}</div>`); S.t = setTimeout(() => { H(`<input id="miniIn" inputmode="numeric" autocomplete="off" style="font-size:1.6rem;text-align:center"><button class="pri" id="miniOk" style="width:100%;margin-top:8px">OK</button>`); $('#miniIn').focus(); $('#miniOk').onclick = () => { if ($('#miniIn').value.trim() === num) { best = n; n++; round(); } else miniDone(best); }; }, 900 + n * 250); }; round(); }
+  if (nr === '089') { let c = 0; H('<button class="minibig go">Start</button>'); box.firstChild.onclick = () => { const end = Date.now() + 10000; box.firstChild.textContent = '0'; box.firstChild.onclick = () => { if (Date.now() > end) return; c++; box.firstChild.textContent = String(c); }; S.t = setTimeout(() => miniDone(c), 10050); }; }
+  if (nr === '090') { let sc = 0; const end = Date.now() + 30000; const q = () => { if (Date.now() > end) return miniDone(sc); const op = Math.floor(r() * 3), a = 2 + Math.floor(r() * (op === 2 ? 11 : 50)), b = 2 + Math.floor(r() * (op === 2 ? 11 : 40)), res = op === 0 ? a + b : op === 1 ? Math.max(a, b) - Math.min(a, b) : a * b; H(`<div class="stroop">${op === 1 ? Math.max(a, b) + ' − ' + Math.min(a, b) : a + (op ? ' × ' : ' + ') + b}</div><input id="miniIn" inputmode="numeric" autocomplete="off" style="font-size:1.6rem;text-align:center"><p class="mpmuted">${sc} richtig · ${Math.max(0, Math.ceil((end - Date.now()) / 1000))} s</p>`); const inp = $('#miniIn'); inp.focus(); inp.oninput = () => { if (Number(inp.value) === res) { sc++; q(); } }; }; q(); S.t = setTimeout(() => miniDone(sc), 30100); }
+  if (nr === '029') { H('<button class="minibig go">Start</button><p class="mpmuted">Drück Stopp nach genau 10 Sekunden.</p>'); box.firstChild.onclick = () => { const t0 = performance.now(); H('<button class="minibig stop">Stopp</button>'); box.firstChild.onclick = () => miniDone(Math.abs(performance.now() - t0 - 10000)); }; }
+  if (nr === '066') { const I = INH || {}, items = shufR((I.bingo || []).map(x => x[0]), seeded(MINI.st.seed + uid.length * 31 + uid.charCodeAt(0))).slice(0, 16), on = new Set(), t0 = Date.now(); const lines4 = []; for (let i = 0; i < 4; i++) { lines4.push([0, 1, 2, 3].map(j => i * 4 + j)); lines4.push([0, 1, 2, 3].map(j => j * 4 + i)); } lines4.push([0, 5, 10, 15], [3, 6, 9, 12]); const draw = () => { H(`<div class="bingo">${items.map((t, k) => `<button data-b="${k}" class="${on.has(k) ? 'on' : ''}">Finde jemanden, der ${esc(t.replace(/^…\s*/, ''))}</button>`).join('')}</div>`); box.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { const k = Number(b.dataset.b); on.has(k) ? on.delete(k) : on.add(k); if (lines4.some(l => l.every(x => on.has(x)))) return miniDone(Date.now() - t0); draw(); }); }; if (!items.length) loadInh().then(() => { box.dataset.rk = ''; miniMount(); }); else draw(); }
+}
+
+/* ---------- Kartenspiele, Galgenmännchen, Millionenquiz, Connections, Escape Room (ein Gerät) ---------- */
+const CARD = {
+  '041': {sec: 'tabu', mode: 'turn', time: 60, cover: true}, '043': {sec: 'pantomime', mode: 'turn', time: 60, cover: true}, '050': {sec: 'rueck', mode: 'turn', time: 60, cover: true},
+  '039': {sec: 'summen', mode: 'turn', time: 60, cover: true}, '049': {sec: 'fuenf', mode: 'turn1', time: 5}, '048': {sec: 'kette', mode: 'kette', time: 10},
+  '101': {sec: 'minute', mode: 'task', time: 60}, '102': {sec: 'foto', mode: 'task', time: 180}, '108': {sec: 'bau', mode: 'task', time: 180}, '109': {sec: 'olympiade', mode: 'task', time: 120},
+  '110': {sec: 'duell', mode: 'duel', time: 60}, '105': {sec: 'gegenstand', mode: 'task', time: 60}, '104': {sec: 'roulette', mode: 'wheel', time: 0},
+  '111': {sec: 'blackstories', mode: 'story', time: 0}, '120': {sec: 'alibi', mode: 'story', time: 300}, '033': {sec: 'song', mode: 'sing', time: 0}, '107': {sec: 'song', mode: 'dance', time: 0}
+};
+const SUMMEN = ['Alle meine Entchen', 'Hänschen klein', 'Kuckuck, Kuckuck, ruft’s aus dem Wald', 'Stille Nacht', 'O Tannenbaum', 'Der Mond ist aufgegangen', 'Happy Birthday', 'Bruder Jakob', 'Fuchs, du hast die Gans gestohlen', 'Großer Gott, wir loben dich', 'Lobe den Herren', 'Ihr Kinderlein, kommet', 'Alle Jahre wieder', 'Kommt ein Vogel geflogen', 'Summ, summ, summ', 'Ein Männlein steht im Walde', 'Laterne, Laterne', 'Morgen kommt der Weihnachtsmann', 'Hoch soll er leben', 'Weißt du, wie viel Sternlein stehen', 'Oh, du fröhliche', 'Ein Vogel wollte Hochzeit machen', 'Grün, grün, grün sind alle meine Kleider', 'Hejo, spann den Wagen an'];
+async function cardDeck(nr){
+  const c = CARD[nr], I = await loadInh();
+  if (c.sec === 'rueck') return shufR((await loadWoe()).map(x => [x.w.split('').reverse().join('').toLowerCase().replace(/^./, m => m.toUpperCase()), x.w]), Math.random);
+  if (c.sec === 'summen') { const tr = getTracks().filter(t => t.kind === 'song' && t.t).map(t => [t.t, t.a || '']); return shufR(tr.length >= 5 ? tr : SUMMEN.map(s => [s]), Math.random); }
+  if (c.sec === 'kette') return shufR((await loadWoe()).map(x => [x.w]), Math.random);
+  if (c.sec === 'song') return shufR(getTracks().filter(t => t.kind === 'song' && trOk(t)), Math.random).map(t => [t.t, t.a, t]);
+  return shufR(I[c.sec] || [], Math.random);
+}
+var CG = null;
+async function soloStart(nr, type, cfg){
+  const g = GN_GAMES[nr], t = getTeams();
+  CG = {nr, type, cfg, g, gain: t.map(() => 0), team: 0, turn: 0, k: 0, deck: [], tEnd: 0};
+  if (type === 'card') { CG.deck = await cardDeck(nr); CG.c = CARD[nr]; if (!CG.deck.length) throw new Error(CARD[nr].sec === 'song' ? 'Trag zuerst Songs in der Musikliste ein (Verwaltung).' : 'Keine Karten gefunden.'); }
+  if (type === 'galgen') CG.deck = shufR((await loadWoe()).filter(x => /^[A-Za-zÄÖÜäöüß]{4,12}$/.test(x.w)), Math.random);
+  if (type === 'million') { const q = await loadQuiz(); CG.levels = [1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 5].map(d => shufR(q.filter(x => x.d === d), Math.random)[0]).map(x => ({q: x.q, o: shufR([x.a, ...x.w], Math.random), a: x.a})); CG.lv = 0; CG.jok = {f: 1, p: 1, t: 1}; CG.hide = []; }
+  if (type === 'conn') { const W = await loadWoe(), cats = shufR([...new Set(W.map(x => x.c))], Math.random).slice(0, 4); CG.groups = cats.map(c => ({c, ws: shufR(W.filter(x => x.c === c).map(x => x.w), Math.random).slice(0, 4)})); CG.tiles = shufR(CG.groups.flatMap(gr => gr.ws), Math.random); CG.sel = []; CG.solved = []; }
+  if (type === 'escape') { CG.puz = escapePuzzles(); CG.lv = 0; CG.start = Date.now(); CG.pen = 0; CG.hint = false; }
+  $('#play').style.setProperty('--c', g.col); $('#pCat').textContent = g.cat; $('#pTitle').textContent = g.name;
+  PG = {solo: true, nr, items: [], i: 0, g, gain: CG.gain, done: false, type: 'solo'};
+  show('play'); soloRender();
+}
+function soloTimer(sec, onEnd){ clearInterval(CG.iv); if (!sec) { $('#xTimer').textContent = ''; return; } CG.tEnd = Date.now() + sec * 1000; const tick = () => { const l = Math.max(0, Math.ceil((CG.tEnd - Date.now()) / 1000)); $('#xTimer').textContent = l >= 120 ? Math.floor(l / 60) + ':' + String(l % 60).padStart(2, '0') : l + ' s'; $('#xTimer').classList.toggle('low', l <= 5); if (!l) { clearInterval(CG.iv); onEnd && onEnd(); } }; tick(); CG.iv = setInterval(tick, 250); }
+function soloPts(k, n){ const t = getTeams(); if (!t[k]) return; t[k].p += n; CG.gain[k] = (CG.gain[k] || 0) + n; setTeams(t); renderScore(); }
+function soloRender(){
+  const t = getTeams(), T = t[CG.team % t.length], main = $('#pMain'), ctl = $('#pCtl'), ty = CG.type, c = CG.c || {};
+  renderScore(); $('#xRound').textContent = '';
+  if (ty === 'card') {
+    const card = CG.deck[CG.k % CG.deck.length];
+    if (c.mode === 'turn' || c.mode === 'turn1') {
+      $('#xRound').textContent = `Runde ${Math.floor(CG.turn / t.length) + 1} / ${CG.cfg.rounds || 3}`;
+      if (CG.ph !== 'run') { main.innerHTML = `<div class="pq">${esc(T.n)} ist dran!</div><p class="psub">${c.cover ? 'Gib das Gerät der Person, die erklärt bzw. vorspielt.' : 'Bereit?'}</p>`; ctl.innerHTML = '<button class="pri" id="cGo">Los</button>'; soloTimer(0); return; }
+      let body = '';
+      if (c.sec === 'tabu') body = `<div class="psol">${esc(card[0])}</div><div class="ptabu">${(card[1] || '').split(',').map(w => `<span>${esc(w.trim())}</span>`).join('')}</div>`;
+      else if (c.sec === 'rueck') body = `<div class="psol">${esc(card[0])}</div><p class="psub">laut vorlesen!</p>`;
+      else if (c.sec === 'summen') body = `<p class="psub">Summe:</p><div class="psol">${esc(card[0])}${card[1] ? `<small>${esc(card[1])}</small>` : ''}</div>`;
+      else body = `<div class="psol">${esc(card[0])}</div>`;
+      main.innerHTML = body; ctl.innerHTML = `<span class="lbl">${esc(T.n)}</span><button class="pri" id="cOk">✓ Richtig</button><button id="cSkip">${c.mode === 'turn1' ? '✗ Nicht geschafft' : 'Überspringen'}</button>`;
+      return;
+    }
+    if (c.mode === 'kette') { main.innerHTML = `<p class="psub">${esc(T.n)} ist dran – Wort mit:</p><div class="pbig" style="color:var(--c)">${esc((CG.last || card[0]).slice(-1).toUpperCase())}</div><p class="psub">Letztes Wort: ${esc(CG.last || card[0])}</p><input id="cWord" placeholder="Neues Wort" style="max-width:320px">`; ctl.innerHTML = '<button class="pri" id="cKok">Gültig ✓</button><button id="cKno">Nichts gewusst ✗</button>'; if (CG.ph !== 'k') { CG.ph = 'k'; soloTimer(c.time); } return; }
+    if (c.mode === 'wheel') { const tm = t.map(x => x.n); main.innerHTML = `<div class="pbig">🎡</div>${CG.ph === 'spun' ? `<div class="pq">${esc(CG.who)}</div><div class="psol" style="font-size:clamp(1.3rem,3vw,2.4rem)">${esc(card[0])}</div>` : '<p class="psub">Dreh das Rad!</p>'}`; ctl.innerHTML = `<button class="pri" id="cSpin">Rad drehen</button>${CG.ph === 'spun' ? t.map((x, k) => `<button class="tb" style="--tc:${esc(x.c)}" data-cp="${k}">+1 ${esc(x.n)}</button>`).join('') : ''}<button id="cEnd">Zum Ergebnis</button>`; CG.who = CG.who || pick(tm); return; }
+    if (c.mode === 'story') { main.innerHTML = `<div class="pq" style="font-size:clamp(1.2rem,3vw,2.2rem);max-width:30em">${esc(card[0])}</div>${CG.ph === 'sol' && card[1] ? `<div class="psol" style="font-size:clamp(1.1rem,2.6vw,2rem)">${esc(card[1])}</div>` : ''}`; ctl.innerHTML = (card[1] && CG.ph !== 'sol' ? '<button id="cSol">Lösung zeigen</button>' : '') + (c.time ? '<button id="cTime">Timer starten</button>' : '') + t.map((x, k) => `<button class="tb" style="--tc:${esc(x.c)}" data-cp="${k}">+1 ${esc(x.n)}</button>`).join('') + '<button class="pri" id="cNext">Nächste Karte ›</button><button id="cEnd">Zum Ergebnis</button>'; return; }
+    if (c.mode === 'sing' || c.mode === 'dance') {
+      const tr = card[2];
+      if (c.mode === 'dance') { main.innerHTML = `<div class="pbig">${CG.ph === 'stop' ? '🛑' : '💃'}</div><div class="pq">${CG.ph === 'stop' ? 'STOPP! Alle erstarren!' : CG.ph === 'run' ? 'Tanzen!' : 'Bereit?'}</div>${tr.src === 'manual' ? '<p class="psub">Musik läuft in deiner Musik-App – halte sie an, wenn hier STOPP steht.</p>' : ''}`; ctl.innerHTML = CG.ph === 'run' ? '<button id="cStopNow">Jetzt stoppen</button>' : '<button class="pri" id="cDance">Musik an</button><button id="cNext">Anderer Song</button><button id="cEnd">Beenden</button>'; return; }
+      main.innerHTML = `<div class="pbig">🎤</div><div class="pq">${CG.ph === 'stop' ? 'Weitersingen!' : CG.ph === 'run' ? 'Hört gut zu …' : esc(T.n) + ' ist dran'}</div>${CG.ph === 'stop' || CG.ph === 'sol' ? `<p class="psub">${esc(tr.t)}${tr.a ? ' · ' + esc(tr.a) : ''}</p>` : ''}`;
+      ctl.innerHTML = CG.ph === 'stop' ? `<button class="pri" id="cOk">✓ Richtig weitergesungen</button><button id="cSkip">✗ Daneben</button><button id="cCont">Weiter anhören</button>` : '<button class="pri" id="cSing">Abspielen</button>';
+      return;
+    }
+    const duel = c.mode === 'duel' ? (CG.pair || (CG.pair = shufR(t.map((x, k) => k), Math.random).slice(0, 2))) : null;
+    main.innerHTML = `${duel ? `<div class="pq">${esc(t[duel[0]].n)} gegen ${esc((t[duel[1]] || t[duel[0]]).n)}</div>` : ''}<div class="psol" style="font-size:clamp(1.3rem,3.4vw,2.8rem)">${esc(card[0])}</div>`;
+    ctl.innerHTML = `<button id="cTime">Timer ${c.time} s</button><span class="lbl">Sieger:</span>${(duel || t.map((x, k) => k)).map(k => t[k] ? `<button class="tb" style="--tc:${esc(t[k].c)}" data-cp="${k}">+1 ${esc(t[k].n)}</button>` : '').join('')}<button class="pri" id="cNext">Nächste ›</button><button id="cEnd">Zum Ergebnis</button>`;
+    return;
+  }
+  if (ty === 'galgen') {
+    const w = CG.deck[CG.k % CG.deck.length].w.toUpperCase(), g = CG.guess || (CG.guess = new Set()), miss = [...g].filter(l => !w.includes(l)).length, won = [...w].every(l => g.has(l)), lost = miss >= 8;
+    const parts = ['<line x1="10" y1="140" x2="90" y2="140"/>', '<line x1="30" y1="140" x2="30" y2="10"/>', '<line x1="30" y1="10" x2="80" y2="10"/>', '<line x1="80" y1="10" x2="80" y2="30"/>', '<circle cx="80" cy="42" r="12"/>', '<line x1="80" y1="54" x2="80" y2="95"/>', '<line x1="80" y1="65" x2="62" y2="82"/><line x1="80" y1="65" x2="98" y2="82"/>', '<line x1="80" y1="95" x2="64" y2="122"/><line x1="80" y1="95" x2="96" y2="122"/>'];
+    main.innerHTML = `<svg class="hang" viewBox="0 0 110 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">${parts.slice(0, miss).join('')}</g></svg><div class="pword">${[...w].map(l => g.has(l) || lost ? l : '_').join(' ')}</div><p class="psub">${won ? 'Gelöst!' : lost ? 'Leider – das Männchen hängt.' : `${8 - miss} Fehler übrig`}</p>`;
+    ctl.innerHTML = won || lost ? `${won ? `<span class="lbl">+${Math.max(1, 8 - miss)} für</span>${t.map((x, k) => `<button class="tb" style="--tc:${esc(x.c)}" data-gp="${k}">${esc(x.n)}</button>`).join('')}` : ''}<button class="pri" id="cNextW">Nächstes Wort ›</button>` : `<div class="abc">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ'].map(l => `<button data-l="${l}" ${g.has(l) ? 'disabled' : ''}>${l}</button>`).join('')}</div>`;
+    return;
+  }
+  if (ty === 'million') {
+    const LAD = [50, 100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 500000, 1000000], q = CG.levels[CG.lv];
+    if (CG.over || !q) { const won = CG.over === 'stop' ? (LAD[CG.lv - 1] || 0) : CG.over === 'wrong' ? (CG.lv >= 10 ? 16000 : CG.lv >= 5 ? 500 : 0) : 1000000; main.innerHTML = `<div class="pq">${won ? 'Gewonnen: ' + won.toLocaleString('de-DE') + ' €' : 'Leider nichts gewonnen.'}</div><p class="psub">(Nur Spielgeld 😉) – ${CG.lv} Fragen richtig</p>`; ctl.innerHTML = `<span class="lbl">+${CG.lv} Punkte für</span>${t.map((x, k) => `<button class="tb" style="--tc:${esc(x.c)}" data-mp="${k}">${esc(x.n)}</button>`).join('')}`; return; }
+    main.innerHTML = `<p class="psub">Frage ${CG.lv + 1} · um ${LAD[CG.lv].toLocaleString('de-DE')} €</p><div class="pq">${esc(q.q)}</div><div class="mpopts">${q.o.map((o, k) => `<button class="o${k} mio${CG.pick === k ? ' sel' : ''}" data-mo="${k}" ${CG.hide.includes(o) ? 'style="visibility:hidden"' : ''}><i>${'ABCD'[k]}</i><span>${esc(o)}</span></button>`).join('')}</div>`;
+    ctl.innerHTML = `<button id="mj5" ${CG.jok.f ? '' : 'disabled'}>50:50</button><button id="mjp" ${CG.jok.p ? '' : 'disabled'}>Publikum</button><button id="mjt" ${CG.jok.t ? '' : 'disabled'}>Telefon</button><button id="mStop">Aussteigen</button>${CG.pick != null ? '<button class="pri" id="mLock">Eingeloggt?</button>' : ''}`;
+    return;
+  }
+  if (ty === 'conn') {
+    const left = CG.tiles.filter(x => !CG.solved.some(s => s.ws.includes(x)));
+    main.innerHTML = `<p class="psub">${esc(T.n)} ist dran – vier Begriffe, die zusammengehören</p><div class="connsol">${CG.solved.map(s => `<div><b>${esc(s.c)}</b>: ${s.ws.map(esc).join(', ')}</div>`).join('')}</div><div class="conn">${left.map(x => `<button data-cw="${esc(x)}" class="${CG.sel.includes(x) ? 'sel' : ''}">${esc(x)}</button>`).join('')}</div>`;
+    ctl.innerHTML = left.length ? `<button class="pri" id="cnCheck" ${CG.sel.length === 4 ? '' : 'disabled'}>Prüfen</button><button id="cnClear">Auswahl leeren</button>` : '<button class="pri" id="cnNew">Neues Feld ›</button>';
+    return;
+  }
+  if (ty === 'escape') {
+    const p = CG.puz[CG.lv];
+    if (!p) { const s = Math.round((Date.now() - CG.start) / 1000) + CG.pen * 60; main.innerHTML = `<div class="pbig">🔓</div><div class="pq">Geschafft in ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} Minuten!</div><p class="psub">Code: ${CG.puz.map(x => x.code).join('')}</p>`; ctl.innerHTML = `<span class="lbl">${s <= 1200 ? '+5 Punkte für' : 'Zu langsam – +1 für'}</span>${t.map((x, k) => `<button class="tb" style="--tc:${esc(x.c)}" data-ep="${k}">${esc(x.n)}</button>`).join('')}`; soloTimer(0); return; }
+    main.innerHTML = `<p class="psub">Rätsel ${CG.lv + 1} / ${CG.puz.length} · Code bisher: ${CG.puz.slice(0, CG.lv).map(x => x.code).join('') || '–'}</p><div class="pq" style="font-size:clamp(1.2rem,3vw,2.2rem);max-width:30em">${esc(p.q)}</div>${CG.hint ? `<p class="psub">Hinweis: ${esc(p.h)}</p>` : ''}<input id="eIn" autocomplete="off" placeholder="Lösung" style="max-width:320px;font-size:1.3rem"><p class="psub" id="eMsg"></p>`;
+    ctl.innerHTML = '<button class="pri" id="eOk">Prüfen</button><button id="eHint">Hinweis (+1 Minute)</button>';
+    if (!CG.timerOn) { CG.timerOn = true; soloTimer(1200, null); }
+  }
+}
+function escapePuzzles(){
+  const P = [], s = seqPuzzle(), l = logicPuzzle(), W = (WOE || []).filter(x => /^[A-Za-z]{4,8}$/.test(x.w)), w1 = pick(W.length ? W : [{w: 'Kerze'}]).w, w2 = pick(W.length ? W : [{w: 'Brille'}]).w, k = 1 + rnd(4);
+  P.push({q: `Welche Zahl kommt als Nächstes? ${s.q}`, a: s.a, h: s.x, code: String(s.a).slice(-1)});
+  P.push({q: l.q, a: l.a, h: l.x.split(' > ').slice(0, 2).join(' > ') + ' …', code: String(l.a.length % 10)});
+  P.push({q: `Buchstabensalat: ${shufR([...w1.toUpperCase()], Math.random).join(' ')}`, a: w1, h: `Es beginnt mit „${w1[0].toUpperCase()}“.`, code: String(w1.length % 10)});
+  P.push({q: `Geheimschrift – jeder Buchstabe ist um ${k} verschoben: ${w2.toUpperCase().replace(/[A-Z]/g, ch => String.fromCharCode((ch.charCodeAt(0) - 65 + k) % 26 + 65))}`, a: w2, h: `Der erste Buchstabe ist „${w2[0].toUpperCase()}“.`, code: String(k)});
+  const a = 3 + rnd(7), b = 2 + rnd(6); P.push({q: `In einer Kiste sind ${a} rote und ${b} blaue Kugeln. Du nimmst blind Kugeln heraus. Wie viele musst du mindestens nehmen, damit sicher zwei gleiche Farben dabei sind?`, a: '3', h: 'Es gibt nur zwei Farben …', code: '3'});
+  return P;
+}
+document.addEventListener('click', e => {
+  if (!CG || !PG || !PG.solo || $('#play').hidden) return;
+  const id = (e.target.closest('button') || {}).id, t = getTeams(), c = CG.c || {};
+  const nextTurn = () => { CG.turn++; CG.team = CG.turn % t.length; CG.ph = null; if (CG.turn >= (CG.cfg.rounds || 3) * t.length) return soloFinish(); soloRender(); };
+  if (id === 'cGo') { CG.ph = 'run'; CG.k++; soloRender(); soloTimer(c.time, () => { if (c.mode === 'turn1') { CG.ph = null; CG.turn++; CG.team = CG.turn % t.length; if (CG.turn >= (CG.cfg.rounds || 3) * t.length) return soloFinish(); } else nextTurn(); soloRender(); }); return; }
+  if (id === 'cOk') { soloPts(CG.team % t.length, 1); if (c.mode === 'turn1' || c.mode === 'sing') { clearInterval(CG.iv); if (c.mode === 'sing') { auStop(); CG.k++; } return nextTurn(); } CG.k++; soloRender(); return; }
+  if (id === 'cSkip') { if (c.mode === 'turn1' || c.mode === 'sing') { clearInterval(CG.iv); if (c.mode === 'sing') { auStop(); CG.k++; } return nextTurn(); } CG.k++; soloRender(); return; }
+  if (id === 'cNext') { CG.k++; CG.ph = null; CG.pair = null; clearInterval(CG.iv); $('#xTimer').textContent = ''; auStop(); soloRender(); return; }
+  if (id === 'cTime') { soloTimer(c.time || 60, () => { $('#pMain').insertAdjacentHTML('beforeend', '<div class="pq" style="color:#ff8a8d">Zeit um!</div>'); }); return; }
+  if (id === 'cEnd') return soloFinish();
+  if (id === 'cSol') { CG.ph = 'sol'; soloRender(); return; }
+  if (id === 'cSpin') { CG.k++; CG.who = pick(t.map(x => x.n)); CG.ph = 'spun'; soloRender(); return; }
+  const cp = e.target.closest('[data-cp]'); if (cp) { soloPts(Number(cp.dataset.cp), 1); cp.disabled = true; return; }
+  if (id === 'cKok' || id === 'cKno') { const w = clean(($('#cWord') || {}).value || '', 40); if (id === 'cKok') { if (!w) return; CG.last = w; } else { soloPts((CG.team + 1) % t.length, 1); CG.last = null; CG.k++; } CG.team = (CG.team + 1) % t.length; CG.turn++; CG.ph = null; if (CG.turn >= (CG.cfg.rounds || 3) * t.length * 3) return soloFinish(); soloRender(); return; }
+  if (id === 'cSing') { const tr = CG.deck[CG.k % CG.deck.length][2], len = 10 + Math.floor(Math.random() * 15); CG.ph = 'run'; soloRender(); auPlay(tr, tr.start || 0, len).catch(x => alert(x.message || x)); CG.tStop = setTimeout(() => { CG.ph = 'stop'; soloRender(); }, len * 1000); return; }
+  if (id === 'cCont') { const tr = CG.deck[CG.k % CG.deck.length][2]; auPlay(tr, (tr.start || 0) + 25, 20).catch(() => {}); return; }
+  if (id === 'cDance' || id === 'cStopNow') { const tr = CG.deck[CG.k % CG.deck.length][2]; if (id === 'cStopNow') { clearTimeout(CG.tStop); auStop(); CG.ph = 'stop'; return soloRender(); } CG.ph = 'run'; soloRender(); auPlay(tr, (CG.pos || tr.start || 0), 0).catch(() => {}); const d = 5 + Math.random() * 15; CG.pos = (CG.pos || tr.start || 0) + d; clearTimeout(CG.tStop); CG.tStop = setTimeout(() => { auStop(); CG.ph = 'stop'; soloRender(); }, d * 1000); return; }
+  const l = e.target.closest('[data-l]'); if (l) { CG.guess.add(l.dataset.l); soloRender(); return; }
+  const gp = e.target.closest('[data-gp]'); if (gp) { const w = CG.deck[CG.k % CG.deck.length].w.toUpperCase(), miss = [...CG.guess].filter(x => !w.includes(x)).length; soloPts(Number(gp.dataset.gp), Math.max(1, 8 - miss)); CG.k++; CG.guess = null; if (CG.k >= (CG.cfg.rounds || 5)) return soloFinish(); soloRender(); return; }
+  if (id === 'cNextW') { CG.k++; CG.guess = null; if (CG.k >= (CG.cfg.rounds || 5)) return soloFinish(); soloRender(); return; }
+  const mo = e.target.closest('[data-mo]'); if (mo) { CG.pick = Number(mo.dataset.mo); soloRender(); return; }
+  if (id === 'mLock') { const q = CG.levels[CG.lv], ok = q.o[CG.pick] === q.a; const el = document.querySelector(`[data-mo="${CG.pick}"]`); el.classList.add(ok ? 'right' : 'wrong'); document.querySelector(`[data-mo="${q.o.indexOf(q.a)}"]`).classList.add('right'); setTimeout(() => { if (ok) { CG.lv++; CG.pick = null; CG.hide = []; if (CG.lv >= 15) CG.over = 'win'; } else CG.over = 'wrong'; soloRender(); }, 1500); return; }
+  if (id === 'mj5') { const q = CG.levels[CG.lv]; CG.hide = shufR(q.o.filter(x => x !== q.a), Math.random).slice(0, 2); CG.jok.f = 0; soloRender(); return; }
+  if (id === 'mjp') { CG.jok.p = 0; soloRender(); $('#pMain').insertAdjacentHTML('beforeend', '<p class="psub">Publikumsjoker: Alle im Raum zeigen mit 1–4 Fingern ihre Antwort!</p>'); return; }
+  if (id === 'mjt') { CG.jok.t = 0; soloRender(); soloTimer(30); return; }
+  if (id === 'mStop') { CG.over = 'stop'; soloRender(); return; }
+  const mp = e.target.closest('[data-mp]'); if (mp) { soloPts(Number(mp.dataset.mp), CG.lv); return soloFinish(); }
+  const cw = e.target.closest('[data-cw]'); if (cw) { const w = cw.dataset.cw, i = CG.sel.indexOf(w); i >= 0 ? CG.sel.splice(i, 1) : CG.sel.length < 4 && CG.sel.push(w); soloRender(); return; }
+  if (id === 'cnClear') { CG.sel = []; soloRender(); return; }
+  if (id === 'cnCheck') { const g = CG.groups.find(gr => CG.sel.every(w => gr.ws.includes(w))); if (g) { CG.solved.push(g); soloPts(CG.team % t.length, 1); } else CG.team = (CG.team + 1) % t.length; CG.sel = []; soloRender(); if (!g) $('#pMain').insertAdjacentHTML('afterbegin', '<p class="psub" style="color:#ff8a8d">Leider nicht – das nächste Team ist dran.</p>'); return; }
+  if (id === 'cnNew') { CG.k++; if (CG.k >= (CG.cfg.rounds || 3)) return soloFinish(); const W = WOE, cats = shufR([...new Set(W.map(x => x.c))], Math.random).slice(0, 4); CG.groups = cats.map(c2 => ({c: c2, ws: shufR(W.filter(x => x.c === c2).map(x => x.w), Math.random).slice(0, 4)})); CG.tiles = shufR(CG.groups.flatMap(gr => gr.ws), Math.random); CG.solved = []; CG.sel = []; soloRender(); return; }
+  if (id === 'eOk') { const p = CG.puz[CG.lv]; if (typedOk($('#eIn').value, p.a)) { CG.lv++; CG.hint = false; soloRender(); } else $('#eMsg').textContent = 'Leider falsch.'; return; }
+  if (id === 'eHint') { CG.hint = true; CG.pen++; CG.tEnd -= 60000; soloRender(); return; }
+  const ep = e.target.closest('[data-ep]'); if (ep) { const s = Math.round((Date.now() - CG.start) / 1000) + CG.pen * 60; soloPts(Number(ep.dataset.ep), s <= 1200 ? 5 : 1); return soloFinish(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'eIn') $('#eOk').click(); if (e.key === 'Enter' && e.target.id === 'cWord') $('#cKok').click(); });
+function soloFinish(){ clearInterval(CG.iv); clearTimeout(CG.tStop); auStop(); PG.gain = CG.gain; finish(); }
+
+/* ---------- Abendprogramm ---------- */
+function getProg(){ const p = ls.get('gn-prog', []); return Array.isArray(p) ? p : []; }
+function renderProg(){
+  const box = $('#progList'); if (!box) return; const p = getProg();
+  box.innerHTML = p.length ? p.map((nr, k) => `<li><span>${k + 1}. ${esc((GN_GAMES[nr] || {}).name || nr)}</span><span class="tbtns"><button data-pg="go" data-k="${k}">Starten</button><button data-pg="up" data-k="${k}" aria-label="nach oben">↑</button><button data-pg="del" data-k="${k}" aria-label="entfernen">✕</button></span></li>`).join('') : '<li class="muted">Noch leer – auf der Spielseite „Zum Programm“ antippen.</li>';
+}
+document.addEventListener('click', e => {
+  if (e.target.id === 'gsProg' && GS) { const p = getProg(); p.push(GS.nr); ls.set('gn-prog', p); e.target.textContent = 'Im Programm ✓'; return; }
+  const b = e.target.closest('[data-pg]'); if (!b) return; const p = getProg(), k = Number(b.dataset.k);
+  if (b.dataset.pg === 'go') { openSetup(p[k]); return; }
+  if (b.dataset.pg === 'up' && k > 0) [p[k - 1], p[k]] = [p[k], p[k - 1]];
+  if (b.dataset.pg === 'del') p.splice(k, 1);
+  ls.set('gn-prog', p); renderProg();
+});
+
+/* ---------- Offline / installierbar (PWA) ---------- */
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+
+function qdTypedOk(v, d){ return d.typed === 'order' ? String(v).toUpperCase().replace(/[^A-D]/g, '') === d.ans : typedOk(v, d.ans); }
+function soloSetupHtml(type, s){
+  const c = CARD[GS.nr] || {}, lbl = type === 'card' ? (['turn', 'turn1', 'sing'].includes(c.mode) ? 'Runden pro Team' : c.mode === 'kette' ? 'Runden' : null) : type === 'galgen' ? 'Wörter' : type === 'conn' ? 'Spielfelder' : null;
+  return lbl ? `<div class="setgrid"><div><label for="gsRounds">${lbl}</label>${sel('gsRounds', [[1, '1'], [2, '2'], [3, '3'], [5, '5'], [8, '8']], s.rounds || 3)}</div></div>` : '<p class="note">Beenden mit „Zum Ergebnis“ oder „Beenden“.</p>';
+}
 renderCatalog();
 }
 </script>

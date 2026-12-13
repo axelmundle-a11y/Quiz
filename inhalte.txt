@@ -122,7 +122,7 @@ Nenne drei Comicfiguren.
 Nenne drei Jünger von Jesus.
 Nenne drei Kleidungsstücke für den Winter.
 Nenne drei Planeten.
-Nenne drei Farben der Regenbogens.
+Nenne drei Farben des Regenbogens.
 Nenne drei Werkzeuge.
 Nenne drei Dinge, die man im Garten findet.
 Nenne drei Wörter, die mit Z anfangen.
@@ -320,7 +320,7 @@ Du hast beim Spieleabend geschummelt.
 Du hast die letzte Pizza gegessen.
 Du hast den Schlüssel verloren.
 Das Auto ist voller Sand.
-Du warst nicht beim Chorproben.
+Du warst nicht bei der Chorprobe.
 Du hast im Gottesdienst geschnarcht.
 Du hast das Geschenk vergessen.
 
@@ -478,7 +478,6 @@ Raumstation | Kommandantin, Ingenieur, Ärztin, Wissenschaftler, Tourist, Funker
 🍯🌙 | Flitterwochen
 ❄️⛄ | Schneemann
 🏠🐈 | Hauskatze
-🌙🌸 | Mondblume
 ⏰🔔 | Wecker
 🐝🏠 | Bienenstock
 🦶⚽ | Fußball

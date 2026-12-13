@@ -141,8 +141,15 @@
             "$uid": {
               ".read": "auth != null && auth.uid === $uid",
               ".write": "auth != null && auth.uid === $uid && root.child('gn').child($c).child('pub').child('open').val() === true && root.child('gn').child($c).child('pub').child('rk').val() === $r",
-              ".validate": "newData.hasChildren(['v', 't']) && newData.child('t').val() === now && ((newData.child('v').isString() && newData.child('v').val().length <= 60) || newData.child('v').isNumber())"
+              ".validate": "newData.hasChildren(['v', 't']) && newData.child('t').val() === now && ((newData.child('v').isString() && newData.child('v').val().length <= 500) || newData.child('v').isNumber())"
             }
+          }
+        },
+        "draw": {
+          ".read": true,
+          ".write": "auth != null && root.child('gn').child($c).child('hosts').child(auth.uid).exists()",
+          "$r": {
+            ".write": "auth != null && root.child('gn').child($c).child('pub').child('drawer').val() === auth.uid && root.child('gn').child($c).child('pub').child('rk').val() === $r"
           }
         }
       }

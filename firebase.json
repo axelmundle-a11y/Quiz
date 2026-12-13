@@ -4,7 +4,7 @@
     "public": ".",
     "ignore": ["firebase.json", "**/.*", "tools/**", "export/**", "firebase-regeln.json", "*.md"],
     "headers": [
-      {"source": "**/*.@(html|txt)", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}
+      {"source": "**/*.@(html|txt|js|json)", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}
     ]
   }
 }
