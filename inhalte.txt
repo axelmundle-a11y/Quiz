@@ -1,0 +1,518 @@
+# Inhalte für Party-, Wort-, Gemeinschafts- und Rätselspiele. Abschnitte in [eckigen Klammern], eine Karte pro Zeile.
+# Eigene Karten einfach ergänzen. Spalten werden mit | getrennt.
+
+[tabu]
+Fahrrad | Rad, Pedal, Lenker, fahren, Sattel
+Kirche | Gottesdienst, Pfarrer, Glocke, Turm, beten
+Weihnachten | Dezember, Geschenke, Baum, Jesus, Fest
+Zahnarzt | Zähne, bohren, Praxis, Schmerzen, Mund
+Kühlschrank | kalt, Küche, Essen, Tür, Gefrierfach
+Fußball | Tor, Ball, Spieler, Schiedsrichter, Elfmeter
+Schule | Lehrer, Klasse, Unterricht, Pause, lernen
+Urlaub | Reise, Meer, Hotel, Ferien, Koffer
+Geburtstag | Kuchen, Kerzen, Party, Geschenk, Jahr
+Regenschirm | Regen, nass, aufspannen, Wetter, Schirm
+Handy | telefonieren, Smartphone, App, Akku, anrufen
+Bäcker | Brot, Brötchen, backen, Mehl, früh
+Feuerwehr | Feuer, löschen, Sirene, Schlauch, rot
+Schneemann | Schnee, Winter, Karotte, Nase, bauen
+Hochzeit | Braut, heiraten, Ring, Kirche, Kleid
+Zahnbürste | Zähne, putzen, Zahnpasta, morgens, Bad
+Bibliothek | Bücher, ausleihen, leise, lesen, Regal
+Kino | Film, Popcorn, Leinwand, Ticket, Sessel
+Pizza | Italien, Käse, Teig, Ofen, Salami
+Bahnhof | Zug, Gleis, Fahrkarte, Verspätung, Bahn
+Gitarre | Saiten, spielen, Instrument, Musik, Akkord
+Ostern | Hase, Eier, Frühling, Auferstehung, suchen
+Krankenhaus | Arzt, krank, Bett, Operation, Schwester
+Flugzeug | fliegen, Pilot, Flughafen, Himmel, Flügel
+Wecker | aufwachen, morgens, klingeln, Uhr, Zeit
+Brille | Augen, sehen, Gläser, Optiker, Nase
+Spinne | Netz, acht, Beine, Angst, krabbeln
+Garten | Blumen, Rasen, gießen, Gemüse, draußen
+Zelt | Camping, schlafen, draußen, aufbauen, Heringe
+Kaffee | Tasse, trinken, morgens, Bohnen, Koffein
+Bett | schlafen, Kissen, Decke, Schlafzimmer, müde
+Orgel | Kirche, Pfeifen, Instrument, Tasten, spielen
+Sonnenbrille | Sonne, Augen, Sommer, dunkel, tragen
+Eis | kalt, Kugel, Sommer, lecken, Waffel
+Laterne | Licht, Sankt Martin, Kinder, Umzug, leuchten
+Zug | Bahn, Gleis, fahren, Lokomotive, Waggon
+Computer | Tastatur, Bildschirm, Maus, Internet, Laptop
+Bienen | Honig, summen, stechen, Blumen, Imker
+Pfannkuchen | Teig, Pfanne, Eier, Mehl, braten
+Ritter | Burg, Rüstung, Schwert, Pferd, Mittelalter
+Leuchtturm | Licht, Meer, Schiffe, Küste, Turm
+Karussell | drehen, Jahrmarkt, fahren, Kinder, Pferde
+Schlüssel | Tür, aufschließen, Schloss, verlieren, Bund
+Kerze | Licht, Wachs, Docht, anzünden, Flamme
+Kochen | Herd, Topf, Rezept, Essen, Küche
+Wolke | Himmel, weiß, Regen, grau, schweben
+Tannenbaum | Weihnachten, grün, Nadeln, schmücken, Wald
+Krone | König, Kopf, Gold, Königin, Edelsteine
+Mond | Nacht, Himmel, Sterne, rund, Astronaut
+Picknick | Decke, Korb, draußen, essen, Wiese
+
+[pantomime]
+Zähne putzen
+Einen Kuchen backen
+Fahrrad fahren
+Ein Zelt aufbauen
+Angeln gehen
+Einen Hund ausführen
+Schlittschuh laufen
+Ein Baby wickeln
+Ein Geschenk auspacken
+Auto waschen
+Einen Reifen wechseln
+Spaghetti essen
+Gitarre spielen
+Einen Brief schreiben
+Rasen mähen
+Einen Schneemann bauen
+Einkaufen im Supermarkt
+Fliegen fangen
+Ein Ei aufschlagen
+Einen Baum fällen
+Tauchen
+Bowling spielen
+Einen Fallschirm öffnen
+Einen Luftballon aufblasen
+Kühe melken
+Ein Bild malen
+Seil springen
+Im Regen ohne Schirm
+Den Wecker überhören
+Ein Selfie machen
+Eine Kerze auspusten
+Fenster putzen
+Ein Pferd reiten
+Torwart beim Elfmeter
+Popcorn im Kino essen
+Bergsteigen
+Ein Huhn
+Ein Elefant
+Eine Katze, die sich putzt
+Ein Roboter
+
+[fuenf]
+Nenne drei Obstsorten.
+Nenne drei Länder in Afrika.
+Nenne drei Dinge, die man im Bad findet.
+Nenne drei Musikinstrumente.
+Nenne drei rote Dinge.
+Nenne drei Bücher der Bibel.
+Nenne drei Sportarten mit Ball.
+Nenne drei Tiere, die fliegen können.
+Nenne drei deutsche Flüsse.
+Nenne drei Gemüsesorten.
+Nenne drei Berufe mit Uniform.
+Nenne drei Brettspiele.
+Nenne drei Dinge, die man am Strand braucht.
+Nenne drei Automarken.
+Nenne drei Hauptstädte in Europa.
+Nenne drei Süßigkeiten.
+Nenne drei Märchenfiguren.
+Nenne drei Dinge in einer Küche.
+Nenne drei Vögel.
+Nenne drei Kirchenlieder.
+Nenne drei Getränke ohne Alkohol.
+Nenne drei Dinge, die Räder haben.
+Nenne drei Comicfiguren.
+Nenne drei Jünger von Jesus.
+Nenne drei Kleidungsstücke für den Winter.
+Nenne drei Planeten.
+Nenne drei Farben der Regenbogens.
+Nenne drei Werkzeuge.
+Nenne drei Dinge, die man im Garten findet.
+Nenne drei Wörter, die mit Z anfangen.
+
+[minute]
+Stapelt in einer Minute so viele Becher wie möglich zu einer Pyramide.
+Bringt ein Blatt Papier nur durch Pusten über den Tisch.
+Werft in einer Minute so viele Papierkugeln wie möglich in einen Eimer.
+Stapelt fünf Münzen auf einem Finger.
+Balanciert einen Löffel 30 Sekunden auf der Nase.
+Fädelt fünf Nudeln auf eine ungekochte Spaghetti – ohne Hände am Teller.
+Bewegt einen Keks von der Stirn in den Mund – ohne Hände.
+Sortiert ein gemischtes Kartenspiel nach Farben.
+Haltet einen Luftballon nur mit Pusten eine Minute in der Luft.
+Baut einen Turm aus zehn Spielkarten.
+Schiebt eine Orange nur mit der Nase durch den Raum.
+Zieht euch drei Socken übereinander an – mit Handschuhen.
+
+[foto]
+Macht ein Foto, auf dem alle in die Luft springen.
+Stellt ein berühmtes Gemälde nach.
+Macht ein Foto mit etwas Rotem, Gelbem und Blauem.
+Fotografiert einen Gegenstand, der älter ist als ihr.
+Stellt ein Plattencover oder Filmplakat nach.
+Macht ein Foto, auf dem niemand das Gesicht zeigt.
+Fotografiert etwas, das wie ein Gesicht aussieht.
+Macht das lustigste Gruppenfoto.
+Stellt eine Szene aus der Bibel nach.
+Macht ein Foto, auf dem ihr einen Buchstaben bildet.
+
+[bau]
+Baut den höchsten Turm aus Papier, der allein steht.
+Baut eine Brücke aus Spaghetti, die ein Handy trägt.
+Baut ein Boot aus Alufolie, das möglichst viele Münzen trägt.
+Baut aus Zeitungspapier einen Hut.
+Baut aus Bechern und Karten den breitesten Turm.
+Baut einen Fallschirm, der ein Ei sicher landen lässt.
+Baut aus Kissen und Decken die gemütlichste Höhle.
+Baut eine Murmelbahn aus Klopapierrollen.
+
+[duell]
+Wer kann länger auf einem Bein stehen?
+Wer sagt das Alphabet schneller rückwärts?
+Wer kann länger nicht blinzeln?
+Wer findet zuerst etwas Grünes im Raum?
+Wer zählt schneller rückwärts von 30?
+Wer kann einen Zungenbrecher am schnellsten sagen: „Fischers Fritz fischt frische Fische“?
+Wer nennt zuerst fünf Tiere mit H?
+Wer schafft zuerst zehn Kniebeugen?
+Wer kann länger einen Ton halten?
+Wer baut zuerst einen Turm aus fünf Gegenständen?
+
+[olympiade]
+Sackhüpfen bis zur Wand und zurück
+Eierlauf mit Löffel
+Papierflieger-Weitwurf
+Socken-Zielwurf in einen Eimer
+Luftballon-Staffel zwischen den Knien
+Blind ein Haus zeichnen
+Erbsen mit Strohhalm umsetzen
+Flaschendrehen-Zielspiel
+
+[roulette]
+Singe den Refrain eines Kinderlieds.
+Erzähle einen Witz.
+Mache zehn Hampelmänner.
+Sprich eine Minute lang wie ein Nachrichtensprecher.
+Imitiere ein Tier, die anderen raten.
+Mache ein Kompliment an jede Person im Raum.
+Erzähle, was du heute gegessen hast – als wäre es spannend.
+Tanze 20 Sekunden ohne Musik.
+Sag einen Satz in einer erfundenen Sprache.
+Nenne fünf Dinge, für die du heute dankbar bist.
+Erkläre ein Brettspiel in 30 Sekunden.
+Male mit geschlossenen Augen ein Schwein.
+
+[gegenstand]
+Einen Löffel
+Eine Socke
+Ein Buch
+Etwas Rotes
+Einen Stift
+Eine Münze
+Etwas Rundes
+Ein Kissen
+Etwas aus Holz
+Ein Gummiband
+Eine Tasse
+Etwas, das leuchtet
+Ein Blatt Papier
+Etwas Weiches
+Einen Schlüssel
+Etwas Grünes
+
+[wereher]
+Wer würde eher eine Woche ohne Handy aushalten?
+Wer würde eher bei einer Quizshow gewinnen?
+Wer würde eher den Geburtstag eines Freundes vergessen?
+Wer würde eher im Supermarkt etwas Wichtiges vergessen?
+Wer würde eher eine Nacht im Zelt verbringen?
+Wer würde eher auf einer Bühne singen?
+Wer würde eher zu spät zu einem Termin kommen?
+Wer würde eher eine Spinne freiwillig rausbringen?
+Wer würde eher eine Weltreise machen?
+Wer würde eher im Kino einschlafen?
+Wer würde eher ein Buch schreiben?
+Wer würde eher Bürgermeister werden?
+Wer würde eher beim Essen kleckern?
+Wer würde eher den letzten Keks essen?
+Wer würde eher einen Marathon laufen?
+Wer würde eher bei Rot über die Ampel gehen?
+Wer würde eher ein Haustier mit einem lustigen Namen haben?
+Wer würde eher stundenlang telefonieren?
+Wer würde eher eine Fremdsprache in einem Monat lernen?
+Wer würde eher Pfarrer werden?
+Wer würde eher einen Kuchen backen, der anbrennt?
+Wer würde eher beim Spieleabend schummeln?
+Wer würde eher einen Berg besteigen?
+Wer würde eher seine Schlüssel verlieren?
+Wer würde eher in einer Kochshow mitmachen?
+
+[ranking]
+Wer ist am pünktlichsten?
+Wer ist am lustigsten?
+Wer kann am besten kochen?
+Wer schläft am längsten?
+Wer ist am hilfsbereitesten?
+Wer ist am ordentlichsten?
+Wer kann am besten singen?
+Wer ist am abenteuerlustigsten?
+Wer hat die meisten Hobbys?
+Wer kann am besten Geheimnisse bewahren?
+
+[entwederoder]
+Strand | Berge
+Kaffee | Tee
+Hund | Katze
+Pizza | Pasta
+Sommer | Winter
+Frühaufsteher | Langschläfer
+Buch | Film
+Süß | Salzig
+Stadt | Land
+Zug | Auto
+Brettspiel | Videospiel
+Weihnachten | Ostern
+Schokolade | Gummibärchen
+Fahrrad | Inliner
+Kino | Theater
+Duschen | Baden
+Zelt | Hotel
+Pommes | Kartoffelsalat
+Singen | Tanzen
+Wald | Meer
+Telefonieren | Schreiben
+Kuchen | Torte
+Fußball | Handball
+Abenteuer | Entspannung
+Frühling | Herbst
+Eis im Becher | Eis in der Waffel
+Rot | Blau
+Pfannkuchen | Waffeln
+Früher ins Bett | Länger aufbleiben
+Wandern | Radfahren
+
+[lustig]
+Das Erste, was ich auf dem Mond tun würde: ___
+Der schlechteste Name für ein Haustier: ___
+Was ein Pinguin denkt, wenn er Menschen sieht: ___
+Die schlimmste Zutat für einen Kuchen: ___
+Was man auf keinen Fall zu einem Vorstellungsgespräch mitnehmen sollte: ___
+Der neueste Trend im Jahr 2050: ___
+Was im Fundbüro der Kirche liegt: ___
+Der Titel meiner Autobiografie: ___
+Das geheime Hobby meines Kühlschranks: ___
+Was der Hund wirklich denkt: ___
+Die beste Ausrede für ein verbranntes Essen: ___
+Eine Erfindung, die niemand braucht: ___
+Was Superhelden in ihrer Freizeit machen: ___
+Der schlechteste Werbespruch für Zahnpasta: ___
+Was im Kleingedruckten der Hausordnung steht: ___
+Der Name der nächsten Eissorte: ___
+Was Oma wirklich auf ihrem Handy macht: ___
+Das ungewöhnlichste Souvenir aus dem Urlaub: ___
+Die erste Regel im Club der Socken: ___
+Was der Weihnachtsmann im Sommer macht: ___
+
+[ausreden]
+Du kommst eine Stunde zu spät zum Geburtstag deiner Oma.
+Du hast die Hausaufgaben nicht gemacht.
+Der Kuchen für das Gemeindefest ist verschwunden.
+Du hast vergessen, den Hund zu füttern.
+Dein Handy war den ganzen Tag aus.
+Du hast beim Spieleabend geschummelt.
+Du hast die letzte Pizza gegessen.
+Du hast den Schlüssel verloren.
+Das Auto ist voller Sand.
+Du warst nicht beim Chorproben.
+Du hast im Gottesdienst geschnarcht.
+Du hast das Geschenk vergessen.
+
+[erklaeren]
+Kühlschrank
+Fahrrad
+Regenschirm
+Internet
+Fußball
+Bügeleisen
+Kirche
+Kaffeemaschine
+Fernbedienung
+Staubsauger
+Hochzeit
+Schnee
+Briefmarke
+Zahnbürste
+Ampel
+
+[persoenlich]
+Was war dein erstes Haustier oder Wunschhaustier?
+Welche Eigenschaft hättest du gern als Superkraft?
+Was war dein Lieblingsessen als Kind?
+Welches Lied kannst du auswendig?
+Wohin würdest du sofort reisen?
+Was war dein erster Berufswunsch?
+Welche kleine Sache macht dich glücklich?
+Was ist deine merkwürdigste Angewohnheit?
+Was würdest du mit einer Million Euro machen?
+Welches Buch oder welchen Film würdest du jedem empfehlen?
+Was kannst du richtig gut, das kaum jemand weiß?
+Was war dein peinlichster Moment in der Schule?
+
+[mission]
+Bring drei Personen dazu, „Gesundheit“ zu sagen – ohne zu niesen.
+Benutze in einem Gespräch dreimal das Wort „Banane“.
+Bring jemanden dazu, dir ein Glas Wasser zu bringen.
+Mach jemandem ein ehrliches Kompliment über seine Schuhe.
+Bring zwei Personen dazu, gleichzeitig zu lachen.
+Frag jemanden nach seinem Lieblingslied – unauffällig.
+Bring jemanden dazu, die Uhrzeit zu sagen.
+Erzähl beiläufig, dass du gestern einen Igel gesehen hast.
+Bring jemanden dazu, dir High Five zu geben.
+Sag bei passender Gelegenheit „Das ist ja Weltklasse!“.
+Bring jemanden dazu, ein Tier nachzumachen.
+Setz dich dreimal auf einen anderen Platz, ohne dass es auffällt.
+Bring jemanden dazu, „Spieleabend“ zu sagen.
+Lobe das Essen, bis es jemand bemerkt.
+Bring jemanden dazu, dich nach deinem Wochenende zu fragen.
+
+[bingo]
+… schon einmal auf einem anderen Kontinent war.
+… ein Instrument spielt.
+… heute schon Kaffee getrunken hat.
+… im selben Monat Geburtstag hat wie du.
+… ein Haustier hat.
+… schon einmal einen Marathon gelaufen ist.
+… Linkshänder ist.
+… mehr als zwei Geschwister hat.
+… im Chor singt.
+… schon einmal in einem Zelt geschlafen hat.
+… heute mit dem Fahrrad gekommen ist.
+… Fußballfan ist.
+… schon einmal Schnee in einem anderen Land gesehen hat.
+… gern kocht.
+… eine Brille trägt.
+… blaue Socken trägt.
+… schon einmal ein Buch zweimal gelesen hat.
+… gern Pilze isst.
+… schon einmal auf einer Bühne stand.
+… in einer anderen Stadt geboren ist.
+… heute schon gelacht hat.
+… schon einmal geflogen ist.
+… ein Brettspiel besitzt.
+… früher Messdiener oder Konfirmand war.
+… gern früh aufsteht.
+
+[undercover]
+Kaffee | Tee
+Hund | Wolf
+Gitarre | Geige
+Strand | Schwimmbad
+Pizza | Flammkuchen
+Apfel | Birne
+Fahrrad | Roller
+Kirche | Kapelle
+Brille | Sonnenbrille
+Weihnachten | Ostern
+Bäcker | Konditor
+Sofa | Sessel
+Kino | Theater
+Butter | Margarine
+Zug | Straßenbahn
+Löwe | Tiger
+Regen | Schnee
+Suppe | Eintopf
+Kuli | Bleistift
+Handy | Tablet
+Berg | Hügel
+Torte | Kuchen
+Ozean | See
+Pfarrer | Diakon
+Schaf | Ziege
+
+[spyfall]
+Schule | Lehrer, Schüler, Hausmeister, Direktor, Sekretärin, Elternvertreter
+Krankenhaus | Ärztin, Patient, Pfleger, Besucher, Chirurg, Hausmeister
+Flugzeug | Pilot, Flugbegleiterin, Passagier, Baby, Co-Pilot, Mechaniker
+Supermarkt | Kassiererin, Kunde, Filialleiter, Lagerist, Kind, Wachmann
+Kirche | Pfarrer, Organist, Küster, Konfirmand, Chorsängerin, Besucher
+Zirkus | Clown, Akrobatin, Dompteur, Zuschauer, Zauberer, Direktor
+Strand | Rettungsschwimmer, Eisverkäufer, Tourist, Surfer, Kind, Fotograf
+Bahnhof | Lokführer, Schaffner, Reisender, Bäcker, Polizist, Tourist
+Kino | Kartenverkäufer, Zuschauer, Filmvorführer, Popcornverkäufer, Kritiker, Paar
+Bauernhof | Bäuerin, Tierarzt, Erntehelfer, Traktorfahrer, Kind, Hofhund
+Restaurant | Koch, Kellnerin, Gast, Tellerwäscher, Kritiker, Geschäftsführer
+U-Boot | Kapitän, Funker, Koch, Matrose, Arzt, Ingenieur
+Hotel | Rezeptionistin, Gast, Zimmermädchen, Koch, Portier, Manager
+Zoo | Tierpfleger, Besucher, Tierärztin, Kind, Fotograf, Kassierer
+Feuerwache | Feuerwehrmann, Einsatzleiter, Funker, Azubi, Koch, Besucherin
+Bibliothek | Bibliothekarin, Leser, Student, Rentner, Autor, Kind
+Skihütte | Skilehrer, Wirt, Urlauber, Bergretter, Kellnerin, Snowboarderin
+Raumstation | Kommandantin, Ingenieur, Ärztin, Wissenschaftler, Tourist, Funker
+
+[emoji]
+🦁👑 | Der König der Löwen
+⭐⚔️ | Star Wars
+🚢🧊💔 | Titanic
+🦖🏝️ | Jurassic Park
+🐠🔍 | Findet Nemo
+❄️👸 | Die Eiskönigin
+🧙‍♂️💍🌋 | Der Herr der Ringe
+👻🚫 | Ghostbusters
+🍫🏭 | Charlie und die Schokoladenfabrik
+🏠👦🎄 | Kevin – Allein zu Haus
+🕷️🧑 | Spider-Man
+🦇🧑 | Batman
+🐭👨‍🍳 | Ratatouille
+🐼🥋 | Kung Fu Panda
+🧸🍯 | Winnie Puuh
+🍎👸💤 | Schneewittchen
+👠🕛🎃 | Aschenputtel
+🧜‍♀️🐚 | Arielle, die Meerjungfrau
+🐘👂🎪 | Dumbo
+🚗⚡ | Cars
+🌍🍓 | Erdbeere
+🌧️🏹 | Regenbogen
+☀️🌻 | Sonnenblume
+🔥🚒 | Feuerwehr
+🎂🎉 | Geburtstag
+⭐🐟 | Seestern
+🧈🍞 | Butterbrot
+📚🐛 | Bücherwurm
+🍯🌙 | Flitterwochen
+❄️⛄ | Schneemann
+🏠🐈 | Hauskatze
+🌙🌸 | Mondblume
+⏰🔔 | Wecker
+🐝🏠 | Bienenstock
+🦶⚽ | Fußball
+
+[blackstories]
+Ein Mann bestellt in einem Lokal ein Glas Wasser. Der Wirt zieht eine Wasserpistole und zielt auf ihn. Der Mann bedankt sich und geht zufrieden. | Der Mann hatte Schluckauf. Der Schreck hat ihn davon befreit.
+Eine Frau wohnt im 20. Stock. Bei Regen fährt sie mit dem Aufzug ganz nach oben, sonst steigt sie im 12. Stock aus und läuft. | Sie ist klein und kommt nur mit dem Regenschirm an den obersten Knopf.
+Ein Mann schiebt sein Auto bis zu einem Hotel und weiß sofort, dass er pleite ist. | Er spielt Monopoly.
+Zwei Mütter und zwei Töchter angeln. Jede fängt einen Fisch, trotzdem sind es nur drei Fische. | Es sind Großmutter, Mutter und Tochter.
+Ein Mann geht ohne Schirm in den Regen, aber kein Haar auf seinem Kopf wird nass. | Er hat eine Glatze.
+Eine Frau schießt ein Foto ihres Mannes, hält ihn danach fünf Minuten unter Wasser und hängt ihn auf. Danach gehen beide essen. | Sie entwickelt ein Foto in der Dunkelkammer.
+Ein Junge fällt von einer zwanzig Meter hohen Leiter und verletzt sich nicht. | Er stand auf der untersten Sprosse.
+Jeden Morgen gießt ein Mann seine Blumen, obwohl es draußen in Strömen regnet. | Die Blumen stehen in seinem Wohnzimmer.
+Ein Mann liest im Dunkeln ein ganzes Buch, ohne Licht. | Er ist blind und liest Blindenschrift.
+Ein Bauer hat 17 Schafe. Alle bis auf neun sterben. Wie viele bleiben übrig? | Neun.
+Ein Polizist sieht einen Lastwagen in die falsche Richtung einer Einbahnstraße fahren und hält ihn nicht an. | Der Lastwagenfahrer ging zu Fuß.
+Eine Frau hat fünf Söhne, jeder hat eine Schwester. Wie viele Kinder hat sie? | Sechs – alle haben dieselbe Schwester.
+
+[alibi]
+Gestern Abend wurde im Gemeindehaus der Kuchen für das Sommerfest gegessen.
+Aus dem Schaufenster des Bäckers verschwand eine Torte.
+Im Zoo ist ein Papagei aus seinem Käfig entkommen.
+Während der Chorprobe ging das Licht aus.
+Der Siegerpokal des Tischtennisvereins ist weg.
+Auf dem Weihnachtsmarkt fehlt der Stern von der Bude.
+Jemand hat die Fernbedienung im Jugendraum versteckt.
+Im Schulhof wurde ein riesiges Kreidebild gemalt – über Nacht.
+
+[geschichte]
+Es war einmal ein Igel, der unbedingt fliegen wollte.
+Am Morgen stand plötzlich ein Elefant vor dem Gemeindehaus.
+Niemand wusste, warum die Kirchturmuhr rückwärts lief.
+Als Oma ihr Handy zum ersten Mal einschaltete, passierte etwas Merkwürdiges.
+Der Kühlschrank fing an zu sprechen.
+Auf dem Dachboden fand ich eine alte Schatzkarte.
+Mitten in der Nacht klingelte es an der Tür.
+Der Weihnachtsmann hatte dieses Jahr ein großes Problem.
