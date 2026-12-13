@@ -437,6 +437,16 @@ body.playing{background:#0d1017}
 #mpPhone .buzz{width:min(70vw,260px);height:min(70vw,260px);border-radius:50%;background:#a51c17;font-size:2.2rem;margin:10px auto;border:0;box-shadow:0 8px 0 #5c0f0c}
 #mpPhone .buzz.me{background:#17834a;box-shadow:0 8px 0 #0c4a29}
 .joinbox{display:flex;gap:8px;margin-top:8px}.joinbox input{flex:1}
+
+.pbig{font-size:clamp(4rem,12vw,8rem);line-height:1}
+.pline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(100%,900px)}
+.pline div{background:#1b2030;border-radius:12px;padding:16px;display:grid;gap:8px;justify-items:center}
+.pline div b{font-size:2.4rem;color:var(--c)}.pline div.on span{font-size:1.8rem;font-weight:800}.pline small{color:#aab}
+.mpopts.two{grid-template-columns:1fr 1fr}
+.mutable input[type=text]{min-height:38px;padding:4px 8px}.mutable select{min-height:38px;width:auto}
+.mutable tr.muwarn td{background:#fff4e5}
+.muhit{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+.mumb{font-size:13px;margin-top:4px}.mutable .tbtns{flex-wrap:nowrap}.mutable .tbtns button{min-height:34px;min-width:34px;padding:2px 8px}.muways{margin:6px 0 12px;padding-left:20px}
 </style>
 </head>
 <body>
@@ -509,6 +519,27 @@ window.FIREBASE_CONFIG = {
       <p class="note" id="vCsvNote">Eigene Fragen werden nur auf diesem Gerät gespeichert.</p>
     </div>
   </div>
+  <div class="card" id="muCard" style="margin-top:20px">
+    <h2>Musik &amp; Geräusche</h2>
+    <p class="muted" id="muCount"></p>
+    <p>Für Song erraten, Interpret erraten, Musikjahr, Zeitstrahl, Filmmusik, Geräusche und Song rückwärts. Drei Wege:</p>
+    <ul class="muways"><li><b>Eigene Dateien</b> (MP3 usw.): bleiben nur auf diesem Gerät gespeichert, werden nicht hochgeladen. Bei jeder Datei musst du angeben, warum du sie nutzen darfst.</li>
+      <li><b>Apple Music</b>: mit deinem Abo abspielen – braucht einen Entwickler-Schlüssel von Apple (siehe unten).</li>
+      <li><b>Andere App</b> (z. B. Spotify): Du spielst die Songs in der Reihenfolge deiner Playlist selbst ab, die App zählt nur Runden und Punkte. Trag dafür Titel, Interpret und Jahr von Hand ein.</li></ul>
+    <div class="row"><label for="muKind" style="margin:0">Neue Einträge als</label><select id="muKind" style="width:auto"><option value="song">Song</option><option value="film">Filmmusik</option><option value="sound">Geräusch</option></select>
+      <button class="pri" id="muAdd">Dateien hinzufügen …</button><input type="file" id="muFiles" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" multiple hidden><button id="muManual">Von Hand eintragen</button></div>
+    <p class="note" id="muNote" aria-live="polite"></p>
+    <div style="overflow-x:auto"><table class="ttable mutable"><thead><tr><th>Art</th><th>Titel / Film</th><th>Interpret</th><th>Jahr</th><th>Start (s)</th><th>Rechte</th><th></th></tr></thead><tbody id="muRows"></tbody></table></div>
+    <details style="margin-top:16px"><summary><b>Apple Music verbinden</b></summary>
+      <p>Apple erlaubt das Abspielen im Browser nur mit einem <b>Entwickler-Token</b>. Dafür brauchst du eine Mitgliedschaft im Apple Developer Program (99 $ im Jahr) und einen MusicKit-Schlüssel, aus dem du ein Token erzeugst (gültig bis zu 6 Monate, am besten mit Herkunft <code>https://wer-bin-ich-quiz.web.app</code>). Den privaten Schlüssel selbst trägst du hier <b>nicht</b> ein. Zum Abspielen meldet sich die Spielleitung mit ihrem Apple-Music-Abo an. Ob ein Quiz mit Apple-Music-Ausschnitten erlaubt ist, kläre bitte vorher mit Apple – die App übernimmt dafür keine Garantie.</p>
+      <label for="muAmTok">Entwickler-Token</label><textarea id="muAmTok" rows="3" placeholder="eyJhbGciOiJFUzI1NiIs…"></textarea>
+      <div class="row"><button id="muAmSave">Token speichern</button><button id="muAmLogin">Mit Apple Music anmelden</button></div>
+      <p class="note" id="muAmNote"></p>
+      <div class="row"><input id="muAmQ" placeholder="Song oder Interpret suchen" style="flex:1"><button id="muAmGo">Suchen</button></div>
+      <div id="muAmRes"></div>
+    </details>
+    <p class="note">Spotify lässt sich nicht einbinden: Die Entwicklerregeln von Spotify verbieten Spiele und Quizze ausdrücklich. Mit „Von Hand eintragen“ kannst du deine Spotify-Playlist trotzdem nutzen.</p>
+  </div>
   <div class="card" style="margin-top:20px">
     <h2>Quellen &amp; Rechte</h2>
     <table class="ttable"><thead><tr><th>Inhalt</th><th>Quelle</th><th>Lizenz</th></tr></thead><tbody>
@@ -516,6 +547,10 @@ window.FIREBASE_CONFIG = {
       <tr><td>Fotos</td><td>Wikipedia / Wikimedia Commons (nur zur Laufzeit angezeigt)</td><td>je Bild, meist CC BY-SA</td></tr>
       <tr><td>Bekanntheit (Schwierigkeit)</td><td>Wikipedia-Seitenaufrufe</td><td>CC0</td></tr>
       <tr><td>Eigene Fragen</td><td>von dir eingetragen</td><td>deine</td></tr>
+      <tr><td>Tierstimmen</td><td>Wikidata / Wikimedia Commons (nur zur Laufzeit abgespielt)</td><td>je Aufnahme, z. B. CC BY-SA</td></tr>
+      <tr><td>Eigene Musikdateien</td><td>nur auf diesem Gerät gespeichert</td><td>deine Rechteangabe je Datei</td></tr>
+      <tr><td>Bibelquiz, Bibel oder erfunden?</td><td>selbst erstellt, Bibelstellen nach Lutherbibel</td><td>–</td></tr>
+      <tr><td>Fußballdaten</td><td>Wikidata</td><td>CC0</td></tr>
     </tbody></table>
   </div>
 </section>
@@ -2239,6 +2274,7 @@ function estPool(type, cats){
 
 /* ---------- Verwaltung ---------- */
 async function renderVerw(){
+  renderMusic();
   $('#vCsv').value = ls.get('gn-own-est', '');
   if (!LIB.length) { $('#vPers').textContent = 'Bibliothek wird geladen …'; await loadLib(); }
   const c = Array(11).fill(0); for (const e of LIB) c[e.score || 0]++;
@@ -2261,10 +2297,10 @@ function openSetup(nr){
   GS = {nr, type};
   document.querySelector('#gsetup').style.setProperty('--primary', g.col);
   $('#gsCat').textContent = g.nr + ' · ' + g.cat; $('#gsTitle').textContent = g.name; $('#gsDesc').textContent = g.desc;
-  $('#gsRules').innerHTML = '<b>So geht’s</b><ol>' + GN_RULES[type].map(r => `<li>${esc(r)}</li>`).join('') + '</ol><p class="note" style="margin-bottom:0">Gespielt wird auf einem Gerät – am besten am Fernseher oder Beamer. Die Spielleitung bedient die Knöpfe unten.</p>';
+  $('#gsRules').innerHTML = '<b>So geht’s</b><ol>' + (GN_RULES['_' + nr] || GN_RULES[type]).map(r => `<li>${esc(r)}</li>`).join('') + '</ol><p class="note" style="margin-bottom:0">Gespielt wird auf einem Gerät – am besten am Fernseher oder Beamer. Die Spielleitung bedient die Knöpfe unten.</p>';
   const rounds = sel('gsRounds', [[5, '5'], [10, '10'], [15, '15'], [20, '20']], s.rounds || 10);
   let h;
-  if (MP_TYPES.includes(type)) h = '';
+  if (MP_TYPES.includes(type) || AUD_TYPES.includes(type)) h = '';
   else if (['hints', 'pixel', 'zoom'].includes(type)) {
     const d = s.diff || [1, 4], dopts = [...Array(10)].map((_, i) => [i + 1, String(i + 1)]), grp = s.groups || [];
     h = `<div class="setgrid"><div><label for="gsDmin">Schwierigkeit von</label>${sel('gsDmin', dopts, d[0])}</div><div><label for="gsDmax">bis</label>${sel('gsDmax', dopts, d[1])}</div>
@@ -2279,8 +2315,11 @@ function openSetup(nr){
       box.innerHTML = cats.length ? cats.map(c => `<label><input type="checkbox" value="${esc(c)}"${on.includes(c) ? ' checked' : ''}> ${esc(c)}</label>`).join('') : '<span class="muted">Noch keine Fragen da – die Liste aus Wikidata wird gerade erstellt. Eigene Fragen kannst du unter „Verwaltung“ eintragen.</span>'; });
   }
   if (MP_TYPES.includes(type)) h = mpSetupHtml(type, s);
+  if (AUD_TYPES.includes(type)) h = audSetupHtml(type, s);
   $('#gsStart').textContent = MP_TYPES.includes(type) ? 'Spielraum öffnen' : 'Spiel starten';
   $('#gsOpts').innerHTML = h;
+  for (const el of [$('#gsTeams'), $('#gsTeamEdit'), $('#gsTeams').previousElementSibling]) el.hidden = MP_TYPES.includes(type);
+  if ((nr === '091' || nr === '092') && $('#gsGroups')) { $('#gsGroups').previousElementSibling.remove(); $('#gsGroups').remove(); }
   renderSetupTeams(); $('#gsNote').textContent = ''; $('#gsStart').disabled = false;
   show('gsetup');
 }
@@ -2292,6 +2331,7 @@ function readSetup(){
   if ($('#gsDmin')) { const a = Number($('#gsDmin').value), b = Number($('#gsDmax').value); s.diff = [Math.min(a, b), Math.max(a, b)]; s.auto = Number($('#gsAuto').value); s.groups = [...document.querySelectorAll('#gsGroups input:checked')].map(i => i.value); }
   if ($('#gsTime')) s.time = Number($('#gsTime').value);
   if ($('#gsEstCats')) s.cats = [...document.querySelectorAll('#gsEstCats input:checked')].map(i => i.value);
+  for (const el of document.querySelectorAll('#gsOpts [data-set]')) s[el.dataset.set] = el.type === 'checkbox' ? el.checked : el.value;
   ls.set('gn-set-' + t, s); return s;
 }
 $('#gsStart').addEventListener('click', async () => {
@@ -2311,14 +2351,16 @@ $('#gsStart').addEventListener('click', async () => {
 function usedSet(){ return new Set(ls.get('gn-used', [])); }
 function markUsed(keys){ const a = ls.get('gn-used', []).concat(keys); ls.set('gn-used', a.slice(-4000)); }
 function personPool(cfg){
-  const [a, b] = cfg.diff, g = new Set(cfg.groups || []);
+  const [a, b] = cfg.diff, fb = GS && (GS.nr === '091' || GS.nr === '092'), g = new Set(fb ? [] : cfg.groups || []);
   return LIB.filter(e => (e.score ? e.score >= a && e.score <= b : (a === 1 && b === 10))
     && (!g.size || e.cats.some(c => g.has(c.split('/')[0])))
+    && (!fb || (GS.nr === '092' ? !!careerHints(e) : e.cats.some(c => /^Fußball/.test(c))))
     && !(e.src && /^own:/.test(e.src)) && !(e.tried && !e.src));
 }
 function freshFirst(list){ const u = usedSet(); const f = shuffleArr(list.filter(e => !u.has(e.key || e.id))), o = shuffleArr(list.filter(e => u.has(e.key || e.id))); return f.concat(o); }
 async function prepItems(type, cfg, say){
   const n = cfg.rounds;
+  if (AUD_TYPES.includes(type)) return audPrep(type, cfg, say);
   if (type === 'est' || type === 'year' || type === 'pop') {
     await loadEst();
     const pool = freshFirst(estPool(type, cfg.cats || []).map(x => Object.assign({key: x.id}, x)));
@@ -2329,7 +2371,7 @@ async function prepItems(type, cfg, say){
   if (type === 'hints') {
     for (let i = 0; i < pool.length && out.length < n && i < n * 6; i += 6) {
       say(`Hole Hinweise aus Wikidata … (${out.length} von ${n})`);
-      const got = await Promise.all(pool.slice(i, i + 6).map(e => wdHints(e).then(h => h && h.length >= 3 ? {e, h} : null).catch(() => null)));
+      const got = await Promise.all(pool.slice(i, i + 6).map(e => (GS && GS.nr === '092' ? Promise.resolve(careerHints(e)) : wdHints(e)).then(h => h && h.length >= (GS && GS.nr === '092' ? 2 : 3) ? {e, h} : null).catch(() => null)));
       for (const x of got) if (x && out.length < n) out.push({key: x.e.key, name: x.e.name, e: x.e, hints: x.h});
     }
     say('Suche Fotos für die Auflösung …');
@@ -2408,11 +2450,13 @@ function renderRound(){
   const it = PG.items[PG.i], type = PG.type;
   $('#xRound').textContent = `Runde ${PG.i + 1} / ${PG.items.length}`;
   renderScore();
-  if (type === 'est' || type === 'year' || type === 'pop') return renderEst();
+  if (type === 'mline') return lineRender();
+  if (audRender(type)) return;
+  if (type === 'est' || type === 'year' || type === 'pop' || type === 'myear') return renderEst();
   const dots = () => `<div class="pdots">${[...Array(maxStep() + 1)].map((_, k) => `<i class="${k <= PG.step ? 'on' : ''}"></i>`).join('')}</div>`;
   let main = '';
   if (type === 'hints') {
-    main = `<p class="psub">Wer bin ich?</p><ul class="phints">${it.hints.slice(0, PG.rev ? it.hints.length : PG.step + 1).map(([k, v]) => `<li><span>${esc(k)}</span>${esc(v)}</li>`).join('')}</ul>`;
+    main = `<p class="psub">${esc(PG.g.name)}</p><ul class="phints">${it.hints.slice(0, PG.rev ? it.hints.length : PG.step + 1).map(([k, v]) => `<li><span>${esc(k)}</span>${esc(v)}</li>`).join('')}</ul>`;
     if (PG.rev) main = `<div class="psol">${esc(it.name)}</div>` + (it.e.src && !/^own:/.test(it.e.src) ? `<img class="pthumb" src="${esc(it.e.src)}" alt="">` : '') + main;
     else main += dots();
   } else {
@@ -2460,6 +2504,7 @@ function award(k){
 }
 function undoAward(){ const k = PG.awarded, t = getTeams(); if (k >= 0 && t[k]) { t[k].p -= PG.pts; PG.gain[k] -= PG.pts; setTeams(t); } PG.awarded = null; renderScore(); renderCtl(); }
 function nextRound(){
+  auStop();
   if (PG.i + 1 >= PG.items.length) return finish();
   PG.i++; PG.step = 0; PG.rev = false; PG.awarded = null; PG.res = null; renderRound();
 }
@@ -2467,14 +2512,14 @@ function nextRound(){
 function renderEst(){
   const it = PG.items[PG.i], t = getTeams();
   if (!PG.rev) {
-    $('#pMain').innerHTML = `<div class="pq">${esc(it.q)}</div><p class="psub">Antwort in ${esc(it.u || 'Zahl')}${it.s ? ' · Stand ' + esc(it.s) : ''}</p>
+    $('#pMain').innerHTML = `<div class="pq">${esc(it.q)}</div><p class="psub">Antwort in ${esc(it.u || 'Zahl')}${it.s ? ' · Stand ' + esc(it.s) : ''}</p>${it.tr ? (it.tr.src === 'manual' ? `<p class="psub">Spiel jetzt Song ${PG.i + 1} in deiner Musik-App ab.</p>` : '<button id="xPlayEst">▶ Abspielen</button>') : ''}
       <div class="pest">${t.map((x, k) => `<label style="--tc:${esc(x.c)}">${esc(x.n)}<input inputmode="decimal" autocomplete="off" data-ei="${k}" placeholder="Schätzung"></label>`).join('')}</div>`;
     $('#pCtl').innerHTML = `<button class="pri" id="xRev">Auflösen <small>(Enter)</small></button>`;
     runTimer(PG.cfg.time, null);
     return;
   }
   const r = PG.res;
-  $('#pMain').innerHTML = `<div class="pq" style="font-size:clamp(1.2rem,2.6vw,2rem)">${esc(it.q)}</div><div class="psol">${fmtNum(it.a, it.u)} ${esc(it.u === 'Jahr' ? '' : it.u)}<small>${it.s ? 'Stand ' + esc(it.s) + ' · ' : ''}Quelle: ${/^Q\d+$/.test(it.id) ? 'Wikidata' : 'eigene Frage'}</small></div>
+  $('#pMain').innerHTML = `<div class="pq" style="font-size:clamp(1.2rem,2.6vw,2rem)">${esc(it.q)}</div><div class="psol">${fmtNum(it.a, it.u)} ${esc(it.u === 'Jahr' ? '' : it.u)}<small>${it.s ? 'Stand ' + esc(it.s) + ' · ' : ''}${it.tr ? esc(it.tr.t) + (it.tr.a ? ' · ' + esc(it.tr.a) : '') : 'Quelle: ' + (/^Q\d+$/.test(it.id) ? 'Wikidata' : 'eigene Frage')}</small></div>
     <div class="pres">${r.map(x => `<div class="${x.g ? 'win' : ''}" style="--tc:${esc(x.c)}"><span>${esc(x.n)}: ${isFinite(x.v) ? fmtNum(x.v, it.u) : '–'}</span><span>${isFinite(x.v) ? (it.u === 'Jahr' ? (x.d === 0 ? 'genau!' : x.d + ' Jahre daneben') : (x.rel * 100).toLocaleString('de-DE', {maximumFractionDigits: 1}) + ' % daneben') : ''}${x.g ? ' · +' + x.g : ''}</span></div>`).join('')}</div>`;
   $('#pCtl').innerHTML = `<button class="pri" id="xNext">${PG.i + 1 < PG.items.length ? 'Nächste Runde ›' : 'Zum Ergebnis ›'} <small>(Enter)</small></button>`;
 }
@@ -2501,13 +2546,13 @@ function finish(){
   $('#pCtl').innerHTML = `<button id="pAgain">Nochmal spielen</button><button class="pri" id="pHome">Zur Übersicht</button>`;
   renderScore();
 }
-function exitPlay(){ stopTimer(); PG = null; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); show('home'); }
+function exitPlay(){ auStop(); stopTimer(); PG = null; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); show('home'); }
 $('#play').addEventListener('click', e => {
   if (!PG) return;
   const id = (e.target.closest('button') || {}).id, aw = e.target.closest('[data-aw]');
   if (aw) return award(Number(aw.dataset.aw));
   if (id === 'pMore' && PG.step < maxStep()) { PG.step++; renderRound(); }
-  else if (id === 'xRev') PG.items[PG.i].q ? revealEst() : reveal();
+  else if (id === 'xRev') PG.type === 'mline' ? revealLine() : PG.items[PG.i].q ? revealEst() : reveal();
   else if (id === 'xNext') nextRound();
   else if (id === 'pUndo') undoAward();
   else if (id === 'pAgain') openSetup(PG.nr);
@@ -2520,8 +2565,8 @@ document.addEventListener('keydown', e => {
   const typing = /INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
   if (e.key === 'Enter') {
     e.preventDefault();
-    if (!PG.rev) PG.items[PG.i].q ? revealEst() : reveal();
-    else if (PG.items[PG.i].q || PG.awarded != null) nextRound();
+    if (!PG.rev) PG.type === 'mline' ? revealLine() : PG.items[PG.i].q ? revealEst() : reveal();
+    else if (PG.items[PG.i].q || PG.type === 'mline' || PG.awarded != null) nextRound();
   } else if (e.key === ' ' && !typing && !PG.rev && PG.step < maxStep()) { e.preventDefault(); PG.step++; renderRound(); }
 });
 
@@ -2569,7 +2614,7 @@ function mpSetupHtml(type, s){
   h += '</div>';
   if (type === 'qd' || type === 'jeop' || type === 'imp') h += `<label style="margin-top:12px">${type === 'imp' ? 'Wort-Kategorien' : 'Kategorien'} (keine angehakt = alle)</label><div class="chk" id="mCats"><span class="muted">Lade …</span></div>`;
   h += `<p class="note">Mitspielen geht mit jedem Handy über einen QR-Code – ohne App und ohne Anmeldung.</p>`;
-  (type === 'imp' ? loadWoe().then(l => [...new Set(l.map(x => x.c))]) : type === 'fam' || type === 'herd' ? Promise.resolve(null) : loadQuiz().then(l => [...new Set(l.map(x => x.cat))])).then(cats => {
+  (type === 'imp' ? loadWoe().then(l => [...new Set(l.map(x => x.c))]) : type === 'fam' || type === 'herd' ? Promise.resolve(null) : (type === 'qd' ? qdPool(GS.nr) : loadQuiz()).then(l => [...new Set(l.map(x => x.cat))])).then(cats => {
     const box = $('#mCats'); if (!box || !cats) return; const on = s.cats || [];
     box.innerHTML = cats.length ? cats.map(c => `<label><input type="checkbox" value="${esc(c)}"${on.includes(c) ? ' checked' : ''}> ${esc(c)}</label>`).join('') : '<span class="muted">Die Fragen werden gerade aus Wikidata erstellt – bitte später nochmal öffnen.</span>';
   });
@@ -2608,7 +2653,7 @@ $('#gsStart').addEventListener('click', async e => {
   const cfg = mpReadSetup(); ls.set('gn-set-' + GS.type, cfg);
   const note = $('#gsNote'), btn = $('#gsStart'); btn.disabled = true; note.textContent = 'Raum wird geöffnet …';
   try {
-    if (GS.type === 'qd' || GS.type === 'jeop') { await loadQuiz(); if (QZ.length < 30) throw new Error('Die Quizfragen sind noch nicht da (werden aus Wikidata erstellt).'); }
+    if (GS.type === 'qd' || GS.type === 'jeop') { const l = GS.type === 'qd' ? await qdPool(GS.nr) : await loadQuiz(); if (l.length < 10) throw new Error(GS.nr === '093' ? 'Zu wenige Fußballdaten gefunden.' : 'Die Fragen sind noch nicht da.'); }
     const code = await mpCreate(GS.nr, GS.type, cfg);
     history.replaceState(null, '', base + '?leitung=' + code + '&k=' + MP.key);
     await mpEnter('host');
@@ -2725,9 +2770,10 @@ async function mpAction(act, arg){
     if (ty === 'qd' || ty === 'jeop') await loadQuiz();
     if (ty === 'qd') {
       const [a, b] = String(cfg.diff || '1-5').split('-').map(Number), cats = cfg.cats || [];
-      let pool = QZ.filter(x => x.d >= a && x.d <= b && (!cats.length || cats.includes(x.cat)));
-      if (pool.length < cfg.rounds) pool = QZ.filter(x => !cats.length || cats.includes(x.cat));
-      const deck = shuf(pool).slice(0, cfg.rounds).map(x => { const o = shuf([x.a, ...x.w]); return {q: x.q, cat: x.cat, o, a: o.indexOf(x.a)}; });
+      const SRC = await qdPool(P.g);
+      let pool = SRC.filter(x => x.d >= a && x.d <= b && (!cats.length || cats.includes(x.cat)));
+      if (pool.length < cfg.rounds) pool = SRC.filter(x => !cats.length || cats.includes(x.cat));
+      const deck = shuf(pool).slice(0, cfg.rounds).map(x => { const o = x.fixed ? x.fixed.slice() : shuf([x.a, ...x.w]); return {q: x.q, cat: x.cat, o, a: o.indexOf(x.a), x: x.x || ''}; });
       await priv({deck}); return mpAction('qnext');
     }
     if (ty === 'jeop') {
@@ -2748,7 +2794,7 @@ async function mpAction(act, arg){
   if (act === 'qnext') {
     const i = P.ph === 'lobby' ? 0 : (P.i || 0) + 1, d = (V.deck || [])[i];
     if (!d) return mpAction('end');
-    return pub({ph: 'q', i, n: V.deck.length, q: d.q, cat: d.cat, o: d.o, a: null, cnt: null, open: true, t0: TS, dur: cfg.time || 20, r: (P.r || 0) + 1, rk: nextRk, best: null});
+    return pub({ph: 'q', i, n: V.deck.length, q: d.q, cat: d.cat, o: d.o, a: null, cnt: null, x: '', open: true, t0: TS, dur: cfg.time || 20, r: (P.r || 0) + 1, rk: nextRk, best: null});
   }
   if (act === 'close') {
     if (!(await once('close-' + P.rk))) return;
@@ -2756,7 +2802,7 @@ async function mpAction(act, arg){
       const d = V.deck[P.i], cnt = [0, 0, 0, 0], right = [];
       for (const [u, a] of Object.entries(MP.ans || {})) { const v = Number(a.v); if (v >= 0 && v < 4) cnt[v]++; if (v === d.a) right.push([u, a.t]); }
       right.sort((x, y) => x[1] - y[1]); const m = {}; for (const [u] of right) m[u] = 2; if (right[0]) m[right[0][0]] += 1;
-      return pub(Object.assign({ph: 'qrev', open: false, a: d.a, cnt, best: right[0] ? right[0][0] : null}, addPts(m)));
+      return pub(Object.assign({ph: 'qrev', open: false, a: d.a, cnt, best: right[0] ? right[0][0] : null, x: d.x || ''}, addPts(m)));
     }
     if (ty === 'herd') return pub({ph: 'hgroup', open: false});
     if (ty === 'fam') return pub({open: false, ph: 'fgroup'});
@@ -2863,7 +2909,7 @@ function stageHtml(){
     const rev = P.ph === 'qrev', tot = (P.cnt || []).reduce((a, b) => a + b, 0) || 1;
     return `<p class="psub">${esc(P.cat)} · Frage ${P.i + 1} / ${P.n} ${rev ? '' : timer}</p><div class="pq">${esc(P.q)}</div>
       <div class="mpopts">${(P.o || []).map((o, k) => `<div class="o${k}${rev ? (k === P.a ? ' right' : ' wrong') : ''}"><i>${'ABCD'[k]}</i><span>${esc(o)}</span>${rev ? `<em style="width:${Math.round((P.cnt[k] || 0) / tot * 100)}%"></em><b>${P.cnt[k] || 0}</b>` : ''}</div>`).join('')}</div>
-      ${rev && P.best ? `<p class="psub">Am schnellsten richtig: <b>${esc(pname(P.best))}</b> (+1)</p>` : count}`;
+      ${rev && P.x ? `<p class="psub">${P.g === '100' ? 'Herkunft' : 'Bibelstelle'}: ${esc(P.x)}</p>` : ''}${rev && P.best ? `<p class="psub">Am schnellsten richtig: <b>${esc(pname(P.best))}</b> (+1)</p>` : count}`;
   }
   if (ty === 'herd') {
     if (P.ph === 'hask') return `<p class="psub">Herdentrieb · Runde ${P.i + 1} / ${P.n} ${timer}</p><div class="pq">${esc(P.q)}</div><p class="psub">Antwortet so wie die meisten!</p>${count}`;
@@ -2977,7 +3023,7 @@ function phoneRender(){
   else if (P.ph === 'end') { body = `<div class="mpbig">🏁</div><p>Spiel vorbei! Du hast <b>${sc}</b> Punkte.</p>`; saveMpStats(sc); }
   else if (P.ty === 'qd') {
     if (P.ph === 'q') body = `<p class="mpmuted">Frage ${P.i + 1} / ${P.n} ${timer}</p><p class="mpq">${esc(P.q)}</p><div class="mpbtns">${P.o.map((o, k) => `<button class="o${k}${mine && Number(mine.v) === k ? ' sel' : ''}" data-pick="${k}" ${mine ? 'disabled' : ''}><i>${'ABCD'[k]}</i>${esc(o)}</button>`).join('')}</div>${mine ? '<p class="mpmuted">Antwort gespeichert.</p>' : ''}`;
-    else { const ok = mine && Number(mine.v) === P.a; body = `<div class="mpbig">${mine ? (ok ? '✅' : '❌') : '⌛'}</div><p>${mine ? (ok ? 'Richtig!' + (P.best === uid ? ' Und am schnellsten (+1)!' : '') : 'Leider falsch.') : 'Keine Antwort.'}</p><p class="mpmuted">Richtig war: ${esc(P.o[P.a])}</p>`; }
+    else { const ok = mine && Number(mine.v) === P.a; body = `<div class="mpbig">${mine ? (ok ? '✅' : '❌') : '⌛'}</div><p>${mine ? (ok ? 'Richtig!' + (P.best === uid ? ' Und am schnellsten (+1)!' : '') : 'Leider falsch.') : 'Keine Antwort.'}</p><p class="mpmuted">Richtig war: ${esc(P.o[P.a])}${P.x ? ' · ' + esc(P.x) : ''}</p>`; }
   }
   else if (P.ty === 'herd' || (P.ty === 'fam' && P.ph === 'fsurvey')) {
     if (P.open) body = `<p class="mpmuted">${P.ty === 'fam' ? 'Umfrage' : 'Herdentrieb'} ${timer}</p><p class="mpq">${esc(P.q)}</p><input id="mpTxt" maxlength="40" placeholder="Deine Antwort" value="${esc(mine ? mine.v : '')}" autocomplete="off"><button class="pri" id="mpSendTxt" style="width:100%;margin-top:10px">${mine ? 'Antwort ändern' : 'Abschicken'}</button>${mine ? `<p class="mpmuted">Gespeichert: „${esc(mine.v)}“</p>` : ''}`;
@@ -3029,6 +3075,334 @@ document.addEventListener('click', async e => {
   location.href = base + (gn ? '?spiel=' : '?raum=') + c;
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'joinCodeIn') $('#joinCodeGo').click(); });
+renderCatalog();
+
+/* =====================================================================
+   GameNight Phase 3: Musik & Geräusche, Bibel- und Fußballpaket
+   Musikquellen: eigene Dateien (bleiben auf diesem Gerät), Apple Music (MusicKit),
+   „andere App“ (Musik läuft z. B. in Spotify, die App macht nur Runden und Punkte)
+   ===================================================================== */
+Object.assign(GN_READY, {'031': 'song', '032': 'artist', '034': 'myear', '035': 'mline', '036': 'sound', '037': 'animal', '038': 'film', '040': 'rev',
+  '091': 'pixel', '092': 'hints', '093': 'qd', '099': 'qd', '100': 'qd'});
+var AUD_TYPES = ['song', 'artist', 'film', 'sound', 'animal', 'rev', 'myear', 'mline'];
+var AUDS = {song: [2, 5, 10, 20, 45], artist: [2, 5, 10, 20, 45], film: [3, 6, 12, 25, 45], rev: [5, 10, 20, 40], sound: [2, 5, 0], animal: [3, 8, 0]};
+Object.assign(STEPS, AUDS);
+Object.assign(GN_RULES, {
+  song: ['Ein Song wird erst 2 Sekunden lang angespielt, dann immer länger.', 'Wer den Titel zuerst nennt, bekommt Punkte – je kürzer der Ausschnitt, desto mehr (5 bis 1).', 'Die Spielleitung löst auf und gibt die Punkte dem richtigen Team.'],
+  artist: ['Ein Song wird angespielt, erst kurz, dann immer länger.', 'Gesucht ist, wer singt bzw. spielt. Je kürzer der Ausschnitt, desto mehr Punkte (5 bis 1).', 'Die Spielleitung löst auf und gibt die Punkte dem richtigen Team.'],
+  film: ['Eine Filmmusik wird angespielt, erst kurz, dann immer länger.', 'Gesucht ist der Film. Je kürzer der Ausschnitt, desto mehr Punkte (5 bis 1).', 'Eigene Filmmusik trägst du unter „Verwaltung“ als Art „Filmmusik“ ein, mit dem Film als Titel.'],
+  sound: ['Ein Geräusch wird abgespielt.', 'Wer es zuerst erkennt, bekommt Punkte (5, 4 oder 3).', 'Geräusche lädst du unter „Verwaltung“ als eigene Dateien hoch (Art „Geräusch“).'],
+  animal: ['Eine echte Tierstimme wird abgespielt (freie Aufnahmen von Wikimedia Commons).', 'Wer das Tier zuerst erkennt, bekommt Punkte (5, 4 oder 3).', 'Die Spielleitung löst auf und gibt die Punkte dem richtigen Team.'],
+  rev: ['Ein Song wird rückwärts abgespielt, erst kurz, dann länger.', 'Wer ihn erkennt, bekommt Punkte (5 bis 2).', 'Funktioniert nur mit eigenen Dateien.'],
+  myear: ['Ein Song wird abgespielt.', 'Jedes Team schätzt das Erscheinungsjahr – die Spielleitung trägt es ein.', 'Das Team am nächsten dran bekommt 3 Punkte, wer genau trifft 2 Bonuspunkte.'],
+  mline: ['Drei Songs werden nacheinander angespielt (A, B, C).', 'Jedes Team bringt sie in die zeitliche Reihenfolge, z. B. „BAC“ = B ist der älteste.', 'Pro richtiger Stelle 1 Punkt, alles richtig gibt 2 Punkte extra.']
+});
+Object.assign(GN_RULES, {
+  '_092': ['Auf dem Bildschirm erscheinen nach und nach die Vereine eines Fußballers.', 'Wer den Spieler zuerst nennt, bekommt Punkte – je früher, desto mehr (5 bis 1).', 'Die Daten stammen aus Wikidata.'],
+  '_091': ['Das Foto eines Fußballers startet grob verpixelt und wird immer feiner.', 'Wer den Spieler zuerst nennt, bekommt Punkte (5 bis 1).', 'Die Spielleitung löst auf und gibt die Punkte dem richtigen Team.'],
+  '_093': ['Frage auf dem Bildschirm: Für welchen Verein spielte jemand in einer bestimmten Bundesliga-Saison?', 'Alle antworten am Handy. Richtig = 2 Punkte, der Schnellste +1.', 'Die Daten stammen aus Wikidata.'],
+  '_099': ['Fragen rund um die Bibel erscheinen auf dem Bildschirm, die Antworten auf allen Handys.', 'Richtig = 2 Punkte, der Schnellste +1.', 'Nach jeder Frage steht die Bibelstelle dabei.'],
+  '_100': ['Eine Redewendung erscheint: Stammt sie aus der Bibel oder nicht?', 'Alle tippen am Handy auf „Bibel“ oder „Erfunden“. Richtig = 2 Punkte, der Schnellste +1.', 'Bei der Auflösung steht die Bibelstelle bzw. die Herkunft.']
+});
+
+/* ---------- Speicher für eigene Audiodateien (bleiben auf diesem Gerät) ---------- */
+var IDB = (() => {
+  let p = null;
+  const open = () => p || (p = new Promise((res, rej) => { const r = indexedDB.open('gn-audio', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const run = async (mode, fn) => { const d = await open(); return new Promise((res, rej) => { const t = d.transaction('f', mode), req = fn(t.objectStore('f')); t.oncomplete = () => res(req && req.result); t.onerror = () => rej(t.error); }); };
+  return {get: k => run('readonly', s => s.get(k)), put: (k, v) => run('readwrite', s => s.put(v, k)), del: k => run('readwrite', s => s.delete(k))};
+})();
+const getTracks = () => { const t = ls.get('gn-tracks', []); return Array.isArray(t) ? t : []; };
+const setTracks = t => ls.set('gn-tracks', t);
+const RIGHTS = [['', '– bitte wählen –'], ['own', 'Eigene Datei, nur privater Spieleabend'], ['cc', 'Freie Lizenz (z. B. CC)'], ['rec', 'Eigene Aufnahme']];
+const KINDS = [['song', 'Song'], ['film', 'Filmmusik'], ['sound', 'Geräusch']];
+const trOk = t => t.src !== 'file' || !!t.rights;
+
+/* ID3-Tags lesen (v2.3/2.4, Rückfall v1, sonst Dateiname „Interpret - Titel“) */
+async function readTags(file){
+  const out = {}, head = new Uint8Array(await file.slice(0, 512 * 1024).arrayBuffer());
+  const ss = (b, i) => (b[i] << 21) | (b[i + 1] << 14) | (b[i + 2] << 7) | b[i + 3], be = (b, i) => ((b[i] << 24) >>> 0) + (b[i + 1] << 16) + (b[i + 2] << 8) + b[i + 3];
+  const txt = d => { if (!d.length) return ''; const enc = ['latin1', 'utf-16', 'utf-16be', 'utf-8'][d[0]] || 'latin1'; try { return new TextDecoder(enc).decode(d.slice(1)).replace(/\0+$/g, '').split('\0')[0].trim(); } catch (e) { return ''; } };
+  if (head[0] === 0x49 && head[1] === 0x44 && head[2] === 0x33) {
+    const ver = head[3], size = ss(head, 6); let p = 10;
+    if (head[5] & 0x40) p += ver === 4 ? ss(head, 10) : be(head, 10) + 4;
+    while (p + 10 < Math.min(head.length, 10 + size)) {
+      const id = String.fromCharCode(head[p], head[p + 1], head[p + 2], head[p + 3]); if (!/^[A-Z0-9]{4}$/.test(id)) break;
+      const fs = ver === 4 ? ss(head, p + 4) : be(head, p + 4), d = head.slice(p + 10, p + 10 + fs);
+      if (id === 'TIT2') out.t = txt(d); else if (id === 'TPE1') out.a = txt(d); else if (id === 'TYER' || id === 'TDRC' || id === 'TDOR') { const m = txt(d).match(/\d{4}/); if (m && !out.y) out.y = Number(m[0]); }
+      p += 10 + fs;
+    }
+  }
+  if (!out.t && file.size > 128) {
+    const tail = new Uint8Array(await file.slice(file.size - 128).arrayBuffer());
+    if (tail[0] === 84 && tail[1] === 65 && tail[2] === 71) { const s = (a, b) => new TextDecoder('latin1').decode(tail.slice(a, b)).replace(/\0.*$/, '').trim(); out.t = s(3, 33); out.a = out.a || s(33, 63); const y = Number(s(93, 97)); if (y > 1000) out.y = out.y || y; }
+  }
+  if (!out.t) { const base = file.name.replace(/\.[^.]+$/, '').replace(/_/g, ' '), m = base.match(/^(.+?)\s+-\s+(.+)$/); if (m) { out.a = out.a || m[1].trim(); out.t = m[2].trim(); } else out.t = base; }
+  return out;
+}
+
+/* ---------- Abspielen ---------- */
+var AU = {el: null, ctx: null, node: null, t: null, url: null, buf: {}};
+function auStop(){
+  clearTimeout(AU.t);
+  if (AU.el) { try { AU.el.pause(); } catch (e) {} AU.el = null; }
+  if (AU.node) { try { AU.node.stop(); } catch (e) {} AU.node = null; }
+  if (AU.url) { URL.revokeObjectURL(AU.url); AU.url = null; }
+  if (window.MusicKit && AM.ok) { try { MusicKit.getInstance().pause(); } catch (e) {} }
+}
+async function auPlay(tr, start, dur, rev){
+  auStop();
+  if (!tr || tr.src === 'manual') return 'manual';
+  if (tr.src === 'apple') {
+    const m = await amReady(true);
+    await m.setQueue({song: tr.am, startPlaying: false}); await m.play(); if (start) await m.seekToTime(start);
+    if (dur) AU.t = setTimeout(() => { try { m.pause(); } catch (e) {} }, dur * 1000);
+    return;
+  }
+  let url = tr.url;
+  if (tr.src === 'file') {
+    const blob = await IDB.get(tr.id); if (!blob) throw new Error('Die Datei fehlt auf diesem Gerät.');
+    if (rev) return playRev(tr.id, blob, start || 0, dur);
+    url = AU.url = URL.createObjectURL(blob);
+  }
+  const a = new Audio(); AU.el = a; a.preload = 'auto';
+  await new Promise(res => { a.onloadedmetadata = res; a.onerror = () => { if (tr.url2 && a.src !== tr.url2) a.src = tr.url2; else res(); }; a.src = url; });
+  if (AU.el !== a) return;
+  try { if (start) a.currentTime = start; } catch (e) {}
+  await a.play();
+  if (dur) AU.t = setTimeout(() => a.pause(), dur * 1000);
+}
+async function playRev(id, blob, start, dur){
+  AU.ctx = AU.ctx || new (window.AudioContext || window.webkitAudioContext)();
+  const ctx = AU.ctx; if (ctx.state === 'suspended') await ctx.resume();
+  let buf = AU.buf[id]; if (!buf) { buf = await ctx.decodeAudioData(await blob.arrayBuffer()); AU.buf = {[id]: buf}; }
+  const sr = buf.sampleRate, s0 = Math.min(Math.floor(start * sr), buf.length - 1), len = Math.max(1, Math.min(buf.length - s0, Math.floor((dur || 60) * sr)));
+  const out = ctx.createBuffer(buf.numberOfChannels, len, sr);
+  for (let c = 0; c < buf.numberOfChannels; c++) { const src = buf.getChannelData(c).subarray(s0, s0 + len), dst = out.getChannelData(c); for (let i = 0; i < len; i++) dst[i] = src[len - 1 - i]; }
+  const n = ctx.createBufferSource(); n.buffer = out; n.connect(ctx.destination); n.start(); AU.node = n;
+}
+
+/* ---------- Apple Music (MusicKit on the web) ---------- */
+var AM = {ok: false, loading: null};
+function amLoad(){
+  if (window.MusicKit) return Promise.resolve();
+  return AM.loading || (AM.loading = new Promise((res, rej) => {
+    document.addEventListener('musickitloaded', () => res(), {once: true});
+    const s = document.createElement('script'); s.src = 'https://js-cdn.music.apple.com/musickit/v3/musickit.js'; s.async = true; s.onerror = () => rej(new Error('MusicKit konnte nicht geladen werden.'));
+    document.head.appendChild(s);
+  }));
+}
+async function amReady(needAuth){
+  const tok = String(ls.get('gn-am-token', '') || '').trim();
+  if (!tok) throw new Error('Kein Apple-Music-Entwicklertoken eingetragen (Verwaltung → Musik).');
+  await amLoad();
+  if (!AM.ok) { await MusicKit.configure({developerToken: tok, app: {name: 'Spieleabend', build: '1.0'}}); AM.ok = true; }
+  const m = MusicKit.getInstance();
+  if (needAuth && !m.isAuthorized) await m.authorize();
+  return m;
+}
+async function amSearch(term){
+  const m = await amReady(false);
+  const r = await m.api.music('/v1/catalog/{{storefrontId}}/search', {term, types: 'songs', limit: 10});
+  const list = (((r && r.data && r.data.results) || {}).songs || {}).data || [];
+  return list.map(s => ({id: s.id, t: s.attributes.name, a: s.attributes.artistName, y: Number(String(s.attributes.releaseDate || '').slice(0, 4)) || ''}));
+}
+
+/* ---------- MusicBrainz: Jahr und Angaben abgleichen ---------- */
+async function mbLookup(t, a){
+  const q = `recording:"${t.replace(/"/g, '')}"` + (a ? ` AND artist:"${a.replace(/"/g, '')}"` : '');
+  const r = await fetch('https://musicbrainz.org/ws/2/recording/?fmt=json&limit=6&query=' + encodeURIComponent(q));
+  if (!r.ok) throw new Error('MusicBrainz antwortet nicht (' + r.status + ').');
+  const j = await r.json();
+  return (j.recordings || []).map(x => ({id: x.id, t: x.title, a: ((x['artist-credit'] || [])[0] || {}).name || '', y: Number(String(x['first-release-date'] || '').slice(0, 4)) || ''})).filter(x => x.t);
+}
+
+/* ---------- Verwaltung: Musik & Geräusche ---------- */
+function renderMusic(){
+  const box = $('#muCard'); if (!box) return;
+  const tr = getTracks(), miss = tr.filter(t => !trOk(t)).length;
+  $('#muCount').textContent = tr.length ? `${tr.length} Einträge · ${tr.filter(t => t.kind === 'song').length} Songs, ${tr.filter(t => t.kind === 'film').length} Filmmusik, ${tr.filter(t => t.kind === 'sound').length} Geräusche` + (miss ? ` · ${miss} ohne Rechteangabe (werden im Spiel übersprungen)` : '') : 'Noch nichts eingetragen.';
+  $('#muAmTok').value = ls.get('gn-am-token', '');
+  $('#muRows').innerHTML = tr.map(t => `<tr data-id="${esc(t.id)}"${trOk(t) ? '' : ' class="muwarn"'}>
+    <td>${sel('', KINDS, t.kind).replace('<select id=""', '<select data-k="kind" aria-label="Art"')}</td>
+    <td><input type="text" data-k="t" value="${esc(t.t || '')}" placeholder="${t.kind === 'film' ? 'Film' : 'Titel'}" aria-label="Titel"></td>
+    <td><input type="text" data-k="a" value="${esc(t.a || '')}" placeholder="${t.kind === 'film' ? 'Komponist (optional)' : 'Interpret'}" aria-label="Interpret"></td>
+    <td><input type="text" inputmode="numeric" data-k="y" value="${esc(t.y || '')}" style="width:5.5em" aria-label="Jahr"></td>
+    <td><input type="text" inputmode="numeric" data-k="start" value="${esc(t.start || 0)}" style="width:4em" aria-label="Start in Sekunden"></td>
+    <td>${t.src === 'file' ? sel('', RIGHTS, t.rights || '').replace('<select id=""', '<select data-k="rights" aria-label="Rechte"') : (t.src === 'apple' ? 'Apple Music' : 'andere App')}</td>
+    <td><div class="tbtns">${t.src !== 'manual' ? `<button data-mu="play" aria-label="Anhören">▶</button><button data-mu="stop" aria-label="Stopp">■</button>` : ''}<button data-mu="mb" title="Jahr bei MusicBrainz suchen">MB</button><button data-mu="del" aria-label="Löschen">✕</button></div><div class="mumb"></div></td></tr>`).join('');
+}
+async function addFiles(files){
+  const tr = getTracks(), note = $('#muNote'); let n = 0;
+  for (const f of files) {
+    if (!/^audio\//.test(f.type) && !/\.(mp3|m4a|aac|wav|ogg|oga|flac|opus)$/i.test(f.name)) continue;
+    note.textContent = `Lese ${f.name} …`;
+    const id = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), tags = await readTags(f).catch(() => ({t: f.name}));
+    try { await IDB.put(id, f); } catch (e) { note.textContent = 'Speichern fehlgeschlagen: ' + (e.message || e); break; }
+    tr.push({id, src: 'file', kind: $('#muKind').value || 'song', t: tags.t || f.name, a: tags.a || '', y: tags.y || '', start: 0, rights: '', name: f.name}); n++;
+  }
+  setTracks(tr); note.textContent = n ? `${n} Datei(en) hinzugefügt. Bitte bei jeder Datei die Rechte auswählen.` : 'Keine Audiodateien gefunden.'; renderMusic();
+}
+document.addEventListener('change', e => {
+  if (e.target.id === 'muFiles') { addFiles([...e.target.files]); e.target.value = ''; return; }
+  const row = e.target.closest('#muRows tr'); if (!row || !e.target.dataset.k) return;
+  const tr = getTracks(), t = tr.find(x => x.id === row.dataset.id); if (!t) return;
+  const k = e.target.dataset.k; let v = e.target.value.trim();
+  if (k === 'y' || k === 'start') v = Number(v.replace(/\D/g, '')) || (k === 'y' ? '' : 0);
+  t[k] = v; setTracks(tr); renderMusic();
+});
+document.addEventListener('click', async e => {
+  if (e.target.id === 'muAdd') return $('#muFiles').click();
+  if (e.target.id === 'muManual') { const tr = getTracks(); tr.push({id: 'm' + Date.now().toString(36), src: 'manual', kind: $('#muKind').value || 'song', t: '', a: '', y: '', start: 0}); setTracks(tr); renderMusic(); const r = $('#muRows').lastElementChild; r && r.querySelector('[data-k=t]').focus(); return; }
+  if (e.target.id === 'muAmSave') { ls.set('gn-am-token', $('#muAmTok').value.trim()); AM.ok = false; $('#muAmNote').textContent = 'Gespeichert (nur auf diesem Gerät).'; return; }
+  if (e.target.id === 'muAmLogin') { try { $('#muAmNote').textContent = 'Verbinde …'; await amReady(true); $('#muAmNote').textContent = 'Mit Apple Music verbunden.'; } catch (x) { $('#muAmNote').textContent = 'Verbinden hat nicht geklappt: ' + (x.message || x); } return; }
+  if (e.target.id === 'muAmGo') {
+    const q = $('#muAmQ').value.trim(); if (!q) return; const box = $('#muAmRes'); box.textContent = 'Suche …';
+    try { const r = await amSearch(q); box.innerHTML = r.length ? r.map(s => `<div class="muhit"><span><b>${esc(s.t)}</b> · ${esc(s.a)} ${s.y ? '(' + s.y + ')' : ''}</span><button data-amadd='${esc(JSON.stringify(s))}'>Hinzufügen</button></div>`).join('') : 'Nichts gefunden.'; }
+    catch (x) { box.textContent = 'Suche fehlgeschlagen: ' + (x.message || x); }
+    return;
+  }
+  const am = e.target.closest('[data-amadd]');
+  if (am) { const s = JSON.parse(am.dataset.amadd), tr = getTracks(); tr.push({id: 'a' + s.id, src: 'apple', am: s.id, kind: $('#muKind').value || 'song', t: s.t, a: s.a, y: s.y, start: 0}); setTracks(tr); am.disabled = true; am.textContent = 'Hinzugefügt'; renderMusic(); return; }
+  const b = e.target.closest('[data-mu]'); if (!b) return;
+  const row = b.closest('tr'), tr = getTracks(), i = tr.findIndex(x => x.id === row.dataset.id), t = tr[i]; if (!t) return;
+  if (b.dataset.mu === 'play') { try { await auPlay(t, t.start || 0, 15); } catch (x) { alert(x.message || x); } }
+  if (b.dataset.mu === 'stop') auStop();
+  if (b.dataset.mu === 'del') { if (!confirm(`„${t.t || 'Eintrag'}“ löschen?`)) return; tr.splice(i, 1); setTracks(tr); if (t.src === 'file') IDB.del(t.id).catch(() => {}); renderMusic(); }
+  if (b.dataset.mu === 'mb') {
+    const box = row.querySelector('.mumb'); box.textContent = 'Suche bei MusicBrainz …';
+    try { const r = await mbLookup(t.t || '', t.a || ''); box.innerHTML = r.length ? r.map(x => `<button class="linkbtn" data-mbpick='${esc(JSON.stringify(x))}'>${esc(x.t)} · ${esc(x.a)} ${x.y ? '(' + x.y + ')' : ''}</button>`).join('<br>') + '<br><small>Treffer antippen, um ihn zu übernehmen.</small>' : 'Kein Treffer.'; }
+    catch (x) { box.textContent = x.message || String(x); }
+  }
+});
+document.addEventListener('click', e => {
+  const p = e.target.closest('[data-mbpick]'); if (!p) return;
+  const x = JSON.parse(p.dataset.mbpick), row = p.closest('tr'), tr = getTracks(), t = tr.find(y => y.id === row.dataset.id); if (!t) return;
+  if (x.y) t.y = x.y; if (!t.a) t.a = x.a; t.mbid = x.id; setTracks(tr); renderMusic();
+});
+
+/* ---------- Spiele einrichten (Audio) ---------- */
+function audSetupHtml(type, s){
+  const tr = getTracks().filter(trOk), kind = type === 'film' ? 'film' : type === 'sound' ? 'sound' : 'song';
+  const n = type === 'animal' ? null : tr.filter(t => t.kind === kind && (type !== 'rev' || t.src === 'file') && ((type !== 'myear' && type !== 'mline') || t.y)).length;
+  let h = `<div class="setgrid"><div><label for="gsRounds">Runden</label>${sel('gsRounds', [[3, '3'], [5, '5'], [10, '10'], [15, '15'], [20, '20']], s.rounds || (type === 'mline' ? 5 : 10))}</div>`;
+  if (type === 'myear' || type === 'mline') h += `<div><label for="gsTime">Zeit zum Überlegen</label>${sel('gsTime', [[0, 'ohne Timer'], [30, '30 Sekunden'], [60, '60 Sekunden']], s.time ?? 30)}</div>`;
+  if (type === 'animal') h += `<div><label for="auDiff">Tiere</label>${sel('auDiff', [['easy', 'bekannte Tiere'], ['all', 'alle']], s.diff || 'easy').replace('<select id="auDiff"', '<select id="auDiff" data-set="diff"')}</div>`;
+  h += '</div>';
+  if (n != null) {
+    h += `<p class="note">${n} passende Einträge in deiner Musikliste.${n < 3 ? ' <b>Trag zuerst Musik ein:</b>' : ''} <button class="linkbtn" data-nav-verw>Musik verwalten</button></p>`;
+    h += `<span class="chk" style="margin-top:8px"><label><input type="checkbox" data-set="order"${s.order ? ' checked' : ''}> Reihenfolge wie in der Liste (wenn die Musik in einer anderen App läuft)</label></span>`;
+  } else h += '<p class="note">Die Tonaufnahmen kommen von Wikimedia Commons (freie Lizenzen, Urheber je Datei).</p>';
+  return h;
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-nav-verw]')) { renderVerw(); show('verw'); setTimeout(() => $('#muCard') && $('#muCard').scrollIntoView({behavior: 'smooth'}), 50); } });
+var TIERE_LIST = null;
+async function loadTiere(){ if (TIERE_LIST) return TIERE_LIST; TIERE_LIST = lines(await txt('tierstimmen.txt')).map(l => { const p = l.split('|').map(s => s.trim()); return {t: p[0], file: p[1], url: p[2], links: Number(p[3]) || 0, id: p[4]}; }).filter(x => x.t && x.url); return TIERE_LIST; }
+async function audPrep(type, cfg, say){
+  const n = cfg.rounds || 10;
+  if (type === 'animal') {
+    let l = await loadTiere(); if (cfg.diff !== 'all') l = l.slice(0, 150);
+    const out = freshFirst(l.map(x => ({key: 'tier:' + x.id, name: x.t, tr: {src: 'url', url: x.url, url2: 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(x.file.replace(/ /g, '_')), page: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(x.file.replace(/ /g, '_')), t: x.t, start: 0}}))).slice(0, n);
+    if (!out.length) say('Die Tierstimmen werden gerade aus Wikidata geladen – bitte später nochmal versuchen.');
+    markUsed(out.map(x => x.key)); return out;
+  }
+  const kind = type === 'film' ? 'film' : type === 'sound' ? 'sound' : 'song';
+  let pool = getTracks().filter(t => trOk(t) && t.kind === kind && (t.t || t.src === 'manual') && (type !== 'rev' || t.src === 'file') && ((type !== 'myear' && type !== 'mline') || t.y));
+  if (!cfg.order) pool = shuffleArr(pool);
+  if (type === 'mline') {
+    const out = [];
+    for (let i = 0; i + 2 < pool.length && out.length < n; i += 3) { const g = pool.slice(i, i + 3); if (new Set(g.map(t => t.y)).size === 3) out.push({key: g.map(t => t.id).join('+'), tracks: g}); }
+    if (!out.length) say('Für den Zeitstrahl brauchst du mindestens 3 Songs mit verschiedenen Jahren.');
+    return out;
+  }
+  if (type === 'myear') return pool.slice(0, n).map(t => ({key: t.id, q: 'Aus welchem Jahr ist dieser Song?', a: Number(t.y), u: 'Jahr', s: '', id: 'track', tr: t}));
+  if (!pool.length) say('Noch keine passende Musik eingetragen – unter „Verwaltung“ → „Musik & Geräusche“.');
+  return pool.slice(0, n).map(t => ({key: t.id, name: t.t, tr: t}));
+}
+
+/* ---------- Audio-Runden in der Spielansicht ---------- */
+const AUD_TXT = {song: ['🎵', 'Welcher Song ist das?'], artist: ['🎤', 'Wer singt das?'], film: ['🎬', 'Aus welchem Film?'], sound: ['🔊', 'Was ist das für ein Geräusch?'], animal: ['🐾', 'Welches Tier ist das?'], rev: ['⏪', 'Welcher Song läuft hier rückwärts?']};
+function audRender(type){
+  if (!AUDS[type]) return false;
+  const it = PG.items[PG.i], t = it.tr, len = AUDS[type][PG.step], manual = t.src === 'manual';
+  const dots = `<div class="pdots">${AUDS[type].map((_, k) => `<i class="${k <= PG.step ? 'on' : ''}"></i>`).join('')}</div>`;
+  let main = `<div class="pbig">${AUD_TXT[type][0]}</div><p class="psub">${AUD_TXT[type][1]}</p>`;
+  if (!PG.rev) {
+    main += manual ? `<div class="pq" style="font-size:clamp(1.2rem,3vw,2rem)">Spiel jetzt Song ${PG.i + 1} in deiner Musik-App ab – ${len ? len + ' Sekunden' : 'ganz'}.</div>` : `<p class="psub">Ausschnitt: ${len ? len + ' Sekunden' : 'ganz'}</p><button id="xPlay">▶ Nochmal abspielen</button>`;
+    main += dots;
+  } else {
+    const big = type === 'artist' ? (t.a || t.t) : t.t, small = type === 'artist' ? t.t : type === 'animal' ? '' : [t.a, t.y].filter(Boolean).join(' · ');
+    main += `<div class="psol">${esc(big)}${small ? `<small>${esc(small)}</small>` : ''}</div>`;
+    if (type === 'animal') main += `<p class="pnote">Aufnahme: <a href="${esc(t.page)}" target="_blank" rel="noopener" style="color:#9cc0ff">Wikimedia Commons</a> (Lizenz und Urheber dort)</p>`;
+    if (!manual) main += `<button id="xPlayAll">▶ Ganz anhören</button>`;
+  }
+  $('#pMain').innerHTML = main;
+  renderCtl(); stopTimer();
+  const more = $('#pMore'); if (more) more.firstChild.textContent = 'Länger hören ';
+  if (!PG.rev && !manual) auPlay(t, t.start || 0, len, type === 'rev').catch(x => { const p = document.createElement('p'); p.className = 'pnote'; p.textContent = 'Abspielen klappt nicht: ' + (x.message || x); $('#pMain').appendChild(p); });
+  if (PG.rev) auStop();
+  return true;
+}
+/* Zeitstrahl */
+function lineRender(){
+  const it = PG.items[PG.i], tm = getTeams(), L = 'ABC';
+  if (!PG.rev) {
+    $('#pMain').innerHTML = `<p class="psub">Bringt die Songs in die zeitliche Reihenfolge – der älteste zuerst.</p><div class="pline">${it.tracks.map((t, k) => `<div><b>${L[k]}</b>${t.src === 'manual' ? `<span class="pnote">Song ${PG.i * 3 + k + 1} in der Musik-App</span>` : `<button data-lp="${k}">▶ Abspielen</button>`}</div>`).join('')}</div>
+      <div class="pest">${tm.map((x, k) => `<label style="--tc:${esc(x.c)}">${esc(x.n)}<input autocomplete="off" data-li="${k}" placeholder="z. B. BAC" maxlength="3"></label>`).join('')}</div>`;
+    $('#pCtl').innerHTML = `<button class="pri" id="xRev">Auflösen <small>(Enter)</small></button>`;
+    runTimer(PG.cfg.time, null); return;
+  }
+  const order = it.tracks.map((t, k) => [k, t]).sort((a, b) => a[1].y - b[1].y);
+  $('#pMain').innerHTML = `<div class="pline">${order.map(([k, t]) => `<div class="on"><b>${L[k]}</b><span>${esc(t.y)}</span><small>${esc(t.t)}${t.a ? ' · ' + esc(t.a) : ''}</small></div>`).join('')}</div>
+    <div class="pres">${PG.res.map(r => `<div class="${r.g >= 3 ? 'win' : ''}" style="--tc:${esc(r.c)}"><span>${esc(r.n)}: ${esc(r.v || '–')}</span><span>+${r.g}</span></div>`).join('')}</div>`;
+  $('#pCtl').innerHTML = `<button class="pri" id="xNext">${PG.i + 1 < PG.items.length ? 'Nächste Runde ›' : 'Zum Ergebnis ›'} <small>(Enter)</small></button>`;
+}
+function revealLine(){
+  const it = PG.items[PG.i], tm = getTeams(), right = it.tracks.map((t, k) => [k, t.y]).sort((a, b) => a[1] - b[1]).map(x => 'ABC'[x[0]]).join('');
+  PG.res = tm.map((x, k) => { const inp = document.querySelector(`[data-li="${k}"]`), v = String(inp ? inp.value : '').toUpperCase().replace(/[^ABC]/g, '').slice(0, 3);
+    let g = 0; for (let i = 0; i < 3; i++) if (v[i] && v[i] === right[i]) g++; if (g === 3) g += 2; return {k, n: x.n, c: x.c, v, g}; });
+  for (const r of PG.res) if (r.g) { tm[r.k].p += r.g; PG.gain[r.k] = (PG.gain[r.k] || 0) + r.g; }
+  setTeams(tm); PG.rev = true; auStop(); stopTimer(); renderScore(); lineRender();
+}
+document.addEventListener('click', async e => {
+  if (!PG || $('#play').hidden) return;
+  const it = PG.items[PG.i]; if (!it) return;
+  try {
+    if (e.target.closest('#xPlay')) await auPlay(it.tr, it.tr.start || 0, AUDS[PG.type] ? AUDS[PG.type][PG.step] : 0, PG.type === 'rev');
+    else if (e.target.closest('#xPlayAll')) await auPlay(it.tr, 0, 0, false);
+    else if (e.target.closest('#xPlayEst')) await auPlay(it.tr, it.tr.start || 0, 0, false);
+    else if (e.target.closest('[data-lp]')) { const t = it.tracks[Number(e.target.closest('[data-lp]').dataset.lp)]; await auPlay(t, t.start || 0, 20, false); }
+  } catch (x) { alert('Abspielen klappt nicht: ' + (x.message || x)); }
+});
+
+/* ---------- Quizpakete für Quizduell-Spiele (Bibel, Fußball) ---------- */
+var BIB = null, BIBE = null;
+async function qdPool(nr){
+  if (nr === '099') { if (!BIB) BIB = lines(await txt('bibelquiz.txt')).map(l => { const p = l.split('|').map(s => s.trim()); return {cat: p[0], q: p[1], a: p[2], w: [p[3], p[4], p[5]], d: Number(p[6]) || 2, x: p[7] && p[7] !== '–' ? p[7] : ''}; }).filter(x => x.q && x.a && x.w.every(Boolean)); return BIB; }
+  if (nr === '100') { if (!BIBE) BIBE = lines(await txt('bibel-erfunden.txt')).map(l => { const p = l.split('|').map(s => s.trim()); const bib = /^bibel$/i.test(p[1]); return {cat: 'Redewendungen', q: `„${p[0]}“`, a: bib ? 'Bibel' : 'Erfunden', w: [bib ? 'Erfunden' : 'Bibel'], fixed: ['Bibel', 'Erfunden'], d: 2, x: p[2] || ''}; }).filter(x => x.q); return BIBE; }
+  if (nr === '093') return fbQuestions();
+  return loadQuiz();
+}
+async function fbQuestions(){
+  if (!LIB.length) await loadLib();
+  const bySeason = {}, out = [];
+  for (const e of LIB) for (const [k, c] of Object.entries(e.clubs || {})) if (/^Bundesliga \d\d\/\d\d$/.test(k)) (bySeason[k] = bySeason[k] || new Set()).add(c);
+  for (const e of LIB) {
+    const ks = Object.keys(e.clubs || {}).filter(k => bySeason[k] && bySeason[k].size >= 4); if (!ks.length) continue;
+    const k = ks[rnd(ks.length)], c = e.clubs[k], w = shuffleArr([...bySeason[k]].filter(x => x !== c)).slice(0, 3);
+    out.push({cat: 'Bundesliga', q: `Für welchen Verein spielte ${e.name} in der Bundesliga-Saison ${k.split(' ')[1]}?`, a: c, w, d: Math.min(5, Math.max(1, Math.ceil((e.score || 5) / 2))), x: ''});
+  }
+  return out;
+}
+/* Fußballkarriere: Vereinsstationen als Hinweise */
+function seasonStart(s){ const m = String(s).match(/(\d\d)\/\d\d$/); if (!m) return 0; const y = Number(m[1]); return y > 50 ? 1900 + y : 2000 + y; }
+function careerHints(e){
+  const st = Object.entries(e.clubs || {}).map(([k, c]) => ({y: seasonStart(k), lg: k.replace(/\s+\d\d\/\d\d$/, ''), c})).filter(x => x.y).sort((a, b) => a.y - b.y), H = [];
+  for (const x of st) { const last = H[H.length - 1]; if (last && last.c === x.c) last.y2 = x.y; else H.push({c: x.c, lg: x.lg, y1: x.y, y2: x.y}); }
+  if (H.length < 2) return null;
+  return H.slice(0, 6).map((h, i) => [`Station ${i + 1}`, `${h.c} (${h.y1}${h.y2 > h.y1 ? '–' + (h.y2 + 1) : '/' + String(h.y1 + 1).slice(2)}, ${h.lg})`]);
+}
+
 renderCatalog();
 }
 </script>
