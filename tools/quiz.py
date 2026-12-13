@@ -118,6 +118,8 @@ def run():
     make('Kunst', pairs('?x wdt:P31 wd:Q3305213 .', 'P170', 25, 300), 'Wer malte „{}“?')
     print('Bands …')
     make('Musik', pairs('?x wdt:P31 wd:Q215380 .', 'P495', 50, 400), 'Aus welchem Land kommt die Band {}?')
+    print('Videospiele …')
+    make('Videospiele', pairs('?x wdt:P31 wd:Q7889 .', 'P178', 40, 400), 'Welches Studio entwickelte das Spiel „{}“?')
     print('Unternehmen …')
     make('Wirtschaft', pairs('?x wdt:P31 wd:Q4830453 .', 'P17', 50, 400), 'Aus welchem Land stammt das Unternehmen {}?')
 
