@@ -22,10 +22,11 @@ PREFIX wikibase: <http://wikiba.se/ontology#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX schema: <http://schema.org/>
 PREFIX bd: <http://www.bigdata.com/rdf#>
+PREFIX hint: <http://www.bigdata.com/queryHints#>
 '''
 
 
-def sparql(q, tries=4):
+def sparql(q, tries=3):
     url = 'https://query.wikidata.org/sparql?format=json&query=' + urllib.parse.quote(PREFIX + q)
     for i in range(tries):
         try:
@@ -34,7 +35,7 @@ def sparql(q, tries=4):
                 return json.load(r)['results']['bindings']
         except Exception as e:  # noqa: BLE001
             print('  Fehler:', e, file=sys.stderr)
-            time.sleep(10 * (i + 1))
+            time.sleep(5 * (i + 1))
     return []
 
 
@@ -50,7 +51,7 @@ def qid(uri):
 def dated(where, prop, minlinks, limit, normalized=False):
     val = f'?st psn:{prop}/wikibase:quantityAmount ?v .' if normalized else f'?st ps:{prop} ?v .'
     q = f'''SELECT ?x ?lab ?v ?d ?links WHERE {{
-      {{ SELECT ?x ?links WHERE {{ {where} ?x wikibase:sitelinks ?links . FILTER(?links >= {minlinks}) }} ORDER BY DESC(?links) LIMIT {limit} }}
+      {{ SELECT ?x ?links WHERE {{ hint:Query hint:optimizer "None" . {where} ?x wikibase:sitelinks ?links . FILTER(?links >= {minlinks}) }} ORDER BY DESC(?links) LIMIT {limit} }}
       ?x p:{prop} ?st . {val} ?st wikibase:rank ?r . FILTER(?r != wikibase:DeprecatedRank)
       OPTIONAL {{ ?st pq:P585 ?d }}
       ?x rdfs:label ?lab . FILTER(LANG(?lab) = "de")
@@ -71,7 +72,7 @@ def dated(where, prop, minlinks, limit, normalized=False):
 
 def first_date(where, prop, minlinks, limit):
     q = f'''SELECT ?x ?lab (MIN(?d) AS ?dd) (MAX(?links) AS ?l) WHERE {{
-      {{ SELECT ?x ?links WHERE {{ {where} ?x wikibase:sitelinks ?links . FILTER(?links >= {minlinks}) }} ORDER BY DESC(?links) LIMIT {limit} }}
+      {{ SELECT ?x ?links WHERE {{ hint:Query hint:optimizer "None" . {where} ?x wikibase:sitelinks ?links . FILTER(?links >= {minlinks}) }} ORDER BY DESC(?links) LIMIT {limit} }}
       ?x wdt:{prop} ?d .
       ?x rdfs:label ?lab . FILTER(LANG(?lab) = "de")
     }} GROUP BY ?x ?lab'''
@@ -142,11 +143,6 @@ def run():
     for x, (lab, y, _, _) in first_date('?x wdt:P31 wd:Q11424 .', 'P577', 70, 400).items():
         if label_ok(lab) and 1900 < y <= 2026:
             add('Film', f'In welchem Jahr kam der Film „{lab}“ heraus?', y, 'Jahr', '', x)
-
-    print('Personen …')
-    for x, (lab, y, _, _) in first_date('?x wdt:P31 wd:Q5 .', 'P569', 150, 500).items():
-        if label_ok(lab) and y > 0:
-            add('Personen', f'In welchem Jahr wurde {lab} geboren?', y, 'Jahr', '', x)
 
     print('Unternehmen …')
     for x, (lab, y, _, _) in first_date('?x wdt:P31 wd:Q4830453 .', 'P571', 50, 250).items():

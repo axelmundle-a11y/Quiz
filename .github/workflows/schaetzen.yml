@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python tools/schaetzen.py
+      - run: python -u tools/schaetzen.py
       - name: Ergebnis speichern
         run: |
           git config user.name "github-actions[bot]"
