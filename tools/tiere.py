@@ -16,7 +16,7 @@ Q = '''PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?x ?lab ?a ?links WHERE {
-  ?x wdt:P51 ?a . ?x wdt:P105 ?rank .
+  ?x wdt:P51 ?a . ?x wdt:P105 ?rank . FILTER(?rank IN (<http://www.wikidata.org/entity/Q7432>, <http://www.wikidata.org/entity/Q68947>))
   ?x wikibase:sitelinks ?links . FILTER(?links >= 25)
   ?x rdfs:label ?lab . FILTER(LANG(?lab) = "de")
 }'''
