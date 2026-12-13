@@ -144,6 +144,44 @@ def run():
         if label_ok(lab) and 1900 < y <= 2026:
             add('Film', f'In welchem Jahr kam der Film „{lab}“ heraus?', y, 'Jahr', '', x)
 
+    print('Entfernungen …')
+    import math
+    q = """SELECT ?x ?lab ?c WHERE {
+      { SELECT ?x WHERE { hint:Query hint:optimizer "None" . VALUES ?t { wd:Q1637706 wd:Q5119 } ?x wdt:P31 ?t . ?x wikibase:sitelinks ?l . FILTER(?l >= 120) } ORDER BY DESC(?l) LIMIT 60 }
+      ?x wdt:P625 ?c . ?x rdfs:label ?lab . FILTER(LANG(?lab) = "de") }"""
+    q2 = """SELECT ?x ?lab ?c WHERE {
+      { SELECT ?x WHERE { hint:Query hint:optimizer "None" . ?x wdt:P17 wd:Q183 . ?x wdt:P31 wd:Q1549591 . ?x wikibase:sitelinks ?l } ORDER BY DESC(?l) LIMIT 30 }
+      ?x wdt:P625 ?c . ?x rdfs:label ?lab . FILTER(LANG(?lab) = "de") }"""
+    def pts(qq):
+        out = {}
+        for b in sparql(qq):
+            m = re.match(r'Point\(([-\d.]+) ([-\d.]+)\)', b['c']['value'])
+            if m and label_ok(b['lab']['value']):
+                out.setdefault(qid(b['x']['value']), (b['lab']['value'], float(m.group(2)), float(m.group(1))))
+        return list(out.values())
+    def dist(a, b):
+        r = math.radians
+        h = math.sin(r(b[1] - a[1]) / 2) ** 2 + math.cos(r(a[1])) * math.cos(r(b[1])) * math.sin(r(b[2] - a[2]) / 2) ** 2
+        return 2 * 6371 * math.asin(math.sqrt(h))
+    import random
+    rnd = random.Random(5)
+    for cat, lst, n in (('Entfernungen', pts(q), 120), ('Entfernungen Deutschland', pts(q2), 60)):
+        for _ in range(n):
+            if len(lst) < 2:
+                break
+            a, b = rnd.sample(lst, 2)
+            d = round(dist(a, b))
+            if d >= 20:
+                add(cat, f'Wie weit ist es Luftlinie von {a[0]} nach {b[0]}?', d, 'km', '', 'geo')
+
+    print('Gewichte …')
+    for x, (lab, v, d, _) in dated('?x wdt:P171* wd:Q7377 . ?x wdt:P31 wd:Q16521 .', 'P2067', 60, 120, normalized=True).items():
+        if label_ok(lab) and 0.05 < v < 200000:
+            add('Gewichte', f'Wie schwer wird ein ausgewachsener {lab} ungefähr?' if False else f'Wie schwer ist ein ausgewachsenes Tier dieser Art: {lab}?', round(v, 1) if v < 10 else round(v), 'kg', '', x)
+    for x, (lab, v, d, _) in dated('VALUES ?t { wd:Q11446 wd:Q12518 wd:Q11303 wd:Q2811 wd:Q174736 } ?x wdt:P31 ?t .', 'P2067', 40, 150, normalized=True).items():
+        if label_ok(lab) and 100 < v:
+            add('Gewichte', f'Wie viel wiegt „{lab}“ ungefähr?', round(v / 1000), 't', '', x)
+
     print('Unternehmen …')
     for x, (lab, y, _, _) in first_date('?x wdt:P31 wd:Q4830453 .', 'P571', 50, 250).items():
         if label_ok(lab) and 1600 < y <= 2026:
