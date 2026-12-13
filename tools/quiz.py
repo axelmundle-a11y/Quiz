@@ -67,6 +67,11 @@ def pairs(where, prop, minlinks, limit, ycond=''):
 
 
 ROWS = []
+CLASH = [{'Vereinigtes Königreich', 'England', 'Schottland', 'Wales', 'Nordirland', 'Königreich Großbritannien'},
+         {'Deutschland', 'Bundesrepublik Deutschland', 'Westdeutschland', 'Deutsches Reich', 'Deutsche Demokratische Republik'},
+         {'Russland', 'Sowjetunion', 'Russisches Kaiserreich'}, {'Tschechien', 'Tschechoslowakei'},
+         {'Serbien', 'Jugoslawien'}, {'Niederlande', 'Königreich der Niederlande'}, {'Dänemark', 'Königreich Dänemark'},
+         {'Vereinigte Staaten', 'Vereinigte Staaten von Amerika'}, {'China', 'Volksrepublik China', 'Republik China (Taiwan)', 'Taiwan'}]
 
 
 def make(cat, items, frage, pool=None):
@@ -78,7 +83,8 @@ def make(cat, items, frage, pool=None):
     items = sorted(items, key=lambda i: -i[3])
     n = len(items)
     for k, (x, xl, y, links) in enumerate(items):
-        wrong = random.sample([p for p in pool if p != y], 3)
+        clash = set().union(*[g for g in CLASH if y in g])
+        wrong = random.sample([p for p in pool if p != y and p not in clash], 3)
         stufe = min(5, 1 + k * 5 // n)
         ROWS.append((cat, frage.format(xl), y, *wrong, stufe, x))
     print(f'  {cat}: {n}')
@@ -87,7 +93,7 @@ def make(cat, items, frage, pool=None):
 def run():
     land = 'VALUES ?t { wd:Q6256 wd:Q3624078 } ?x wdt:P31 ?t . FILTER NOT EXISTS { ?x wdt:P576 ?e }'
     print('Hauptstädte …')
-    make('Geografie', pairs(land, 'P36', 0, 400), 'Was ist die Hauptstadt von {}?')
+    make('Geografie', pairs(land, 'P36', 0, 400), 'Welche Stadt ist die Hauptstadt des Landes {}?')
     print('Bundesländer …')
     make('Deutschland', pairs('?x wdt:P31 wd:Q1221156 .', 'P36', 0, 50), 'Was ist die Landeshauptstadt von {}?')
     print('Städte …')
@@ -97,7 +103,7 @@ def run():
     make('Deutschland', pairs('?x wdt:P17 wd:Q183 . ?x wdt:P31 wd:Q1549591 .', 'P131+', 0, 120, '?y wdt:P31 wd:Q1221156 .'),
          'In welchem Bundesland liegt {}?')
     print('Währungen …')
-    make('Geografie', pairs(land, 'P38', 0, 400), 'Welche Währung hat {}?')
+    make('Geografie', pairs(land, 'P38', 0, 400), 'Welche Währung hat das Land {}?')
     print('Berge …')
     make('Geografie', pairs('?x wdt:P31 wd:Q8502 .', 'P17', 40, 300), 'In welchem Land liegt der Berg {}?')
     print('Elemente …')

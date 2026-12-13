@@ -98,6 +98,54 @@
           ".validate": false
         }
       }
+    },
+    "gn": {
+      "$c": {
+        "key": {
+          ".read": false,
+          ".write": "auth != null && !data.exists()",
+          ".validate": "newData.isString() && newData.val().length >= 16 && newData.val().length <= 64"
+        },
+        "hosts": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.val() === root.child('gn').child($c).child('key').val()"
+          }
+        },
+        "pub": {
+          ".read": true,
+          ".write": "auth != null && root.child('gn').child($c).child('hosts').child(auth.uid).exists()"
+        },
+        "priv": {
+          ".read": "auth != null && root.child('gn').child($c).child('hosts').child(auth.uid).exists()",
+          ".write": "auth != null && root.child('gn').child($c).child('hosts').child(auth.uid).exists()"
+        },
+        "players": {
+          ".read": true,
+          "$uid": {
+            ".write": "auth != null && ((auth.uid === $uid && root.child('gn').child($c).child('key').exists()) || root.child('gn').child($c).child('hosts').child(auth.uid).exists())",
+            ".validate": "!newData.exists() || (newData.hasChildren(['n']) && newData.child('n').isString() && newData.child('n').val().length >= 1 && newData.child('n').val().length <= 20)"
+          }
+        },
+        "sec": {
+          ".write": "auth != null && root.child('gn').child($c).child('hosts').child(auth.uid).exists()",
+          "$uid": {
+            ".read": "auth != null && (auth.uid === $uid || root.child('gn').child($c).child('hosts').child(auth.uid).exists())"
+          }
+        },
+        "ans": {
+          ".read": "auth != null && root.child('gn').child($c).child('hosts').child(auth.uid).exists()",
+          ".write": "auth != null && root.child('gn').child($c).child('hosts').child(auth.uid).exists()",
+          "$r": {
+            "$uid": {
+              ".read": "auth != null && auth.uid === $uid",
+              ".write": "auth != null && auth.uid === $uid && root.child('gn').child($c).child('pub').child('open').val() === true && root.child('gn').child($c).child('pub').child('rk').val() === $r",
+              ".validate": "newData.hasChildren(['v', 't']) && newData.child('t').val() === now && ((newData.child('v').isString() && newData.child('v').val().length <= 60) || newData.child('v').isNumber())"
+            }
+          }
+        }
+      }
     }
   }
 }

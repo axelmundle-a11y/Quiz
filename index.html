@@ -375,6 +375,68 @@ body.playing{background:#0d1017}
 .pfin{display:grid;gap:8px;width:min(100%,620px)}
 .pfin div{display:flex;justify-content:space-between;background:#1b2030;border-left:8px solid var(--tc);border-radius:10px;padding:12px 18px;font-size:clamp(1.2rem,3vw,2rem);font-weight:800}
 .pnote{color:#aab;font-size:14px}
+/* ===== Mehrspieler ===== */
+#mp{min-height:100vh;background:#0d1017;color:#f4f4f6;display:flex;flex-direction:column;padding:12px clamp(12px,3vw,32px) 16px;gap:12px}
+#mp .pTop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#mp .pTop .pc{background:var(--c);color:#0d1017;font-weight:800;border-radius:999px;padding:4px 12px;font-size:14px}
+#mp .pTop b{font-size:clamp(1.2rem,2.5vw,1.8rem)}#mp .pTop .pr{color:#aab}#mp .pTop .sp{flex:1}
+#mp button,#mpPhone button{background:#232838;color:#f4f4f6;border:1px solid #3a4157;border-radius:10px;min-height:48px;padding:8px 16px;font-weight:700;font-size:1rem;cursor:pointer}
+#mp button.pri,#mpPhone button.pri{background:var(--c,#557e76);color:#0d1017;border-color:transparent}
+#mp button.ghost{background:transparent}
+#mp button:disabled{opacity:.45;cursor:default}
+.mpwrap{flex:1;display:grid;gap:16px;min-height:0}
+@media(min-width:1000px){.mpwrap{grid-template-columns:minmax(0,1fr) 280px}}
+.mpstage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+#mpScore:empty{display:none}
+.mprank{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:r}
+.mprank li{display:flex;justify-content:space-between;gap:8px;background:#1b2030;border-radius:10px;padding:8px 14px;font-size:1.1rem;counter-increment:r}
+.mprank li span::before{content:counter(r) ". ";color:#aab}.mprank li.top{box-shadow:0 0 0 2px var(--c)}
+.mpteams{display:grid;gap:8px}.mpteams div{background:#1b2030;border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-size:1.2rem;border-left:8px solid #f4a261}
+.mpteams .t1{border-left-color:#7aa2ff}.mpteams b{font-size:2rem}.mpteams .on{box-shadow:0 0 0 2px var(--c)}
+.mplobby{display:grid;gap:24px;width:100%;align-items:center}@media(min-width:800px){.mplobby{grid-template-columns:auto 1fr;text-align:left}}
+.mpqr{background:#fff;padding:12px;border-radius:14px;display:inline-block;margin-top:8px}.mpqr img,.mpqr canvas{display:block}
+.mpcode{font-size:1.6em;color:var(--c);letter-spacing:.04em}
+.mpchips{display:flex;flex-wrap:wrap;gap:8px}.mpchips>span{background:#1b2030;border:1px solid #3a4157;border-radius:999px;padding:8px 14px;font-size:1.2rem;display:inline-flex;align-items:center;gap:6px}
+#mp .mpx{min-height:28px;padding:0 8px;font-size:.8rem;background:transparent;border:0;color:#aab}
+.mpmuted{color:#aab}
+.mpopts{display:grid;gap:10px;width:min(100%,1000px)}@media(min-width:700px){.mpopts{grid-template-columns:1fr 1fr}}
+.mpopts div{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;background:#1b2030;border-radius:12px;padding:14px 18px;font-size:clamp(1.1rem,2.4vw,1.8rem);text-align:left;border:2px solid transparent}
+.mpopts i,.mpbtns i{font-style:normal;font-weight:800;width:1.8em;height:1.8em;border-radius:8px;display:grid;place-items:center;flex:none;color:#0d1017}
+.o0 i{background:#ff6b6b}.o1 i{background:#4dabf7}.o2 i{background:#ffd43b}.o3 i{background:#69db7c}
+.mpopts span{position:relative;z-index:1;flex:1}.mpopts b{position:relative;z-index:1}
+.mpopts em{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.08)}
+.mpopts .right{border-color:#69db7c;background:#1d3326}.mpopts .wrong{opacity:.55}
+.mpboard{display:grid;gap:8px;width:min(100%,900px)}@media(min-width:700px){.mpboard{grid-template-columns:1fr 1fr}}
+.mpboard div{display:flex;gap:12px;align-items:center;background:#16305a;border:2px solid #2c5aa0;border-radius:10px;padding:12px 16px;min-height:60px;font-size:clamp(1.1rem,2.4vw,1.7rem)}
+.mpboard div.on{background:#2c5aa0}.mpboard i{font-style:normal;color:#9cc0ff;width:1.4em}.mpboard span{flex:1;text-align:left}.mpboard b{font-size:1.2em}
+.mpx3{display:flex;gap:10px}.mpx3 span{font-size:2.4rem;font-weight:900;color:#3a4157}.mpx3 .on{color:#ff595e}
+.jboard{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;width:100%;max-width:1200px}
+.jboard .jh{background:#16305a;border-radius:10px;padding:10px;font-weight:800;display:grid;place-items:center;min-height:64px;font-size:clamp(.9rem,1.6vw,1.2rem)}
+#mp .jc{background:#1f4d96;color:#ffd43b;font-size:clamp(1.3rem,3vw,2.4rem);font-weight:900;min-height:clamp(56px,9vh,100px);border:0}
+#mp .jc:disabled{background:#141a28;opacity:1}
+.jboard.small{max-width:420px}#mp .jboard.small .jc{min-height:44px;font-size:1rem}
+.mpctl{border-top:1px solid #262c3d;padding-top:10px;display:grid;gap:8px}
+.mpctl .pCtl{border:0;padding:0}
+.mpsol{background:#2b2410;border:1px solid #6b5520;color:#ffe08a;border-radius:10px;padding:10px 14px;font-weight:700;text-align:center}
+.mpgroups,.mpfam{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:100%}
+#mp .mpgroups button.sel{outline:3px solid var(--c)}
+.mpcorr{color:#aab}.mpcorr span{display:inline-flex;align-items:center;gap:4px;margin:4px 10px 4px 0}#mp .mpcorr button{min-height:32px;padding:2px 10px}
+.mpover{position:fixed;inset:0;background:rgba(0,0,0,.75);display:grid;place-items:center;z-index:50}.mpover>div{background:#1b2030;border-radius:16px;padding:24px;text-align:center;max-width:360px}
+/* Handy */
+#mpPhone{min-height:calc(100vh - 60px);background:#0d1017;color:#f4f4f6}
+.mpph{max-width:520px;margin:0 auto;padding:16px;display:grid;gap:12px;text-align:center}
+.mpph h2{color:#fff;margin:0}.mpph label{color:#cdd;text-align:left}.mpph input{background:#1b2030;color:#fff;border:1px solid #3a4157;font-size:1.2rem;min-height:52px}
+.mphead{display:flex;justify-content:space-between;color:#aab;font-size:14px;border-bottom:1px solid #262c3d;padding-bottom:8px}
+.mpbig{font-size:64px;line-height:1.1}
+.mpq{font-size:1.35rem;font-weight:800;margin:0}
+.mpbtns{display:grid;gap:10px}.mpbtns button{display:flex;align-items:center;gap:12px;text-align:left;min-height:64px!important;font-size:1.1rem!important}
+.mpbtns button.sel{outline:3px solid var(--c)}
+.mpcard{min-height:180px!important;font-size:1.2rem!important;display:grid;place-items:center;width:100%}
+.mpcard .shown{display:none}.mpcard.open .shown{display:block}.mpcard.open .hidden{display:none}
+.mpcard b{display:block;font-size:2rem;margin:6px 0}.mpcard small{display:block;color:#aab;font-weight:400}
+#mpPhone .buzz{width:min(70vw,260px);height:min(70vw,260px);border-radius:50%;background:#a51c17;font-size:2.2rem;margin:10px auto;border:0;box-shadow:0 8px 0 #5c0f0c}
+#mpPhone .buzz.me{background:#17834a;box-shadow:0 8px 0 #0c4a29}
+.joinbox{display:flex;gap:8px;margin-top:8px}.joinbox input{flex:1}
 </style>
 </head>
 <body>
@@ -406,7 +468,7 @@ window.FIREBASE_CONFIG = {
       <div id="catalog"></div>
       <button id="gWbi" hidden>Wer ist das?</button>
     </div>
-    <aside class="card" id="acctCard" aria-live="polite"></aside>
+    <aside><div class="card" style="margin-bottom:16px"><h2 style="margin-top:0">Spiel beitreten</h2><p class="muted" style="margin:0">Code vom großen Bildschirm eingeben:</p><div class="joinbox"><input id="joinCodeIn" placeholder="z. B. fuchs42" autocomplete="off" autocapitalize="off" aria-label="Spielcode"><button class="pri" id="joinCodeGo">Los</button></div></div><div class="card" id="acctCard" aria-live="polite"></div></aside>
   </div>
 </section>
 
@@ -485,6 +547,14 @@ window.FIREBASE_CONFIG = {
   <div class="pScore" id="pScore"></div>
   <div class="pCtl" id="pCtl"></div>
 </section>
+
+<section id="mp" class="view" hidden>
+  <div class="pTop"><span class="pc" id="mpCat"></span><b id="mpTitle"></b><span class="pr" id="mpCode"></span><span class="sp"></span><button class="ghost" id="mpFull">Vollbild</button><button class="ghost" id="mpExit">Verlassen</button></div>
+  <div class="mpwrap"><div id="mpStage" class="mpstage"></div><aside id="mpScore"></aside></div>
+  <div id="mpCtl" class="mpctl"></div>
+  <div class="mpover" id="mpOverlay" hidden><div><h2>Spielleitung aufs Handy</h2><div id="mpOvQr" class="mpqr"></div><p id="mpOvUrl"></p><button id="mpOvClose">Schließen</button></div></div>
+</section>
+<section id="mpPhone" class="view" hidden><div id="mpPh" class="mpph"></div></section>
 
 <section id="start" class="view wrap" hidden>
   <p style="margin:12px 0 0"><button class="linkbtn" id="toHome">‹ Alle Spiele</button></p>
@@ -757,7 +827,7 @@ const R = p => db.ref('rooms/' + room + (p ? '/' + p : ''));
     return;
   }
   const last = ls.get('wbi-host', null);
-  if (!room) { show('home'); }
+  if (!room) { if (!mpBoot()) show('home'); }
   if (room) {
     show('start');
     $('#joinCard').hidden = false; $('#nameIn').value = myName;
@@ -1851,7 +1921,7 @@ function renderAcct(noLoad){
   const dt = t => t ? new Date(t).toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit', year: '2-digit'}) : '';
   c.innerHTML = `<h2>Hallo, ${esc(ACCT.name)}!</h2>
     <div class="stats"><div><b>${n}</b><span>Spiele</span></div><div><b>${wins}</b><span>Siege</span></div><div><b>${pts}</b><span>Punkte gesamt</span></div><div><b>${n ? (pts / n).toFixed(1).replace('.', ',') : '–'}</b><span>Punkte pro Spiel</span></div><div><b>${best}</b><span>Bestes Spiel</span></div><div><b>${n ? Math.round(wins / n * 100) + ' %' : '–'}</b><span>Siegquote</span></div></div>
-    ${n ? `<p style="font-weight:700;margin:14px 0 4px">Letzte Spiele</p><ul class="lastg">${g.slice(0, 8).map(x => `<li><span>${dt(x.t)} · Wer ist das?</span><span>${x.pts} Pkt. · Platz ${x.place} von ${x.n}</span></li>`).join('')}</ul>` : '<p class="muted">Noch keine Spiele. Deine Ergebnisse werden gespeichert, sobald der Host am Ende „Endstand zeigen“ drückt.</p>'}
+    ${n ? `<p style="font-weight:700;margin:14px 0 4px">Letzte Spiele</p><ul class="lastg">${g.slice(0, 8).map(x => `<li><span>${dt(x.t)} · ${esc(x.game && GN_GAMES[x.game] ? GN_GAMES[x.game].name : 'Wer ist das?')}</span><span>${x.pts} Pkt. · Platz ${x.place} von ${x.n}</span></li>`).join('')}</ul>` : '<p class="muted">Noch keine Spiele. Deine Ergebnisse werden gespeichert, sobald der Host am Ende „Endstand zeigen“ drückt.</p>'}
     <button id="acOut" style="margin-top:12px">Abmelden</button>`;
 }
 document.addEventListener('click', async e => {
@@ -2061,7 +2131,7 @@ var GN_COLORS = ['#3a86ff', '#ff4d4f', '#2a9d8f', '#f4a261', '#9b5de5', '#f15bb5
 function markNav(id){
   const map = {home: 'home', start: 'home', gsetup: 'home', abend: 'abend', verw: 'verw'};
   for (const b of document.querySelectorAll('.gnav button')) b.setAttribute('aria-current', map[id] === b.dataset.nav ? 'page' : 'false');
-  const g = document.querySelector('.gnav'); if (g) g.hidden = !!role || id === 'host' || id === 'player';
+  const g = document.querySelector('.gnav'); if (g) g.hidden = !!role || ['host', 'player', 'mp', 'mpPhone'].includes(id);
   document.body.classList.toggle('playing', id === 'play');
 }
 document.addEventListener('click', e => {
@@ -2087,7 +2157,7 @@ function renderCatalog(){
     const ready = games.filter(g => GN_READY[g[0]]).length;
     html += `<section class="gcat" style="--c:${col}"><h2>${esc(cat)} <small>${ready ? ready + ' von 10 spielbereit' : '10 Spiele'}</small></h2><div class="ggrid">` +
       list.map(([nr, name, desc]) => { const r = !!GN_READY[nr];
-        return `<button class="gt${r ? '' : ' soon'}" data-g="${nr}" ${r ? '' : 'aria-disabled="true"'}><span class="nr">${nr}</span><b>${esc(name)}</b><small>${esc(desc)}</small><span class="bd">${r ? 'Spielbereit' : 'folgt'}</span></button>`; }).join('') + '</div></section>';
+        return `<button class="gt${r ? '' : ' soon'}" data-g="${nr}" ${r ? '' : 'aria-disabled="true"'}><span class="nr">${nr}</span><b>${esc(name)}</b><small>${esc(desc)}</small><span class="bd">${r ? ((MP_TYPES || []).includes(GN_READY[nr]) ? 'Mit Handys' : 'Spielbereit') : 'folgt'}</span></button>`; }).join('') + '</div></section>';
   }
   $('#catalog').innerHTML = html || '<p class="gempty">Kein Spiel gefunden.</p>';
 }
@@ -2194,7 +2264,8 @@ function openSetup(nr){
   $('#gsRules').innerHTML = '<b>So geht’s</b><ol>' + GN_RULES[type].map(r => `<li>${esc(r)}</li>`).join('') + '</ol><p class="note" style="margin-bottom:0">Gespielt wird auf einem Gerät – am besten am Fernseher oder Beamer. Die Spielleitung bedient die Knöpfe unten.</p>';
   const rounds = sel('gsRounds', [[5, '5'], [10, '10'], [15, '15'], [20, '20']], s.rounds || 10);
   let h;
-  if (['hints', 'pixel', 'zoom'].includes(type)) {
+  if (MP_TYPES.includes(type)) h = '';
+  else if (['hints', 'pixel', 'zoom'].includes(type)) {
     const d = s.diff || [1, 4], dopts = [...Array(10)].map((_, i) => [i + 1, String(i + 1)]), grp = s.groups || [];
     h = `<div class="setgrid"><div><label for="gsDmin">Schwierigkeit von</label>${sel('gsDmin', dopts, d[0])}</div><div><label for="gsDmax">bis</label>${sel('gsDmax', dopts, d[1])}</div>
       <div><label for="gsRounds">Runden</label>${rounds}</div>
@@ -2207,6 +2278,8 @@ function openSetup(nr){
     loadEst().then(() => { const box = $('#gsEstCats'); if (!box) return; const cats = [...new Set(estPool('est', []).map(x => x.cat))], on = s.cats || [];
       box.innerHTML = cats.length ? cats.map(c => `<label><input type="checkbox" value="${esc(c)}"${on.includes(c) ? ' checked' : ''}> ${esc(c)}</label>`).join('') : '<span class="muted">Noch keine Fragen da – die Liste aus Wikidata wird gerade erstellt. Eigene Fragen kannst du unter „Verwaltung“ eintragen.</span>'; });
   }
+  if (MP_TYPES.includes(type)) h = mpSetupHtml(type, s);
+  $('#gsStart').textContent = MP_TYPES.includes(type) ? 'Spielraum öffnen' : 'Spiel starten';
   $('#gsOpts').innerHTML = h;
   renderSetupTeams(); $('#gsNote').textContent = ''; $('#gsStart').disabled = false;
   show('gsetup');
@@ -2222,6 +2295,7 @@ function readSetup(){
   ls.set('gn-set-' + t, s); return s;
 }
 $('#gsStart').addEventListener('click', async () => {
+  if (MP_TYPES.includes(GS.type)) return;
   const cfg = readSetup(), note = $('#gsNote'), btn = $('#gsStart');
   btn.disabled = true; note.textContent = 'Bereite das Spiel vor …';
   try {
@@ -2450,6 +2524,512 @@ document.addEventListener('keydown', e => {
     else if (PG.items[PG.i].q || PG.awarded != null) nextRound();
   } else if (e.key === ' ' && !typing && !PG.rev && PG.step < maxStep()) { e.preventDefault(); PG.step++; renderRound(); }
 });
+
+/* =====================================================================
+   GameNight Phase 2: Mehrspielerraum (QR, Handys, Bildschirm, Spielleitung)
+   Rollen: host = erstellendes Gerät (Bildschirm + Steuerung)
+           ctl  = Spielleitung auf einem weiteren Gerät (sieht Lösungen)
+           screen = nur Bildschirm, player = Handy
+   ===================================================================== */
+Object.assign(GN_READY, {'013': 'jeop', '014': 'fam', '018': 'qd', '069': 'herd', '073': 'imp'});
+var MP_TYPES = ['qd', 'jeop', 'fam', 'herd', 'imp'];
+Object.assign(GN_RULES, {
+  qd: ['Die Frage erscheint auf dem Bildschirm, die vier Antworten auf allen Handys.', 'Richtig = 2 Punkte, wer am schnellsten richtig antwortet, bekommt 1 Bonuspunkt.', 'Nach Ablauf der Zeit wird aufgelöst.'],
+  jeop: ['Auf dem Bildschirm ist die Tafel mit Kategorien und Punktwerten (100–500).', 'Die Spielleitung wählt ein Feld, alle buzzern am Handy. Wer zuerst buzzert, antwortet laut.', 'Richtig: Punkte gewinnen. Falsch: Punkte abziehen (einstellbar) – dann dürfen die anderen.'],
+  fam: ['Zuerst die Umfrage: Alle tippen am Handy ihre Antwort auf die Frage.', 'Dann treten zwei Teams an und raten die häufigsten Antworten der Runde. Die Spielleitung deckt auf.', 'Drei Fehler – dann darf das andere Team einmal „klauen“.'],
+  herd: ['Alle tippen eine Antwort zur Frage ins Handy.', 'Wer dieselbe Antwort wie die größte Gruppe hat, bekommt einen Punkt.', 'Die Spielleitung kann ähnliche Antworten zusammenfassen.'],
+  imp: ['Alle bekommen geheim am Handy dasselbe Wort – nur der Impostor kennt nur die Kategorie.', 'Reihum sagt jede Person ein Wort dazu. Danach wird am Handy abgestimmt.', 'Impostor erwischt: alle anderen +1. Sonst bekommt der Impostor +3.']
+});
+var MP_MIN = {qd: 1, jeop: 1, fam: 2, herd: 2, imp: 3};
+var MP = {code: '', role: '', key: '', pub: null, priv: null, players: {}, sec: null, ans: {}, myAns: null, off: 0, offs: [], solo: false};
+const MPR = p => db.ref('gn/' + MP.code + (p ? '/' + p : ''));
+const isHost = () => MP.role === 'host' || MP.role === 'ctl';
+const showSol = () => MP.role === 'ctl' || MP.solo;
+const now2 = () => Date.now() + MP.off;
+const pname = u => (MP.players[u] && MP.players[u].n) || '?';
+const plist = () => Object.entries(MP.players).sort((a, b) => (a[1].t || 0) - (b[1].t || 0)).map(([u, x]) => ({u, n: x.n}));
+
+/* ---------- Inhalte ---------- */
+var QZ = null, UMF = null, WOE = null;
+async function txt(f){ try { const r = await fetch(f + '?t=' + Date.now(), {cache: 'no-store'}); return r.ok ? await r.text() : ''; } catch (e) { return ''; } }
+const lines = t => t.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('#'));
+async function loadQuiz(){ if (QZ) return QZ; QZ = lines(await txt('quiz.txt')).map(l => { const p = l.split('|').map(s => s.trim()); return {cat: p[0], q: p[1], a: p[2], w: [p[3], p[4], p[5]], d: Number(p[6]) || 3, id: p[7]}; }).filter(x => x.q && x.a && x.w.every(Boolean)); return QZ; }
+async function loadUmf(){ if (UMF) return UMF; UMF = lines(await txt('umfragen.txt')); return UMF; }
+async function loadWoe(){ if (WOE) return WOE; WOE = lines(await txt('woerter.txt')).map(l => l.split('|').map(s => s.trim())).filter(p => p[0] && p[1]).map(([c, w]) => ({c, w})); return WOE; }
+
+/* ---------- Einstellungen (in openSetup eingeklinkt) ---------- */
+function mpSetupHtml(type, s){
+  const R = (id, l, opts, v) => `<div><label for="${id}">${l}</label>${sel(id, opts, v)}</div>`;
+  let h = '<div class="setgrid">';
+  if (type === 'qd') h += R('mRounds', 'Fragen', [[5, '5'], [10, '10'], [15, '15'], [20, '20']], s.rounds || 10) + R('mTime', 'Antwortzeit', [[10, '10 s'], [15, '15 s'], [20, '20 s'], [30, '30 s']], s.time || 20) + R('mDiff', 'Schwierigkeit', [['1-5', 'gemischt'], ['1-2', 'leicht'], ['2-4', 'mittel'], ['4-5', 'schwer']], s.diff || '1-5');
+  if (type === 'jeop') h += R('mCols', 'Kategorien', [[4, '4'], [5, '5'], [6, '6']], s.cols || 5) + R('mMinus', 'Falsche Antwort', [[1, 'kostet Punkte'], [0, 'kostet nichts']], s.minus ?? 1);
+  if (type === 'fam') h += R('mRounds', 'Runden', [[3, '3'], [4, '4'], [5, '5'], [6, '6']], s.rounds || 4) + R('mTime', 'Zeit für die Umfrage', [[30, '30 s'], [45, '45 s'], [60, '60 s'], [90, '90 s']], s.time || 45) + R('mSlots', 'Antworten auf der Tafel', [[4, '4'], [5, '5'], [6, '6']], s.slots || 5);
+  if (type === 'herd') h += R('mRounds', 'Runden', [[5, '5'], [8, '8'], [10, '10'], [15, '15']], s.rounds || 8) + R('mTime', 'Antwortzeit', [[20, '20 s'], [30, '30 s'], [45, '45 s'], [60, '60 s']], s.time || 30);
+  if (type === 'imp') h += R('mRounds', 'Runden', [[3, '3'], [5, '5'], [8, '8']], s.rounds || 5) + R('mTime', 'Zeit zum Reden', [[60, '1 Minute'], [90, '1,5 Minuten'], [120, '2 Minuten'], [180, '3 Minuten']], s.time || 120);
+  h += '</div>';
+  if (type === 'qd' || type === 'jeop' || type === 'imp') h += `<label style="margin-top:12px">${type === 'imp' ? 'Wort-Kategorien' : 'Kategorien'} (keine angehakt = alle)</label><div class="chk" id="mCats"><span class="muted">Lade …</span></div>`;
+  h += `<p class="note">Mitspielen geht mit jedem Handy über einen QR-Code – ohne App und ohne Anmeldung.</p>`;
+  (type === 'imp' ? loadWoe().then(l => [...new Set(l.map(x => x.c))]) : type === 'fam' || type === 'herd' ? Promise.resolve(null) : loadQuiz().then(l => [...new Set(l.map(x => x.cat))])).then(cats => {
+    const box = $('#mCats'); if (!box || !cats) return; const on = s.cats || [];
+    box.innerHTML = cats.length ? cats.map(c => `<label><input type="checkbox" value="${esc(c)}"${on.includes(c) ? ' checked' : ''}> ${esc(c)}</label>`).join('') : '<span class="muted">Die Fragen werden gerade aus Wikidata erstellt – bitte später nochmal öffnen.</span>';
+  });
+  return h;
+}
+function mpReadSetup(){
+  const s = {}, n = id => $(id) ? Number($(id).value) : undefined;
+  s.rounds = n('#mRounds'); s.time = n('#mTime'); s.cols = n('#mCols'); s.minus = n('#mMinus'); s.slots = n('#mSlots');
+  if ($('#mDiff')) s.diff = $('#mDiff').value;
+  s.cats = [...document.querySelectorAll('#mCats input:checked')].map(i => i.value);
+  return s;
+}
+
+/* ---------- Raum anlegen ---------- */
+var GN_TIERE = ['adler', 'affe', 'biber', 'dachs', 'elch', 'ente', 'esel', 'eule', 'fuchs', 'gans', 'hase', 'hirsch', 'hund', 'igel', 'katze', 'kuh', 'lama', 'luchs', 'maus', 'otter', 'panda', 'pferd', 'pinguin', 'rabe', 'reh', 'robbe', 'schaf', 'storch', 'tiger', 'wal', 'wolf', 'zebra', 'ziege', 'loewe', 'baer', 'hamster', 'falke', 'frosch', 'delfin', 'koala'];
+const rnd = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+async function mpCreate(nr, type, cfg){
+  const key = [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join('');
+  for (let i = 0; i < 12; i++) {
+    const code = GN_TIERE[rnd(GN_TIERE.length)] + (i < 6 ? 10 + rnd(90) : 100 + rnd(900));
+    try {
+      await db.ref('gn/' + code + '/key').set(key);
+    } catch (e) { continue; }
+    MP.code = code; MP.key = key;
+    await MPR('hosts/' + uid).set(key);
+    await MPR('priv').set({cfg, type, nr, done: {}, made: TS});
+    await MPR('pub').set({g: nr, ty: type, ph: 'lobby', r: 0, rk: 'r0', open: false, sc: {}, t: TS});
+    ls.set('gn-host', {code, key, role: 'host'});
+    return code;
+  }
+  throw new Error('Kein freier Raumcode gefunden');
+}
+$('#gsStart').addEventListener('click', async e => {
+  if (!GS || !MP_TYPES.includes(GS.type)) return;
+  e.stopImmediatePropagation();
+  const cfg = mpReadSetup(); ls.set('gn-set-' + GS.type, cfg);
+  const note = $('#gsNote'), btn = $('#gsStart'); btn.disabled = true; note.textContent = 'Raum wird geöffnet …';
+  try {
+    if (GS.type === 'qd' || GS.type === 'jeop') { await loadQuiz(); if (QZ.length < 30) throw new Error('Die Quizfragen sind noch nicht da (werden aus Wikidata erstellt).'); }
+    const code = await mpCreate(GS.nr, GS.type, cfg);
+    history.replaceState(null, '', base + '?leitung=' + code + '&k=' + MP.key);
+    await mpEnter('host');
+  } catch (x) { note.textContent = 'Das hat nicht geklappt: ' + (x.message || x) + (/permission|PERMISSION/.test(String(x.message || x)) ? ' – sind die neuen Firebase-Regeln schon eingetragen?' : ''); }
+  btn.disabled = false;
+}, true);
+
+/* ---------- Start über die Adresse ---------- */
+function mpBoot(){
+  const g = (params.get('spiel') || '').toLowerCase().replace(/[^a-z0-9]/g, ''), l = (params.get('leitung') || '').toLowerCase().replace(/[^a-z0-9]/g, ''), b = (params.get('bildschirm') || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const neu = params.get('neu');
+  if (neu && GN_READY[neu] && !g && !l && !b) { history.replaceState(null, '', base); openSetup(neu); return true; }
+  if (!g && !l && !b) return false;
+  MP.code = g || l || b;
+  if (l) { MP.key = String(params.get('k') || (ls.get('gn-host', {}) || {}).key || '').replace(/[^a-f0-9]/g, ''); mpEnter('host-check'); }
+  else if (b) mpEnter('screen');
+  else mpEnter('player');
+  return true;
+}
+async function mpEnter(role){
+  db.ref('.info/serverTimeOffset').on('value', s => { MP.off = Number(s.val()) || 0; });
+  const exists = (await MPR('pub').once('value').catch(() => null));
+  if (!exists || !exists.exists()) { mpGone('Diesen Spielraum gibt es nicht (mehr). Prüfe den Code.'); return; }
+  if (role === 'host-check') {
+    const h = ls.get('gn-host', {}) || {};
+    try { await MPR('hosts/' + uid).set(MP.key); } catch (e) { mpGone('Für die Spielleitung fehlt der richtige Link.'); return; }
+    role = h.code === MP.code && h.role ? h.role : 'ctl';
+    if (h.code !== MP.code) ls.set('gn-host', {code: MP.code, key: MP.key, role: 'ctl'});
+  }
+  MP.role = role;
+  if (role === 'player') { show('mpPhone'); return mpJoinForm(); }
+  show('mp'); document.body.classList.add('playing');
+  MPR('pub').on('value', s => { MP.pub = s.val() || null; mpWatchAns(); mpRender(); });
+  MPR('players').on('value', s => { MP.players = s.val() || {}; mpRender(); });
+  if (isHost()) MPR('priv').on('value', s => { MP.priv = s.val() || {}; mpRender(); });
+}
+function mpGone(msg){ show('mpPhone'); $('#mpPh').innerHTML = `<div class="mpbig">😕</div><p>${esc(msg)}</p><p><a href="${esc(base)}" class="linkbtn">Zur Übersicht</a></p>`; }
+var ansRk = null;
+function mpWatchAns(){
+  if (!isHost() || !MP.pub) return;
+  const rk = MP.pub.rk; if (rk === ansRk) return;
+  if (ansRk) MPR('ans/' + ansRk).off();
+  ansRk = rk; MP.ans = {};
+  MPR('ans/' + rk).on('value', s => { MP.ans = s.val() || {}; mpRender(); mpMaybeAutoClose(); });
+}
+
+/* ---------- Handy: beitreten ---------- */
+async function mpJoinForm(){
+  const me = await MPR('players/' + uid).once('value').catch(() => null);
+  if (me && me.exists()) return mpPlay();
+  const nm = (ACCT && ACCT.name) || ls.get('wbi-name', '');
+  $('#mpPh').innerHTML = `<p class="mpmuted">Spielraum <b>${esc(MP.code)}</b></p><h2>Mitspielen</h2><label for="mpName">Dein Name</label><input id="mpName" maxlength="20" value="${esc(nm)}" autocomplete="nickname"><button class="pri" id="mpJoin" style="width:100%;margin-top:12px">Mitspielen</button><p class="mpmuted" id="mpJErr"></p>
+    <p class="mpmuted">${ACCT ? 'Angemeldet – deine Ergebnisse werden gespeichert.' : 'Du spielst als Gast – Punkte werden nicht dauerhaft gespeichert.'}</p>`;
+}
+document.addEventListener('click', async e => {
+  if (e.target.id !== 'mpJoin') return;
+  const n = clean($('#mpName').value, 20); if (!n) { $('#mpJErr').textContent = 'Bitte einen Namen eingeben.'; return; }
+  e.target.disabled = true; ls.set('wbi-name', n);
+  try { await MPR('players/' + uid).set({n, t: TS}); mpPlay(); }
+  catch (x) { $('#mpJErr').textContent = 'Beitreten hat nicht geklappt (' + (x.code || x.message) + ').'; e.target.disabled = false; }
+});
+function mpPlay(){
+  ls.set('gn-join', MP.code);
+  MPR('pub').on('value', s => { MP.pub = s.val() || null; mpWatchMine(); mpRender(); });
+  MPR('players').on('value', s => { MP.players = s.val() || {}; mpRender(); });
+  MPR('sec/' + uid).on('value', s => { MP.sec = s.val(); mpRender(); });
+}
+var mineRk = null;
+function mpWatchMine(){
+  const rk = MP.pub && MP.pub.rk; if (!rk || rk === mineRk) return;
+  if (mineRk) MPR('ans/' + mineRk + '/' + uid).off();
+  mineRk = rk; MP.myAns = null;
+  MPR('ans/' + rk + '/' + uid).on('value', s => { MP.myAns = s.val(); mpRender(); });
+}
+async function mpSend(v){
+  if (!MP.pub || !MP.pub.open) return;
+  try { await MPR('ans/' + MP.pub.rk + '/' + uid).set({v, t: TS}); } catch (e) { const el = $('#mpErr'); if (el) el.textContent = 'Zu spät – die Runde ist schon zu.'; }
+}
+
+/* ---------- Timer ---------- */
+const left = () => MP.pub && MP.pub.t0 && MP.pub.dur ? Math.max(0, Math.ceil((MP.pub.t0 + MP.pub.dur * 1000 - now2()) / 1000)) : null;
+setInterval(() => {
+  if (!MP.pub) return;
+  const l = left();
+  for (const el of document.querySelectorAll('[data-left]')) { el.textContent = l == null ? '' : l + ' s'; el.classList.toggle('low', l != null && l <= 5); }
+  mpMaybeAutoClose();
+}, 250);
+function mpMaybeAutoClose(){
+  if (!isHost() || !MP.pub || !MP.pub.open) return;
+  const l = left(), ty = MP.pub.ty, n = plist().length, got = Object.keys(MP.ans || {}).length;
+  const allIn = n > 0 && got >= n && ['qd', 'herd', 'fam', 'imp'].includes(ty) && MP.pub.ph !== 'talk';
+  if ((l === 0 && MP.pub.dur) || allIn) mpAction('close');
+}
+
+/* ---------- Spielleitung: Aktionen ---------- */
+async function once(tag){ const r = await MPR('priv/done/' + tag).transaction(v => v ? undefined : true); return r.committed; }
+function addPts(map){ const sc = Object.assign({}, MP.pub.sc || {}), up = {}; for (const [u, d] of Object.entries(map)) { sc[u] = (sc[u] || 0) + d; up['sc/' + u] = sc[u]; } return up; }
+const shuf = a => shuffleArr(a.slice());
+function normAns(s){ return normA(s).replace(/^(der|die|das|ein|eine|einen|den)\s+/, '').replace(/[^a-z0-9]+/g, ''); }
+function groupAns(){
+  const g = {};
+  for (const [u, a] of Object.entries(MP.ans || {})) { const raw = String(a.v || '').trim(); const k = normAns(raw); if (!k) continue; (g[k] = g[k] || {k, label: raw, us: []}).us.push(u); }
+  const merge = (MP.priv && MP.priv.merge && MP.priv.merge[MP.pub.rk]) || {};
+  for (const [from, to] of Object.entries(merge)) if (g[from] && g[to] && from !== to) { g[to].us.push(...g[from].us); delete g[from]; }
+  return Object.values(g).sort((a, b) => b.us.length - a.us.length);
+}
+async function mpAction(act, arg){
+  const P = MP.pub, V = MP.priv || {}, cfg = V.cfg || {}, ty = P.ty, nextRk = 'r' + ((P.r || 0) + 1);
+  const loc = (o, up) => { for (const [k, v] of Object.entries(up)) { const ks = k.split('/'); let n = o; for (const x of ks.slice(0, -1)) { if (!n[x] || typeof n[x] !== 'object') n[x] = {}; n = n[x]; } n[ks[ks.length - 1]] = v; } };
+  const pub = up => { loc(MP.pub, up); return MPR('pub').update(up); }, priv = up => { MP.priv = MP.priv || {}; loc(MP.priv, up); return MPR('priv').update(up); };
+  if (act === 'start') {
+    if (!(await once('start'))) return;
+    const pl = plist();
+    if (ty === 'qd' || ty === 'jeop') await loadQuiz();
+    if (ty === 'qd') {
+      const [a, b] = String(cfg.diff || '1-5').split('-').map(Number), cats = cfg.cats || [];
+      let pool = QZ.filter(x => x.d >= a && x.d <= b && (!cats.length || cats.includes(x.cat)));
+      if (pool.length < cfg.rounds) pool = QZ.filter(x => !cats.length || cats.includes(x.cat));
+      const deck = shuf(pool).slice(0, cfg.rounds).map(x => { const o = shuf([x.a, ...x.w]); return {q: x.q, cat: x.cat, o, a: o.indexOf(x.a)}; });
+      await priv({deck}); return mpAction('qnext');
+    }
+    if (ty === 'jeop') {
+      const cats = (cfg.cats && cfg.cats.length ? cfg.cats : [...new Set(QZ.map(x => x.cat))]).filter(c => QZ.filter(x => x.cat === c).length >= 5);
+      const pick = shuf(cats).slice(0, cfg.cols || 5), used = new Set();
+      const board = pick.map(c => { const qs = QZ.filter(x => x.cat === c); return {c, qs: [1, 2, 3, 4, 5].map(d => { const cand = shuf(qs.filter(x => !used.has(x.q))).sort((x, y) => Math.abs(x.d - d) - Math.abs(y.d - d))[0]; used.add(cand.q); return {q: cand.q, a: cand.a}; })}; });
+      await priv({board}); return pub({ph: 'board', cols: board.map(b => b.c), used: {}, r: 0, rk: 'r0', open: false});
+    }
+    if (ty === 'fam') {
+      const tm = {}; pl.forEach((p, i) => tm[p.u] = i % 2);
+      const qs = shuf(await loadUmf()).slice(0, cfg.rounds);
+      await priv({qs}); await pub({tm, tn: ['Team Sonne', 'Team Mond'], ts: [0, 0]}); return mpAction('fsurvey');
+    }
+    if (ty === 'herd') { const qs = shuf(await loadUmf()).slice(0, cfg.rounds); await priv({qs}); return mpAction('hnext'); }
+    if (ty === 'imp') { await loadWoe(); return mpAction('inext'); }
+  }
+  /* Quizduell */
+  if (act === 'qnext') {
+    const i = P.ph === 'lobby' ? 0 : (P.i || 0) + 1, d = (V.deck || [])[i];
+    if (!d) return mpAction('end');
+    return pub({ph: 'q', i, n: V.deck.length, q: d.q, cat: d.cat, o: d.o, a: null, cnt: null, open: true, t0: TS, dur: cfg.time || 20, r: (P.r || 0) + 1, rk: nextRk, best: null});
+  }
+  if (act === 'close') {
+    if (!(await once('close-' + P.rk))) return;
+    if (ty === 'qd') {
+      const d = V.deck[P.i], cnt = [0, 0, 0, 0], right = [];
+      for (const [u, a] of Object.entries(MP.ans || {})) { const v = Number(a.v); if (v >= 0 && v < 4) cnt[v]++; if (v === d.a) right.push([u, a.t]); }
+      right.sort((x, y) => x[1] - y[1]); const m = {}; for (const [u] of right) m[u] = 2; if (right[0]) m[right[0][0]] += 1;
+      return pub(Object.assign({ph: 'qrev', open: false, a: d.a, cnt, best: right[0] ? right[0][0] : null}, addPts(m)));
+    }
+    if (ty === 'herd') return pub({ph: 'hgroup', open: false});
+    if (ty === 'fam') return pub({open: false, ph: 'fgroup'});
+    if (ty === 'imp') return mpAction('ireveal');
+    if (ty === 'jeop') return pub({open: false});
+  }
+  /* Herdentrieb */
+  if (act === 'hnext') {
+    const i = P.ph === 'lobby' ? 0 : (P.i || 0) + 1, q = (V.qs || [])[i];
+    if (!q) return mpAction('end');
+    return pub({ph: 'hask', i, n: V.qs.length, q, open: true, t0: TS, dur: cfg.time || 30, r: (P.r || 0) + 1, rk: nextRk, groups: null});
+  }
+  if (act === 'merge') { return priv({['merge/' + P.rk + '/' + arg[0]]: arg[1]}); }
+  if (act === 'hscore') {
+    if (!(await once('score-' + P.rk))) return;
+    const g = groupAns(), top = g[0], tie = g[1] && g[1].us.length === top.us.length, m = {};
+    if (top && !tie) for (const u of top.us) m[u] = 1;
+    return pub(Object.assign({ph: 'hrev', groups: g.slice(0, 12).map(x => ({l: x.label, n: x.us.length, us: x.us})), win: top && !tie ? top.label : ''}, addPts(m)));
+  }
+  /* Familien-Duell */
+  if (act === 'fsurvey') {
+    const i = P.ph === 'lobby' ? 0 : (P.i || 0) + 1, q = (V.qs || [])[i];
+    if (!q) return mpAction('end');
+    return pub({ph: 'fsurvey', i, n: V.qs.length, q, open: true, t0: TS, dur: cfg.time || 45, r: (P.r || 0) + 1, rk: nextRk, slots: null, shown: null, x: 0, turn: i % 2, pot: 0, steal: false});
+  }
+  if (act === 'fboard') {
+    if (!(await once('board-' + P.rk))) return;
+    const g = groupAns().slice(0, cfg.slots || 5).map(x => ({l: x.label, n: x.us.length}));
+    await priv({['fb/' + P.rk]: g});
+    return pub({ph: 'fduel', slots: g.length, shown: {}, x: 0, pot: 0, steal: false, dur: 0, t0: 0});
+  }
+  if (act === 'freveal') {
+    const b = (V.fb || {})[P.rk] || [], it = b[arg]; if (!it || (P.shown || {})[arg]) return;
+    const up = {['shown/' + arg]: it};
+    if (P.ph === 'fduel' && !P.steal) up.pot = (P.pot || 0) + it.n;
+    if (P.steal) { const ts = (P.ts || [0, 0]).slice(), t = 1 - P.turn; ts[t] += (P.pot || 0) + it.n; Object.assign(up, {ts, ph: 'fend', pot: 0, steal: false, won: t}); }
+    else if (Object.keys(P.shown || {}).length + 1 >= b.length) { const ts = (P.ts || [0, 0]).slice(); ts[P.turn] += (P.pot || 0) + it.n; Object.assign(up, {ts, ph: 'fend', pot: 0, won: P.turn}); }
+    return pub(up);
+  }
+  if (act === 'fwrong') {
+    if (P.steal) { const ts = (P.ts || [0, 0]).slice(); ts[P.turn] += P.pot || 0; return pub({ts, ph: 'fend', pot: 0, steal: false, won: P.turn, x: 3}); }
+    const x = (P.x || 0) + 1; return pub({x, steal: x >= 3});
+  }
+  if (act === 'fall') { const b = (V.fb || {})[P.rk] || [], up = {}; b.forEach((it, k) => up['shown/' + k] = it); if (P.ph === 'fduel') { const ts = (P.ts || [0, 0]).slice(); ts[P.turn] += P.pot || 0; Object.assign(up, {ts, ph: 'fend', pot: 0, won: P.turn}); } return pub(up); }
+  if (act === 'fturn') return pub({turn: 1 - (P.turn || 0)});
+  /* Impostor */
+  if (act === 'inext') {
+    await loadWoe(); const i = P.ph === 'lobby' ? 0 : (P.i || 0) + 1, pl = plist();
+    if (i >= (cfg.rounds || 5)) return mpAction('end');
+    if (pl.length < 3) { alert('Für Impostor braucht ihr mindestens 3 Mitspieler.'); return; }
+    const cats = cfg.cats || [], pool = WOE.filter(x => !cats.length || cats.includes(x.c)), w = pool[rnd(pool.length)], imp = pl[rnd(pl.length)].u;
+    const sec = {}; for (const p of pl) sec[p.u] = p.u === imp ? {imp: true, c: w.c, r: i} : {w: w.w, c: w.c, r: i};
+    await MPR('sec').set(sec); await priv({['imp/' + i]: {imp, w: w.w}});
+    return pub({ph: 'talk', i, n: cfg.rounds || 5, c: w.c, open: false, t0: TS, dur: cfg.time || 120, r: (P.r || 0) + 1, rk: nextRk, res: null, start: pl[rnd(pl.length)].u});
+  }
+  if (act === 'ivote') return pub({ph: 'vote', open: true, t0: TS, dur: 45});
+  if (act === 'ireveal') {
+    if (!(await once('rev-' + P.rk))) return;
+    const info = (V.imp || {})[P.i], cnt = {};
+    for (const a of Object.values(MP.ans || {})) cnt[a.v] = (cnt[a.v] || 0) + 1;
+    const max = Math.max(0, ...Object.values(cnt)), tops = Object.keys(cnt).filter(k => cnt[k] === max), caught = max > 0 && tops.length === 1 && tops[0] === info.imp, m = {};
+    if (caught) { for (const p of plist()) if (p.u !== info.imp) m[p.u] = 1; } else m[info.imp] = 3;
+    return pub(Object.assign({ph: 'irev', open: false, res: {imp: info.imp, w: info.w, cnt, caught}}, addPts(m)));
+  }
+  /* Jeopardy */
+  if (act === 'jpick') {
+    const [c, k] = arg, it = V.board[c].qs[k];
+    return pub({ph: 'jq', jc: c, jk: k, q: it.q, v: (k + 1) * 100, cat: V.board[c].c, open: true, locked: {}, ja: null, r: (P.r || 0) + 1, rk: nextRk, t0: TS, dur: 0, jt: null});
+  }
+  if (act === 'jjudge') {
+    const u = arg[0], ok = arg[1];
+    if (!(await once('j-' + P.rk + '-' + u))) return;
+    if (ok) return pub(Object.assign({ph: 'jrev', open: false, ja: V.board[P.jc].qs[P.jk].a, jw: u, ['used/' + P.jc + '_' + P.jk]: true}, addPts({[u]: P.v})));
+    return pub(Object.assign({['locked/' + u]: true}, cfg.minus ? addPts({[u]: -P.v}) : {}));
+  }
+  if (act === 'jsolve') return pub({ph: 'jrev', open: false, ja: V.board[P.jc].qs[P.jk].a, jw: null, ['used/' + P.jc + '_' + P.jk]: true});
+  if (act === 'jboard') { const n = Object.keys(P.used || {}).length, tot = (V.board || []).length * 5; return n >= tot ? mpAction('end') : pub({ph: 'board', open: false}); }
+  /* allgemein */
+  if (act === 'adj') return pub(addPts({[arg[0]]: arg[1]}));
+  if (act === 'end') return pub({ph: 'end', open: false, dur: 0});
+  if (act === 'kick') { await MPR('players/' + arg).remove(); return; }
+}
+
+/* ---------- Anzeige ---------- */
+function scoreHtml(limit){
+  const P = MP.pub; if (!P) return '';
+  if (P.ty === 'fam' && P.ts) return `<div class="mpteams">${[0, 1].map(t => `<div class="t${t}${P.turn === t && /fduel|fsurvey/.test(P.ph) ? ' on' : ''}"><span>${esc(P.tn[t])}</span><b>${P.ts[t]}</b></div>`).join('')}</div>`;
+  const sc = P.sc || {}, rows = plist().map(p => ({u: p.u, n: p.n, s: sc[p.u] || 0})).sort((a, b) => b.s - a.s).slice(0, limit || 12);
+  if (!rows.length) return '';
+  return `<ol class="mprank">${rows.map((r, i) => `<li${i === 0 && r.s > 0 ? ' class="top"' : ''}><span>${esc(r.n)}</span><b>${r.s}</b></li>`).join('')}</ol>`;
+}
+function joinUrl(){ return base + '?spiel=' + MP.code; }
+function qrInto(el, url, size){ if (!el) return; el.innerHTML = ''; try { new QRCode(el, {text: url, width: size, height: size, colorDark: '#0d1017', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M}); } catch (e) { el.textContent = url; } }
+function stageHtml(){
+  const P = MP.pub, g = GN_GAMES[P.g] || {}, ty = P.ty, ans = Object.keys(MP.ans || {}).length, np = plist().length;
+  const timer = '<span class="ptimer" data-left></span>';
+  const count = isHost() && P.open ? `<p class="psub">${ans} von ${np} haben geantwortet</p>` : '';
+  if (P.ph === 'lobby') return `<div class="mplobby"><div><p class="psub">Mitspielen: QR-Code scannen oder</p><div class="pq" style="font-size:clamp(1.2rem,2.6vw,2rem)">${esc(base.replace(/^https?:\/\//, ''))}</div><p class="psub">Code eingeben: <b class="mpcode">${esc(MP.code)}</b></p><div class="mpqr" id="mpQr"></div></div>
+    <div><p class="psub">${np} ${np === 1 ? 'Person ist' : 'Personen sind'} dabei</p><div class="mpchips">${plist().map(p => `<span>${esc(p.n)}${isHost() ? ` <button class="mpx" data-kick="${esc(p.u)}" aria-label="${esc(p.n)} entfernen">✕</button>` : ''}</span>`).join('') || '<span class="mpmuted">Noch niemand – scannt den QR-Code!</span>'}</div></div></div>`;
+  if (P.ph === 'end') { const rows = plist().map(p => ({n: p.n, s: (P.ty === 'fam' && P.ts ? P.ts[(P.tm || {})[p.u] || 0] : (P.sc || {})[p.u] || 0)})).sort((a, b) => b.s - a.s);
+    const title = P.ty === 'fam' && P.ts ? (P.ts[0] === P.ts[1] ? 'Unentschieden!' : esc(P.tn[P.ts[0] > P.ts[1] ? 0 : 1]) + ' gewinnt!') : rows[0] ? esc(rows[0].n) + ' gewinnt!' : 'Spiel beendet';
+    return `<div class="pq">${title}</div><div class="pfin">${rows.slice(0, 10).map((r, i) => `<div style="--tc:var(--c)"><span>${i + 1}. ${esc(r.n)}</span><span>${r.s}</span></div>`).join('')}</div>`; }
+  if (ty === 'qd') {
+    const rev = P.ph === 'qrev', tot = (P.cnt || []).reduce((a, b) => a + b, 0) || 1;
+    return `<p class="psub">${esc(P.cat)} · Frage ${P.i + 1} / ${P.n} ${rev ? '' : timer}</p><div class="pq">${esc(P.q)}</div>
+      <div class="mpopts">${(P.o || []).map((o, k) => `<div class="o${k}${rev ? (k === P.a ? ' right' : ' wrong') : ''}"><i>${'ABCD'[k]}</i><span>${esc(o)}</span>${rev ? `<em style="width:${Math.round((P.cnt[k] || 0) / tot * 100)}%"></em><b>${P.cnt[k] || 0}</b>` : ''}</div>`).join('')}</div>
+      ${rev && P.best ? `<p class="psub">Am schnellsten richtig: <b>${esc(pname(P.best))}</b> (+1)</p>` : count}`;
+  }
+  if (ty === 'herd') {
+    if (P.ph === 'hask') return `<p class="psub">Herdentrieb · Runde ${P.i + 1} / ${P.n} ${timer}</p><div class="pq">${esc(P.q)}</div><p class="psub">Antwortet so wie die meisten!</p>${count}`;
+    if (P.ph === 'hgroup') return `<p class="psub">Herdentrieb · Runde ${P.i + 1} / ${P.n}</p><div class="pq">${esc(P.q)}</div><p class="psub">Die Spielleitung sortiert die Antworten …</p>`;
+    return `<p class="psub">${esc(P.q)}</p><div class="pq">${P.win ? 'Die Herde sagt: ' + esc(P.win) : 'Unentschieden – keine Punkte'}</div><div class="pres">${(P.groups || []).map((x, k) => `<div class="${k === 0 && P.win ? 'win' : ''}" style="--tc:var(--c)"><span>${esc(x.l)}</span><span>${x.n} · ${esc((x.us || []).map(pname).join(', '))}</span></div>`).join('')}</div>`;
+  }
+  if (ty === 'fam') {
+    if (P.ph === 'fsurvey') return `<p class="psub">Familien-Duell · Runde ${P.i + 1} / ${P.n} · Umfrage ${timer}</p><div class="pq">${esc(P.q)}</div><p class="psub">Alle tippen ihre Antwort ins Handy.</p>${count}`;
+    if (P.ph === 'fgroup') return `<p class="psub">Familien-Duell · Runde ${P.i + 1} / ${P.n}</p><div class="pq">${esc(P.q)}</div><p class="psub">Die Umfrage wird ausgewertet …</p>`;
+    const sh = P.shown || {};
+    return `<p class="psub">Familien-Duell · Runde ${P.i + 1} / ${P.n}${P.ph === 'fduel' ? ` · am Zug: <b>${esc(P.tn[P.steal ? 1 - P.turn : P.turn])}</b>${P.steal ? ' (darf klauen!)' : ''}` : ''}</p><div class="pq" style="font-size:clamp(1.3rem,3vw,2.4rem)">${esc(P.q)}</div>
+      <div class="mpboard">${[...Array(P.slots || 0)].map((_, k) => sh[k] ? `<div class="on"><i>${k + 1}</i><span>${esc(sh[k].l)}</span><b>${sh[k].n}</b></div>` : `<div><i>${k + 1}</i><span></span><b></b></div>`).join('')}</div>
+      <div class="mpx3">${[0, 1, 2].map(k => `<span class="${k < (P.x || 0) ? 'on' : ''}">✕</span>`).join('')}</div>${P.ph === 'fduel' ? `<p class="psub">Im Topf: ${P.pot || 0}</p>` : `<p class="psub">${esc(P.tn[P.won] || '')} bekommt die Punkte.</p>`}`;
+  }
+  if (ty === 'imp') {
+    if (P.ph === 'talk') return `<p class="psub">Impostor · Runde ${P.i + 1} / ${P.n} ${timer}</p><div class="pq">Kategorie: ${esc(P.c)}</div><p class="psub">Schaut geheim aufs Handy. Reihum sagt jede Person ein Wort dazu – <b>${esc(pname(P.start))}</b> fängt an.</p>`;
+    if (P.ph === 'vote') return `<p class="psub">Impostor · Runde ${P.i + 1} / ${P.n} ${timer}</p><div class="pq">Wer ist der Impostor?</div><p class="psub">Stimmt am Handy ab.</p>${count}`;
+    const r = P.res || {};
+    return `<p class="psub">Das Wort war</p><div class="psol">${esc(r.w)}</div><div class="pq" style="font-size:clamp(1.3rem,3vw,2.4rem)">${esc(pname(r.imp))} war der Impostor – ${r.caught ? 'erwischt! Alle anderen +1' : 'entkommen! +3'}</div>
+      <div class="pres">${Object.entries(r.cnt || {}).sort((a, b) => b[1] - a[1]).map(([u, n]) => `<div style="--tc:var(--c)"><span>${esc(pname(u))}</span><span>${n} ${n === 1 ? 'Stimme' : 'Stimmen'}</span></div>`).join('')}</div>`;
+  }
+  if (ty === 'jeop') {
+    if (P.ph === 'board') return `<div class="jboard" style="--n:${(P.cols || []).length}">${(P.cols || []).map(c => `<div class="jh">${esc(c)}</div>`).join('')}${[0, 1, 2, 3, 4].map(k => (P.cols || []).map((_, c) => { const used = (P.used || {})[c + '_' + k]; return `<button class="jc" ${used || !isHost() ? 'disabled' : ''} data-jp="${c},${k}">${used ? '' : (k + 1) * 100}</button>`; }).join('')).join('')}</div>`;
+    const buz = Object.entries(MP.ans || {}).filter(([u]) => !(P.locked || {})[u]).sort((a, b) => a[1].t - b[1].t);
+    const first = buz[0] ? buz[0][0] : null;
+    return `<p class="psub">${esc(P.cat)} · ${P.v} Punkte</p><div class="pq">${esc(P.q)}</div>${P.ph === 'jrev' ? `<div class="psol">${esc(P.ja)}</div>${P.jw ? `<p class="psub">${esc(pname(P.jw))} +${P.v}</p>` : ''}` : (first && isHost() ? `<p class="psub">Zuerst gebuzzert: <b>${esc(pname(first))}</b></p>` : '<p class="psub">Buzzern am Handy!</p>')}`;
+  }
+  return '';
+}
+function ctlHtml(){
+  const P = MP.pub, V = MP.priv || {}, ty = P.ty, B = (id, l, cls) => `<button ${cls ? `class="${cls}"` : ''} data-act="${id}">${l}</button>`;
+  let sol = '', btn = '';
+  if (P.ph === 'lobby') btn = B('start', 'Spiel starten', 'pri') + `<button data-ctlqr>Spielleitung aufs Handy</button>`;
+  else if (P.ph === 'end') btn = `<button data-again>Nochmal</button><button class="pri" data-leave>Zur Übersicht</button>`;
+  else if (ty === 'qd') { if (P.ph === 'q') { sol = 'Lösung: ' + esc(P.o[V.deck[P.i].a]); btn = B('close', 'Auflösen', 'pri'); } else btn = B('qnext', P.i + 1 < P.n ? 'Nächste Frage ›' : 'Zum Ergebnis ›', 'pri'); }
+  else if (ty === 'herd') {
+    if (P.ph === 'hask') btn = B('close', 'Antworten schließen', 'pri');
+    else if (P.ph === 'hgroup') { btn = mergeHtml() + B('hscore', 'Auswerten', 'pri'); }
+    else btn = B('hnext', P.i + 1 < P.n ? 'Nächste Runde ›' : 'Zum Ergebnis ›', 'pri');
+  }
+  else if (ty === 'fam') {
+    if (P.ph === 'fsurvey') btn = B('close', 'Umfrage beenden', 'pri');
+    else if (P.ph === 'fgroup') btn = mergeHtml() + B('fboard', 'Tafel aufbauen', 'pri');
+    else if (P.ph === 'fduel') { const b = (V.fb || {})[P.rk] || [], sh = P.shown || {};
+      btn = `<div class="mpfam">${b.map((it, k) => `<button data-act="freveal" data-arg="${k}" ${sh[k] ? 'disabled' : ''}>${k + 1}. ${esc(it.l)} (${it.n})</button>`).join('')}</div>` + B('fwrong', P.steal ? 'Klau daneben' : 'Falsch ✕', '') + B('fall', 'Alle aufdecken') + (P.x ? '' : B('fturn', 'Anderes Team beginnt')); }
+    else btn = B('fsurvey', P.i + 1 < P.n ? 'Nächste Runde ›' : 'Zum Ergebnis ›', 'pri');
+  }
+  else if (ty === 'imp') {
+    if (P.ph === 'talk') { const inf = (V.imp || {})[P.i] || {}; sol = `Wort: ${esc(inf.w || '')} · Impostor: ${esc(pname(inf.imp))}`; btn = B('ivote', 'Zur Abstimmung', 'pri'); }
+    else if (P.ph === 'vote') btn = B('close', 'Abstimmung beenden', 'pri');
+    else btn = `<button data-act="adj" data-arg="${esc((P.res || {}).imp)},2">Impostor hat das Wort erraten (+2)</button>` + B('inext', P.i + 1 < P.n ? 'Nächste Runde ›' : 'Zum Ergebnis ›', 'pri');
+  }
+  else if (ty === 'jeop') {
+    if (P.ph === 'board') { btn = '<span class="lbl">Feld auf der Tafel antippen</span>' + B('end', 'Spiel beenden'); if (MP.role === 'ctl') btn = `<div class="jboard small" style="--n:${P.cols.length}">${[0, 1, 2, 3, 4].map(k => P.cols.map((_, c) => `<button class="jc" ${(P.used || {})[c + '_' + k] ? 'disabled' : ''} data-jp="${c},${k}">${(k + 1) * 100}</button>`).join('')).join('')}</div>`; }
+    else if (P.ph === 'jq') { sol = 'Lösung: ' + esc(V.board[P.jc].qs[P.jk].a);
+      const buz = Object.entries(MP.ans || {}).filter(([u]) => !(P.locked || {})[u]).sort((a, b) => a[1].t - b[1].t), f = buz[0] && buz[0][0];
+      btn = (f ? `<span class="lbl">${esc(pname(f))}:</span><button class="pri" data-act="jjudge" data-arg="${esc(f)},1">Richtig</button><button data-act="jjudge" data-arg="${esc(f)},0">Falsch</button>` : '<span class="lbl">Warte auf Buzzer …</span>') + B('jsolve', 'Auflösen'); }
+    else btn = B('jboard', 'Zur Tafel ›', 'pri');
+  }
+  const corr = P.ph !== 'lobby' && ty !== 'fam' ? `<details class="mpcorr"><summary>Punkte korrigieren</summary>${plist().map(p => `<span>${esc(p.n)} <b>${(P.sc || {})[p.u] || 0}</b> <button data-act="adj" data-arg="${esc(p.u)},-1">−1</button><button data-act="adj" data-arg="${esc(p.u)},1">+1</button></span>`).join('')}</details>` : '';
+  return (showSol() && sol ? `<div class="mpsol">${sol}</div>` : (sol ? `<button class="ghost" data-peek>Lösung kurz zeigen</button>` : '')) + `<div class="pCtl">${btn}</div>` + corr;
+}
+function mergeHtml(){
+  const g = groupAns(); if (!g.length) return '<span class="lbl">Keine Antworten</span>';
+  return `<div class="mpgroups"><p class="mpmuted">Gleiche Antworten zusammenfassen: erst eine Antwort antippen, dann die, zu der sie gehört.</p>${g.map(x => `<button data-merge="${esc(x.k)}" class="${mergeSel === x.k ? 'sel' : ''}">${esc(x.label)} <b>${x.us.length}</b></button>`).join('')}</div>`;
+}
+var mergeSel = null, peekT = null;
+function mpRender(){
+  if (MP.role === 'player') return phoneRender();
+  const P = MP.pub; if (!P || $('#mp').hidden) return;
+  const g = GN_GAMES[P.g] || {};
+  $('#mp').style.setProperty('--c', g.col || '#557e76');
+  $('#mpCat').textContent = g.cat || ''; $('#mpTitle').textContent = g.name || '';
+  $('#mpCode').textContent = P.ph === 'lobby' ? '' : 'Code ' + MP.code;
+  const st = stageHtml();
+  if (MP.role !== 'ctl' || P.ph === 'lobby' || P.ty === 'jeop' && P.ph === 'board') { if ($('#mpStage').dataset.sig !== st) { $('#mpStage').innerHTML = st; $('#mpStage').dataset.sig = st; if (P.ph === 'lobby') qrInto($('#mpQr'), joinUrl(), 240); } }
+  else { $('#mpStage').innerHTML = `<div class="pq" style="font-size:1.3rem">${esc(P.q || P.c || '')}</div>`; $('#mpStage').dataset.sig = ''; }
+  $('#mpScore').innerHTML = P.ph === 'lobby' ? '' : scoreHtml(MP.role === 'ctl' ? 30 : 10);
+  $('#mpCtl').innerHTML = isHost() ? ctlHtml() : '';
+}
+document.addEventListener('click', e => {
+  if ($('#mp').hidden || !MP.pub) return;
+  const a = e.target.closest('[data-act]'), jp = e.target.closest('[data-jp]'), mg = e.target.closest('[data-merge]'), kick = e.target.closest('[data-kick]');
+  if (a && isHost()) { const arg = a.dataset.arg; let v = arg; if (arg && arg.includes(',')) { const [x, y] = arg.split(','); v = [x, Number(y)]; } else if (arg != null && /^\d+$/.test(arg)) v = Number(arg);
+    if (a.dataset.act === 'jjudge') v = [arg.split(',')[0], arg.split(',')[1] === '1'];
+    if (a.dataset.act === 'start' && plist().length < (MP_MIN[MP.pub.ty] || 1)) { alert(`Dafür braucht ihr mindestens ${MP_MIN[MP.pub.ty]} Mitspieler.`); return; }
+    a.disabled = true; mpAction(a.dataset.act, v).catch(x => alert('Fehler: ' + (x.message || x))); return; }
+  if (jp && isHost()) { const [c, k] = jp.dataset.jp.split(',').map(Number); mpAction('jpick', [c, k]); return; }
+  if (mg && isHost()) { const k = mg.dataset.merge; if (!mergeSel) mergeSel = k; else { if (mergeSel !== k) mpAction('merge', [mergeSel, k]); mergeSel = null; } mpRender(); return; }
+  if (kick && isHost() && confirm('Diese Person aus dem Raum entfernen?')) { mpAction('kick', kick.dataset.kick); return; }
+  if (e.target.closest('[data-peek]')) { const s = e.target.closest('[data-peek]'); const P = MP.pub, V = MP.priv || {};
+    const sol = P.ty === 'qd' ? P.o[V.deck[P.i].a] : P.ty === 'jeop' ? V.board[P.jc].qs[P.jk].a : ((V.imp || {})[P.i] || {}).w; s.textContent = sol; clearTimeout(peekT); peekT = setTimeout(mpRender, 2500); return; }
+  if (e.target.closest('[data-ctlqr]')) { $('#mpOverlay').hidden = false; qrInto($('#mpOvQr'), base + '?leitung=' + MP.code + '&k=' + MP.key, 260); $('#mpOvUrl').textContent = 'Öffnet die Spielleitung mit Lösungen – nur für dich!'; return; }
+  if (e.target.closest('[data-leave]') || e.target.id === 'mpExit') { if (e.target.id === 'mpExit' && MP.pub.ph !== 'end' && !confirm('Spielraum verlassen? Über denselben Link kommst du wieder rein.')) return; location.href = base; return; }
+  if (e.target.closest('[data-again]')) { const nr = MP.pub.g; location.href = base + '?neu=' + nr; return; }
+  if (e.target.id === 'mpFull') { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+  if (e.target.id === 'mpOvClose') $('#mpOverlay').hidden = true;
+});
+
+/* ---------- Handy-Ansicht ---------- */
+function phoneRender(){
+  const P = MP.pub, el = $('#mpPh'); if (!P || !el) return;
+  const me = MP.players[uid]; const g = GN_GAMES[P.g] || {};
+  $('#mpPhone').style.setProperty('--c', g.col || '#557e76');
+  if (!me) { el.innerHTML = '<p>Du bist nicht (mehr) im Raum.</p><button class="pri" id="mpRe">Wieder beitreten</button>'; return; }
+  const sc = P.ty === 'fam' && P.ts ? P.ts[(P.tm || {})[uid] || 0] : (P.sc || {})[uid] || 0;
+  const head = `<div class="mphead"><span>${esc(g.name || '')}</span><span>${esc(me.n)} · <b>${sc}</b> Pkt.</span></div>`;
+  const mine = MP.myAns, timer = '<span class="ptimer" data-left></span>';
+  let body = '';
+  if (P.ph === 'lobby') body = `<div class="mpbig">👋</div><p>Du bist dabei, <b>${esc(me.n)}</b>!</p><p class="mpmuted">Gleich geht’s los – schau auf den großen Bildschirm.</p>`;
+  else if (P.ph === 'end') { body = `<div class="mpbig">🏁</div><p>Spiel vorbei! Du hast <b>${sc}</b> Punkte.</p>`; saveMpStats(sc); }
+  else if (P.ty === 'qd') {
+    if (P.ph === 'q') body = `<p class="mpmuted">Frage ${P.i + 1} / ${P.n} ${timer}</p><p class="mpq">${esc(P.q)}</p><div class="mpbtns">${P.o.map((o, k) => `<button class="o${k}${mine && Number(mine.v) === k ? ' sel' : ''}" data-pick="${k}" ${mine ? 'disabled' : ''}><i>${'ABCD'[k]}</i>${esc(o)}</button>`).join('')}</div>${mine ? '<p class="mpmuted">Antwort gespeichert.</p>' : ''}`;
+    else { const ok = mine && Number(mine.v) === P.a; body = `<div class="mpbig">${mine ? (ok ? '✅' : '❌') : '⌛'}</div><p>${mine ? (ok ? 'Richtig!' + (P.best === uid ? ' Und am schnellsten (+1)!' : '') : 'Leider falsch.') : 'Keine Antwort.'}</p><p class="mpmuted">Richtig war: ${esc(P.o[P.a])}</p>`; }
+  }
+  else if (P.ty === 'herd' || (P.ty === 'fam' && P.ph === 'fsurvey')) {
+    if (P.open) body = `<p class="mpmuted">${P.ty === 'fam' ? 'Umfrage' : 'Herdentrieb'} ${timer}</p><p class="mpq">${esc(P.q)}</p><input id="mpTxt" maxlength="40" placeholder="Deine Antwort" value="${esc(mine ? mine.v : '')}" autocomplete="off"><button class="pri" id="mpSendTxt" style="width:100%;margin-top:10px">${mine ? 'Antwort ändern' : 'Abschicken'}</button>${mine ? `<p class="mpmuted">Gespeichert: „${esc(mine.v)}“</p>` : ''}`;
+    else if (P.ph === 'hrev') { const grp = (P.groups || []).find(x => (x.us || []).includes(uid)); body = `<div class="mpbig">${grp && P.win && grp.l === P.win ? '🐑' : '🙃'}</div><p>${grp && P.win && grp.l === P.win ? 'Du bist mit der Herde gelaufen: +1' : 'Diesmal nicht bei der Herde.'}</p>`; }
+    else body = '<p class="mpmuted">Schau auf den Bildschirm.</p>';
+  }
+  else if (P.ty === 'fam') { const t = (P.tm || {})[uid] || 0; body = `<div class="mpbig">${t ? '🌙' : '☀️'}</div><p>Du bist in <b>${esc((P.tn || [])[t] || '')}</b>.</p><p class="mpmuted">Ratet laut die häufigsten Antworten – die Spielleitung deckt auf.</p>`; }
+  else if (P.ty === 'imp') {
+    const s = MP.sec && MP.sec.r === P.i ? MP.sec : null;
+    if (P.ph === 'talk') body = s ? `<p class="mpmuted">Runde ${P.i + 1} / ${P.n} ${timer}</p><button class="mpcard" id="mpCard"><span class="hidden">Tippen zum Aufdecken</span><span class="shown">${s.imp ? `Du bist der <b>Impostor</b>!<small>Kategorie: ${esc(s.c)} – tu so, als kennst du das Wort.</small>` : `Dein Wort:<b>${esc(s.w)}</b><small>Kategorie: ${esc(s.c)}</small>`}</span></button><p class="mpmuted">${esc(pname(P.start))} fängt an.</p>` : '<p class="mpmuted">Du bist in dieser Runde nicht dabei.</p>';
+    else if (P.ph === 'vote') body = `<p class="mpmuted">Wer ist der Impostor? ${timer}</p><div class="mpbtns one">${plist().filter(p => p.u !== uid).map(p => `<button data-vote="${esc(p.u)}" class="${mine && mine.v === p.u ? 'sel' : ''}">${esc(p.n)}</button>`).join('')}</div>${mine ? '<p class="mpmuted">Stimme abgegeben – du kannst sie noch ändern.</p>' : ''}`;
+    else { const r = P.res || {}; body = `<div class="mpbig">${r.imp === uid ? (r.caught ? '😬' : '😎') : (r.caught ? '🎉' : '🫣')}</div><p>${esc(pname(r.imp))} war der Impostor. Wort: <b>${esc(r.w)}</b></p>`; }
+  }
+  else if (P.ty === 'jeop') {
+    if (P.ph === 'jq') { const locked = (P.locked || {})[uid]; body = `<p class="mpmuted">${esc(P.cat)} · ${P.v}</p><p class="mpq">${esc(P.q)}</p>${locked ? '<p>Du hast schon geantwortet.</p>' : `<button class="buzz${mine ? ' me' : ''}" data-buzz ${mine ? 'disabled' : ''}>${mine ? 'Gebuzzert!' : 'BUZZ'}</button>`}`; }
+    else if (P.ph === 'jrev') body = `<p class="mpq">${esc(P.q)}</p><p>Lösung: <b>${esc(P.ja)}</b></p>`;
+    else body = '<div class="mpbig">📋</div><p class="mpmuted">Die Spielleitung wählt ein Feld …</p>';
+  }
+  const sig = head + body;
+  if (el.dataset.sig === sig) return;
+  const keepTxt = $('#mpTxt') && document.activeElement === $('#mpTxt') ? $('#mpTxt').value : null;
+  el.innerHTML = sig + '<p class="mpmuted" id="mpErr"></p>'; el.dataset.sig = sig;
+  if (keepTxt != null && $('#mpTxt')) { $('#mpTxt').value = keepTxt; $('#mpTxt').focus(); }
+}
+var statSaved = '';
+function saveMpStats(pts){
+  if (!ACCT || !MP.pub) return; const k = MP.code + '-' + (MP.pub.r || 0); if (statSaved === k) return; statSaved = k;
+  const P = MP.pub, all = plist().map(p => P.ty === 'fam' && P.ts ? P.ts[(P.tm || {})[p.u] || 0] : (P.sc || {})[p.u] || 0);
+  const place = all.filter(s => s > pts).length + 1;
+  db.ref('users/' + uid + '/games/' + MP.code + '-' + Date.now().toString(36)).set({t: TS, pts, place, n: all.length, game: P.g}).catch(() => {});
+}
+document.addEventListener('click', e => {
+  if ($('#mpPhone').hidden || !MP.pub) return;
+  const pk = e.target.closest('[data-pick]'), vt = e.target.closest('[data-vote]');
+  if (pk) { pk.disabled = true; mpSend(Number(pk.dataset.pick)); }
+  else if (vt) mpSend(vt.dataset.vote);
+  else if (e.target.closest('[data-buzz]')) { if (navigator.vibrate) navigator.vibrate(60); mpSend('b'); }
+  else if (e.target.id === 'mpSendTxt') { const v = clean($('#mpTxt').value, 40); if (v) mpSend(v); }
+  else if (e.target.closest('#mpCard')) e.target.closest('#mpCard').classList.toggle('open');
+  else if (e.target.id === 'mpRe') mpJoinForm();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'mpTxt') { e.preventDefault(); $('#mpSendTxt').click(); } });
+
+/* ---------- Beitreten mit Code (Übersicht) ---------- */
+document.addEventListener('click', async e => {
+  if (e.target.id !== 'joinCodeGo') return;
+  const c = String($('#joinCodeIn').value || '').toLowerCase().replace(/[^a-z0-9]/g, ''); if (!c) return;
+  let gn = false; try { gn = (await db.ref('gn/' + c + '/pub/ph').once('value')).exists(); } catch (x) {}
+  location.href = base + (gn ? '?spiel=' : '?raum=') + c;
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'joinCodeIn') $('#joinCodeGo').click(); });
+renderCatalog();
 }
 </script>
 </body>
