@@ -515,3 +515,96 @@ Der Kühlschrank fing an zu sprechen.
 Auf dem Dachboden fand ich eine alte Schatzkarte.
 Mitten in der Nacht klingelte es an der Tür.
 Der Weihnachtsmann hatte dieses Jahr ein großes Problem.
+
+[silhouette]
+🐘 | Elefant
+🦒 | Giraffe
+🐪 | Kamel
+🐇 | Hase
+🦘 | Känguru
+🐢 | Schildkröte
+🦀 | Krebs
+🐙 | Krake
+🦋 | Schmetterling
+🐌 | Schnecke
+🦔 | Igel
+🐿️ | Eichhörnchen
+🦩 | Flamingo
+🦉 | Eule
+🐧 | Pinguin
+🦢 | Schwan
+🐓 | Hahn
+🦕 | Dinosaurier
+🐊 | Krokodil
+🦈 | Hai
+🐳 | Wal
+🦆 | Ente
+🐄 | Kuh
+🐖 | Schwein
+🐑 | Schaf
+🐎 | Pferd
+🦌 | Hirsch
+🦍 | Gorilla
+🐝 | Biene
+🐞 | Marienkäfer
+🕷️ | Spinne
+🦜 | Papagei
+🐬 | Delfin
+🐈 | Katze
+🐕 | Hund
+🦊 | Fuchs
+🎸 | Gitarre
+🎺 | Trompete
+🚲 | Fahrrad
+✈️ | Flugzeug
+🚁 | Hubschrauber
+⛵ | Segelboot
+🚂 | Lokomotive
+🏰 | Burg
+⛪ | Kirche
+🗽 | Freiheitsstatue
+🍐 | Birne
+🍌 | Banane
+🍄 | Pilz
+🌵 | Kaktus
+🌴 | Palme
+☂️ | Regenschirm
+🔑 | Schlüssel
+✂️ | Schere
+🪑 | Stuhl
+🎩 | Zylinder
+👠 | Stöckelschuh
+
+[karaoke]
+Warum Socken immer einzeln verschwinden
+Die geheime Wirtschaftsmacht der Gartenzwerge
+Fünf Gründe, warum Montage eigentlich toll sind
+Das Liebesleben der Weinbergschnecke
+Strategien für den perfekten Spieleabend
+Die Zukunft der Kaffeemaschine im Jahr 2080
+Wie man einen Igel zum Bürgermeister macht
+Risiken und Nebenwirkungen von Gummibärchen
+Neue Erkenntnisse zur Kommunikation von Kühen
+Der unterschätzte Einfluss von Regenschirmen auf die Weltgeschichte
+Warum Katzen eigentlich die Welt regieren
+Quartalszahlen des Weihnachtsmanns
+Die Kunst des Mittagsschlafs
+Effizientes Zeltaufbauen bei Sturm
+Der große Vergleich: Brezel gegen Croissant
+Was Tauben über uns denken
+Projektbericht: Die Mission zum Mond aus Käse
+Wie man Pflanzen richtig motiviert
+Das Geheimnis der perfekten Pfannkuchen-Wende
+Handlungsempfehlungen für den Umgang mit Wespen
+Die Geschichte des Kugelschreibers in fünf Akten
+Warum der Kühlschrank nachts leuchtet
+Leitfaden für den sicheren Umgang mit Konfetti
+Neue Trends in der Gartenzwerg-Mode
+Die Physik des Kuchen-Teilens
+
+[detektiv]
+Der verschwundene Kuchen | Beim Gemeindefest verschwindet zwischen 14:00 und 14:30 Uhr der große Schokoladenkuchen aus der Küche des Gemeindehauses. | Herr Brandt, der Küster;Frau Yilmaz, die Chorleiterin;Lukas, ein Konfirmand | Der Kuchen war ein Schokoladenkuchen.;Lukas ist gegen Schokolade allergisch und isst nie welche.;Frau Yilmaz hat von 13:30 bis 15:00 Uhr mit 20 Sängern in der Kirche geprobt.;Nur der Küster hat einen Schlüssel zur Küche.;Auf der Treppe zum Glockenturm liegen Kuchenkrümel. | Herr Brandt | Frau Yilmaz war die ganze Zeit vor Zeugen in der Probe, Lukas isst keine Schokolade, und nur der Küster kam in die Küche – die Krümel führen zum Glockenturm, seinem Arbeitsplatz.
+Der Pokal im Vereinsheim | In der Nacht verschwindet der Siegerpokal aus dem Vereinsheim. Ein Fenster ist eingeschlagen. | Trainerin Mia;Hausmeister Otto;Spieler Jonas | Die Glassplitter liegen draußen vor dem Fenster.;Die Tür war abgeschlossen und nicht beschädigt – Schlüssel haben nur Mia und Otto.;Mia war über Nacht bei einem Turnier in Hamburg, die Hotelrechnung liegt vor.;Im Raum sind schlammige Fußspuren in Größe 46.;Otto trägt Schuhgröße 46, Jonas Größe 42. | Hausmeister Otto | Die Splitter draußen zeigen: Das Fenster wurde von innen eingeschlagen, der Einbruch war nur vorgetäuscht. Wer drinnen war, hatte einen Schlüssel – Mia war in Hamburg, also bleibt Otto, und die Schuhgröße passt.
+Spuren im Schnee | Über Nacht verschwindet ein Gartenzwerg aus dem Vorgarten. Fußspuren führen zu einem der drei Nachbarhäuser. | Frau Albers;Herr Becker;Frau Corvin | Es schneite von 20 bis 22 Uhr, danach nicht mehr.;Die Fußspuren sind teilweise zugeschneit.;Frau Albers kam um 19:30 Uhr nach Hause.;Herr Becker kam um 21:00 Uhr nach Hause.;Frau Corvin kam um 23:00 Uhr nach Hause. | Herr Becker | Teilweise zugeschneite Spuren entstanden, während es noch schneite – also zwischen 20 und 22 Uhr. Nur Herr Becker kam in dieser Zeit nach Hause.
+Der Brief ohne Absender | Im Pfarrbüro liegt ein anonymer Brief, auf einer alten Schreibmaschine getippt. Jedes „e“ steht ein wenig höher als die anderen Buchstaben. | Herr Alt;Frau Neu;Sekretärin Weiß | Herr Alt besitzt eine alte Schreibmaschine mit genau diesem schiefen „e“.;Herr Alt liegt seit zwei Wochen im Krankenhaus.;Der Brief wurde gestern abgestempelt.;Frau Weiß schreibt alles am Computer.;Herr Alt hat seine Schreibmaschine vor seinem Krankenhausaufenthalt der Nachbarin geliehen – das ist Frau Neu. | Frau Neu | Der Brief stammt von Herrn Alts Schreibmaschine, er selbst lag aber im Krankenhaus. Die Maschine war bei seiner Nachbarin – Frau Neu.
+Im Zugabteil | Im Zugabteil verschwindet eine Geldbörse aus einem Mantel, der an der Tür hängt – während der Zug zwei Minuten lang durch einen dunklen Tunnel fährt. | Die Lehrerin;Der Student;Der Geschäftsmann | Die Lehrerin schlief und hatte ihre Beine quer über den Gang gelegt.;Sie wachte während der ganzen Fahrt nicht auf.;Der Student saß am Fenster.;Der Geschäftsmann saß direkt an der Tür.;Vom Fenster zur Tür kommt man nur über den Gang. | Der Geschäftsmann | Der Student hätte über die Beine der Lehrerin steigen müssen und sie geweckt. Die Lehrerin schlief. Nur der Geschäftsmann saß an der Tür und kam im Dunkeln an den Mantel.
