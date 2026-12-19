@@ -2200,7 +2200,7 @@ var GN_RULES = {
   pop: ['Wie viele Einwohner hat das Land oder die Stadt?', 'Jedes Team schätzt – Eingaben wie „3,5 Mio“ gehen auch.', 'Das Team am nächsten dran bekommt 3 Punkte, bei weniger als 5 % Abweichung 2 Bonuspunkte.']
 };
 var GN_GROUPS = ['Film & TV', 'Musik', 'Sport', 'Politik & Gesellschaft', 'Geschichte', 'Internet & Sonstige'];
-var GN_COLORS = ['#3a86ff', '#ff4d4f', '#2a9d8f', '#f4a261', '#9b5de5', '#f15bb5', '#8ac926', '#00bbf9'];
+var GN_COLORS = ['#3a86ff', '#ff4d4f', '#2a9d8f', '#f4a261', '#9b5de5', '#f15bb5', '#8ac926', '#00bbf9', '#ffd60a', '#a0522d', '#8d99ae', '#1d3a8a'];
 
 /* ---------- Navigation ---------- */
 function markNav(id){
@@ -2269,7 +2269,7 @@ $('#teamRows').addEventListener('click', e => {
   if (p) { t[p.dataset.tp].p += Number(p.dataset.d); setTeams(t); renderTeams(); }
   if (d && confirm('Team „' + t[d.dataset.tdel].n + '“ entfernen?')) { t.splice(d.dataset.tdel, 1); setTeams(t); renderTeams(); }
 });
-$('#teamAdd').addEventListener('click', () => { const t = getTeams(); if (t.length >= 8) return; const names = ['Blau', 'Rot', 'Grün', 'Orange', 'Lila', 'Pink', 'Hellgrün', 'Türkis']; t.push({n: 'Team ' + names[t.length], c: GN_COLORS[t.length % 8], p: 0}); setTeams(t); renderTeams(); });
+$('#teamAdd').addEventListener('click', () => { const t = getTeams(); if (t.length >= 12) return; const names = ['Blau', 'Rot', 'Grün', 'Orange', 'Lila', 'Pink', 'Hellgrün', 'Türkis', 'Gelb', 'Braun', 'Grau', 'Dunkelblau']; t.push({n: 'Team ' + names[t.length], c: GN_COLORS[t.length % GN_COLORS.length], p: 0}); setTeams(t); renderTeams(); });
 $('#teamZero').addEventListener('click', () => { if (!confirm('Alle Punkte auf 0 setzen?')) return; const t = getTeams(); for (const x of t) x.p = 0; setTeams(t); renderTeams(); });
 $('#teamReset').addEventListener('click', () => { if (!confirm('Neuen Abend beginnen? Punkte und Liste der gespielten Spiele werden gelöscht, die Teams bleiben.')) return; const t = getTeams(); for (const x of t) x.p = 0; setTeams(t); ls.set('gn-log', []); renderTeams(); });
 
@@ -2357,7 +2357,8 @@ function openSetup(nr){
       <p class="note" style="margin:4px 0 0">1 = kennt jeder, 10 = kaum bekannt</p>
       <label style="margin-top:12px">Bereiche (keiner angehakt = alle)</label><div class="chk" id="gsGroups">${GN_GROUPS.map(x => `<label><input type="checkbox" value="${esc(x)}"${grp.includes(x) ? ' checked' : ''}> ${esc(x)}</label>`).join('')}</div>`;
   } else {
-    h = `<div class="setgrid"><div><label for="gsRounds">Runden</label>${rounds}</div><div><label for="gsTime">Zeit zum Schätzen</label>${sel('gsTime', [[0, 'ohne Timer'], [20, '20 Sekunden'], [30, '30 Sekunden'], [45, '45 Sekunden'], [60, '60 Sekunden']], s.time ?? 30)}</div></div>`;
+    h = `<div class="setgrid"><div><label for="gsRounds">Runden</label>${rounds}</div><div><label for="gsTime">Zeit zum Schätzen</label>${sel('gsTime', [[0, 'ohne Timer'], [20, '20 Sekunden'], [30, '30 Sekunden'], [45, '45 Sekunden'], [60, '60 Sekunden']], s.time ?? 30)}</div><div><label for="gsScore">Punkte</label><select id="gsScore" data-set="score"><option value="rank"${s.score !== 'best' ? ' selected' : ''}>nach Platzierung</option><option value="best"${s.score === 'best' ? ' selected' : ''}>nur der Beste</option></select></div></div>
+      <p class="note" style="margin:4px 0 0">Nach Platzierung: Der Genaueste bekommt so viele Punkte, wie Teams mitspielen, danach 2 weniger, dann je 1 weniger bis 0 (bei 9: 9, 7, 6, 5, 4, 3, 2, 1, 0). Nur der Beste: 3 Punkte, +2 wenn sehr nah dran. Für Einzelspieler unter „Spielabend“ ein Team pro Person anlegen.</p>`;
     if (type === 'est' && !['023', '025', '026'].includes(nr)) h += `<label style="margin-top:12px">Kategorien (keine angehakt = alle)</label><div class="chk" id="gsEstCats"><span class="muted">Lade …</span></div>`;
     loadEst().then(() => { const box = $('#gsEstCats'); if (!box) return; const cats = [...new Set(estPool('est', []).map(x => x.cat))], on = s.cats || [];
       box.innerHTML = cats.length ? cats.map(c => `<label><input type="checkbox" value="${esc(c)}"${on.includes(c) ? ' checked' : ''}> ${esc(c)}</label>`).join('') : '<span class="muted">Noch keine Fragen da – die Liste aus Wikidata wird gerade erstellt. Eigene Fragen kannst du unter „Verwaltung“ eintragen.</span>'; });
@@ -2571,7 +2572,7 @@ function renderEst(){
   }
   const r = PG.res;
   $('#pMain').innerHTML = `<div class="pq" style="font-size:clamp(1.2rem,2.6vw,2rem)">${esc(it.q)}</div><div class="psol">${fmtNum(it.a, it.u)} ${esc(it.u === 'Jahr' ? '' : it.u)}<small>${it.s ? 'Stand ' + esc(it.s) + ' · ' : ''}${it.tr ? esc(it.tr.t) + (it.tr.a ? ' · ' + esc(it.tr.a) : '') : 'Quelle: ' + (/^Q\d+$/.test(it.id) ? 'Wikidata' : 'eigene Frage')}</small></div>
-    <div class="pres">${r.map(x => `<div class="${x.g ? 'win' : ''}" style="--tc:${esc(x.c)}"><span>${esc(x.n)}: ${isFinite(x.v) ? fmtNum(x.v, it.u) : '–'}</span><span>${isFinite(x.v) ? (it.u === 'Jahr' ? (x.d === 0 ? 'genau!' : x.d + ' Jahre daneben') : (x.v === it.a ? 'genau!' : fmtNum(Math.abs(x.v - it.a), it.u) + (it.u && it.u !== 'Zahl' ? ' ' + esc(it.u) : '') + (x.v < it.a ? ' zu wenig' : ' zu viel') + ' (' + (x.rel * 100).toLocaleString('de-DE', {maximumFractionDigits: x.rel < 0.1 ? 1 : 0}) + ' % daneben)')) : ''}${x.g ? ' · +' + x.g : ''}</span></div>`).join('')}</div>`;
+    <div class="pres">${r.map(x => `<div class="${(x.rank ? x.rank === 1 : x.g) ? 'win' : ''}" style="--tc:${esc(x.c)}"><span>${x.rank ? x.rank + '. ' : ''}${esc(x.n)}: ${isFinite(x.v) ? fmtNum(x.v, it.u) : '–'}</span><span>${isFinite(x.v) ? (it.u === 'Jahr' ? (x.d === 0 ? 'genau!' : x.d + ' Jahre daneben') : (x.v === it.a ? 'genau!' : fmtNum(Math.abs(x.v - it.a), it.u) + (it.u && it.u !== 'Zahl' ? ' ' + esc(it.u) : '') + (x.v < it.a ? ' zu wenig' : ' zu viel') + ' (' + (x.rel * 100).toLocaleString('de-DE', {maximumFractionDigits: x.rel < 0.1 ? 1 : 0}) + ' % daneben)')) : ''}${x.g ? ' · +' + x.g : ''}</span></div>`).join('')}</div>`;
   $('#pCtl').innerHTML = `<button class="pri" id="xNext">${PG.i + 1 < PG.items.length ? 'Nächste Runde ›' : 'Zum Ergebnis ›'} <small>(Enter)</small></button>`;
 }
 function revealEst(){
@@ -2580,7 +2581,9 @@ function revealEst(){
   const valid = guesses.filter(x => isFinite(x.v));
   if (valid.length) {
     const best = Math.min(...valid.map(x => x.d));
-    for (const x of valid) if (x.d === best) { x.g = 3 + ((it.u === 'Jahr' ? x.d === 0 : x.rel < 0.05) ? 2 : 0); t[x.k].p += x.g; PG.gain[x.k] = (PG.gain[x.k] || 0) + x.g; }
+    if ((PG.cfg || {}).score !== 'best') { const N = t.length;
+      for (const x of valid) { const rank = 1 + valid.filter(y => y.d < x.d).length; x.g = rank === 1 ? N : Math.max(0, N - rank); if (x.g) { t[x.k].p += x.g; PG.gain[x.k] = (PG.gain[x.k] || 0) + x.g; } x.rank = rank; }
+    } else for (const x of valid) if (x.d === best) { x.g = 3 + ((it.u === 'Jahr' ? x.d === 0 : x.rel < 0.05) ? 2 : 0); t[x.k].p += x.g; PG.gain[x.k] = (PG.gain[x.k] || 0) + x.g; }
     setTeams(t);
   }
   PG.res = guesses.sort((a, b) => (isFinite(a.v) ? a.d : Infinity) - (isFinite(b.v) ? b.d : Infinity));
