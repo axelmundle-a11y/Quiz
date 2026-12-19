@@ -11,7 +11,7 @@ import time
 import urllib.parse
 import urllib.request
 
-UA = 'WerBinIchQuiz/1.0 (https://github.com/axelmundle-a11y/Quiz)'
+UA = 'WerBinIchQuiz/1.0 (https://github.com/axelmundle/Quiz)'
 PREFIX = '''PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX wikibase: <http://wikiba.se/ontology#>

@@ -18,7 +18,7 @@ import urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
-UA = 'WerBinIchQuiz/1.0 (https://github.com/axelmundle-a11y/Quiz)'
+UA = 'WerBinIchQuiz/1.0 (https://github.com/axelmundle/Quiz)'
 # Stufen werden nach unten hin größer: nur die bekanntesten 3 % bekommen eine 1
 STUFEN = [0.03, 0.08, 0.15, 0.24, 0.35, 0.48, 0.62, 0.76, 0.89, 1.01]
 DATEIEN = ['bibliothek.txt', 'saisons.txt', 'personen.txt']

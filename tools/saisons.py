@@ -13,7 +13,7 @@ import urllib.request
 LEAGUES = [('Bundesliga', 'Q82595'), ('Premier League', 'Q9448'), ('La Liga', 'Q324867'),
            ('Serie A', 'Q15804'), ('Ligue 1', 'Q13394')]
 PER_TEAM = 11
-UA = 'WerBinIchQuiz/1.0 (https://github.com/axelmundle-a11y/Quiz)'
+UA = 'WerBinIchQuiz/1.0 (https://github.com/axelmundle/Quiz)'
 LOGO = re.compile(r'\.svg|logo|schriftzug|signatur|signature|wordmark|unterschrift|cover|album|single|emblem|flag', re.I)
 
 
