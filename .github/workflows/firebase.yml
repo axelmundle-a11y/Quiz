@@ -6,7 +6,7 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: ["Bekanntheit berechnen", "Personen-Datenbank aktualisieren", "Fußball-Saisons aktualisieren", "Schätzfragen aktualisieren", "Quizfragen aktualisieren", "Tierstimmen aktualisieren", "Flaggen und Orte aktualisieren"]
+    workflows: ["Bekanntheit berechnen", "Personen-Datenbank aktualisieren", "Fußball-Saisons aktualisieren", "Schätzfragen aktualisieren", "Quizfragen aktualisieren", "Tierstimmen aktualisieren", "Flaggen und Orte aktualisieren", "Figuren aktualisieren", "Gegenstände aktualisieren"]
     types: [completed]
   schedule:
     - cron: '23 5 * * *'

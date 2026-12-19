@@ -6,6 +6,9 @@ on:
       - tools/bekanntheit.py
       - .github/workflows/bekanntheit.yml
       - korrektur.txt
+  workflow_run:
+    workflows: ["Figuren aktualisieren"]
+    types: [completed]
   schedule:
     - cron: '17 4 2 * *'
 

@@ -1414,10 +1414,10 @@ async function fetchTree(){
 }
 async function fetchList(){
   const one = async f => { try { const r = await fetch(f + '?t=' + Date.now(), {cache: 'no-store'}); return r.ok ? parseList(await r.text()) : []; } catch (e) { return []; } };
-  const [a, b, c] = await Promise.all([one('bibliothek.txt'), one('saisons.txt'), one('personen.txt')]);
+  const [a, b, c, d] = await Promise.all([one('bibliothek.txt'), one('saisons.txt'), one('personen.txt'), one('figuren.txt')]);
   SCORES = new Map();
   try { const r = await fetch('bekanntheit.txt?t=' + Date.now(), {cache: 'no-store'}); if (r.ok) for (const l of (await r.text()).split(/\r?\n/)) { const m = l.match(/^([^#|][^|]*)\|\s*(\d+)\s*$/); if (m) SCORES.set(normA(m[1]), Math.min(10, Math.max(1, Number(m[2])))); } } catch (e) {}
-  return a.concat(b, c);
+  return a.concat(b, c, d);
 }
 function parseList(txt){
   const out = [];
@@ -1520,7 +1520,7 @@ async function resolveWiki(entries, force){
 }
 async function loadLib(force){
   const st = $('#libStatus');
-  if (!force) { const c = ls.get('wbi-lib12', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
+  if (!force) { const c = ls.get('wbi-lib13', null); if (c && Date.now() - c.t < 10 * 60e3 && Array.isArray(c.list)) { LIB = c.list; renderLib(); return; } }
   if (libLoading) return; libLoading = true; st.textContent = 'Lade Bibliothek …';
   try {
     const [list, paths] = await Promise.all([fetchList(), fetchTree().catch(e => { st.textContent = e.message; return []; })]);
@@ -1544,7 +1544,7 @@ async function loadLib(force){
     forceWiki = !!force;
     try { const ps = await db.ref('libpicks').once('value'); const pk = vals(ps.val()); for (const e of LIB) { const s = pk[e.key.replace(/[.#$\[\]\/]/g, '_')]; if (typeof s === 'string' && (WIKI_RE.test(s) || OWN_RE.test(s))) e.src = s; } } catch (err) {}
     LIB.sort((a, b) => a.name.localeCompare(b.name, 'de'));
-    ls.set('wbi-lib12', {t: Date.now(), list: LIB});
+    ls.set('wbi-lib13', {t: Date.now(), list: LIB});
     renderLib();
   } catch (e) { st.textContent = 'Bibliothek konnte nicht geladen werden: ' + e.message; }
   libLoading = false;
@@ -1556,7 +1556,7 @@ function libPool(){
   if (clubFilter) return clubMembers().filter(e => !q || normA(e.name).includes(q));
   const main = new Set([...selCats].filter(c => !c.startsWith('Schwierigkeit/'))), [dMin, dMax] = diffRange();
   return LIB.filter(e => (allCats || (main.size && e.cats.some(c => main.has(c))))
-    && (!e.score || (e.score >= dMin && e.score <= dMax))
+    && (e.score ? (e.score >= dMin && e.score <= dMax) : (dMin === 1 && dMax === 10))
     && (!q || normA(e.name + ' ' + e.cats.join(' ')).includes(q)));
 }
 function renderLib(){
@@ -1676,7 +1676,7 @@ function setPick(e, s){
   e.src = s;
   if (db) db.ref('libpicks/' + pickKey(e.key)).set(s).catch(() => {});
   if (OWN_RE.test(s)) loadOwn(s.slice(4));
-  ls.set('wbi-lib12', {t: Date.now(), list: LIB});
+  ls.set('wbi-lib13', {t: Date.now(), list: LIB});
   const id = Q.order.find(i => normA(Q.ans[i]) === e.key);
   if (id) {
     const nid = 'L' + rid(9), ix = Q.order.indexOf(id);
@@ -2192,6 +2192,7 @@ var GN_READY = {'001': 'wbi', '002': 'hints', '003': 'pixel', '004': 'zoom', '02
 var GN_GAMES = {};
 for (const [cat, col, games] of GN_CATS) for (const [nr, name, desc] of games) GN_GAMES[nr] = {nr, name, desc, cat, col};
 var GN_RULES = {
+  wbi: ['Auf allen Handys erscheint ein unscharfes Foto, das immer schärfer wird.', 'Wer die Person erkennt, buzzert. Die Spielleitung entscheidet: richtig = 1 Punkt.', 'Mitspielen geht über den QR-Code – ohne App und ohne Anmeldung.'],
   hints: ['Auf dem Bildschirm erscheint ein Hinweis zur gesuchten Person.', 'Wer die Person nennt, bekommt Punkte – nach dem 1. Hinweis 5, danach jeweils einen weniger.', 'Die Spielleitung deckt weitere Hinweise auf, löst auf und gibt die Punkte dem richtigen Team.'],
   pixel: ['Das Foto startet grob verpixelt und wird immer feiner.', 'Wer die Person zuerst nennt, bekommt Punkte – je gröber das Bild, desto mehr (5 bis 1).', 'Die Spielleitung löst auf und gibt die Punkte dem richtigen Team.'],
   zoom: ['Zu sehen ist nur ein kleiner Ausschnitt des Fotos – Bild für Bild zoomt es heraus.', 'Wer die Person zuerst nennt, bekommt Punkte – je näher dran, desto mehr (5 bis 1).', 'Die Spielleitung löst auf und gibt die Punkte dem richtigen Team.'],
@@ -2199,7 +2200,7 @@ var GN_RULES = {
   year: ['Gesucht ist eine Jahreszahl.', 'Jedes Team schätzt – die Spielleitung trägt die Jahre ein.', 'Das Team am nächsten dran bekommt 3 Punkte, wer genau trifft 2 Bonuspunkte.'],
   pop: ['Wie viele Einwohner hat das Land oder die Stadt?', 'Jedes Team schätzt – Eingaben wie „3,5 Mio“ gehen auch.', 'Das Team am nächsten dran bekommt 3 Punkte, bei weniger als 5 % Abweichung 2 Bonuspunkte.']
 };
-var GN_GROUPS = ['Film & TV', 'Musik', 'Sport', 'Politik & Gesellschaft', 'Geschichte', 'Internet & Sonstige'];
+var GN_GROUPS = ['Film & TV', 'Musik', 'Sport', 'Politik & Gesellschaft', 'Geschichte', 'Internet & Sonstige', 'Figuren'];
 var GN_COLORS = ['#3a86ff', '#ff4d4f', '#2a9d8f', '#f4a261', '#9b5de5', '#f15bb5', '#8ac926', '#00bbf9', '#ffd60a', '#a0522d', '#8d99ae', '#1d3a8a'];
 
 /* ---------- Navigation ---------- */
@@ -2243,7 +2244,6 @@ $('#gChips').addEventListener('click', e => { const b = e.target.closest('[data-
 $('#catalog').addEventListener('click', e => {
   const b = e.target.closest('[data-g]'); if (!b) return;
   const t = GN_READY[b.dataset.g]; if (!t) return;
-  if (t === 'wbi') { $('#gWbi').click(); return; }
   openSetup(b.dataset.g);
 });
 renderCatalog();
@@ -2301,17 +2301,21 @@ async function loadEst(){
   let list = [];
   try { const r = await fetch('schaetzen.txt?t=' + Date.now(), {cache: 'no-store'}); if (r.ok) for (const raw of (await r.text()).split(/\r?\n/)) {
     const line = raw.trim(); if (!line || line.startsWith('#')) continue;
-    const [cat, q, a, u = '', s = '', id = ''] = line.split('|').map(x => x.trim()); const v = Number(a);
-    if (q && isFinite(v)) list.push({cat, q, a: v, u, s, id: id || q});
+    const [cat, q, a, u = '', s = '', id = '', d = ''] = line.split('|').map(x => x.trim()); const v = Number(a);
+    if (q && isFinite(v)) list.push({cat, q, a: v, u, s, id: id || q, d: Number(d) || 0});
   } } catch (e) {}
   EST = list; return EST;
 }
-function estPool(type, cats){
+function estPool(type, cats, diff){
   const all = (EST || []).concat(ownEst());
-  const p5 = estPool5(GS && GS.nr, all); if (p5) return p5;
-  if (type === 'year') return all.filter(x => x.u === 'Jahr');
-  if (type === 'pop') return all.filter(x => x.u === 'Einwohner');
-  return all.filter(x => !cats.length || cats.includes(x.cat));
+  const base = estPool5(GS && GS.nr, all) || (type === 'year' ? all.filter(x => x.u === 'Jahr') : type === 'pop' ? all.filter(x => x.u === 'Einwohner') : all);
+  const [a, b] = diff || [1, 10];
+  return base.filter(x => (!cats || !cats.length || cats.includes(x.cat)) && (!x.d || (x.d >= a && x.d <= b)));
+}
+function estDiffHtml(p, d){
+  d = d || [1, 10]; const o = [...Array(10)].map((_, i) => [i + 1, String(i + 1)]);
+  const S = (id, v, k) => sel(id, o, v).replace(`<select id="${id}"`, `<select id="${id}"${p === 'm' ? ` data-set="${k}"` : ''}`);
+  return `<div class="setgrid" style="margin-top:8px"><div><label for="${p}Dmin">Schwierigkeit von</label>${S(p + 'Dmin', d[0], 'dmin')}</div><div><label for="${p}Dmax">bis</label>${S(p + 'Dmax', d[1], 'dmax')}</div></div><p class="note" style="margin:4px 0 0">1 = sehr bekannt (z. B. große Länder, berühmte Bauwerke), 10 = eher unbekannt. Eigene Fragen sind immer dabei.</p>`;
 }
 
 /* ---------- Verwaltung ---------- */
@@ -2348,28 +2352,38 @@ function openSetup(nr){
   $('#gsRules').innerHTML = '<b>So geht’s</b><ol>' + (type === 'mest' ? GN_RULES.mest : (GN_RULES['_' + nr] || GN_RULES[type])).map(r => `<li>${esc(r)}</li>`).join('') + '</ol><p class="note" style="margin-bottom:0">Gespielt wird auf einem Gerät – am besten am Fernseher oder Beamer. Die Spielleitung bedient die Knöpfe unten.</p>';
   const rounds = sel('gsRounds', [[5, '5'], [10, '10'], [15, '15'], [20, '20']], s.rounds || 10);
   let h;
-  if (MP_TYPES.includes(type) || AUD_TYPES.includes(type)) h = '';
+  if (type === 'wbi') {
+    const d = ls.get('wbi-diff', null) || [1, 4], dopts = [...Array(10)].map((_, i) => [i + 1, String(i + 1)]), grp = s.groups || [], hp = (ls.get('wbi-host', null) || {}).pin || String(1000 + Math.floor(Math.random() * 9000));
+    h = `<div class="setgrid"><div><label for="gsDmin">Schwierigkeit von</label>${sel('gsDmin', dopts, d[0])}</div><div><label for="gsDmax">bis</label>${sel('gsDmax', dopts, d[1])}</div>
+      <div><label for="gsRounds">Anzahl Bilder</label>${sel('gsRounds', [[10, '10'], [20, '20'], [30, '30'], [50, '50']], s.rounds || 20)}</div><div><label for="gsPin">Host-PIN</label><input id="gsPin" inputmode="numeric" maxlength="12" value="${esc(hp)}"></div></div>
+      <p class="note" style="margin:4px 0 0">1 = kennt jeder, 10 = kaum bekannt. Mit Quiz-Code und PIN kannst du später auf einem anderen Gerät weiterleiten.</p>
+      <label style="margin-top:12px">Bereiche (keiner angehakt = alle)</label><div class="chk" id="gsGroups">${GN_GROUPS.map(x => `<label><input type="checkbox" value="${esc(x)}"${grp.includes(x) ? ' checked' : ''}> ${esc(x)}</label>`).join('')}</div>
+      <p class="note">Die Bilder kannst du danach unter „Bilder“ noch ändern oder eigene hochladen.</p>`;
+  }
+  else if (MP_TYPES.includes(type) || AUD_TYPES.includes(type)) h = '';
   else if (['hints', 'pixel', 'zoom'].includes(type)) {
-    const d = s.diff || [1, 4], dopts = [...Array(10)].map((_, i) => [i + 1, String(i + 1)]), grp = s.groups || [];
+    const d = s.diff || (type === 'hints' ? [1, 3] : [1, 4]), dopts = [...Array(10)].map((_, i) => [i + 1, String(i + 1)]), grp = s.groups || [];
     h = `<div class="setgrid"><div><label for="gsDmin">Schwierigkeit von</label>${sel('gsDmin', dopts, d[0])}</div><div><label for="gsDmax">bis</label>${sel('gsDmax', dopts, d[1])}</div>
       <div><label for="gsRounds">Runden</label>${rounds}</div>
       <div><label for="gsAuto">${type === 'hints' ? 'Nächster Hinweis' : 'Bild wird schärfer'}</label>${sel('gsAuto', [[0, 'nur per Knopf'], [5, 'alle 5 Sekunden'], [8, 'alle 8 Sekunden'], [12, 'alle 12 Sekunden'], [20, 'alle 20 Sekunden']], s.auto ?? (type === 'hints' ? 12 : 5))}</div></div>
       <p class="note" style="margin:4px 0 0">1 = kennt jeder, 10 = kaum bekannt</p>
       <label style="margin-top:12px">Bereiche (keiner angehakt = alle)</label><div class="chk" id="gsGroups">${GN_GROUPS.map(x => `<label><input type="checkbox" value="${esc(x)}"${grp.includes(x) ? ' checked' : ''}> ${esc(x)}</label>`).join('')}</div>`;
+    if (OBJ_GAMES.includes(nr)) h = objSetupHtml(s) + h;
   } else {
     h = `<div class="setgrid"><div><label for="gsRounds">Runden</label>${rounds}</div><div><label for="gsTime">Zeit zum Schätzen</label>${sel('gsTime', [[0, 'ohne Timer'], [20, '20 Sekunden'], [30, '30 Sekunden'], [45, '45 Sekunden'], [60, '60 Sekunden']], s.time ?? 30)}</div><div><label for="gsScore">Punkte</label><select id="gsScore" data-set="score"><option value="rank"${s.score !== 'best' ? ' selected' : ''}>nach Platzierung</option><option value="best"${s.score === 'best' ? ' selected' : ''}>nur der Beste</option></select></div></div>
       <p class="note" style="margin:4px 0 0">Nach Platzierung: Der Genaueste bekommt so viele Punkte, wie Teams mitspielen, danach 2 weniger, dann je 1 weniger bis 0 (bei 9: 9, 7, 6, 5, 4, 3, 2, 1, 0). Nur der Beste: 3 Punkte, +2 wenn sehr nah dran. Für Einzelspieler unter „Spielabend“ ein Team pro Person anlegen.</p>`;
-    if (type === 'est' && !['023', '025', '026'].includes(nr)) h += `<label style="margin-top:12px">Kategorien (keine angehakt = alle)</label><div class="chk" id="gsEstCats"><span class="muted">Lade …</span></div>`;
-    loadEst().then(() => { const box = $('#gsEstCats'); if (!box) return; const cats = [...new Set(estPool('est', []).map(x => x.cat))], on = s.cats || [];
+    h += estDiffHtml('gs', s.diff);
+    if (!['023', '025', '026'].includes(nr)) h += `<label style="margin-top:12px">Kategorien (keine angehakt = alle)</label><div class="chk" id="gsEstCats"><span class="muted">Lade …</span></div>`;
+    loadEst().then(() => { const box = $('#gsEstCats'); if (!box) return; const cats = [...new Set(estPool(type, []).map(x => x.cat))], on = s.cats || [];
       box.innerHTML = cats.length ? cats.map(c => `<label><input type="checkbox" value="${esc(c)}"${on.includes(c) ? ' checked' : ''}> ${esc(c)}</label>`).join('') : '<span class="muted">Noch keine Fragen da – die Liste aus Wikidata wird gerade erstellt. Eigene Fragen kannst du unter „Verwaltung“ eintragen.</span>'; });
   }
   if (MP_TYPES.includes(type)) h = mpSetupHtml(type, s);
   if (estBase) h = estModeHtml(type) + h;
   if (AUD_TYPES.includes(type)) h = audSetupHtml(type, s);
   if (P4_SOLO.includes(type)) h = soloSetupHtml(type, s);
-  $('#gsStart').textContent = MP_TYPES.includes(type) ? 'Spielraum öffnen' : 'Spiel starten';
+  $('#gsStart').textContent = MP_TYPES.includes(type) || type === 'wbi' ? 'Spielraum öffnen' : 'Spiel starten';
   $('#gsOpts').innerHTML = h;
-  for (const el of [$('#gsTeams'), $('#gsTeamEdit'), $('#gsTeams').previousElementSibling]) el.hidden = MP_TYPES.includes(type);
+  for (const el of [$('#gsTeams'), $('#gsTeamEdit'), $('#gsTeams').previousElementSibling]) el.hidden = MP_TYPES.includes(type) || type === 'wbi';
   if ((nr === '091' || nr === '092' || OWN_CAT[nr]) && $('#gsGroups')) { $('#gsGroups').previousElementSibling.remove(); $('#gsGroups').remove(); }
   renderSetupTeams(); $('#gsNote').textContent = ''; $('#gsStart').disabled = false;
   show('gsetup');
@@ -2379,14 +2393,16 @@ $('#gsBack').addEventListener('click', () => show('home'));
 $('#gsTeamEdit').addEventListener('click', () => { renderTeams(); show('abend'); });
 function readSetup(){
   const t = GS.type, s = {rounds: Number(($('#gsRounds') || {}).value) || 0};
-  if ($('#gsDmin')) { const a = Number($('#gsDmin').value), b = Number($('#gsDmax').value); s.diff = [Math.min(a, b), Math.max(a, b)]; s.auto = Number($('#gsAuto').value); s.groups = [...document.querySelectorAll('#gsGroups input:checked')].map(i => i.value); }
+  if ($('#gsDmin')) { const a = Number($('#gsDmin').value), b = Number($('#gsDmax').value); s.diff = [Math.min(a, b), Math.max(a, b)]; s.auto = $('#gsAuto') ? Number($('#gsAuto').value) : 0; s.groups = [...document.querySelectorAll('#gsGroups input:checked')].map(i => i.value); }
   if ($('#gsTime')) s.time = Number($('#gsTime').value);
   if ($('#gsEstCats')) s.cats = [...document.querySelectorAll('#gsEstCats input:checked')].map(i => i.value);
+  if ($('#gsObjCats')) s.objcats = [...document.querySelectorAll('#gsObjCats input:checked')].map(i => i.value);
   for (const el of document.querySelectorAll('#gsOpts [data-set]')) s[el.dataset.set] = el.type === 'checkbox' ? el.checked : el.value;
   ls.set('gn-set-' + t, s); return s;
 }
 $('#gsStart').addEventListener('click', async () => {
   if (MP_TYPES.includes(GS.type)) return;
+  if (GS.type === 'wbi') return wbiFromSetup();
   const cfg = readSetup(), note = $('#gsNote'), btn = $('#gsStart');
   btn.disabled = true; note.textContent = 'Bereite das Spiel vor …';
   try {
@@ -2416,11 +2432,17 @@ async function prepItems(type, cfg, say){
   if (AUD_TYPES.includes(type)) return audPrep(type, cfg, say);
   if (type === 'est' || type === 'year' || type === 'pop') {
     await loadEst();
-    const pool = freshFirst(estPool(type, cfg.cats || []).map(x => Object.assign({key: x.id}, x)));
+    const pool = freshFirst(estPool(type, cfg.cats || [], cfg.diff).map(x => Object.assign({key: x.id}, x)));
     const out = pool.slice(0, n); markUsed(out.map(x => x.key)); return out;
   }
+  if (OBJ_GAMES.includes(GS && GS.nr) && (cfg.mo || 'o') !== 'p') {
+    const objs = objPool(await loadObj(), cfg);
+    if (objs.length && cfg.mo !== 'po') { const out = freshFirst(objs).slice(0, n).map(e => ({key: e.key, name: e.name, e, src: e.src, ox: 30 + Math.random() * 40, oy: 25 + Math.random() * 40})); markUsed(out.map(x => x.key)); return out; }
+    if (objs.length) cfg = Object.assign({}, cfg, {_obj: objs});
+    else say('Noch keine Gegenstände geladen – es werden Personen gezeigt.');
+  }
   if (!LIB.length) { say('Lade die Personen-Bibliothek …'); await loadLib(); }
-  const pool = freshFirst(personPool(cfg)), out = [];
+  const pool = freshFirst(personPool(cfg).concat(cfg._obj || [])), out = [];
   if (type === 'hints') {
     for (let i = 0; i < pool.length && out.length < n && i < n * 6; i += 6) {
       say(`Hole Hinweise aus Wikidata … (${out.length} von ${n})`);
@@ -2446,33 +2468,62 @@ async function wdApi(params){
   const u = 'https://www.wikidata.org/w/api.php?' + new URLSearchParams(Object.assign({format: 'json', origin: '*'}, params));
   const r = await fetch(u); if (!r.ok) throw new Error('Wikidata ' + r.status); return r.json();
 }
+async function wdWorks(q){
+  const sp = `SELECT ?k ?wl ?sl WHERE { { ?w wdt:P175 wd:${q} . BIND("musik" AS ?k) } UNION { ?w wdt:P161 wd:${q} . BIND("film" AS ?k) } UNION { ?w wdt:P50 wd:${q} . BIND("buch" AS ?k) } UNION { ?w wdt:P57 wd:${q} . BIND("regie" AS ?k) } UNION { wd:${q} wdt:P800 ?w . BIND("werk" AS ?k) } UNION { ?w wdt:P725 wd:${q} . BIND("stimme" AS ?k) }
+    ?w wikibase:sitelinks ?sl . ?w rdfs:label ?wl . FILTER(LANG(?wl) = "de") } ORDER BY DESC(?sl) LIMIT 40`;
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), 9000);
+  try { const r = await fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(sp), {signal: ac.signal}); if (!r.ok) return []; const j = await r.json();
+    const seen = new Set(), out = []; for (const b of j.results.bindings) { const t = b.wl.value; if (seen.has(t)) continue; seen.add(t); out.push({k: b.k.value, t, sl: Number(b.sl.value)}); } return out; }
+  catch (e) { return []; } finally { clearTimeout(to); }
+}
+const WORK_LBL = {musik: 'Bekannte Songs & Alben', film: 'Spielte mit in', buch: 'Schrieb', regie: 'Führte Regie bei', werk: 'Bekannt für', stimme: 'Sprechrolle in'};
 async function wdHints(e){
   let lang = 'de', title = e.name;
   if (e.page) [lang, title] = e.page; else if (e.wiki && /^(de|en):/.test(e.wiki)) { lang = e.wiki.slice(0, 2); title = e.wiki.slice(3); }
   const j = await wdApi({action: 'wbgetentities', sites: lang + 'wiki', titles: title, props: 'claims|descriptions', languages: 'de', normalize: '1'});
   const ent = Object.values(j.entities || {})[0]; if (!ent || 'missing' in ent) return null;
   const C = ent.claims || {};
-  const ids = (p, max) => (C[p] || []).filter(s => s.rank !== 'deprecated').map(s => s.mainsnak && s.mainsnak.datavalue && s.mainsnak.datavalue.value && s.mainsnak.datavalue.value.id).filter(Boolean).slice(0, max);
+  const ids = (p, max, last) => { const a = (C[p] || []).filter(s => s.rank !== 'deprecated').map(s => s.mainsnak && s.mainsnak.datavalue && s.mainsnak.datavalue.value && s.mainsnak.datavalue.value.id).filter(Boolean); return last ? a.slice(-max) : a.slice(0, max); };
   const yr = p => { const s = (C[p] || [])[0], v = s && s.mainsnak.datavalue && s.mainsnak.datavalue.value.time, m = v && v.match(/^([+-])0*(\d+)-/); return m ? (m[1] === '-' ? -1 : 1) * Number(m[2]) : null; };
-  if (!(C.P31 || []).some(s => s.mainsnak.datavalue && s.mainsnak.datavalue.value.id === 'Q5')) return null;
-  const want = {sex: ids('P21', 1), nat: ids('P27', 2), occ: ids('P106', 3), born: ids('P19', 1), aw: ids('P166', 2), team: ids('P54', 3), party: ids('P102', 1)};
+  const human = (C.P31 || []).some(s => s.mainsnak.datavalue && s.mainsnak.datavalue.value.id === 'Q5');
+  const want = human ? {sex: ids('P21', 1), nat: ids('P27', 2), occ: ids('P106', 3), born: ids('P19', 1), aw: ids('P166', 2), team: ids('P54', 3, true), party: ids('P102', 1), pos: ids('P39', 2, true)}
+    : {sex: ids('P21', 1), occ: ids('P106', 2), work: ids('P1441', 3), uni: ids('P1080', 1), crea: ids('P170', 2), voice: ids('P725', 2), actor: ids('P175', 2), spec: ids('P4773', 1)};
+  if (!human && !want.work.length && !want.uni.length && !want.crea.length) return null;
   const all = [...new Set(Object.values(want).flat())];
   const lab = {};
   if (all.length) { const L = await wdApi({action: 'wbgetentities', ids: all.slice(0, 50).join('|'), props: 'labels', languages: 'de|en'}); for (const [id, x] of Object.entries(L.entities || {})) { const l = x.labels || {}; lab[id] = (l.de || l.en || {}).value || ''; } }
   const names = n => n.map(id => lab[id]).filter(s => s && !/^Q\d+$/.test(s));
   const toks = String(e.name).split(/[\s\-.,]+/).filter(t => t.length >= 3);
   const mask = s => toks.reduce((a, t) => a.replace(new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '…'), s);
-  const by = yr('P569'), dy = yr('P570'), H = [];
-  const sx = want.sex[0] === 'Q6581097' ? 'Mann' : want.sex[0] === 'Q6581072' ? 'Frau' : '';
-  if (by != null) H.push(['Person', (sx ? sx + ', ' : '') + (by < 1900 ? `geboren im ${Math.floor((by - 1) / 100) + 1}. Jahrhundert` : `geboren in den ${Math.floor(by / 10) * 10}er-Jahren`) + (dy ? ' · bereits verstorben' : '')]);
+  const useful = s => s && mask(s).replace(/[…\s.,:;!?'"„“()-]/g, '').length >= 2;
+  const d = ent.descriptions && ent.descriptions.de && ent.descriptions.de.value;
+  const sx = want.sex[0] === 'Q6581097' ? 'männlich' : want.sex[0] === 'Q6581072' ? 'weiblich' : '';
+  const H = [];
+  if (!human) {
+    H.push(['Figur', 'Erfundene Figur' + (sx ? ', ' + sx : '') + (names(want.spec).length ? ' · ' + names(want.spec)[0] : '')]);
+    if (names(want.occ).length) H.push(['Beruf', mask(names(want.occ).join(', '))]);
+    if (names(want.crea).length) H.push(['Erfunden von', mask(names(want.crea).join(', '))]);
+    if (names(want.voice).length || names(want.actor).length) H.push([names(want.voice).length ? 'Gesprochen von' : 'Gespielt von', mask((names(want.voice).length ? names(want.voice) : names(want.actor)).join(', '))]);
+    if (names(want.uni).length) H.push(['Aus dem Universum', mask(names(want.uni)[0])]);
+    if (d && useful(d)) H.push(['Beschreibung', mask(d)]);
+    const w = names(want.work).filter(useful); if (w.length) H.push(['Kommt vor in', mask(w.join(', '))]);
+    return H.length >= 3 ? H.slice(0, 7) : null;
+  }
+  const occ = (C.P106 || []).map(s => s.mainsnak.datavalue && s.mainsnak.datavalue.value.id), politician = occ.includes('Q82955');
+  const works = (await wdWorks(ent.id)).filter(w => useful(w.t));
+  const by = yr('P569'), dy = yr('P570');
+  if (by != null) H.push(['Person', (sx ? (sx === 'männlich' ? 'Mann' : 'Frau') + ', ' : '') + (by < 1900 ? `geboren im ${Math.floor((by - 1) / 100) + 1}. Jahrhundert` : `geboren in den ${Math.floor(by / 10) * 10}er-Jahren`) + (dy ? ' · bereits verstorben' : '')]);
   if (names(want.nat).length) H.push(['Staatsangehörigkeit', names(want.nat).join(', ')]);
   if (names(want.occ).length) H.push(['Beruf', names(want.occ).join(', ')]);
-  if (names(want.born).length && by != null) H.push(['Geboren', mask(names(want.born)[0]) + ', ' + (by < 0 ? -by + ' v. Chr.' : by)]);
-  const extra = names(want.team).length ? ['Vereine', names(want.team).join(', ')] : names(want.party).length ? ['Partei', names(want.party)[0]] : names(want.aw).length ? ['Auszeichnungen', names(want.aw).join(', ')] : null;
-  if (extra) H.push([extra[0], mask(extra[1])]);
-  const d = ent.descriptions && ent.descriptions.de && ent.descriptions.de.value;
-  if (d) H.push(['Beschreibung', mask(d)]);
-  return H.slice(0, 6);
+  if (names(want.team).length) H.push(['Vereine', mask(names(want.team).join(', '))]);
+  else if (politician && names(want.pos).length) H.push(['Ämter', mask(names(want.pos).join(', ')) + (names(want.party).length ? ' · Partei: ' + mask(names(want.party)[0]) : '')]);
+  else if (politician && names(want.party).length) H.push(['Partei', mask(names(want.party)[0])]);
+  else if (!works.length && names(want.aw).length) H.push(['Auszeichnungen', mask(names(want.aw).join(', '))]);
+  if (works.length > 1) { const k = works[0].k, more = works.slice(1, 4); H.push([WORK_LBL[more[0].k] || 'Bekannt für', mask(more.map(w => w.t).join(', '))]); }
+  if (d && useful(d)) H.push(['Beschreibung', mask(d)]);
+  if (works.length) H.push([(WORK_LBL[works[0].k] || 'Bekannt für') + ' (am bekanntesten)', mask(works[0].t)]);
+  else if (names(want.born).length && by != null) H.push(['Geboren in', mask(names(want.born)[0])]);
+  return H.slice(0, 7);
 }
 
 /* ---------- Spielansicht ---------- */
@@ -2683,13 +2734,14 @@ function mpReadSetup(){
   s.rounds = n('#mRounds'); s.time = n('#mTime'); s.cols = n('#mCols'); s.minus = n('#mMinus'); s.slots = n('#mSlots');
   if ($('#mDiff')) s.diff = $('#mDiff').value;
   s.cats = [...document.querySelectorAll('#mCats input:checked')].map(i => i.value);
-  return s;
+  return JSON.parse(JSON.stringify(s));
 }
 
 /* ---------- Raum anlegen ---------- */
 var GN_TIERE = ['adler', 'affe', 'biber', 'dachs', 'elch', 'ente', 'esel', 'eule', 'fuchs', 'gans', 'hase', 'hirsch', 'hund', 'igel', 'katze', 'kuh', 'lama', 'luchs', 'maus', 'otter', 'panda', 'pferd', 'pinguin', 'rabe', 'reh', 'robbe', 'schaf', 'storch', 'tiger', 'wal', 'wolf', 'zebra', 'ziege', 'loewe', 'baer', 'hamster', 'falke', 'frosch', 'delfin', 'koala'];
 const rnd = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
 async function mpCreate(nr, type, cfg){
+  cfg = JSON.parse(JSON.stringify(cfg || {}));
   const key = [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join('');
   for (let i = 0; i < 12; i++) {
     const code = GN_TIERE[rnd(GN_TIERE.length)] + (i < 6 ? 10 + rnd(90) : 100 + rnd(900));
@@ -2711,7 +2763,7 @@ $('#gsStart').addEventListener('click', async e => {
   const cfg = mpReadSetup(); ls.set('gn-set-' + GS.type, cfg);
   const note = $('#gsNote'), btn = $('#gsStart'); btn.disabled = true; note.textContent = 'Raum wird geöffnet …';
   try {
-    if (GS.type === 'mest') { await loadEst(); if (!estPool(GS.estBase, (ls.get('gn-set-' + GS.estBase, {}) || {}).cats || []).length) throw new Error(GS.nr === '023' ? 'Noch keine Preise eingetragen – trag sie unter „Verwaltung“ als Schätzfragen mit der Einheit „€“ ein.' : 'Noch keine passenden Fragen da.'); }
+    if (GS.type === 'mest') { await loadEst(); if (!estPool(GS.estBase, cfg.cats || [], [cfg.dmin || 1, cfg.dmax || 10]).length) throw new Error(GS.nr === '023' ? 'Noch keine Preise eingetragen – trag sie unter „Verwaltung“ als Schätzfragen mit der Einheit „€“ ein.' : 'Noch keine passenden Fragen da.'); }
     if (GS.type === 'qd' || GS.type === 'jeop') { const l = GS.type === 'qd' ? await qdPool(GS.nr) : await loadQuiz(); if (l.length < 10) throw new Error(GS.nr === '093' ? 'Zu wenige Fußballdaten gefunden.' : 'Die Fragen sind noch nicht da.'); }
     const code = await mpCreate(GS.nr, GS.type, cfg);
     history.replaceState(null, '', base + '?leitung=' + code + '&k=' + MP.key);
@@ -4334,8 +4386,11 @@ function mpSetup5(type, s){
   if (type === 'mest') return mestSetup(s);
   const R = (id, l, opts, v) => `<div><label for="${id}">${l}</label>${sel(id, opts, v).replace(`<select id="${id}"`, `<select id="${id}" data-set="${id.slice(1).toLowerCase()}"`)}</div>`;
   const note = '<p class="note">Mitspielen geht mit jedem Handy über einen QR-Code – ohne App und ohne Anmeldung.</p>';
-  if (type === 'aon' || type === 'auction') return `<div class="setgrid">${R('mRounds', 'Fragen', [[5, '5'], [8, '8'], [10, '10'], [15, '15']], s.rounds || 8)}${R('mTime', 'Antwortzeit', [[15, '15 s'], [20, '20 s'], [30, '30 s']], s.time || 20)}</div>` + note;
-  if (type === 'sabo') return `<div class="setgrid">${R('mRounds', 'Fragen', [[5, '5'], [8, '8'], [10, '10']], s.rounds || 8)}${R('mTime', 'Antwortzeit', [[20, '20 s'], [30, '30 s'], [45, '45 s']], s.time || 30)}</div><p class="note">Ab 4 Personen.</p>` + note;
+  const QD = () => { setTimeout(() => loadQuiz().then(l => { const box = $('#mCats'); if (!box) return; const on = s.cats || []; box.innerHTML = [...new Set(l.map(x => x.cat))].map(c => `<label><input type="checkbox" value="${esc(c)}"${on.includes(c) ? ' checked' : ''}> ${esc(c)}</label>`).join(''); }), 0);
+    return R('mDiff', 'Schwierigkeit', [['1-5', 'gemischt'], ['1-2', 'leicht'], ['2-4', 'mittel'], ['4-5', 'schwer']], s.diff || '1-4'); };
+  const CATS = '<label style="margin-top:12px">Kategorien (keine angehakt = alle)</label><div class="chk" id="mCats"><span class="muted">Lade …</span></div>';
+  if (type === 'aon' || type === 'auction') return `<div class="setgrid">${R('mRounds', 'Fragen', [[5, '5'], [8, '8'], [10, '10'], [15, '15']], s.rounds || 8)}${R('mTime', 'Antwortzeit', [[15, '15 s'], [20, '20 s'], [30, '30 s']], s.time || 20)}${QD()}</div>` + CATS + note;
+  if (type === 'sabo') return `<div class="setgrid">${R('mRounds', 'Fragen', [[5, '5'], [8, '8'], [10, '10']], s.rounds || 8)}${R('mTime', 'Antwortzeit', [[20, '20 s'], [30, '30 s'], [45, '45 s']], s.time || 30)}${QD()}</div>` + CATS + '<p class="note">Ab 4 Personen.</p>' + note;
   if (type === 'tele') return `<div class="setgrid">${R('mTime', 'Zeit pro Zeichnung', [[45, '45 s'], [60, '60 s'], [90, '90 s']], s.time || 60)}</div><p class="note">Ab 3 Personen. Jede Kette hat bis zu 5 Schritte.</p>` + note;
   if (type === 'codes') return '<p class="note">Ab 4 Personen. Die Teams werden automatisch gebildet, pro Team sieht eine Person die geheime Karte.</p>' + note;
   if (type === 'ult') return `<div class="setgrid">${R('mRounds', 'Runden', [[4, '4'], [6, '6'], [8, '8']], s.rounds || 6)}</div>` + note;
@@ -4365,7 +4420,9 @@ async function mp5(act, arg, X){
   if (act === 'start' && ['aon', 'tele', 'sabo', 'codes', 'auction', 'ult'].includes(ty)) {
     if (!(await once('start'))) return;
     if (ty === 'aon' || ty === 'auction' || ty === 'sabo') {
-      const qs = shufR((await Q()).filter(x => x.d <= 4), Math.random).slice(0, cfg.rounds || 8).map(x => { const o = shufR([x.a, ...x.w], Math.random); return {q: x.q, cat: x.cat, o, a: o.indexOf(x.a)}; });
+      const [da, db] = String(cfg.diff || '1-4').split('-').map(Number), cs = cfg.cats || [], all = await Q();
+      let src = all.filter(x => x.d >= da && x.d <= db && (!cs.length || cs.includes(x.cat))); if (src.length < (cfg.rounds || 8)) src = all.filter(x => !cs.length || cs.includes(x.cat));
+      const qs = shufR(src, Math.random).slice(0, cfg.rounds || 8).map(x => { const o = shufR([x.a, ...x.w], Math.random); return {q: x.q, cat: x.cat, o, a: o.indexOf(x.a)}; });
       await priv({qs});
       if (ty === 'aon') { const sc = {}; for (const p of pl) sc[p.u] = 10; await pub({sc}); }
       if (ty === 'sabo') { const sab = pl[rnd(pl.length)].u, sec = {}; for (const p of pl) sec[p.u] = {sabo: p.u === sab}; await MPR('sec').set(sec); await priv({sab}); await pub({ok: 0}); }
@@ -4685,7 +4742,10 @@ function estModeHtml(type){
 document.addEventListener('click', e => { const b = e.target.closest('[data-estmode]'); if (!b || !GS) return; ls.set('gn-estmode', b.dataset.estmode); openSetup(GS.nr); });
 function mestSetup(s){
   const R = (id, l, opts, v) => `<div><label for="${id}">${l}</label>${sel(id, opts, v)}</div>`;
-  return `<div class="setgrid">${R('mRounds', 'Fragen', [[5, '5'], [10, '10'], [15, '15'], [20, '20']], s.rounds || 10)}${R('mTime', 'Zeit zum Schätzen', [[20, '20 s'], [30, '30 s'], [45, '45 s'], [60, '60 s']], s.time || 30)}</div>
+  const nr = GS && GS.nr, base = GS && GS.estBase, on = s.cats || [];
+  if (!['023', '025', '026'].includes(nr)) loadEst().then(() => { const box = $('#mCats'); if (!box) return; const keep = GS; GS = {nr}; const cats = [...new Set(estPool(base, []).map(x => x.cat))]; GS = keep;
+    box.innerHTML = cats.map(c => `<label><input type="checkbox" value="${esc(c)}"${on.includes(c) ? ' checked' : ''}> ${esc(c)}</label>`).join('') || '<span class="muted">Noch keine Fragen da.</span>'; });
+  return `<div class="setgrid">${R('mRounds', 'Fragen', [[5, '5'], [10, '10'], [15, '15'], [20, '20']], s.rounds || 10)}${R('mTime', 'Zeit zum Schätzen', [[20, '20 s'], [30, '30 s'], [45, '45 s'], [60, '60 s']], s.time || 30)}</div>${estDiffHtml('m', [s.dmin || 1, s.dmax || 10])}${['023', '025', '026'].includes(nr) ? '' : '<label style="margin-top:12px">Kategorien (keine angehakt = alle)</label><div class="chk" id="mCats"><span class="muted">Lade …</span></div>'}
     <label class="chk1" style="margin-top:10px"><input type="checkbox" data-set="abend"${s.abend === false ? '' : ' checked'}> Punkte am Ende in den Spielabend übernehmen (jede Person bekommt automatisch ihr eigenes Team)</label>
     <p class="note">Bei 9 Leuten: 9, 7, 6, 5, 4, 3, 2, 1, 0 Punkte. Mitspielen geht mit jedem Handy über einen QR-Code – ohne App und ohne Anmeldung.</p>`;
 }
@@ -4710,7 +4770,7 @@ async function mestAction(act, arg, X){
   if (act === 'start') {
     if (!(await once('start'))) return;
     await loadEst(); const base = GN_READY[P.g], keep = GS; GS = {nr: P.g};
-    let pool; try { pool = estPool(base, (ls.get('gn-set-' + base, {}) || {}).cats || []); } finally { GS = keep; }
+    let pool; try { pool = estPool(base, cfg.cats || [], [cfg.dmin || 1, cfg.dmax || 10]); } finally { GS = keep; }
     const pick = freshFirst(pool.map(x => Object.assign({key: x.id}, x))).slice(0, cfg.rounds || 10), items = pick.map(x => ({q: x.q, a: x.a, u: x.u || '', s: x.s || '', cat: x.cat || ''}));
     markUsed(pick.map(x => x.key));
     if (!items.length) { alert('Keine passenden Fragen gefunden.'); return; }
@@ -4816,7 +4876,7 @@ document.addEventListener('click', e => {
 const gvList = () => Object.keys(GN_READY).filter(nr => nr !== '001' && GN_GAMES[nr] && (MP_TYPES.includes(GN_READY[nr]) || ['est', 'year', 'pop'].includes(GN_READY[nr]))).sort();
 const gvName = nr => (GN_GAMES[nr] || {}).name || nr;
 async function roomSwitch(nr){
-  const type = ['est', 'year', 'pop'].includes(GN_READY[nr]) ? 'mest' : GN_READY[nr], cfg = ls.get('gn-set-' + type, {}) || {};
+  const type = ['est', 'year', 'pop'].includes(GN_READY[nr]) ? 'mest' : GN_READY[nr], cfg = JSON.parse(JSON.stringify(ls.get('gn-set-' + type, {}) || {}));
   if (type === 'qd') { const l = await qdPool(nr); if (l.length < 5) throw new Error('Für dieses Spiel sind die Fragen noch nicht da.'); }
   await Promise.all(['ans', 'draw', 'tele', 'sec'].map(p => MPR(p).remove().catch(() => {})));
   codesDone = {}; drawOk = {};
@@ -4877,6 +4937,50 @@ function gvPhone(P, mine, timer){
 document.addEventListener('click', e => { const b = e.target.closest('[data-gv]'); if (!b || !MP.pub || MP.pub.ph !== 'gvote') return; mpSend(b.dataset.gv); });
 var GVQ = '';
 document.addEventListener('input', e => { if (e.target.id !== 'gvSearch') return; GVQ = e.target.value; const q = normA(e.target.value); for (const b of document.querySelectorAll('[data-gv]')) b.hidden = !!q && !normA(b.textContent).includes(q); for (const c of document.querySelectorAll('.gvcat')) c.hidden = ![...c.querySelectorAll('[data-gv]')].some(b => !b.hidden); });
+
+/* ---------- „Wer ist das?“ aus dem Einstellungsfenster starten ---------- */
+async function wbiFromSetup(){
+  const cfg = readSetup(), note = $('#gsNote'), btn = $('#gsStart'), pin = String(($('#gsPin') || {}).value || '').trim();
+  if (pin.length < 4) { note.textContent = 'Die Host-PIN braucht mindestens 4 Zeichen.'; return; }
+  btn.disabled = true; note.textContent = 'Lade die Bibliothek …';
+  try {
+    if (!LIB.length) await loadLib();
+    $('#diffMin').value = cfg.diff[0]; $('#diffMax').value = cfg.diff[1]; ls.set('wbi-diff', cfg.diff); try { paintDiff(); } catch (e) {}
+    const g = new Set(cfg.groups || []);
+    allCats = !g.size; ls.set('wbi-allcats', allCats); $('#allCats').checked = allCats;
+    selCats = new Set(g.size ? [...new Set(LIB.flatMap(e => e.cats))].filter(c => g.has(c.split('/')[0])) : []); ls.set('wbi-libcats', [...selCats]);
+    $('#newPin').value = pin; note.textContent = 'Quiz wird angelegt …';
+    show('start'); showHostCard(null); $('#createBtn').click();
+    for (let i = 0; i < 100 && role !== 'host'; i++) await new Promise(r => setTimeout(r, 100));
+    if (role !== 'host') throw new Error($('#createErr').textContent || 'Das Quiz konnte nicht angelegt werden.');
+    $('#tImgs') && $('#tImgs').click(); renderLib();
+    await addResolved(shuffleArr(libPool().filter(e => !(e.tried && !e.src))), cfg.rounds || 20);
+    $('#tGame') && $('#tGame').click(); note.textContent = '';
+  } catch (e) { show('gsetup'); note.textContent = 'Das hat nicht geklappt: ' + (e.message || e); }
+  btn.disabled = false;
+}
+
+/* ---------- Gegenstände für Pixelquiz und Bilderzoom ---------- */
+var OBJ_GAMES = ['003', '004'], OBJ = null;
+async function loadObj(){
+  if (OBJ) return OBJ; OBJ = [];
+  try { const r = await fetch('gegenstaende.txt?t=' + Date.now(), {cache: 'no-store'}); if (r.ok) for (const raw of (await r.text()).split(/\r?\n/)) {
+    const l = raw.trim(); if (!l || l.startsWith('#')) continue; const [name, cat, f, st, q] = l.split('|').map(x => x.trim());
+    if (name && cat && f) OBJ.push({key: 'obj:' + (q || normA(name)), name, cat, cats: ['Gegenstände/' + cat], src: commons(f), score: Math.min(10, Math.max(1, Number(st) || 5)), obj: true});
+  } } catch (e) {}
+  return OBJ;
+}
+function objPool(list, cfg){
+  const [a, b] = cfg.diff || [1, 10], c = new Set(cfg.objcats || []);
+  return list.filter(e => e.score >= a && e.score <= b && (!c.size || c.has(e.cat)));
+}
+function objSetupHtml(s){
+  const mo = s.mo || 'o', on = s.objcats || [];
+  setTimeout(() => loadObj().then(l => { const box = $('#gsObjCats'); if (!box) return; const cats = [...new Set(l.map(x => x.cat))];
+    box.innerHTML = cats.length ? cats.map(c => `<label><input type="checkbox" value="${esc(c)}"${on.includes(c) ? ' checked' : ''}> ${esc(c)} <small class="muted">${l.filter(x => x.cat === c).length}</small></label>`).join('') : '<span class="muted">Die Gegenstände werden gerade aus Wikidata erstellt – bitte später nochmal öffnen. Bis dahin gibt es Personen.</span>'; }), 0);
+  return `<label for="gsMotiv">Was wird gezeigt?</label><select id="gsMotiv" data-set="mo"><option value="o"${mo === 'o' ? ' selected' : ''}>Gegenstände, Essen, Tiere & Bauwerke</option><option value="p"${mo === 'p' ? ' selected' : ''}>Personen</option><option value="po"${mo === 'po' ? ' selected' : ''}>Beides gemischt</option></select>
+    <label style="margin-top:12px">Kategorien der Gegenstände (keine angehakt = alle)</label><div class="chk" id="gsObjCats"><span class="muted">Lade …</span></div><div style="height:12px"></div>`;
+}
 renderCatalog();
 }
 </script>

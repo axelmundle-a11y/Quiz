@@ -1,0 +1,32 @@
+name: Gegenstände aktualisieren
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - tools/gegenstaende.py
+      - .github/workflows/gegenstaende.yml
+  schedule:
+    - cron: '29 3 4 * *'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/gegenstaende.py
+      - name: Ergebnis speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gegenstaende.txt
+          git diff --cached --quiet || git commit -m "Gegenstände aktualisiert"
+          git pull --rebase
+          git push

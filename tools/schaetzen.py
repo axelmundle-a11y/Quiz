@@ -65,6 +65,7 @@ def dated(where, prop, minlinks, limit, normalized=False):
         except ValueError:
             continue
         cur = best.get(x)
+        LINKS[x] = max(LINKS.get(x, 0), int(b['links']['value']))
         if cur is None or d > cur[2]:
             best[x] = (b['lab']['value'], v, d, int(b['links']['value']))
     return best
@@ -81,6 +82,7 @@ def first_date(where, prop, minlinks, limit):
         m = re.match(r'(-?\d+)-', b['dd']['value'])
         if m:
             out[qid(b['x']['value'])] = (b['lab']['value'], int(m.group(1)), '', int(b['l']['value']))
+            LINKS[qid(b['x']['value'])] = max(LINKS.get(qid(b['x']['value']), 0), int(b['l']['value']))
     return out
 
 
@@ -89,6 +91,8 @@ def year(d):
 
 
 ROWS = []
+LINKS = {}  # Wikidata-ID -> Anzahl Wikipedia-Sprachversionen (für die Schwierigkeit)
+STUFEN = [0.06, 0.14, 0.24, 0.35, 0.47, 0.59, 0.71, 0.82, 0.92, 1.01]
 
 
 def add(cat, frage, wert, einheit, stand, x):
@@ -200,9 +204,15 @@ def main():
         sys.exit(1)
     with open('schaetzen.txt', 'w', encoding='utf-8') as f:
         f.write('# Automatisch erzeugt von tools/schaetzen.py (Daten: Wikidata, CC0).\n')
-        f.write('# Kategorie | Frage | Antwort | Einheit | Stand | Wikidata-ID\n')
+        f.write('# Kategorie | Frage | Antwort | Einheit | Stand | Wikidata-ID | Schwierigkeit 1–10\n')
+        # Schwierigkeit: Rang nach Bekanntheit innerhalb der Kategorie (bekannteste = 1)
+        diff = {}
+        for cat in {r[0] for r in out}:
+            rows = sorted([r for r in out if r[0] == cat], key=lambda r: -LINKS.get(r[5], 0))
+            for i, r in enumerate(rows):
+                diff[r[1]] = next(k + 1 for k, g in enumerate(STUFEN) if (i + 1) / len(rows) <= g) if r[5] in LINKS else 5
         for c, q, v, u, s, x in out:
-            f.write(f'{c} | {q} | {v} | {u} | {s} | {x}\n')
+            f.write(f'{c} | {q} | {v} | {u} | {s} | {x} | {diff.get(q, 5)}\n')
     print(len(out), 'Fragen geschrieben.')
 
 
