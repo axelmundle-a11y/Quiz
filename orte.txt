@@ -2,10 +2,10 @@
 # Ort | Land | Bild (Commons) | Bekanntheit | Wikidata-ID
 Machu Picchu | Peru | Machu Picchu, 2023 (012).jpg | 152 | Q676203
 Kolosseum | Italien | Colosseo 2020.jpg | 148 | Q10285
-Burj Khalifa | Vereinigte Arabische Emirate | Dubai skyline 2015 (crop).jpg | 141 | Q12495
+Burj Khalifa | Vereinigte Arabische Emirate | Dubai skyline 2015 (crop).jpg | 142 | Q12495
 Angkor Wat | Kambodscha | Angkor wat temple.jpg | 140 | Q43473
 Stonehenge | Vereinigtes Königreich | Stonehenge Total.jpg | 136 | Q39671
-Babylon | Neubabylonisches Reich | DSC 0658-Recovered.jpg | 127 | Q5684
+Babylon | Römisches Reich | DSC 0658-Recovered.jpg | 127 | Q5684
 Cheops-Pyramide | Ägypten | Great Pyramid of Giza - Pyramid of Khufu.jpg | 127 | Q37200
 Empire State Building | Vereinigte Staaten | Empire State Building (aerial view).jpg | 125 | Q9188
 Pompeji | Italien | Pompeii (4873744179).jpg | 122 | Q43332
@@ -27,65 +27,65 @@ Terrakotta-Armee | Volksrepublik China | 51714-Terracota-Army.jpg | 93 | Q47672
 Angkor | Kambodscha | Angkor Wat W-Seite.jpg | 91 | Q163607
 Petronas Towers | Malaysia | Kuala Lumpur - panoramio (18).jpg | 90 | Q83063
 Tal der Könige | Ägypten | Luxor, Tal der Könige (1995, 860x605).jpg | 89 | Q133423
-Baalbek | Libanon | Temple of Bacchus.jpg | 88 | Q178835
 Tower of London | Vereinigtes Königreich | Tower of London viewed from the River Thames.jpg | 88 | Q62378
+Baalbek | Libanon | Temple of Bacchus.jpg | 88 | Q178835
 Ninive | Irak | Nineveh mashki gate from west.JPG | 87 | Q5680
+Ur | Irak | Ur-Nassiriyah.jpg | 87 | Q5699
+Buddha-Statuen von Bamiyan | Afghanistan | Buddha of Bamiyan.jpg | 87 | Q484458
 Potala-Palast | Volksrepublik China | Potala.jpg | 87 | Q71229
-Ur | Isin | Ur-Nassiriyah.jpg | 86 | Q5699
-Buddha-Statuen von Bamiyan | Afghanistan | Buddha of Bamiyan.jpg | 86 | Q484458
 Bastille | Frankreich | Bastille Exterior 1790 or 1791.jpg | 86 | Q1865480
 Große Sphinx von Gizeh | Ägypten | Great Sphinx of Giza May 2015.JPG | 85 | Q130958
 Byblos | Libanon | Byblos Libanon 2003.JPG | 85 | Q173532
-Windsor Castle | Vereinigtes Königreich | Windsor Castle at Sunset - Nov 2006.jpg | 85 | Q42646
 Taipei 101 | Taiwan | Taipei 101 from Xiangshan 20250731.jpg | 85 | Q83101
+Windsor Castle | Vereinigtes Königreich | Windsor Castle at Sunset - Nov 2006.jpg | 85 | Q42646
 Westmauer | Palästina | 16-03-30-Klagemauer Jerusalem RalfR-DSCF7673.jpg | 84 | Q134821
 Mode Gakuen Cocoon Tower | Japan | 2024 Cocoon Tower 02.jpg | 83 | Q1030463
 Ajanta-Höhlen | Indien | Ajanta (63).jpg | 83 | Q184427
+Bagan | Myanmar | Bagan, Myanmar, Htilominlo Temple and other Buddhist stupas in Bagan plain.jpg | 82 | Q29317
 Theben | Ägypten | Luxor temple27.JPG | 82 | Q101583
 Anuradhapura | Sri Lanka | SL Anuradhapura asv2020-01 img11 Ruwanwelisaya Stupa.jpg | 81 | Q5724
-Bagan | Myanmar | Bagan, Myanmar, Htilominlo Temple and other Buddhist stupas in Bagan plain.jpg | 81 | Q29317
 Aššur | Irak | Ashur (Qal'at Sherqat)-115188.jpg | 81 | Q200200
+Jerusalemer Tempel | Palästina | Israel Museum 17311 (14262124886).jpg | 80 | Q3906600
+Teotihuacán | Mexiko | ZA77 Teotihuacán edo de mex Herberto de la rosa.jpg | 80 | Q172613
 Susa | Iran | The Apadana, a large hypostyle room of 36 columns in the Palace of Darius, Susa, capital of Elam and of the Achaemenid Empire, Iran (46950284624).jpg | 80 | Q180773
 Moai | Chile | Ahu Tongariki.jpg | 79 | Q20350
-Jerusalemer Tempel | Palästina | Israel Museum 17311 (14262124886).jpg | 79 | Q3906600
-Teotihuacán | Mexiko | ZA77 Teotihuacán edo de mex Herberto de la rosa.jpg | 79 | Q172613
 Topkapı-Palast | Türkei | Topkapi Palace Seen From Harem.JPG | 79 | Q170495
 Jakobsweg | Spanien | Catedral de Santiago de Compostela agosto 2018 (cropped).jpg | 78 | Q41150
 London Eye | Vereinigtes Königreich | London Eye seen from the north bank of the Thames, London.jpg | 78 | Q160659
 Chrysler Building | Vereinigte Staaten | Chrysler Building by David Shankbone Retouched.jpg | 77 | Q11274
+Hollywood Walk of Fame | Vereinigte Staaten | Stan Freberg Walk of fame.jpg | 77 | Q71719
 Harappa | Pakistan | WellAndBathingPlatforms-Harappa.jpg | 77 | Q185562
-Grabeskirche | Palästina | The Church of the Holy Sepulchre-Jerusalem.JPG | 77 | Q187702
+Grabeskirche | Israel | The Church of the Holy Sepulchre-Jerusalem.JPG | 77 | Q187702
+Ellora | Indien | Ellora Caves, India, Kailasanatha Temple 2.jpg | 77 | Q189616
 Höhle von Altamira | Spanien | Techo de Altamira (replica)-Museo Arqueológico Nacional.jpg | 76 | Q133575
-Hollywood Walk of Fame | Vereinigte Staaten | Stan Freberg Walk of fame.jpg | 76 | Q71719
 Winterpalast | Russland | Winter Palace Panorama 3.jpg | 76 | Q182147
 Minarett von Dschām | Afghanistan | Minaret of jam 2009 ghor.jpg | 76 | Q192981
-Ellora | Indien | Ellora Caves, India, Kailasanatha Temple 2.jpg | 76 | Q189616
-Uruk | Irak | Uruk Archaeological site at Warka.jpg | 75 | Q168518
+Asyut | Ägypten | The Coptic Center السنتر - panoramio.jpg | 75 | Q29962
 Kyrene | Libyen | Archaeological Site of Cyrene-109025.jpg | 75 | Q44112
+Uruk | Irak | Uruk Archaeological site at Warka.jpg | 75 | Q168518
 Taxila | Pakistan | Double-Headed Eagle Stupa at Sirkap 08.jpg | 75 | Q156093
+Tikal | Guatemala | Tikal 3.jpg | 75 | Q181172
 Seleukia-Ktesiphon | Irak | Ctesiphon.jpg | 75 | Q192541
 Groß-Simbabwe | Simbabwe | Great-Zimbabwe-6.jpg | 75 | Q209217
-Tikal | Guatemala | Tikal 3.jpg | 75 | Q181172
-Asyut | Ägypten | The Coptic Center السنتر - panoramio.jpg | 74 | Q29962
 One World Trade Center | Vereinigte Staaten | One World Trade Center, New York (33224081040).jpg | 74 | Q11245
 Uffizien | Italien | Florence, Italy - panoramio (125).jpg | 74 | Q51252
 Milet | Türkei | The Theater of Miletus.jpg | 73 | Q169460
 Nalanda | Indien | Nalanda The Great Stupa.jpg | 73 | Q216243
 Himmelstempel | Volksrepublik China | Temple of Heaven 20160323 01.jpg | 72 | Q125445
+Forum Romanum | Italien | Foro Romano Musei Capitolini Roma.jpg | 72 | Q180212
 Hattuša | Türkei | Lion Gate, Hattusa 13 (cropped).jpg | 72 | Q181007
 Masada | Israel | Israel-2013-Aerial 21-Masada.jpg | 72 | Q186312
 Herculaneum | Italien | Antigua ciudad de Herculano, Italia, 2023-03-27, DD 141.jpg | 72 | Q178813
-Forum Romanum | Italien | Foro Romano Musei Capitolini Roma.jpg | 72 | Q180212
 Merw | Turkmenistan | Merv City Walls (10) (44747325714).jpg | 72 | Q193325
-Mirante do Vale | Brasilien | Mirante do vale Building(by felipe mostarda).JPG | 71 | Q42258
 Hampi | Indien | Hampi, India, Granite boulders of Matanga Hill.jpg | 71 | Q26732
+Mirante do Vale | Brasilien | Mirante do vale Building(by felipe mostarda).JPG | 71 | Q42258
 Kathedrale von Florenz | Italien | Florence Duomo from Michelangelo hill.jpg | 71 | Q191739
+Tassili n’Ajjer | Algerien | Tassili Desert Algeria.jpg | 71 | Q190048
 Tiwanaku | Bolivien | Zonnepoort tiwanaku.jpg | 70 | Q61750
-Tassili n’Ajjer | Algerien | Tassili Desert Algeria.jpg | 70 | Q190048
 Leptis Magna | Libyen | Leptis Magna (29) (8288918733).jpg | 69 | Q191504
 Platonische Akademie | Griechenland | Plato's Academy mosaic from Pompeii.jpg | 69 | Q193093
-Región de Aysén | Chile | .00 3210 Puerto Chacabuco - Chile.jpg | 68 | Q2181
 Tschoga Zanbil | Iran | Choghazanbil2.jpg | 68 | Q4523
+Región de Aysén | Chile | .00 3210 Puerto Chacabuco - Chile.jpg | 68 | Q2181
 Nazca-Linien | Peru | Líneas de Nazca, Nazca, Perú, 2015-07-29, DD 44.JPG | 68 | Q2620036
 Kafarnaum | Israel | Kafarnaum BW 7.JPG | 68 | Q59174
 Nippur | Irak | Ruins from a temple in Naffur.jpg | 68 | Q188395
@@ -95,12 +95,12 @@ Palenque | Mexiko | 055 Palenque Pakal Maji (29).JPG | 67 | Q181427
 Pasargadae | Iran | Pasargadae, Marv Dasht, near Shiraz - 4-8-2013.jpg | 67 | Q230025
 Mogao-Grotten | Volksrepublik China | Dunhuang Mogao Ku 2013.12.31 12-30-18.jpg | 66 | Q43286
 Sakkara | Ägypten | Saqqara, Ancient Egypt.jpg | 66 | Q192134
-Großer Buddha von Leshan | Volksrepublik China | Leshan Giant Buddha (1).jpg | 66 | Q205131
 Prager Burg | Tschechien | Castillo de Praga, Praga, República Checa, 2022-07-02, DD 209.jpg | 66 | Q193369
+Großer Buddha von Leshan | Volksrepublik China | Leshan Giant Buddha (1).jpg | 66 | Q205131
 Chersones | Ukraine | Chersonesos ruins.jpg | 65 | Q638445
 Markusdom | Italien | Venice - St. Marc's Basilica 01.jpg | 65 | Q172988
-Hatra | Irak | Hatra ruins.jpg | 64 | Q466614
 Abu Mena | Ägypten | Abu Mena Modern Monastery 01.JPG | 64 | Q9278
+Hatra | Irak | Hatra ruins.jpg | 64 | Q466614
 Uxmal | Mexiko | Panoramica Uxmal.jpg | 64 | Q213232
 Köneürgenç | Turkmenistan | KonyeUrgenchMausoleum.jpg | 63 | Q48472
 Heliopolis | Ägypten | CairoObeliskSesostris1.jpg | 63 | Q191687
@@ -112,112 +112,112 @@ Nemrut Dağı | Türkei | Nemrut Mountain Peak.JPG | 62 | Q207917
 The Shard | Vereinigtes Königreich | The Shard from the Sky Garden 2015.jpg | 61 | Q18536
 Shanghai World Financial Center | Volksrepublik China | 上海国际金融中心.jpg | 61 | Q80852
 Stari most | Bosnien und Herzegowina | Mostar Old Town Panorama 2007.jpg | 61 | Q188528
-Nimrud | Irak | Nimrud 081119-F-5855M-033.jpg | 61 | Q237614
 Mesa-Verde-Nationalpark | Vereinigte Staaten | Mesa Verde.jpg | 61 | Q237128
+Nimrud | Irak | Nimrud 081119-F-5855M-033.jpg | 61 | Q237614
 Timgad | Algerien | Timgad تيمقاد 10.jpg | 60 | Q459629
 Hawa Mahal | Indien | East facade Hawa Mahal Jaipur from ground level (July 2022) - img 01.jpg | 60 | Q836531
 Apostolischer Palast | Vatikanstadt | 2018-03-18 Apostolischer Palast.jpg | 60 | Q145093
-Abradsch al-Bait | Saudi-Arabien | Abraj-al-Bait-Towers.JPG | 60 | Q189476
 Dogenpalast | Italien | (Venice) Doge's Palace facing the sea.jpg | 60 | Q189883
+Abradsch al-Bait | Saudi-Arabien | Abraj-al-Bait-Towers.JPG | 60 | Q189476
 Golestanpalast | Iran | Milad-poorali.jpg | 60 | Q210610
 Epidauros | Griechenland | The great theater of Epidaurus, designed by Polykleitos the Younger in the 4th century BC, Sanctuary of Asklepeios at Epidaurus, Greece (14015010416).jpg | 60 | Q233576
+Ani | Türkei | Ani Archeological Site, March 2020 1.jpg | 59 | Q546010
 Luxor-Tempel | Ägypten | Pylons and obelisk Luxor temple.JPG | 59 | Q319841
 Bhimbetka | Indien | Bhimbetka Cave Paintings.jpg | 59 | Q331603
 Karakorum | Mongolei | Karakorum Silver Tree.jpg | 59 | Q62677
-Ani | Türkei | Ani Archeological Site, March 2020 1.jpg | 59 | Q546010
 Galataturm | Türkei | Istanbul asv2020-02 img48 Galata Tower.jpg | 59 | Q91274
-Sardes | Türkei | The Bath-Gymnasium complex at Sardis, late 2nd - early 3rd century AD, Sardis, Turkey (17098680002).jpg | 59 | Q232615
 Palais des Tuileries | Frankreich | Tuileries jardin 1867.jpg | 59 | Q234364
-Marienburg | Polen | Panorama of Malbork Castle, part 4.jpg | 58 | Q71279
+Sardes | Türkei | The Bath-Gymnasium complex at Sardis, late 2nd - early 3rd century AD, Sardis, Turkey (17098680002).jpg | 59 | Q232615
 Amarna | Ägypten | Amarna 1 llegenda.jpg | 58 | Q5736
 Ryugyŏng Hot'el | Nordkorea | Prázdné slnice a rozestavěný hotel Ryugyong - panoramio.jpg | 58 | Q29272
-Shanghai Tower | Volksrepublik China | Shanghai Tower in 2015 (2).jpg | 58 | Q18547
-Thermopylen | Griechenland | Thermopylae ancient coastline large.jpg | 58 | Q194450
+Marienburg | Polen | Panorama of Malbork Castle, part 4.jpg | 58 | Q71279
 Berliner Fernsehturm | Deutschland | Tv-turm - panoramio.jpg | 58 | Q151356
 Wartburg | Deutschland | Thuringia Eisenach asv2020-07 img23 Wartburg Castle.jpg | 58 | Q151545
+Shanghai Tower | Volksrepublik China | Shanghai Tower in 2015 (2).jpg | 58 | Q18547
 Aurora | Russland | Cruiser-Aurora.jpg | 58 | Q168713
-Solowezki-Inseln | Russland | Бухта Кислая.jpg | 58 | Q205711
 Wikipedia-Denkmal | Polen | Wikipedia Monument 2.JPG | 58 | Q18201640
 Edinburgh Castle | Vereinigtes Königreich | Edinburgh Castle from the Grassmarket.jpg | 58 | Q212065
+Thermopylen | Griechenland | Thermopylae ancient coastline large.jpg | 58 | Q194450
+Solowezki-Inseln | Russland | Бухта Кислая.jpg | 58 | Q205711
+Estádio Governador Magalhães Pinto | Brasilien | Mineirão Aérea.jpg | 57 | Q910370
 Katharinenpalast | Russland | Catherine Palace in Tsarskoe Selo 02.jpg | 57 | Q2854543
 Abydos | Ägypten | AbydosFacade.jpg | 57 | Q192268
+Torre de Belém | Portugal | Belem Tower - April 2019 (2).jpg | 57 | Q215003
 Copán | Honduras | Copán Stela B.jpg | 57 | Q214827
 Mari | Syrien | Mari-Zimri Lim Palace.jpg | 57 | Q244762
-Torre de Belém | Portugal | Belem Tower - April 2019 (2).jpg | 57 | Q215003
-Paestum | Italien | Aerial image of Paestum (view from the south).jpg | 57 | Q329967
-Estádio Governador Magalhães Pinto | Brasilien | Mineirão Aérea.jpg | 57 | Q910370
 Gräber der Buganda-Könige in Kasubi | Uganda | Kasubi Tombs 20250815 1.jpg | 57 | Q309426
+Paestum | Italien | Aerial image of Paestum (view from the south).jpg | 57 | Q329967
+Königsberg | NS-Staat | Königsberg Castle.jpg | 56 | Q4120832
 Lotustempel | Indien | Lotus temple daytime.jpg | 56 | Q940843
-Djoser-Pyramide | Ägypten | Sakkara 01.jpg | 56 | Q192418
 Trajanssäule | Italien | Trajan column (Rome) September 2015-2.jpg | 56 | Q192784
+Djoser-Pyramide | Ägypten | Sakkara 01.jpg | 56 | Q192418
 Djémila | Algerien | Roman Ruins of Djemila in Sétif, Algeria.jpg | 56 | Q457362
+Heiligtum von My Son | Vietnam | Mỹ Sơn Vietnam Temple.jpg | 56 | Q391406
 Hofburg | Österreich | Wien - Neue Hofburg.JPG | 55 | Q46242
+L’Anse aux Meadows | Kanada | Authentic Viking recreation.jpg | 55 | Q189113
+Hierapolis | Türkei | The Roman theatre, built in the 2nd century AD under Hadrian on the ruins of an earlier theatre, later renovated under Septimius Severus, Hierapolis, Turkey - 17033895960.jpg | 55 | Q7428276
 Poggiomarino | Italien | Parrocchia di sant'Antonio da Padova.jpg | 55 | Q72356
+Schloss Kronborg | Dänemark | KronborgCastle HCS.jpg | 55 | Q189358
+Mehrgarh | Pakistan | Mehrgarh ruins.jpg | 55 | Q242148
 Angkor Thom | Kambodscha | Bayon-temple.JPG | 55 | Q223665
 Megiddo | Israel | Megido City Gate1.jpg | 55 | Q208379
 Tiryns | Griechenland | Passageway of the galleries within the walls of Tiryns.jpg | 55 | Q217379
-Hierapolis | Türkei | The Roman theatre, built in the 2nd century AD under Hadrian on the ruins of an earlier theatre, later renovated under Septimius Severus, Hierapolis, Turkey - 17033895960.jpg | 55 | Q7428276
-L’Anse aux Meadows | Kanada | Authentic Viking recreation.jpg | 55 | Q189113
-Schloss Kronborg | Dänemark | KronborgCastle HCS.jpg | 55 | Q189358
-Mehrgarh | Pakistan | Mehrgarh ruins.jpg | 55 | Q242148
-Heiligtum von My Son | Vietnam | 2024 - Mỹ Sơn Sanctuary Temple E7 - img 01.jpg | 55 | Q391406
-Bleder See | Slowenien | Aerial image of Lake Bled (view from the southwest).jpg | 55 | Q648902
 Kathedrale von Burgos | Spanien | FP Burgos Cathedral 2026 - West Façade.jpg | 55 | Q744420
-Jeddah Tower | Saudi-Arabien | Jeddah Tower August 2019 S.Nitzold.jpg | 55 | Q737945
 Tadrart Acacus | Libyen | Libya 5076 Tadrart Acacus Luca Galuzzi 2007.jpg | 55 | Q308807
-Mystras | Griechenland | Palace at Mystras by Joy of Museums.jpg | 54 | Q19053
-Königsberg | NS-Staat | Königsberg Castle.jpg | 54 | Q4120832
+Bleder See | Slowenien | Aerial image of Lake Bled (view from the southwest).jpg | 55 | Q648902
+Jeddah Tower | Saudi-Arabien | Jeddah Tower August 2019 S.Nitzold.jpg | 55 | Q737945
 Mutter-Heimat-Statue | Russland | Волгоград. Мамев курган. Родина-мать зовет.jpg | 54 | Q1601986
+Prasat Preah Vihear | Kambodscha | 03 Prasat Preah Vihear-nX-06478.jpg | 54 | Q45949
 Machpela | Palästina | Hebron Cave of the Patriarchs.jpg | 54 | Q204200
-As-Suwaida | Syrien | Swaida city.jpg | 54 | Q311099
-Kensington Palace | Vereinigtes Königreich | Kensington Palace.jpg | 54 | Q207385
+Mystras | Griechenland | Palace at Mystras by Joy of Museums.jpg | 54 | Q19053
 Dolmabahçe-Palast | Türkei | Palacio de Dolmabahçe, Estambul, Turquía, 2024-09-29, DD 24.jpg | 54 | Q274141
 Herkulesturm | Spanien | Torre de Hércules 2023.jpg | 54 | Q245151
+Kensington Palace | Vereinigtes Königreich | Kensington Palace.jpg | 54 | Q207385
+As-Suwaida | Syrien | Swaida city.jpg | 54 | Q311099
 Cahokia Mounds | Vereinigte Staaten | Monks Mound in July.JPG | 54 | Q333661
+Nan Madol | Föderierte Staaten von Mikronesien | Nan madol.jpg | 53 | Q846967
 Schloss Sanssouci | Deutschland | .00 2522 Schloss Sanssouci in Potsdam.jpg | 53 | Q151330
-Zitadelle der Hồ-Dynastie | Vietnam | Ho dynasty's citadel, Vietnam.jpg | 53 | Q190060
-Prasat Preah Vihear | Kambodscha | 03 Prasat Preah Vihear-nX-06478.jpg | 53 | Q45949
-Tsodilo | Botswana | Tsodilo rock paintings 1.jpg | 53 | Q214007
 Hampton Court Palace | Vereinigtes Königreich | Hampton Court Palace (3).jpg | 53 | Q205666
+Zitadelle der Hồ-Dynastie | Vietnam | Ho dynasty's citadel, Vietnam.jpg | 53 | Q190060
+Tsodilo | Botswana | Tsodilo rock paintings 1.jpg | 53 | Q214007
 Chephren-Pyramide | Ägypten | Egypt.Giza.Sphinx.02.jpg | 53 | Q208358
-Calakmul | Mexiko | In Calakmul, Mexico (8726963632).jpg | 53 | Q272771
 Pella | Griechenland | Pella House atrium.jpg | 53 | Q213679
 Chan Chan | Peru | Chan Chan, 2023 (32).jpg | 53 | Q277540
-Nan Madol | Föderierte Staaten von Mikronesien | Nan madol.jpg | 53 | Q846967
 Changdeokgung | Südkorea | 창덕궁 전경 (2012).jpg | 53 | Q477157
 Palais du Luxembourg | Frankreich | 2017 - Le palais du Luxembourg, dans le jardin du Luxembourg, Paris - 3.jpg | 53 | Q329852
+Calakmul | Mexiko | In Calakmul, Mexico (8726963632).jpg | 53 | Q272771
 Alexander-Newski-Kathedrale | Bulgarien | AlexanderNevskyCathedral-Sofia-6.jpg | 52 | Q43282
-Crystal Palace | Vereinigtes Königreich | Crystal Palace from the northeast from Dickinson's Comprehensive Pictures of the Great Exhibition of 1851. 1854.jpg | 52 | Q202902
-Höhlen von Postojna | Slowenien | Burger PostojnskaJama.jpg | 52 | Q15903
-Circus Maximus | Italien | Circus Maximus 2025.jpg | 52 | Q207808
-Halikarnassos | Türkei | The ruins of the Mausoleum at Halicarnassus.jpg | 52 | Q5843680
-Oriental Pearl Tower | Volksrepublik China | Oriental Pearl Tower 2012.jpg | 52 | Q223207
-Jin Mao Tower | Volksrepublik China | Jin Mao Tower.jpg | 52 | Q80813
-Villa Adriana | Italien | Tivoli - Wall of the Poikile of Hadrian's Villa (Villa Adriana) - 2019.jpg | 52 | Q272777
 Salt | Jordanien | As-salt.jpg | 52 | Q867586
+Höhlen von Postojna | Slowenien | Burger PostojnskaJama.jpg | 52 | Q15903
+Halikarnassos | Türkei | The ruins of the Mausoleum at Halicarnassus.jpg | 52 | Q5843680
+Crystal Palace | Vereinigtes Königreich | Crystal Palace from the northeast from Dickinson's Comprehensive Pictures of the Great Exhibition of 1851. 1854.jpg | 52 | Q202902
+Jin Mao Tower | Volksrepublik China | Jin Mao Tower.jpg | 52 | Q80813
+Circus Maximus | Italien | Circus Maximus 2025.jpg | 52 | Q207808
+Oriental Pearl Tower | Volksrepublik China | Oriental Pearl Tower 2012.jpg | 52 | Q223207
+Villa Adriana | Italien | Villa adriana.jpg | 52 | Q272777
 Marienpalast | Ukraine | Маріїнський палац в Києві (cropped).jpg | 52 | Q732489
-Schahr-e Suchte | Iran | کاخ سوخته شهر سوحته.jpg | 51 | Q1025825
 Takht-i Suleiman | Iran | Takhte Soleyman (5).jpg | 51 | Q115253
+Schahr-e Suchte | Iran | کاخ سوخته شهر سوحته.jpg | 51 | Q1025825
 Charminar | Indien | Charminar-Pride of Hyderabad.jpg | 51 | Q1771696
-Qumran | Palästina | Kumeran4.jpg | 51 | Q223399
+Alamut | Iran | 2008iran. Iran, Alamut Castle (2573255326).jpg | 51 | Q4706020
 Kulturpalast | Polen | Pałac Kultury i Nauki 2019.jpg | 51 | Q167566
 Birka | Schweden | BirkaExcavation1.png | 51 | Q208177
 Grande Arche | Frankreich | Grande Arche, France - April 2011.jpg | 51 | Q216357
-Alamut | Iran | 2008iran. Iran, Alamut Castle (2573255326).jpg | 51 | Q4706020
+Qumran | Palästina | Kumeran4.jpg | 51 | Q223399
 Burg Karlštejn | Tschechien | Burg Karlstein - Karlštejn - panoramio.jpg | 51 | Q266698
+Beni-Hammad-Festung | Algerien | 28-2 Kalâa de Beni Hammad (3).jpg | 51 | Q500367
 Philippi | Griechenland | Филипи през 2007.jpg | 51 | Q379652
+Quiriguá | Guatemala | Escultura de Quiriguá.jpg | 51 | Q318422
 Qal'at al-Bahrain | Bahrain | Bahrain Fort 7.jpg | 51 | Q740104
 Monte Albán | Mexiko | Monte Albán archeological site, Oaxaca.jpg | 51 | Q464899
-Beni-Hammad-Festung | Algerien | 28-2 Kalâa de Beni Hammad (3).jpg | 51 | Q500367
-Quiriguá | Guatemala | Escultura de Quiriguá.jpg | 51 | Q318422
-Sonnenpyramide von Teotihuacán | Mexiko | 2020-02-11 Teotihuacan la Avenida de los Muertos y la Pirámide del Sol.jpg | 50 | Q29238
-Konstantinsbogen | Italien | Arch of Constantine (Rome) - South side, from Via triumphalis.jpg | 50 | Q5786
-Erechtheion | Griechenland | Erechtheion Acropolis Athens.jpg | 50 | Q242741
-Edifício do Banespa | Brasilien | Edifício do Banespa (cropped).jpg | 50 | Q169420
-Naqsch-e Rostam | Iran | The Islamic Republic 049 (8498647398).jpg | 50 | Q648705
 Nisa | Turkmenistan | Nisa.jpg | 50 | Q854672
-Sais | Ägypten | Jean-Francois Champollion - Plan Des Ruines De Sais.cropped.png | 50 | Q381038
-Ekbatana | Iran | Excavations in Ecbatana.jpg | 50 | Q696193
+Konstantinsbogen | Italien | Arch of Constantine (Rome) - South side, from Via triumphalis.jpg | 50 | Q5786
+Edifício do Banespa | Brasilien | Edifício do Banespa (cropped).jpg | 50 | Q169420
+Sonnenpyramide von Teotihuacán | Mexiko | 2020-02-11 Teotihuacan la Avenida de los Muertos y la Pirámide del Sol.jpg | 50 | Q29238
+Erechtheion | Griechenland | Erechtheion Acropolis Athens.jpg | 50 | Q242741
 Palast der Schirwanschahs | Aserbaidschan | Azerbaigian-baku3.jpg | 50 | Q338889
+Sais | Ägypten | Jean-Francois Champollion - Plan Des Ruines De Sais.cropped.png | 50 | Q381038
 Kathedrale von Tournai | Belgien | Tournai pan.jpg | 50 | Q391229
+Naqsch-e Rostam | Iran | The Islamic Republic 049 (8498647398).jpg | 50 | Q648705
 Schloss Bran | Rumänien | Bran Castle TB1.jpg | 50 | Q390275
+Ekbatana | Iran | Excavations in Ecbatana.jpg | 50 | Q696193
