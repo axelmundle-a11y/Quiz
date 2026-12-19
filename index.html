@@ -370,7 +370,7 @@ body.playing{background:#0d1017}
 .pest{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));width:min(100%,900px)}
 .pest label{display:grid;gap:4px;text-align:left;color:#cdd;font-weight:700;border-top:4px solid var(--tc);background:#1b2030;border-radius:10px;padding:8px 10px;margin:0}
 .pest input{background:#0d1017;color:#fff;border:1px solid #3a4157;font-size:1.3rem;min-height:48px;border-radius:8px;padding:6px 10px}
-.pres{display:grid;gap:6px;width:min(100%,760px)}.pres.wide{width:min(100%,1100px)}.mestmate{background:color-mix(in srgb,var(--c) 18%,#1b2030);border-radius:12px;padding:10px 12px;margin:8px 0;display:grid;gap:6px;text-align:left}.mestmate>span{font-size:.85rem;opacity:.8}.mestmate b{font-size:1.3rem}.mestmate button{padding:4px 10px;min-height:0;font-size:.85rem;float:right}.mestteam{margin-top:14px;display:grid;gap:8px}.pres div>span:first-child{white-space:nowrap}.pres div>span:last-child{text-align:right}
+.pres{display:grid;gap:6px;width:min(100%,760px)}.pres.wide{width:min(100%,1100px)}.gvwheel{width:min(62vh,520px);margin:0 auto}.gvwheel svg{width:100%;height:auto;display:block}.gvspin{animation:gvspin 5s cubic-bezier(.12,.7,.18,1) forwards}@keyframes gvspin{from{transform:rotate(0)}to{transform:rotate(var(--rot))}}.gvwin{opacity:0;animation:gvshow .5s 5.1s forwards}.gvwin.now{animation-delay:0s}.gvwait{animation:gvhide .3s 5s forwards}@keyframes gvshow{to{opacity:1}}@keyframes gvhide{to{opacity:0;height:0;margin:0}}.gvbars{display:grid;gap:8px;width:min(100%,900px)}.gvbars div{position:relative;display:flex;justify-content:space-between;align-items:center;background:#1b2030;border-radius:10px;padding:10px 16px;overflow:hidden;font-size:clamp(1rem,2vw,1.4rem)}.gvbars em{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--c) 35%,transparent);z-index:0}.gvbars span,.gvbars b{position:relative;z-index:1}.gvcat{margin-top:10px}.mestmate{background:color-mix(in srgb,var(--c) 18%,#1b2030);border-radius:12px;padding:10px 12px;margin:8px 0;display:grid;gap:6px;text-align:left}.mestmate>span{font-size:.85rem;opacity:.8}.mestmate b{font-size:1.3rem}.mestmate button{padding:4px 10px;min-height:0;font-size:.85rem;float:right}.mestteam{margin-top:14px;display:grid;gap:8px}.pres div>span:first-child{white-space:nowrap}.pres div>span:last-child{text-align:right}
 .pres div{display:flex;justify-content:space-between;gap:12px;background:#1b2030;border-left:6px solid var(--tc);border-radius:10px;padding:10px 16px;font-size:clamp(1rem,2.2vw,1.4rem)}
 .pres div.win{background:#24302a}
 .pfin{display:grid;gap:8px;width:min(100%,620px)}
@@ -2825,6 +2825,7 @@ async function mpAction(act, arg){
   const P = MP.pub, V = MP.priv || {}, cfg = V.cfg || {}, ty = P.ty, nextRk = 'r' + ((P.r || 0) + 1);
   const loc = (o, up) => { for (const [k, v] of Object.entries(up)) { const ks = k.split('/'); let n = o; for (const x of ks.slice(0, -1)) { if (!n[x] || typeof n[x] !== 'object') n[x] = {}; n = n[x]; } n[ks[ks.length - 1]] = v; } };
   const pub = up => { loc(MP.pub, up); return MPR('pub').update(up); }, priv = up => { MP.priv = MP.priv || {}; loc(MP.priv, up); return MPR('priv').update(up); };
+  const hv = await gvAction(act, arg, {P, V, cfg, ty, nextRk, pub, priv}); if (hv !== false) return hv;
   const h5 = await mp5(act, arg, {P, V, cfg, ty, nextRk, pub, priv}); if (h5 !== false) return h5;
   const h4 = await mp4(act, arg, {P, V, cfg, ty, nextRk, pub, priv}); if (h4 !== false) return h4;
   if (act === 'start') {
@@ -2968,6 +2969,7 @@ function stageHtml(){
   if (P.ph === 'end') { const rows = (P.ty === 'mest' ? mestTeams(P).map(t => ({n: mestName(t.us), s: (P.sc || {})[t.us[0]] || 0})) : plist().map(p => ({n: p.n, s: (P.ty === 'fam' && P.ts ? P.ts[(P.tm || {})[p.u] || 0] : (P.sc || {})[p.u] || 0)}))).sort((a, b) => b.s - a.s);
     const title = P.ty === 'fam' && P.ts ? (P.ts[0] === P.ts[1] ? 'Unentschieden!' : esc(P.tn[P.ts[0] > P.ts[1] ? 0 : 1]) + ' gewinnt!') : (() => { const top = rows.filter(r => rows[0] && r.s === rows[0].s); if (!rows[0] || rows[0].s <= 0) return 'Spiel beendet'; return top.length > 1 ? 'Gleichstand: ' + top.map(r => esc(r.n)).join(', ') : esc(rows[0].n) + (rows[0].n.includes(' & ') ? ' gewinnen!' : ' gewinnt!'); })();
     return `<div class="pq">${title}</div><div class="pfin">${rows.slice(0, 10).map((r, i) => `<div style="--tc:var(--c)"><span>${i + 1}. ${esc(r.n)}</span><span>${r.s}</span></div>`).join('')}</div>`; }
+  if (P.ph === 'gvote' || P.ph === 'gwheel') return gvStage();
   { const s5 = stage5(); if (s5 != null) return s5; const s4 = stage4(); if (s4 != null) return s4; }
   if (ty === 'qd') {
     const rev = P.ph === 'qrev', tot = (P.cnt || []).reduce((a, b) => a + b, 0) || 1;
@@ -3006,10 +3008,10 @@ function stageHtml(){
 function ctlHtml(){
   const P = MP.pub, V = MP.priv || {}, ty = P.ty, B = (id, l, cls) => `<button ${cls ? `class="${cls}"` : ''} data-act="${id}">${l}</button>`;
   let sol = '', btn = '';
-  const c4 = (P.ph === 'lobby' || P.ph === 'end') ? null : (ctl5(B) || ctl4(B));
+  const c4 = (P.ph === 'lobby' || P.ph === 'end') ? null : (P.ph === 'gvote' || P.ph === 'gwheel') ? gvCtl(B) : (ctl5(B) || ctl4(B));
   if (c4) { sol = c4.sol || ''; btn = c4.btn; }
-  else if (P.ph === 'lobby') btn = B('start', 'Spiel starten', 'pri') + `<button data-ctlqr>Spielleitung aufs Handy</button>`;
-  else if (P.ph === 'end') btn = `<button data-again>Nochmal</button><button class="pri" data-leave>Zur Übersicht</button>`;
+  else if (P.ph === 'lobby') btn = B('start', 'Spiel starten', 'pri') + B('gvote', 'Anderes Spiel abstimmen') + `<button data-ctlqr>Spielleitung aufs Handy</button>`;
+  else if (P.ph === 'end') btn = B('gvote', 'Nächstes Spiel abstimmen', 'pri') + `<button data-again>Nochmal</button><button data-leave>Zur Übersicht</button>`;
   else if (ty === 'qd') { if (P.ph === 'q') { sol = 'Lösung: ' + esc(V.deck[P.i].ans || P.o[V.deck[P.i].a]); btn = B('close', 'Auflösen', 'pri'); } else btn = B('qnext', P.i + 1 < P.n ? 'Nächste Frage ›' : 'Zum Ergebnis ›', 'pri'); }
   else if (ty === 'herd') {
     if (P.ph === 'hask') btn = B('close', 'Antworten schließen', 'pri');
@@ -3070,7 +3072,7 @@ document.addEventListener('click', e => {
     const sol = P.ty === 'mest' ? fmtNum(((V.items || [])[P.i] || {}).a, P.u) + ' ' + (P.u === 'Jahr' ? '' : P.u) : P.ty === 'qd' ? (V.deck[P.i].ans || P.o[V.deck[P.i].a]) : P.ty === 'jeop' ? V.board[P.jc].qs[P.jk].a : ((V.imp || {})[P.i] || {}).w; s.textContent = sol; clearTimeout(peekT); peekT = setTimeout(mpRender, 2500); return; }
   if (e.target.closest('[data-ctlqr]')) { $('#mpOverlay').hidden = false; qrInto($('#mpOvQr'), base + '?leitung=' + MP.code + '&k=' + MP.key, 260); $('#mpOvUrl').textContent = 'Öffnet die Spielleitung mit Lösungen – nur für dich!'; return; }
   if (e.target.closest('[data-leave]') || e.target.id === 'mpExit') { if (e.target.id === 'mpExit' && MP.pub.ph !== 'end' && !confirm('Spielraum verlassen? Über denselben Link kommst du wieder rein.')) return; location.href = base; return; }
-  if (e.target.closest('[data-again]')) { const nr = MP.pub.g; location.href = base + '?neu=' + nr; return; }
+  if (e.target.closest('[data-again]')) { if (isHost()) roomSwitch(MP.pub.g).catch(x => alert('Fehler: ' + (x.message || x))); return; }
   if (e.target.id === 'mpFull') { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
   if (e.target.id === 'mpOvClose') $('#mpOverlay').hidden = true;
 });
@@ -3087,6 +3089,7 @@ function phoneRender(){
   let body = '';
   if (P.ph === 'lobby') body = `<div class="mpbig">👋</div><p>Du bist dabei, <b>${esc(me.n)}</b>!</p><p class="mpmuted">Gleich geht’s los – schau auf den großen Bildschirm.</p>` + (P.ty === 'mest' ? mestLobbyPhone() : '');
   else if (P.ph === 'end') { body = `<div class="mpbig">🏁</div><p>Spiel vorbei! Du hast <b>${sc}</b> Punkte.</p>`; saveMpStats(sc); }
+  else if (P.ph === 'gvote' || P.ph === 'gwheel') body = gvPhone(P, mine, timer);
   else if ((body = phone5(P, me, mine, timer))) {}
   else if ((body = phone4(P, me, mine, timer))) {}
   else if (P.ty === 'qd') {
@@ -3113,13 +3116,13 @@ function phoneRender(){
   }
   const sig = head + body;
   if (el.dataset.sig === sig) return;
-  const fe = document.activeElement, keepId = fe && (fe.id === 'mpTxt' || fe.id === 'mpEst') ? fe.id : null, keepTxt = keepId ? fe.value : null;
+  const fe = document.activeElement, keepId = fe && ['mpTxt', 'mpEst', 'mpTeamName'].includes(fe.id) ? fe.id : null, keepTxt = keepId ? fe.value : null;
   el.innerHTML = sig + '<p class="mpmuted" id="mpErr"></p>'; el.dataset.sig = sig;
   if (keepId && $('#' + keepId)) { $('#' + keepId).value = keepTxt; $('#' + keepId).focus(); }
 }
 var statSaved = '';
 function saveMpStats(pts){
-  if (!ACCT || !MP.pub) return; const k = MP.code + '-' + (MP.pub.r || 0); if (statSaved === k) return; statSaved = k;
+  if (!ACCT || !MP.pub) return; const k = MP.code + '-' + (MP.pub.t || 0) + '-' + (MP.pub.r || 0); if (statSaved === k) return; statSaved = k;
   const P = MP.pub, all = plist().map(p => P.ty === 'fam' && P.ts ? P.ts[(P.tm || {})[p.u] || 0] : (P.sc || {})[p.u] || 0);
   const place = all.filter(s => s > pts).length + 1;
   db.ref('users/' + uid + '/games/' + MP.code + '-' + Date.now().toString(36)).set({t: TS, pts, place, n: all.length, game: P.g}).catch(() => {});
@@ -4348,6 +4351,7 @@ function soloSetup5(type, s){
 /* ---------- Ablauf (Spielleitung) ---------- */
 function needAns5(P){
   if (!P || !P.open) return null; const n = plist().length;
+  if (P.ph === 'gvote') return n;
   if (P.ty === 'mest') { const T = mestTeams(P); return T.length && T.every(t => t.us.some(u => (MP.ans || {})[u])) ? 1 : 1e9; }
   if (P.ty === 'aon' || P.ty === 'sabo' || P.ty === 'tele') return n;
   if (P.ty === 'auction') return P.ph === 'bid' ? n : 1;
@@ -4735,7 +4739,7 @@ function mestStage(){
   const head = `<p class="psub">Frage ${P.i + 1} / ${P.n}${P.open ? ' ' + timer : ''}</p>`;
   if (P.ph === 'mq') return head + `<div class="pq">${esc(P.q)}</div><p class="psub">Tippt eure Schätzung ins Handy${P.u ? ' (in ' + esc(P.u) + ')' : ''}.</p>` + (isHost() ? (() => { const T = mestTeams(P), done = T.filter(t => t.us.some(u => (MP.ans || {})[u])).length, tm = T.some(t => t.us.length > 1); return `<p class="psub">${done} von ${T.length} ${tm ? 'Teams' : ''} haben getippt</p>`; })() : '');
   if (P.ph === 'mres') return head + `<div class="pq" style="font-size:clamp(1.2rem,2.6vw,2rem)">${esc(P.q)}</div><div class="psol">${fmtNum(P.a, P.u)} ${esc(P.u === 'Jahr' ? '' : P.u)}${P.s ? `<small>Stand ${esc(P.s)}</small>` : ''}</div>
-    <div class="pres wide">${(P.res || []).map(([u, v, rank, pts, tie, us]) => `<div class="${rank === 1 ? 'win' : ''}" style="--tc:var(--c)"><span>${rank ? rank + '. ' : ''}${esc(mestName(us || [u]))}: ${v == null ? 'kein Tipp' : fmtNum(v, P.u)}</span><span>${v == null ? '' : estDev(v, P.a, P.u)}${tie ? ' · später abgeschickt' : ''}${pts ? ' · +' + pts : ''}</span></div>`).join('')}</div>`;
+    <div class="pres wide">${(P.res || []).map(([u, v, rank, pts, tie, us]) => `<div class="${rank === 1 ? 'win' : ''}" style="--tc:var(--c)"><span>${rank ? rank + '. ' : ''}${esc(mestFull(us || [u]))}: ${v == null ? 'kein Tipp' : fmtNum(v, P.u)}</span><span>${v == null ? '' : estDev(v, P.a, P.u)}${tie ? ' · später abgeschickt' : ''}${pts ? ' · +' + pts : ''}</span></div>`).join('')}</div>`;
   return '';
 }
 function mestCtl(B){
@@ -4778,12 +4782,14 @@ function mestTeams(P){
   for (const p of plist()) if (!seen.has(p.u)) out.push({id: p.u, us: [p.u]});
   return out;
 }
-const mestName = us => us.map(pname).join(' & ');
+const mestName = us => { const tn = us.map(u => MP.players[u] || {}).filter(x => x.tn).sort((a, b) => (b.tnt || 0) - (a.tnt || 0))[0]; return tn ? tn.tn : us.map(pname).join(' & '); };
+const mestFull = us => { const n = mestName(us), m = us.map(pname).join(' & '); return n === m ? n : n + ' (' + m + ')'; };
 function mestMates(P){ const t = mestTeams(P).find(x => x.us.includes(uid)); return t ? t.us.filter(u => u !== uid) : []; }
-function mestLobbyList(){ return mestTeams(MP.pub).map(t => ({u: t.us[0], n: mestName(t.us)})); }
+function mestLobbyList(){ return mestTeams(MP.pub).map(t => ({u: t.us[0], n: mestFull(t.us)})); }
 function mestLobbyPhone(){
   const mates = mestMates(MP.pub), others = (MP.players[uid] || {}).tm || mates.length ? [] : mestTeams(MP.pub).filter(t => !t.us.includes(uid));
-  return `<div class="mestteam"><p><b>${mates.length ? 'Du spielst im Team mit ' + esc(mates.map(pname).join(' & ')) : 'Du spielst allein.'}</b></p>${mates.length ? ((MP.players[uid] || {}).tm ? '<button data-mleave>Team verlassen – allein spielen</button>' : '<p class="mpmuted">Wer zu dir ins Team gekommen ist, kann es auf seinem Handy wieder verlassen.</p>') : ''}${others.length ? `<p class="mpmuted">Lieber zu zweit? Tippe auf einen Namen, um mit ihm/ihr ein Team zu bilden. Jeder nutzt sein eigenes Handy, ihr seht gegenseitig, was ihr tippt, und gebt einen gemeinsamen Tipp ab.</p><div class="mpbtns one">${others.map(t => `<button data-mteam="${esc(t.id)}">Mit ${esc(mestName(t.us))} zusammen</button>`).join('')}</div>` : ''}</div>`;
+  const myT = mestTeams(MP.pub).find(t => t.us.includes(uid)), tname = myT && mestName(myT.us) !== myT.us.map(pname).join(' & ') ? mestName(myT.us) : '';
+  return `<div class="mestteam"><p><b>${mates.length ? 'Du spielst im Team mit ' + esc(mates.map(pname).join(' & ')) : 'Du spielst allein.'}</b></p>${mates.length ? `<label for="mpTeamName" style="margin:0">Teamname (freiwillig)</label><div class="row" style="margin:0"><input id="mpTeamName" maxlength="20" placeholder="z. B. Die Schlauen" value="${esc(tname)}" autocomplete="off" style="flex:1"><button data-mtname>Speichern</button></div>` : ''}${mates.length ? ((MP.players[uid] || {}).tm ? '<button data-mleave>Team verlassen – allein spielen</button>' : '<p class="mpmuted">Wer zu dir ins Team gekommen ist, kann es auf seinem Handy wieder verlassen.</p>') : ''}${others.length ? `<p class="mpmuted">Lieber zu zweit? Tippe auf einen Namen, um mit ihm/ihr ein Team zu bilden. Jeder nutzt sein eigenes Handy, ihr seht gegenseitig, was ihr tippt, und gebt einen gemeinsamen Tipp ab.</p><div class="mpbtns one">${others.map(t => `<button data-mteam="${esc(t.id)}">Mit ${esc(mestName(t.us))} zusammen</button>`).join('')}</div>` : ''}</div>`;
 }
 function mestDraftTxt(u, rk){ const d = MEST.d[u]; return d && d.rk === rk && d.d ? d.d : '…'; }
 function mestWatch(rk, mates){
@@ -4801,9 +4807,80 @@ document.addEventListener('input', e => {
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-mteam]'), l = e.target.closest('[data-mleave]'), tk = e.target.closest('[data-mtake]');
   if (t && MP.code) { e.target.disabled = true; MPR('players/' + uid).update({tm: mestRoot(t.dataset.mteam)}).catch(x => alert('Hat nicht geklappt: ' + (x.message || x))); }
-  if (l && MP.code) MPR('players/' + uid).update({tm: null});
+  if (l && MP.code) MPR('players/' + uid).update({tm: null, tn: null, tnt: null});
+  if (e.target.closest('[data-mtname]') && MP.code) { const v = clean(($('#mpTeamName') || {}).value || '', 20); MPR('players/' + uid).update({tn: v || null, tnt: v ? TS : null}).catch(x => alert('Hat nicht geklappt: ' + (x.message || x))); if (!v) for (const u of mestMates(MP.pub)) {} }
   if (tk) { const inp = $('#mpEst'); if (inp) { inp.value = mestDraftTxt(tk.dataset.mtake, MP.pub.rk).replace(/^…$/, ''); inp.focus(); } }
 });
+
+/* ---------- Nächstes Spiel abstimmen (im selben Raum) ---------- */
+const gvList = () => Object.keys(GN_READY).filter(nr => nr !== '001' && GN_GAMES[nr] && (MP_TYPES.includes(GN_READY[nr]) || ['est', 'year', 'pop'].includes(GN_READY[nr]))).sort();
+const gvName = nr => (GN_GAMES[nr] || {}).name || nr;
+async function roomSwitch(nr){
+  const type = ['est', 'year', 'pop'].includes(GN_READY[nr]) ? 'mest' : GN_READY[nr], cfg = ls.get('gn-set-' + type, {}) || {};
+  if (type === 'qd') { const l = await qdPool(nr); if (l.length < 5) throw new Error('Für dieses Spiel sind die Fragen noch nicht da.'); }
+  await Promise.all(['ans', 'draw', 'tele', 'sec'].map(p => MPR(p).remove().catch(() => {})));
+  codesDone = {}; drawOk = {};
+  await MPR('priv').set({cfg, type, nr, done: {}, made: TS});
+  await MPR('pub').set({g: nr, ty: type, ph: 'lobby', r: 0, rk: 'r0', open: false, sc: {}, t: TS});
+}
+async function gvAction(act, arg, X){
+  const {P, nextRk, pub} = X, R = (P.r || 0) + 1;
+  if (act === 'gvote') return pub({ph: 'gvote', back: P.ph === 'gvote' || P.ph === 'gwheel' ? (P.back || 'end') : P.ph, open: true, t0: TS, dur: 0, r: R, rk: nextRk, cands: null, pick: null});
+  if (P.ph === 'gvote' && (act === 'close' || act === 'gclose')) {
+    if (!(await once('gv-' + P.rk))) return;
+    const cnt = {}; for (const a of Object.values(MP.ans || {})) if (GN_READY[a.v]) cnt[a.v] = (cnt[a.v] || 0) + 1;
+    const all = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+    if (!all.length) return pub({ph: P.back || 'end', open: false});
+    const weighted = arg === 'w', mx = all[0][1], cands = weighted ? all : all.filter(x => x[1] === mx).map(x => [x[0], 1]);
+    let r = Math.random() * cands.reduce((a, c) => a + c[1], 0), pick = cands[0][0];
+    for (const [nr, w] of cands) { if (r < w) { pick = nr; break; } r -= w; }
+    return pub({ph: 'gwheel', open: false, cands, pick, votes: Object.fromEntries(all), t0: TS});
+  }
+  if (act === 'gload') { if (!(await once('gl-' + P.rk))) return; return roomSwitch(P.pick); }
+  if (act === 'gback') return pub({ph: P.back || 'end', open: false});
+  return false;
+}
+function gvWheel(cands, pick, seed){
+  const tot = cands.reduce((a, c) => a + c[1], 0), R = 200; let a0 = 0, seg = '', pc = 0;
+  cands.forEach(([nr, w], k) => {
+    const a1 = a0 + w / tot * 360, mid = (a0 + a1) / 2, rad = d => (d - 90) * Math.PI / 180, big = a1 - a0 > 180 ? 1 : 0;
+    const x0 = R + R * Math.cos(rad(a0)), y0 = R + R * Math.sin(rad(a0)), x1 = R + R * Math.cos(rad(a1)), y1 = R + R * Math.sin(rad(a1));
+    seg += cands.length === 1 ? `<circle cx="${R}" cy="${R}" r="${R}" fill="${GN_COLORS[0]}"/>` : `<path d="M${R},${R} L${x0.toFixed(1)},${y0.toFixed(1)} A${R},${R} 0 ${big} 1 ${x1.toFixed(1)},${y1.toFixed(1)} Z" fill="${GN_COLORS[k % GN_COLORS.length]}" stroke="#0d1017" stroke-width="2"/>`;
+    const tx = R + R * 0.58 * Math.cos(rad(mid)), ty = R + R * 0.58 * Math.sin(rad(mid)), nm = gvName(nr), short = nm.length > 16 ? nm.slice(0, 15) + '…' : nm;
+    seg += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" transform="rotate(${(mid > 180 ? mid + 90 : mid - 90).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)})" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="${cands.length > 8 ? 13 : 17}" font-weight="700">${esc(short)}</text>`;
+    if (nr === pick) pc = mid + ((((seed || 0) % 997) / 997) - 0.5) * 0.7 * (a1 - a0); a0 = a1;
+  });
+  const rot = cands.length === 1 ? 0 : 360 * 6 + (360 - pc);
+  return `<div class="gvwheel"><svg viewBox="-6 -24 412 430"><g class="gvspin" style="--rot:${rot.toFixed(1)}deg;transform-origin:${R}px ${R}px">${seg}</g><circle cx="${R}" cy="${R}" r="18" fill="#0d1017"/><path d="M${R - 16},-22 L${R + 16},-22 L${R},14 Z" fill="#fff" stroke="#0d1017" stroke-width="3"/></svg></div>`;
+}
+function gvStage(){
+  const P = MP.pub, np = plist().length, ans = MP.ans || {};
+  if (P.ph === 'gvote') {
+    const cnt = {}; for (const a of Object.values(ans)) if (GN_READY[a.v]) cnt[a.v] = (cnt[a.v] || 0) + 1;
+    const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 8), mx = top.length ? top[0][1] : 1;
+    return `<div class="pq">Welches Spiel als Nächstes?</div><p class="psub">Stimmt am Handy ab. ${isHost() ? `${Object.keys(ans).length} von ${np} haben abgestimmt.` : ''}</p>
+      <div class="gvbars">${top.map(([nr, c]) => `<div><span>${esc(gvName(nr))}</span><em style="width:${Math.round(c / mx * 100)}%"></em><b>${c}</b></div>`).join('') || '<p class="psub">Noch keine Stimmen.</p>'}</div>`;
+  }
+  const one = (P.cands || []).length === 1;
+  return `${one ? '<div class="pq">Die Runde hat gewählt:</div>' : '<div class="pq">Gleichstand – das Rad entscheidet!</div>'}${gvWheel(P.cands || [], P.pick, Number(P.t0) || 0)}<div class="psol gvwin${one ? ' now' : ''}">${esc(gvName(P.pick))}<small>${esc((GN_GAMES[P.pick] || {}).desc || '')}</small></div>`;
+}
+function gvCtl(B){
+  const P = MP.pub;
+  if (P.ph === 'gvote') return {btn: B('gclose', 'Abstimmung beenden', 'pri') + `<button data-act="gclose" data-arg="w" title="Jede Stimme ist ein Feld auf dem Rad">Alle Stimmen aufs Rad</button>` + B('gback', 'Abbrechen')};
+  return {btn: B('gload', '„' + esc(gvName(P.pick)) + '“ laden', 'pri') + B('gvote', 'Nochmal abstimmen')};
+}
+function gvPhone(P, mine, timer){
+  if (P.ph === 'gvote') {
+    const by = {}; for (const nr of gvList()) { const c = (GN_GAMES[nr] || {}).cat || 'Spiele'; (by[c] = by[c] || []).push(nr); }
+    return `<p class="mpq">Welches Spiel als Nächstes?</p><p class="mpmuted">${mine ? 'Deine Stimme: <b>' + esc(gvName(mine.v)) + '</b> – du kannst sie noch ändern.' : 'Tippe auf ein Spiel.'}</p><input id="gvSearch" placeholder="Spiel suchen …" autocomplete="off" value="${esc(GVQ)}">
+      ${Object.entries(by).map(([c, l]) => { const q = normA(GVQ), vis = l.filter(nr => !q || normA(gvName(nr)).includes(q)); return `<div class="gvcat"${vis.length ? '' : ' hidden'}><p class="mpmuted">${esc(c)}</p><div class="mpbtns one">${l.map(nr => `<button data-gv="${nr}" class="${mine && mine.v === nr ? 'sel' : ''}"${vis.includes(nr) ? '' : ' hidden'}>${esc(gvName(nr))}</button>`).join('')}</div></div>`; }).join('')}`;
+  }
+  const one = (P.cands || []).length === 1;
+  return `<div class="mpbig">🎡</div>${one ? '' : '<p class="gvwait">Das Rad dreht sich …</p>'}<p class="gvwin${one ? ' now' : ''}">Nächstes Spiel: <b>${esc(gvName(P.pick))}</b></p>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-gv]'); if (!b || !MP.pub || MP.pub.ph !== 'gvote') return; mpSend(b.dataset.gv); });
+var GVQ = '';
+document.addEventListener('input', e => { if (e.target.id !== 'gvSearch') return; GVQ = e.target.value; const q = normA(e.target.value); for (const b of document.querySelectorAll('[data-gv]')) b.hidden = !!q && !normA(b.textContent).includes(q); for (const c of document.querySelectorAll('.gvcat')) c.hidden = ![...c.querySelectorAll('[data-gv]')].some(b => !b.hidden); });
 renderCatalog();
 }
 </script>
