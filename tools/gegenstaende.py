@@ -28,23 +28,27 @@ KATEGORIEN = [
     ('Obst & Gemüse', 'klasse', ['Q1364', 'Q3314483', 'Q11004'], 700),
     ('Getränke', 'klasse', ['Q40050'], 300),
     ('Essen & Gerichte', 'klasse', ['Q746549', 'Q2095'], 1300),
+    ('Fahrzeuge', 'klasse', ['Q42889'], 1500),
     ('Musikinstrumente', 'klasse', ['Q34379'], 400),
     ('Werkzeug', 'klasse', ['Q39546'], 500),
     ('Möbel & Haushalt', 'klasse', ['Q14745', 'Q212920'], 600),
     ('Spielzeug', 'klasse', ['Q11422'], 300),
     ('Kleidung', 'klasse', ['Q11460'], 400),
     ('Sportgeräte', 'klasse', ['Q768186'], 300),
-    ('Fahrzeuge', 'klasse', ['Q42889'], 1500),
     ('Säugetiere', 'taxon', ['Q7377'], 1000),
     ('Vögel', 'taxon', ['Q5113'], 700),
     ('Reptilien & Amphibien', 'taxon', ['Q10811', 'Q10908'], 300),
     ('Insekten', 'taxon', ['Q1390'], 300),
-    ('Fische', 'taxon', ['Q152'], 300),
-    ('Pflanzen & Blumen', 'taxon', ['Q756'], 800),
-    ('Bauwerke', 'klasse', ['Q41176', 'Q570116'], 1000),
+    ('Fische', 'taxon', ['Q127282', 'Q7372', 'Q152'], 300),
+    ('Pflanzen & Blumen', 'taxon', ['Q46299', 'Q25400', 'Q25308', 'Q21868', 'Q44448', 'Q53476', 'Q25390', 'Q134424', 'Q156551', 'Q46309'], 900),
+    ('Bauwerke & Sehenswürdigkeiten', 'direkt', ['Q570116', 'Q23413', 'Q16970', 'Q12518', 'Q12280', 'Q2977', 'Q839954', 'Q4989906', 'Q11303', 'Q16560', 'Q33506', 'Q44613', 'Q483110', 'Q34038'], 1200),
 ]
 # Stufen wie bei der Bekanntheit: nur die bekanntesten 3 % bekommen eine 1
 STUFEN = [0.03, 0.08, 0.15, 0.24, 0.35, 0.48, 0.62, 0.76, 0.89, 1.01]
+# Oberbegriffe, die man auf einem Foto nicht erkennen kann
+ALLGEMEIN = {'Nahrung', 'Lebensmittel', 'Getränk', 'Speise', 'Gericht', 'Werkzeug', 'Fahrzeug', 'Möbel', 'Spielzeug', 'Kleidung', 'Musikinstrument',
+             'Sportgerät', 'Haushaltsgerät', 'Obst', 'Gemüse', 'Frucht', 'Getreide', 'Nahrungsmittel', 'Fertiggericht', 'Speise', 'Mahlzeit', 'Zutat',
+             'Landfahrzeug', 'Luftfahrzeug', 'Wasserfahrzeug', 'Kraftfahrzeug', 'Bauwerk', 'Gebäude', 'Tier', 'Pflanze', 'Säugetiere', 'Vögel', 'Insekten'}
 SCHLECHT = re.compile(r'\.(svg|gif|tiff?|pdf|djvu|webm|ogv)$|map|karte|logo|flag|flagge|wappen|coat.of.arms|diagram|schema|locator|range|verbreitung|distribution|icon|symbol', re.I)
 
 
@@ -77,6 +81,8 @@ def abfrage(art, ids, limit):
     werte = 'VALUES ?root { ' + ' '.join('wd:' + i for i in ids) + ' }'
     if art == 'taxon':
         bed = f'{werte} ?x wdt:P171+ ?root . ?x wdt:P105 {ART} .'
+    elif art == 'direkt':
+        bed = f'{werte} ?x wdt:P31 ?root .'
     else:
         bed = f'{werte} ?x (wdt:P31|wdt:P279)/wdt:P279* ?root . FILTER NOT EXISTS {{ ?x wdt:P31 wd:Q5 }}'
     return query(f'''SELECT ?x ?title ?sl ?img WHERE {{
@@ -114,7 +120,7 @@ def main():
                 continue
             titel = b['title']['value']
             name = re.sub(r'\s*\([^)]*\)$', '', titel).strip()
-            if not name or re.fullmatch(r'[\d\s.,-]+', name) or name.startswith(('Liste ', 'Datei:')):
+            if not name or re.fullmatch(r'[\d\s.,-]+', name) or name.startswith(('Liste ', 'Datei:')) or name in ALLGEMEIN:
                 continue
             hier.add(q)
             liste.append((name, f, int(b['sl']['value']), q))
