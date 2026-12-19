@@ -370,7 +370,7 @@ body.playing{background:#0d1017}
 .pest{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));width:min(100%,900px)}
 .pest label{display:grid;gap:4px;text-align:left;color:#cdd;font-weight:700;border-top:4px solid var(--tc);background:#1b2030;border-radius:10px;padding:8px 10px;margin:0}
 .pest input{background:#0d1017;color:#fff;border:1px solid #3a4157;font-size:1.3rem;min-height:48px;border-radius:8px;padding:6px 10px}
-.pres{display:grid;gap:6px;width:min(100%,760px)}
+.pres{display:grid;gap:6px;width:min(100%,760px)}.pres.wide{width:min(100%,1100px)}.pres div>span:first-child{white-space:nowrap}.pres div>span:last-child{text-align:right}
 .pres div{display:flex;justify-content:space-between;gap:12px;background:#1b2030;border-left:6px solid var(--tc);border-radius:10px;padding:10px 16px;font-size:clamp(1rem,2.2vw,1.4rem)}
 .pres div.win{background:#24302a}
 .pfin{display:grid;gap:8px;width:min(100%,620px)}
@@ -2341,11 +2341,11 @@ $('#vCsvSave').addEventListener('click', () => {
 var GS = null;
 const sel = (id, opts, val) => `<select id="${id}">${opts.map(([v, l]) => `<option value="${v}"${String(v) === String(val) ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
 function openSetup(nr){
-  const g = GN_GAMES[nr], type = GN_READY[nr], s = ls.get('gn-set-' + type, {});
-  GS = {nr, type};
+  const g = GN_GAMES[nr], estBase = ['est', 'year', 'pop'].includes(GN_READY[nr]) ? GN_READY[nr] : null, type = estBase && ls.get('gn-estmode', 'solo') === 'mp' ? 'mest' : GN_READY[nr], s = ls.get('gn-set-' + type, {});
+  GS = {nr, type, estBase};
   document.querySelector('#gsetup').style.setProperty('--primary', g.col);
   $('#gsCat').textContent = g.nr + ' · ' + g.cat; $('#gsTitle').textContent = g.name; $('#gsDesc').textContent = g.desc;
-  $('#gsRules').innerHTML = '<b>So geht’s</b><ol>' + (GN_RULES['_' + nr] || GN_RULES[type]).map(r => `<li>${esc(r)}</li>`).join('') + '</ol><p class="note" style="margin-bottom:0">Gespielt wird auf einem Gerät – am besten am Fernseher oder Beamer. Die Spielleitung bedient die Knöpfe unten.</p>';
+  $('#gsRules').innerHTML = '<b>So geht’s</b><ol>' + (type === 'mest' ? GN_RULES.mest : (GN_RULES['_' + nr] || GN_RULES[type])).map(r => `<li>${esc(r)}</li>`).join('') + '</ol><p class="note" style="margin-bottom:0">Gespielt wird auf einem Gerät – am besten am Fernseher oder Beamer. Die Spielleitung bedient die Knöpfe unten.</p>';
   const rounds = sel('gsRounds', [[5, '5'], [10, '10'], [15, '15'], [20, '20']], s.rounds || 10);
   let h;
   if (MP_TYPES.includes(type) || AUD_TYPES.includes(type)) h = '';
@@ -2364,6 +2364,7 @@ function openSetup(nr){
       box.innerHTML = cats.length ? cats.map(c => `<label><input type="checkbox" value="${esc(c)}"${on.includes(c) ? ' checked' : ''}> ${esc(c)}</label>`).join('') : '<span class="muted">Noch keine Fragen da – die Liste aus Wikidata wird gerade erstellt. Eigene Fragen kannst du unter „Verwaltung“ eintragen.</span>'; });
   }
   if (MP_TYPES.includes(type)) h = mpSetupHtml(type, s);
+  if (estBase) h = estModeHtml(type) + h;
   if (AUD_TYPES.includes(type)) h = audSetupHtml(type, s);
   if (P4_SOLO.includes(type)) h = soloSetupHtml(type, s);
   $('#gsStart').textContent = MP_TYPES.includes(type) ? 'Spielraum öffnen' : 'Spiel starten';
@@ -2710,6 +2711,7 @@ $('#gsStart').addEventListener('click', async e => {
   const cfg = mpReadSetup(); ls.set('gn-set-' + GS.type, cfg);
   const note = $('#gsNote'), btn = $('#gsStart'); btn.disabled = true; note.textContent = 'Raum wird geöffnet …';
   try {
+    if (GS.type === 'mest') { await loadEst(); if (!estPool(GS.estBase, (ls.get('gn-set-' + GS.estBase, {}) || {}).cats || []).length) throw new Error(GS.nr === '023' ? 'Noch keine Preise eingetragen – trag sie unter „Verwaltung“ als Schätzfragen mit der Einheit „€“ ein.' : 'Noch keine passenden Fragen da.'); }
     if (GS.type === 'qd' || GS.type === 'jeop') { const l = GS.type === 'qd' ? await qdPool(GS.nr) : await loadQuiz(); if (l.length < 10) throw new Error(GS.nr === '093' ? 'Zu wenige Fußballdaten gefunden.' : 'Die Fragen sind noch nicht da.'); }
     const code = await mpCreate(GS.nr, GS.type, cfg);
     history.replaceState(null, '', base + '?leitung=' + code + '&k=' + MP.key);
@@ -3065,7 +3067,7 @@ document.addEventListener('click', e => {
   if (mg && isHost()) { const k = mg.dataset.merge; if (!mergeSel) mergeSel = k; else { if (mergeSel !== k) mpAction('merge', [mergeSel, k]); mergeSel = null; } mpRender(); return; }
   if (kick && isHost() && confirm('Diese Person aus dem Raum entfernen?')) { mpAction('kick', kick.dataset.kick); return; }
   if (e.target.closest('[data-peek]')) { const s = e.target.closest('[data-peek]'); const P = MP.pub, V = MP.priv || {};
-    const sol = P.ty === 'qd' ? (V.deck[P.i].ans || P.o[V.deck[P.i].a]) : P.ty === 'jeop' ? V.board[P.jc].qs[P.jk].a : ((V.imp || {})[P.i] || {}).w; s.textContent = sol; clearTimeout(peekT); peekT = setTimeout(mpRender, 2500); return; }
+    const sol = P.ty === 'mest' ? fmtNum(((V.items || [])[P.i] || {}).a, P.u) + ' ' + (P.u === 'Jahr' ? '' : P.u) : P.ty === 'qd' ? (V.deck[P.i].ans || P.o[V.deck[P.i].a]) : P.ty === 'jeop' ? V.board[P.jc].qs[P.jk].a : ((V.imp || {})[P.i] || {}).w; s.textContent = sol; clearTimeout(peekT); peekT = setTimeout(mpRender, 2500); return; }
   if (e.target.closest('[data-ctlqr]')) { $('#mpOverlay').hidden = false; qrInto($('#mpOvQr'), base + '?leitung=' + MP.code + '&k=' + MP.key, 260); $('#mpOvUrl').textContent = 'Öffnet die Spielleitung mit Lösungen – nur für dich!'; return; }
   if (e.target.closest('[data-leave]') || e.target.id === 'mpExit') { if (e.target.id === 'mpExit' && MP.pub.ph !== 'end' && !confirm('Spielraum verlassen? Über denselben Link kommst du wieder rein.')) return; location.href = base; return; }
   if (e.target.closest('[data-again]')) { const nr = MP.pub.g; location.href = base + '?neu=' + nr; return; }
@@ -4326,6 +4328,7 @@ async function qdPool5(nr){
 
 /* ---------- Einstellungen ---------- */
 function mpSetup5(type, s){
+  if (type === 'mest') return mestSetup(s);
   const R = (id, l, opts, v) => `<div><label for="${id}">${l}</label>${sel(id, opts, v).replace(`<select id="${id}"`, `<select id="${id}" data-set="${id.slice(1).toLowerCase()}"`)}</div>`;
   const note = '<p class="note">Mitspielen geht mit jedem Handy über einen QR-Code – ohne App und ohne Anmeldung.</p>';
   if (type === 'aon' || type === 'auction') return `<div class="setgrid">${R('mRounds', 'Fragen', [[5, '5'], [8, '8'], [10, '10'], [15, '15']], s.rounds || 8)}${R('mTime', 'Antwortzeit', [[15, '15 s'], [20, '20 s'], [30, '30 s']], s.time || 20)}</div>` + note;
@@ -4345,6 +4348,7 @@ function soloSetup5(type, s){
 /* ---------- Ablauf (Spielleitung) ---------- */
 function needAns5(P){
   if (!P || !P.open) return null; const n = plist().length;
+  if (P.ty === 'mest') return n;
   if (P.ty === 'aon' || P.ty === 'sabo' || P.ty === 'tele') return n;
   if (P.ty === 'auction') return P.ph === 'bid' ? n : 1;
   if (P.ty === 'ult') return (P.pairs || []).length;
@@ -4352,6 +4356,7 @@ function needAns5(P){
   return null;
 }
 async function mp5(act, arg, X){
+  if (X.ty === 'mest') { const r = await mestAction(act, arg, X); if (r !== false) return r; }
   const {P, V, cfg, ty, nextRk, pub, priv} = X, nr = P.g, pl = plist(), R = () => (P.r || 0) + 1, Q = async () => { await loadQuiz(); return QZ; };
   if (act === 'start' && ['aon', 'tele', 'sabo', 'codes', 'auction', 'ult'].includes(ty)) {
     if (!(await once('start'))) return;
@@ -4472,6 +4477,7 @@ function codes4Check(){
 
 /* ---------- Bildschirm ---------- */
 function stage5(){
+  if (MP.pub.ty === 'mest') return mestStage();
   const P = MP.pub, ty = P.ty, nr = P.g, timer = '<span class="ptimer" data-left></span>', np = plist().length, ans = Object.keys(MP.ans || {}).length;
   const count = isHost() && P.open ? `<p class="psub">${ans} von ${needAns5(P) || np} fertig</p>` : '';
   const opts = (rev) => `<div class="mpopts">${(P.o || []).map((o, k) => `<div class="o${k}${rev ? (k === P.a ? ' right' : ' wrong') : ''}"><i>${'ABCD'[k]}</i><span>${esc(o)}</span></div>`).join('')}</div>`;
@@ -4510,6 +4516,7 @@ function stage5(){
   return null;
 }
 function ctl5(B){
+  if (MP.pub.ty === 'mest') return mestCtl(B);
   const P = MP.pub, V = MP.priv || {}, ty = P.ty, nx = (a, last) => B(a, last ? 'Zum Ergebnis ›' : 'Weiter ›', 'pri');
   if (ty === 'aon') return P.open ? {btn: B('close', P.ph === 'abet' ? 'Einsätze schließen' : 'Auflösen', 'pri'), sol: P.ph === 'aq' ? 'Lösung: ' + esc(P.o[V.qs[P.i].a]) : ''} : {btn: nx('abet', P.i + 1 >= P.n)};
   if (ty === 'auction') return P.open ? {btn: B('close', P.ph === 'bid' ? 'Gebote schließen' : 'Auflösen', 'pri'), sol: P.ph === 'aqa' ? 'Lösung: ' + esc(P.o[V.qs[P.i].a]) : ''} : {btn: nx('bid', P.i + 1 >= P.n)};
@@ -4521,6 +4528,7 @@ function ctl5(B){
 }
 /* ---------- Handy ---------- */
 function phone5(P, me, mine, timer){
+  if (P.ty === 'mest') return mestPhone(P, mine, timer);
   const ty = P.ty, s = MP.sec || {};
   const btnOpts = (dis) => `<div class="mpbtns">${(P.o || []).map((o, k) => `<button class="o${k}${mine && Number(mine.v) === k ? ' sel' : ''}" data-pick="${k}" ${dis ? 'disabled' : ''}><i>${'ABCD'[k]}</i>${esc(o)}</button>`).join('')}</div>`;
   if (ty === 'aon') {
@@ -4662,6 +4670,96 @@ function huntBoot(){
   return true;
 }
 
+
+/* ---------- Schätzen mit Handys (jeder für sich) ---------- */
+MP_TYPES.push('mest'); MP_MIN.mest = 1;
+GN_RULES.mest = ['Die Frage erscheint auf dem Bildschirm. Alle tippen ihre Schätzung geheim ins eigene Handy.', 'Platzierung nach Abstand zur richtigen Zahl: Der Genaueste bekommt so viele Punkte, wie Leute mitspielen, der Zweite 2 weniger, danach je 1 weniger bis 0.', 'Gleicher Tipp: Wer zuerst abgeschickt hat, liegt vorne. Jede Person wird automatisch ihr eigenes Team.'];
+function estModeHtml(type){
+  const mp = type === 'mest';
+  return `<div class="row" style="margin-bottom:12px"><button data-estmode="solo" class="${mp ? '' : 'pri'}">Ein Gerät · Teams</button><button data-estmode="mp" class="${mp ? 'pri' : ''}">Mit Handys · jeder für sich</button></div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-estmode]'); if (!b || !GS) return; ls.set('gn-estmode', b.dataset.estmode); openSetup(GS.nr); });
+function mestSetup(s){
+  const R = (id, l, opts, v) => `<div><label for="${id}">${l}</label>${sel(id, opts, v)}</div>`;
+  return `<div class="setgrid">${R('mRounds', 'Fragen', [[5, '5'], [10, '10'], [15, '15'], [20, '20']], s.rounds || 10)}${R('mTime', 'Zeit zum Schätzen', [[20, '20 s'], [30, '30 s'], [45, '45 s'], [60, '60 s']], s.time || 30)}</div>
+    <label class="chk1" style="margin-top:10px"><input type="checkbox" data-set="abend"${s.abend === false ? '' : ' checked'}> Punkte am Ende in den Spielabend übernehmen (jede Person bekommt automatisch ihr eigenes Team)</label>
+    <p class="note">Bei 9 Leuten: 9, 7, 6, 5, 4, 3, 2, 1, 0 Punkte. Mitspielen geht mit jedem Handy über einen QR-Code – ohne App und ohne Anmeldung.</p>`;
+}
+function estDev(v, a, u){
+  if (!isFinite(v)) return '';
+  if (v === a) return 'genau!';
+  const d = Math.abs(v - a), rel = a ? d / Math.abs(a) : d;
+  if (u === 'Jahr') return Math.round(d) + (Math.round(d) === 1 ? ' Jahr ' : ' Jahre ') + (v < a ? 'zu früh' : 'zu spät');
+  return fmtNum(d, u) + (u && u !== 'Zahl' ? ' ' + u : '') + (v < a ? ' zu wenig' : ' zu viel') + ' (' + (rel * 100).toLocaleString('de-DE', {maximumFractionDigits: rel < 0.1 ? 1 : 0}) + ' % daneben)';
+}
+function mestToAbend(P){
+  let t = getTeams(); if (t.every(x => !x.p && /^Team /.test(x.n))) t = [];
+  for (const p of plist()) {
+    const pts = (P.sc || {})[p.u] || 0; let tm = t.find(x => String(x.n).trim().toLowerCase() === p.n.trim().toLowerCase());
+    if (!tm) { if (t.length >= 30) continue; tm = {n: p.n, c: GN_COLORS[t.length % GN_COLORS.length], p: 0}; t.push(tm); }
+    tm.p = (tm.p || 0) + pts;
+  }
+  setTeams(t);
+}
+async function mestAction(act, arg, X){
+  const {P, V, cfg, nextRk, pub, priv} = X, pl = plist(), R = (P.r || 0) + 1;
+  if (act === 'start') {
+    if (!(await once('start'))) return;
+    await loadEst(); const base = GN_READY[P.g], keep = GS; GS = {nr: P.g};
+    let pool; try { pool = estPool(base, (ls.get('gn-set-' + base, {}) || {}).cats || []); } finally { GS = keep; }
+    const pick = freshFirst(pool.map(x => Object.assign({key: x.id}, x))).slice(0, cfg.rounds || 10), items = pick.map(x => ({q: x.q, a: x.a, u: x.u || '', s: x.s || '', cat: x.cat || ''}));
+    markUsed(pick.map(x => x.key));
+    if (!items.length) { alert('Keine passenden Fragen gefunden.'); return; }
+    await priv({items});
+    return mestAction('mq', null, Object.assign({}, X, {P: Object.assign({}, MP.pub, {ph: 'lobby'}), V: MP.priv}));
+  }
+  if (act === 'mq') {
+    const i = P.ph === 'lobby' ? 0 : (P.i || 0) + 1, it = (V.items || [])[i];
+    if (!it) { if (cfg.abend !== false && (await once('abend'))) mestToAbend(MP.pub); return mp4('end4', null, X); }
+    return pub({ph: 'mq', i, n: V.items.length, q: it.q, u: it.u, s: it.s, a: null, res: null, open: true, t0: TS, dur: cfg.time || 30, r: R, rk: nextRk});
+  }
+  if (act === 'close') {
+    if (!(await once('close-' + P.rk))) return;
+    const it = V.items[P.i], N = pl.length, ans = MP.ans || {};
+    const valid = pl.map(p => { const a = ans[p.u]; const v = a ? Number(a.v) : NaN; return {u: p.u, v, t: a ? a.t : 0, d: Math.abs(v - it.a)}; }).filter(x => isFinite(x.v)).sort((a, b) => a.d - b.d || a.t - b.t);
+    const m = {}, res = valid.map((x, k) => { const rank = k + 1, pts = rank === 1 ? N : Math.max(0, N - rank); if (pts) m[x.u] = pts; return [x.u, x.v, rank, pts, k > 0 && valid[k - 1].d === x.d ? 1 : 0]; });
+    for (const p of pl) if (!valid.some(x => x.u === p.u)) res.push([p.u, null, 0, 0, 0]);
+    return pub(Object.assign({ph: 'mres', open: false, a: it.a, res}, addPts(m)));
+  }
+  return false;
+}
+function mestStage(){
+  const P = MP.pub, timer = '<span class="ptimer" data-left></span>', np = plist().length, got = Object.keys(MP.ans || {}).length;
+  const head = `<p class="psub">Frage ${P.i + 1} / ${P.n}${P.open ? ' ' + timer : ''}</p>`;
+  if (P.ph === 'mq') return head + `<div class="pq">${esc(P.q)}</div><p class="psub">Tippt eure Schätzung ins Handy${P.u ? ' (in ' + esc(P.u) + ')' : ''}.</p>` + (isHost() ? `<p class="psub">${got} von ${np} haben getippt</p>` : '');
+  if (P.ph === 'mres') return head + `<div class="pq" style="font-size:clamp(1.2rem,2.6vw,2rem)">${esc(P.q)}</div><div class="psol">${fmtNum(P.a, P.u)} ${esc(P.u === 'Jahr' ? '' : P.u)}${P.s ? `<small>Stand ${esc(P.s)}</small>` : ''}</div>
+    <div class="pres wide">${(P.res || []).map(([u, v, rank, pts, tie]) => `<div class="${rank === 1 ? 'win' : ''}" style="--tc:var(--c)"><span>${rank ? rank + '. ' : ''}${esc(pname(u))}: ${v == null ? 'kein Tipp' : fmtNum(v, P.u)}</span><span>${v == null ? '' : estDev(v, P.a, P.u)}${tie ? ' · später abgeschickt' : ''}${pts ? ' · +' + pts : ''}</span></div>`).join('')}</div>`;
+  return '';
+}
+function mestCtl(B){
+  const P = MP.pub, V = MP.priv || {}, it = (V.items || [])[P.i] || {};
+  if (P.ph === 'mq') return {sol: 'Lösung: ' + esc(fmtNum(it.a, it.u) + ' ' + (it.u === 'Jahr' ? '' : it.u)), btn: B('close', 'Auflösen', 'pri')};
+  return {btn: B('mq', P.i + 1 >= P.n ? 'Zum Ergebnis ›' : 'Nächste Frage ›', 'pri')};
+}
+function mestPhone(P, mine, timer){
+  if (P.ph === 'mq') {
+    if (mine) return `<p class="mpmuted">Frage ${P.i + 1} / ${P.n} ${timer}</p><p class="mpq">${esc(P.q)}</p><div class="mpbig">✅</div><p>Dein Tipp: <b>${esc(fmtNum(Number(mine.v), P.u))}${P.u && P.u !== 'Jahr' ? ' ' + esc(P.u) : ''}</b></p><p class="mpmuted">Abgeschickt – warte auf die Auflösung.</p>`;
+    return `<p class="mpmuted">Frage ${P.i + 1} / ${P.n} ${timer}</p><p class="mpq">${esc(P.q)}</p><input id="mpEst" inputmode="decimal" autocomplete="off" placeholder="${P.u === 'Jahr' ? 'z. B. 1989' : 'Deine Schätzung' + (P.u ? ' in ' + esc(P.u) : '')}"><button class="pri" id="mpEstSend" style="width:100%;margin-top:10px">Abschicken</button><p class="mpmuted" id="mpErr">Du kannst auch „350 Tsd.“ oder „1,2 Mio.“ schreiben. Wer bei gleichem Tipp zuerst abschickt, liegt vorne.</p>`;
+  }
+  if (P.ph === 'mres') {
+    const r = (P.res || []).find(x => x[0] === uid);
+    if (!r || r[1] == null) return `<div class="mpbig">⌛</div><p>Kein Tipp abgegeben.</p><p class="mpmuted">Richtig: ${esc(fmtNum(P.a, P.u))} ${esc(P.u === 'Jahr' ? '' : P.u)}</p>`;
+    return `<div class="mpbig">${r[2] === 1 ? '🏆' : r[3] ? '👍' : '🙈'}</div><p><b>Platz ${r[2]}</b> · +${r[3]} Punkte</p><p class="mpmuted">Richtig: ${esc(fmtNum(P.a, P.u))} ${esc(P.u === 'Jahr' ? '' : P.u)} · ${esc(estDev(r[1], P.a, P.u))}</p>`;
+  }
+  return '<p class="mpmuted">Schau auf den Bildschirm.</p>';
+}
+document.addEventListener('click', e => {
+  if (e.target.id !== 'mpEstSend') return;
+  const v = parseNum(($('#mpEst') || {}).value), er = $('#mpErr');
+  if (!isFinite(v)) { if (er) er.textContent = 'Bitte eine Zahl eingeben.'; return; }
+  e.target.disabled = true; mpSend(v);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'mpEst') { const b = $('#mpEstSend'); if (b) b.click(); } });
 renderCatalog();
 }
 </script>
