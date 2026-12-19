@@ -240,7 +240,7 @@ input,select{font:16px var(--font);border:1px solid var(--input-line);border-rad
 .homegrid{display:grid;gap:24px;padding-top:clamp(10px,3vw,32px)}
 @media(min-width:900px){.homegrid{grid-template-columns:minmax(0,1fr) 380px;align-items:start}}
 .homegrid h1{color:var(--primary);margin:0 0 6px}.lead{font-size:18px;max-width:36em;margin:0 0 18px}
-.games{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.games{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}#home.wrap{max-width:1680px}@media(min-width:1300px){.homegrid{grid-template-columns:minmax(0,1fr) 400px}}
 .gametile{display:flex;align-items:center;gap:14px;text-align:left;padding:16px;border-radius:12px;border:0;background:var(--card);color:var(--ink);min-height:96px;cursor:pointer;font-weight:400}
 .gametile:hover{outline:2px solid var(--primary)}
 .gametile img,.gametile .ph2{width:60px;height:60px;border-radius:12px;flex:none}
@@ -2571,7 +2571,7 @@ function renderEst(){
   }
   const r = PG.res;
   $('#pMain').innerHTML = `<div class="pq" style="font-size:clamp(1.2rem,2.6vw,2rem)">${esc(it.q)}</div><div class="psol">${fmtNum(it.a, it.u)} ${esc(it.u === 'Jahr' ? '' : it.u)}<small>${it.s ? 'Stand ' + esc(it.s) + ' · ' : ''}${it.tr ? esc(it.tr.t) + (it.tr.a ? ' · ' + esc(it.tr.a) : '') : 'Quelle: ' + (/^Q\d+$/.test(it.id) ? 'Wikidata' : 'eigene Frage')}</small></div>
-    <div class="pres">${r.map(x => `<div class="${x.g ? 'win' : ''}" style="--tc:${esc(x.c)}"><span>${esc(x.n)}: ${isFinite(x.v) ? fmtNum(x.v, it.u) : '–'}</span><span>${isFinite(x.v) ? (it.u === 'Jahr' ? (x.d === 0 ? 'genau!' : x.d + ' Jahre daneben') : (x.rel * 100).toLocaleString('de-DE', {maximumFractionDigits: 1}) + ' % daneben') : ''}${x.g ? ' · +' + x.g : ''}</span></div>`).join('')}</div>`;
+    <div class="pres">${r.map(x => `<div class="${x.g ? 'win' : ''}" style="--tc:${esc(x.c)}"><span>${esc(x.n)}: ${isFinite(x.v) ? fmtNum(x.v, it.u) : '–'}</span><span>${isFinite(x.v) ? (it.u === 'Jahr' ? (x.d === 0 ? 'genau!' : x.d + ' Jahre daneben') : (x.v === it.a ? 'genau!' : fmtNum(Math.abs(x.v - it.a), it.u) + (it.u && it.u !== 'Zahl' ? ' ' + esc(it.u) : '') + (x.v < it.a ? ' zu wenig' : ' zu viel'))) : ''}${x.g ? ' · +' + x.g : ''}</span></div>`).join('')}</div>`;
   $('#pCtl').innerHTML = `<button class="pri" id="xNext">${PG.i + 1 < PG.items.length ? 'Nächste Runde ›' : 'Zum Ergebnis ›'} <small>(Enter)</small></button>`;
 }
 function revealEst(){
