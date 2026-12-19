@@ -370,7 +370,7 @@ body.playing{background:#0d1017}
 .pest{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));width:min(100%,900px)}
 .pest label{display:grid;gap:4px;text-align:left;color:#cdd;font-weight:700;border-top:4px solid var(--tc);background:#1b2030;border-radius:10px;padding:8px 10px;margin:0}
 .pest input{background:#0d1017;color:#fff;border:1px solid #3a4157;font-size:1.3rem;min-height:48px;border-radius:8px;padding:6px 10px}
-.pres{display:grid;gap:6px;width:min(100%,760px)}.pres.wide{width:min(100%,1100px)}.gvwheel{width:min(62vh,520px);margin:0 auto}.gvwheel svg{width:100%;height:auto;display:block}.gvspin{animation:gvspin 5s cubic-bezier(.12,.7,.18,1) forwards}@keyframes gvspin{from{transform:rotate(0)}to{transform:rotate(var(--rot))}}.gvwin{opacity:0;animation:gvshow .5s 5.1s forwards}.gvwin.now{animation-delay:0s}.gvwait{animation:gvhide .3s 5s forwards}@keyframes gvshow{to{opacity:1}}@keyframes gvhide{to{opacity:0;height:0;margin:0}}.gvbars{display:grid;gap:8px;width:min(100%,900px)}.gvbars div{position:relative;display:flex;justify-content:space-between;align-items:center;background:#1b2030;border-radius:10px;padding:10px 16px;overflow:hidden;font-size:clamp(1rem,2vw,1.4rem)}.gvbars em{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--c) 35%,transparent);z-index:0}.gvbars span,.gvbars b{position:relative;z-index:1}.gvcat{margin-top:10px}.mestmate{background:color-mix(in srgb,var(--c) 18%,#1b2030);border-radius:12px;padding:10px 12px;margin:8px 0;display:grid;gap:6px;text-align:left}.mestmate>span{font-size:.85rem;opacity:.8}.mestmate b{font-size:1.3rem}.mestmate button{padding:4px 10px;min-height:0;font-size:.85rem;float:right}.mestteam{margin-top:14px;display:grid;gap:8px}.pres div>span:first-child{white-space:nowrap}.pres div>span:last-child{text-align:right}
+.pres{display:grid;gap:6px;width:min(100%,760px)}.pres.wide{width:min(100%,1100px)}.gvreel{--h:clamp(54px,9vh,84px);position:relative;width:min(92%,760px);height:calc(var(--h) * 3);overflow:hidden;border-radius:18px;background:#141926;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--c) 60%,transparent);-webkit-mask:linear-gradient(transparent,#000 28%,#000 72%,transparent);mask:linear-gradient(transparent,#000 28%,#000 72%,transparent)}.gvstrip{transform:translateY(calc(var(--h) * (3 - var(--n))));animation:gvroll 6s cubic-bezier(.08,.6,.12,1) forwards}.gvreel.still .gvstrip{animation:none;transform:none}.gvstrip div{height:var(--h);display:flex;align-items:center;justify-content:center;font-size:clamp(1.3rem,3.4vh,2.3rem);font-weight:800;color:#e8ecf5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 20px}.gvstrip div.hit{color:var(--c)}@keyframes gvroll{to{transform:translateY(0)}}.gvmark{position:absolute;left:0;right:0;top:var(--h);height:var(--h);border-top:3px solid var(--c);border-bottom:3px solid var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);pointer-events:none}.gvwin{opacity:0;animation:gvshow .5s 6.1s forwards}.gvwin.now{animation-delay:0s}.gvwait{animation:gvhide .3s 6s forwards}@keyframes gvshow{to{opacity:1}}@keyframes gvhide{to{opacity:0;height:0;margin:0}}.gvbars{display:grid;gap:8px;width:min(100%,900px)}.gvbars div{position:relative;display:flex;justify-content:space-between;align-items:center;background:#1b2030;border-radius:10px;padding:10px 16px;overflow:hidden;font-size:clamp(1rem,2vw,1.4rem)}.gvbars em{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--c) 35%,transparent);z-index:0}.gvbars span,.gvbars b{position:relative;z-index:1}.gvcat{margin-top:10px}.mestmate{background:color-mix(in srgb,var(--c) 18%,#1b2030);border-radius:12px;padding:10px 12px;margin:8px 0;display:grid;gap:6px;text-align:left}.mestmate>span{font-size:.85rem;opacity:.8}.mestmate b{font-size:1.3rem}.mestmate button{padding:4px 10px;min-height:0;font-size:.85rem;float:right}.mestteam{margin-top:14px;display:grid;gap:8px}.pres div>span:first-child{white-space:nowrap}.pres div>span:last-child{text-align:right}
 .pres div{display:flex;justify-content:space-between;gap:12px;background:#1b2030;border-left:6px solid var(--tc);border-radius:10px;padding:10px 16px;font-size:clamp(1rem,2.2vw,1.4rem)}
 .pres div.win{background:#24302a}
 .pfin{display:grid;gap:8px;width:min(100%,620px)}
@@ -4825,13 +4825,13 @@ async function roomSwitch(nr){
 }
 async function gvAction(act, arg, X){
   const {P, nextRk, pub} = X, R = (P.r || 0) + 1;
-  if (act === 'gvote') return pub({ph: 'gvote', back: P.ph === 'gvote' || P.ph === 'gwheel' ? (P.back || 'end') : P.ph, open: true, t0: TS, dur: 0, r: R, rk: nextRk, cands: null, pick: null});
+  if (act === 'gvote') return pub({ph: 'gvote', back: P.ph === 'gvote' || P.ph === 'gwheel' ? (P.back || 'end') : P.ph, open: true, t0: TS, dur: 90, r: R, rk: nextRk, cands: null, pick: null});
   if (P.ph === 'gvote' && (act === 'close' || act === 'gclose')) {
     if (!(await once('gv-' + P.rk))) return;
     const cnt = {}; for (const a of Object.values(MP.ans || {})) if (GN_READY[a.v]) cnt[a.v] = (cnt[a.v] || 0) + 1;
     const all = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
     if (!all.length) return pub({ph: P.back || 'end', open: false});
-    const weighted = arg === 'w', mx = all[0][1], cands = weighted ? all : all.filter(x => x[1] === mx).map(x => [x[0], 1]);
+    const cands = all;
     let r = Math.random() * cands.reduce((a, c) => a + c[1], 0), pick = cands[0][0];
     for (const [nr, w] of cands) { if (r < w) { pick = nr; break; } r -= w; }
     return pub({ph: 'gwheel', open: false, cands, pick, votes: Object.fromEntries(all), t0: TS});
@@ -4840,43 +4840,39 @@ async function gvAction(act, arg, X){
   if (act === 'gback') return pub({ph: P.back || 'end', open: false});
   return false;
 }
-function gvWheel(cands, pick, seed){
-  const tot = cands.reduce((a, c) => a + c[1], 0), R = 200; let a0 = 0, seg = '', pc = 0;
-  cands.forEach(([nr, w], k) => {
-    const a1 = a0 + w / tot * 360, mid = (a0 + a1) / 2, rad = d => (d - 90) * Math.PI / 180, big = a1 - a0 > 180 ? 1 : 0;
-    const x0 = R + R * Math.cos(rad(a0)), y0 = R + R * Math.sin(rad(a0)), x1 = R + R * Math.cos(rad(a1)), y1 = R + R * Math.sin(rad(a1));
-    seg += cands.length === 1 ? `<circle cx="${R}" cy="${R}" r="${R}" fill="${GN_COLORS[0]}"/>` : `<path d="M${R},${R} L${x0.toFixed(1)},${y0.toFixed(1)} A${R},${R} 0 ${big} 1 ${x1.toFixed(1)},${y1.toFixed(1)} Z" fill="${GN_COLORS[k % GN_COLORS.length]}" stroke="#0d1017" stroke-width="2"/>`;
-    const tx = R + R * 0.58 * Math.cos(rad(mid)), ty = R + R * 0.58 * Math.sin(rad(mid)), nm = gvName(nr), short = nm.length > 16 ? nm.slice(0, 15) + '…' : nm;
-    seg += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" transform="rotate(${(mid > 180 ? mid + 90 : mid - 90).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)})" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="${cands.length > 8 ? 13 : 17}" font-weight="700">${esc(short)}</text>`;
-    if (nr === pick) pc = mid + ((((seed || 0) % 997) / 997) - 0.5) * 0.7 * (a1 - a0); a0 = a1;
-  });
-  const rot = cands.length === 1 ? 0 : 360 * 6 + (360 - pc);
-  return `<div class="gvwheel"><svg viewBox="-6 -24 412 430"><g class="gvspin" style="--rot:${rot.toFixed(1)}deg;transform-origin:${R}px ${R}px">${seg}</g><circle cx="${R}" cy="${R}" r="18" fill="#0d1017"/><path d="M${R - 16},-22 L${R + 16},-22 L${R},14 Z" fill="#fff" stroke="#0d1017" stroke-width="3"/></svg></div>`;
+function gvRng(seed){ let x = (Number(seed) || 1) % 2147483647; if (x <= 0) x += 2147483646; return () => (x = x * 16807 % 2147483647) / 2147483647; }
+function gvReel(cands, pick, seed){
+  const rnd = gvRng(seed), pool = []; for (const [nr, w] of cands) for (let k = 0; k < Math.max(1, w); k++) pool.push(nr);
+  const M = 44, strip = []; let last = null;
+  for (let k = 0; k < M; k++) { let nr = pool[Math.floor(rnd() * pool.length)]; if (cands.length > 1) for (let t = 0; t < 5 && nr === last; t++) nr = pool[Math.floor(rnd() * pool.length)]; strip.push(nr); last = nr; }
+  strip[1] = pick; if (cands.length > 1) { if (strip[0] === pick) strip[0] = cands.find(c => c[0] !== pick)[0]; if (strip[2] === pick) strip[2] = cands.find(c => c[0] !== pick)[0]; }
+  const one = cands.length === 1;
+  return `<div class="gvreel${one ? ' still' : ''}" style="--n:${M}"><div class="gvstrip">${strip.map((nr, k) => `<div class="${k === 1 ? 'hit' : ''}">${esc(gvName(nr))}</div>`).join('')}</div><i class="gvmark"></i></div>`;
 }
 function gvStage(){
   const P = MP.pub, np = plist().length, ans = MP.ans || {};
   if (P.ph === 'gvote') {
     const cnt = {}; for (const a of Object.values(ans)) if (GN_READY[a.v]) cnt[a.v] = (cnt[a.v] || 0) + 1;
     const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 8), mx = top.length ? top[0][1] : 1;
-    return `<div class="pq">Welches Spiel als Nächstes?</div><p class="psub">Stimmt am Handy ab. ${isHost() ? `${Object.keys(ans).length} von ${np} haben abgestimmt.` : ''}</p>
+    return `<div class="pq">Welches Spiel als Nächstes?</div><p class="psub">Stimmt am Handy ab. <span class="ptimer" data-left></span> ${isHost() ? `${Object.keys(ans).length} von ${np} haben abgestimmt.` : ''}</p>
       <div class="gvbars">${top.map(([nr, c]) => `<div><span>${esc(gvName(nr))}</span><em style="width:${Math.round(c / mx * 100)}%"></em><b>${c}</b></div>`).join('') || '<p class="psub">Noch keine Stimmen.</p>'}</div>`;
   }
   const one = (P.cands || []).length === 1;
-  return `${one ? '<div class="pq">Die Runde hat gewählt:</div>' : '<div class="pq">Gleichstand – das Rad entscheidet!</div>'}${gvWheel(P.cands || [], P.pick, Number(P.t0) || 0)}<div class="psol gvwin${one ? ' now' : ''}">${esc(gvName(P.pick))}<small>${esc((GN_GAMES[P.pick] || {}).desc || '')}</small></div>`;
+  return `<div class="pq">${one ? 'Die Runde hat gewählt:' : 'Auslosung …'}</div><p class="psub">${one ? '' : 'Mehr Stimmen = größere Chance'}</p>${gvReel(P.cands || [], P.pick, Number(P.t0) || 7)}<div class="psol gvwin${one ? ' now' : ''}">${esc(gvName(P.pick))}<small>${esc((GN_GAMES[P.pick] || {}).desc || '')}</small></div>`;
 }
 function gvCtl(B){
   const P = MP.pub;
-  if (P.ph === 'gvote') return {btn: B('gclose', 'Abstimmung beenden', 'pri') + `<button data-act="gclose" data-arg="w" title="Jede Stimme ist ein Feld auf dem Rad">Alle Stimmen aufs Rad</button>` + B('gback', 'Abbrechen')};
+  if (P.ph === 'gvote') return {btn: B('gclose', 'Abstimmung beenden', 'pri') + B('gback', 'Abbrechen')};
   return {btn: B('gload', '„' + esc(gvName(P.pick)) + '“ laden', 'pri') + B('gvote', 'Nochmal abstimmen')};
 }
 function gvPhone(P, mine, timer){
   if (P.ph === 'gvote') {
     const by = {}; for (const nr of gvList()) { const c = (GN_GAMES[nr] || {}).cat || 'Spiele'; (by[c] = by[c] || []).push(nr); }
-    return `<p class="mpq">Welches Spiel als Nächstes?</p><p class="mpmuted">${mine ? 'Deine Stimme: <b>' + esc(gvName(mine.v)) + '</b> – du kannst sie noch ändern.' : 'Tippe auf ein Spiel.'}</p><input id="gvSearch" placeholder="Spiel suchen …" autocomplete="off" value="${esc(GVQ)}">
+    return `<p class="mpq">Welches Spiel als Nächstes? ${timer}</p><p class="mpmuted">${mine ? 'Deine Stimme: <b>' + esc(gvName(mine.v)) + '</b> – du kannst sie noch ändern.' : 'Tippe auf ein Spiel.'}</p><input id="gvSearch" placeholder="Spiel suchen …" autocomplete="off" value="${esc(GVQ)}">
       ${Object.entries(by).map(([c, l]) => { const q = normA(GVQ), vis = l.filter(nr => !q || normA(gvName(nr)).includes(q)); return `<div class="gvcat"${vis.length ? '' : ' hidden'}><p class="mpmuted">${esc(c)}</p><div class="mpbtns one">${l.map(nr => `<button data-gv="${nr}" class="${mine && mine.v === nr ? 'sel' : ''}"${vis.includes(nr) ? '' : ' hidden'}>${esc(gvName(nr))}</button>`).join('')}</div></div>`; }).join('')}`;
   }
   const one = (P.cands || []).length === 1;
-  return `<div class="mpbig">🎡</div>${one ? '' : '<p class="gvwait">Das Rad dreht sich …</p>'}<p class="gvwin${one ? ' now' : ''}">Nächstes Spiel: <b>${esc(gvName(P.pick))}</b></p>`;
+  return `<div class="mpbig">🎰</div>${one ? '' : '<p class="gvwait">Wird ausgelost …</p>'}<p class="gvwin${one ? ' now' : ''}">Nächstes Spiel: <b>${esc(gvName(P.pick))}</b></p>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-gv]'); if (!b || !MP.pub || MP.pub.ph !== 'gvote') return; mpSend(b.dataset.gv); });
 var GVQ = '';
