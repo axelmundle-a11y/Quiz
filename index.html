@@ -370,7 +370,7 @@ body.playing{background:#0d1017}
 .pest{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));width:min(100%,900px)}
 .pest label{display:grid;gap:4px;text-align:left;color:#cdd;font-weight:700;border-top:4px solid var(--tc);background:#1b2030;border-radius:10px;padding:8px 10px;margin:0}
 .pest input{background:#0d1017;color:#fff;border:1px solid #3a4157;font-size:1.3rem;min-height:48px;border-radius:8px;padding:6px 10px}
-.pres{display:grid;gap:6px;width:min(100%,760px)}.pres.wide{width:min(100%,1100px)}.pres div>span:first-child{white-space:nowrap}.pres div>span:last-child{text-align:right}
+.pres{display:grid;gap:6px;width:min(100%,760px)}.pres.wide{width:min(100%,1100px)}.mestmate{background:color-mix(in srgb,var(--c) 18%,#1b2030);border-radius:12px;padding:10px 12px;margin:8px 0;display:grid;gap:6px;text-align:left}.mestmate>span{font-size:.85rem;opacity:.8}.mestmate b{font-size:1.3rem}.mestmate button{padding:4px 10px;min-height:0;font-size:.85rem;float:right}.mestteam{margin-top:14px;display:grid;gap:8px}.pres div>span:first-child{white-space:nowrap}.pres div>span:last-child{text-align:right}
 .pres div{display:flex;justify-content:space-between;gap:12px;background:#1b2030;border-left:6px solid var(--tc);border-radius:10px;padding:10px 16px;font-size:clamp(1rem,2.2vw,1.4rem)}
 .pres div.win{background:#24302a}
 .pfin{display:grid;gap:8px;width:min(100%,620px)}
@@ -2964,9 +2964,9 @@ function stageHtml(){
   const timer = '<span class="ptimer" data-left></span>';
   const count = isHost() && P.open ? `<p class="psub">${ans} von ${np} haben geantwortet</p>` : '';
   if (P.ph === 'lobby') return `<div class="mplobby"><div><p class="psub">Mitspielen: QR-Code scannen oder</p><div class="pq" style="font-size:clamp(1.2rem,2.6vw,2rem)">${esc(base.replace(/^https?:\/\//, ''))}</div><p class="psub">Code eingeben: <b class="mpcode">${esc(MP.code)}</b></p><div class="mpqr" id="mpQr"></div></div>
-    <div><p class="psub">${np} ${np === 1 ? 'Person ist' : 'Personen sind'} dabei</p><div class="mpchips">${plist().map(p => `<span>${esc(p.n)}${isHost() ? ` <button class="mpx" data-kick="${esc(p.u)}" aria-label="${esc(p.n)} entfernen">✕</button>` : ''}</span>`).join('') || '<span class="mpmuted">Noch niemand – scannt den QR-Code!</span>'}</div></div></div>`;
-  if (P.ph === 'end') { const rows = plist().map(p => ({n: p.n, s: (P.ty === 'fam' && P.ts ? P.ts[(P.tm || {})[p.u] || 0] : (P.sc || {})[p.u] || 0)})).sort((a, b) => b.s - a.s);
-    const title = P.ty === 'fam' && P.ts ? (P.ts[0] === P.ts[1] ? 'Unentschieden!' : esc(P.tn[P.ts[0] > P.ts[1] ? 0 : 1]) + ' gewinnt!') : (() => { const top = rows.filter(r => rows[0] && r.s === rows[0].s); if (!rows[0] || rows[0].s <= 0) return 'Spiel beendet'; return top.length > 1 ? 'Gleichstand: ' + top.map(r => esc(r.n)).join(', ') : esc(rows[0].n) + ' gewinnt!'; })();
+    <div><p class="psub">${np} ${np === 1 ? 'Person ist' : 'Personen sind'} dabei</p><div class="mpchips">${(P.ty === 'mest' ? mestLobbyList() : plist()).map(p => `<span>${esc(p.n)}${isHost() ? ` <button class="mpx" data-kick="${esc(p.u)}" aria-label="${esc(p.n)} entfernen">✕</button>` : ''}</span>`).join('') || '<span class="mpmuted">Noch niemand – scannt den QR-Code!</span>'}</div></div></div>`;
+  if (P.ph === 'end') { const rows = (P.ty === 'mest' ? mestTeams(P).map(t => ({n: mestName(t.us), s: (P.sc || {})[t.us[0]] || 0})) : plist().map(p => ({n: p.n, s: (P.ty === 'fam' && P.ts ? P.ts[(P.tm || {})[p.u] || 0] : (P.sc || {})[p.u] || 0)}))).sort((a, b) => b.s - a.s);
+    const title = P.ty === 'fam' && P.ts ? (P.ts[0] === P.ts[1] ? 'Unentschieden!' : esc(P.tn[P.ts[0] > P.ts[1] ? 0 : 1]) + ' gewinnt!') : (() => { const top = rows.filter(r => rows[0] && r.s === rows[0].s); if (!rows[0] || rows[0].s <= 0) return 'Spiel beendet'; return top.length > 1 ? 'Gleichstand: ' + top.map(r => esc(r.n)).join(', ') : esc(rows[0].n) + (rows[0].n.includes(' & ') ? ' gewinnen!' : ' gewinnt!'); })();
     return `<div class="pq">${title}</div><div class="pfin">${rows.slice(0, 10).map((r, i) => `<div style="--tc:var(--c)"><span>${i + 1}. ${esc(r.n)}</span><span>${r.s}</span></div>`).join('')}</div>`; }
   { const s5 = stage5(); if (s5 != null) return s5; const s4 = stage4(); if (s4 != null) return s4; }
   if (ty === 'qd') {
@@ -3085,7 +3085,7 @@ function phoneRender(){
   const head = `<div class="mphead"><span>${esc(g.name || '')}</span><span>${esc(me.n)} · <b>${sc}</b> Pkt.</span></div>`;
   const mine = MP.myAns, timer = '<span class="ptimer" data-left></span>';
   let body = '';
-  if (P.ph === 'lobby') body = `<div class="mpbig">👋</div><p>Du bist dabei, <b>${esc(me.n)}</b>!</p><p class="mpmuted">Gleich geht’s los – schau auf den großen Bildschirm.</p>`;
+  if (P.ph === 'lobby') body = `<div class="mpbig">👋</div><p>Du bist dabei, <b>${esc(me.n)}</b>!</p><p class="mpmuted">Gleich geht’s los – schau auf den großen Bildschirm.</p>` + (P.ty === 'mest' ? mestLobbyPhone() : '');
   else if (P.ph === 'end') { body = `<div class="mpbig">🏁</div><p>Spiel vorbei! Du hast <b>${sc}</b> Punkte.</p>`; saveMpStats(sc); }
   else if ((body = phone5(P, me, mine, timer))) {}
   else if ((body = phone4(P, me, mine, timer))) {}
@@ -3113,9 +3113,9 @@ function phoneRender(){
   }
   const sig = head + body;
   if (el.dataset.sig === sig) return;
-  const keepTxt = $('#mpTxt') && document.activeElement === $('#mpTxt') ? $('#mpTxt').value : null;
+  const fe = document.activeElement, keepId = fe && (fe.id === 'mpTxt' || fe.id === 'mpEst') ? fe.id : null, keepTxt = keepId ? fe.value : null;
   el.innerHTML = sig + '<p class="mpmuted" id="mpErr"></p>'; el.dataset.sig = sig;
-  if (keepTxt != null && $('#mpTxt')) { $('#mpTxt').value = keepTxt; $('#mpTxt').focus(); }
+  if (keepId && $('#' + keepId)) { $('#' + keepId).value = keepTxt; $('#' + keepId).focus(); }
 }
 var statSaved = '';
 function saveMpStats(pts){
@@ -4348,7 +4348,7 @@ function soloSetup5(type, s){
 /* ---------- Ablauf (Spielleitung) ---------- */
 function needAns5(P){
   if (!P || !P.open) return null; const n = plist().length;
-  if (P.ty === 'mest') return n;
+  if (P.ty === 'mest') { const T = mestTeams(P); return T.length && T.every(t => t.us.some(u => (MP.ans || {})[u])) ? 1 : 1e9; }
   if (P.ty === 'aon' || P.ty === 'sabo' || P.ty === 'tele') return n;
   if (P.ty === 'auction') return P.ph === 'bid' ? n : 1;
   if (P.ty === 'ult') return (P.pairs || []).length;
@@ -4694,9 +4694,9 @@ function estDev(v, a, u){
 }
 function mestToAbend(P){
   let t = getTeams(); if (t.every(x => !x.p && /^Team /.test(x.n))) t = [];
-  for (const p of plist()) {
-    const pts = (P.sc || {})[p.u] || 0; let tm = t.find(x => String(x.n).trim().toLowerCase() === p.n.trim().toLowerCase());
-    if (!tm) { if (t.length >= 30) continue; tm = {n: p.n, c: GN_COLORS[t.length % GN_COLORS.length], p: 0}; t.push(tm); }
+  for (const g of mestTeams(P)) {
+    const name = mestName(g.us), pts = (P.sc || {})[g.us[0]] || 0; let tm = t.find(x => String(x.n).trim().toLowerCase() === name.trim().toLowerCase());
+    if (!tm) { if (t.length >= 30) continue; tm = {n: name, c: GN_COLORS[t.length % GN_COLORS.length], p: 0}; t.push(tm); }
     tm.p = (tm.p || 0) + pts;
   }
   setTeams(t);
@@ -4711,6 +4711,7 @@ async function mestAction(act, arg, X){
     markUsed(pick.map(x => x.key));
     if (!items.length) { alert('Keine passenden Fragen gefunden.'); return; }
     await priv({items});
+    const T = {}; for (const p of pl) { const r = mestRoot(p.u); (T[r] = T[r] || []).push(p.u); } await pub({teams: T});
     return mestAction('mq', null, Object.assign({}, X, {P: Object.assign({}, MP.pub, {ph: 'lobby'}), V: MP.priv}));
   }
   if (act === 'mq') {
@@ -4720,10 +4721,11 @@ async function mestAction(act, arg, X){
   }
   if (act === 'close') {
     if (!(await once('close-' + P.rk))) return;
-    const it = V.items[P.i], N = pl.length, ans = MP.ans || {};
-    const valid = pl.map(p => { const a = ans[p.u]; const v = a ? Number(a.v) : NaN; return {u: p.u, v, t: a ? a.t : 0, d: Math.abs(v - it.a)}; }).filter(x => isFinite(x.v)).sort((a, b) => a.d - b.d || a.t - b.t);
-    const m = {}, res = valid.map((x, k) => { const rank = k + 1, pts = rank === 1 ? N : Math.max(0, N - rank); if (pts) m[x.u] = pts; return [x.u, x.v, rank, pts, k > 0 && valid[k - 1].d === x.d ? 1 : 0]; });
-    for (const p of pl) if (!valid.some(x => x.u === p.u)) res.push([p.u, null, 0, 0, 0]);
+    const it = V.items[P.i], TT = mestTeams(P), N = TT.length, ans = MP.ans || {};
+    const all = TT.map(t => { const a = t.us.map(u => ans[u] ? Object.assign({u}, ans[u]) : null).filter(x => x && isFinite(Number(x.v))).sort((x, y) => x.t - y.t)[0]; const v = a ? Number(a.v) : NaN; return {u: t.id, us: t.us, by: a ? a.u : null, v, t: a ? a.t : 0, d: Math.abs(v - it.a)}; });
+    const valid = all.filter(x => isFinite(x.v)).sort((a, b) => a.d - b.d || a.t - b.t);
+    const m = {}, res = valid.map((x, k) => { const rank = k + 1, pts = rank === 1 ? N : Math.max(0, N - rank); if (pts) for (const u of x.us) m[u] = pts; return [x.u, x.v, rank, pts, k > 0 && valid[k - 1].d === x.d ? 1 : 0, x.us, x.by]; });
+    for (const x of all) if (!isFinite(x.v)) res.push([x.u, null, 0, 0, 0, x.us, null]);
     return pub(Object.assign({ph: 'mres', open: false, a: it.a, res}, addPts(m)));
   }
   return false;
@@ -4731,9 +4733,9 @@ async function mestAction(act, arg, X){
 function mestStage(){
   const P = MP.pub, timer = '<span class="ptimer" data-left></span>', np = plist().length, got = Object.keys(MP.ans || {}).length;
   const head = `<p class="psub">Frage ${P.i + 1} / ${P.n}${P.open ? ' ' + timer : ''}</p>`;
-  if (P.ph === 'mq') return head + `<div class="pq">${esc(P.q)}</div><p class="psub">Tippt eure Schätzung ins Handy${P.u ? ' (in ' + esc(P.u) + ')' : ''}.</p>` + (isHost() ? `<p class="psub">${got} von ${np} haben getippt</p>` : '');
+  if (P.ph === 'mq') return head + `<div class="pq">${esc(P.q)}</div><p class="psub">Tippt eure Schätzung ins Handy${P.u ? ' (in ' + esc(P.u) + ')' : ''}.</p>` + (isHost() ? (() => { const T = mestTeams(P), done = T.filter(t => t.us.some(u => (MP.ans || {})[u])).length, tm = T.some(t => t.us.length > 1); return `<p class="psub">${done} von ${T.length} ${tm ? 'Teams' : ''} haben getippt</p>`; })() : '');
   if (P.ph === 'mres') return head + `<div class="pq" style="font-size:clamp(1.2rem,2.6vw,2rem)">${esc(P.q)}</div><div class="psol">${fmtNum(P.a, P.u)} ${esc(P.u === 'Jahr' ? '' : P.u)}${P.s ? `<small>Stand ${esc(P.s)}</small>` : ''}</div>
-    <div class="pres wide">${(P.res || []).map(([u, v, rank, pts, tie]) => `<div class="${rank === 1 ? 'win' : ''}" style="--tc:var(--c)"><span>${rank ? rank + '. ' : ''}${esc(pname(u))}: ${v == null ? 'kein Tipp' : fmtNum(v, P.u)}</span><span>${v == null ? '' : estDev(v, P.a, P.u)}${tie ? ' · später abgeschickt' : ''}${pts ? ' · +' + pts : ''}</span></div>`).join('')}</div>`;
+    <div class="pres wide">${(P.res || []).map(([u, v, rank, pts, tie, us]) => `<div class="${rank === 1 ? 'win' : ''}" style="--tc:var(--c)"><span>${rank ? rank + '. ' : ''}${esc(mestName(us || [u]))}: ${v == null ? 'kein Tipp' : fmtNum(v, P.u)}</span><span>${v == null ? '' : estDev(v, P.a, P.u)}${tie ? ' · später abgeschickt' : ''}${pts ? ' · +' + pts : ''}</span></div>`).join('')}</div>`;
   return '';
 }
 function mestCtl(B){
@@ -4743,11 +4745,15 @@ function mestCtl(B){
 }
 function mestPhone(P, mine, timer){
   if (P.ph === 'mq') {
+    const mates = mestMates(P); if (mates.length) setTimeout(() => mestWatch(P.rk, mates), 0);
+    const fin = mates.map(u => [u, (MEST.d[u] || {})]).find(([, d]) => d.rk === P.rk && d.f != null);
+    if (!mine && fin) return `<p class="mpmuted">Frage ${P.i + 1} / ${P.n} ${timer}</p><p class="mpq">${esc(P.q)}</p><div class="mpbig">✅</div><p>${esc(pname(fin[0]))} hat für euer Team abgeschickt: <b>${esc(fmtNum(Number(fin[1].f), P.u))}${P.u && P.u !== 'Jahr' ? ' ' + esc(P.u) : ''}</b></p><p class="mpmuted">Warte auf die Auflösung.</p>`;
+    if (!mine && mates.length) return `<p class="mpmuted">Frage ${P.i + 1} / ${P.n} ${timer}</p><p class="mpq">${esc(P.q)}</p><div class="mestmate"><span>Team mit ${esc(mates.map(pname).join(', '))}</span>${mates.map(u => `<div>${esc(pname(u))} tippt: <b data-mate="${esc(u)}">${esc(mestDraftTxt(u, P.rk))}</b> <button data-mtake="${esc(u)}">Übernehmen</button></div>`).join('')}</div><input id="mpEst" inputmode="decimal" autocomplete="off" placeholder="${P.u === 'Jahr' ? 'z. B. 1989' : 'Euer Tipp' + (P.u ? ' in ' + esc(P.u) : '')}"><button class="pri" id="mpEstSend" style="width:100%;margin-top:10px">Für das Team abschicken</button><p class="mpmuted" id="mpEstHint">Ihr seht gegenseitig, was ihr tippt. Wer zuerst abschickt, gibt den Tipp für euch beide ab.</p>`;
     if (mine) return `<p class="mpmuted">Frage ${P.i + 1} / ${P.n} ${timer}</p><p class="mpq">${esc(P.q)}</p><div class="mpbig">✅</div><p>Dein Tipp: <b>${esc(fmtNum(Number(mine.v), P.u))}${P.u && P.u !== 'Jahr' ? ' ' + esc(P.u) : ''}</b></p><p class="mpmuted">Abgeschickt – warte auf die Auflösung.</p>`;
-    return `<p class="mpmuted">Frage ${P.i + 1} / ${P.n} ${timer}</p><p class="mpq">${esc(P.q)}</p><input id="mpEst" inputmode="decimal" autocomplete="off" placeholder="${P.u === 'Jahr' ? 'z. B. 1989' : 'Deine Schätzung' + (P.u ? ' in ' + esc(P.u) : '')}"><button class="pri" id="mpEstSend" style="width:100%;margin-top:10px">Abschicken</button><p class="mpmuted" id="mpErr">Du kannst auch „350 Tsd.“ oder „1,2 Mio.“ schreiben. Wer bei gleichem Tipp zuerst abschickt, liegt vorne.</p>`;
+    return `<p class="mpmuted">Frage ${P.i + 1} / ${P.n} ${timer}</p><p class="mpq">${esc(P.q)}</p><input id="mpEst" inputmode="decimal" autocomplete="off" placeholder="${P.u === 'Jahr' ? 'z. B. 1989' : 'Deine Schätzung' + (P.u ? ' in ' + esc(P.u) : '')}"><button class="pri" id="mpEstSend" style="width:100%;margin-top:10px">Abschicken</button><p class="mpmuted" id="mpEstHint">Du kannst auch „350 Tsd.“ oder „1,2 Mio.“ schreiben. Wer bei gleichem Tipp zuerst abschickt, liegt vorne.</p>`;
   }
   if (P.ph === 'mres') {
-    const r = (P.res || []).find(x => x[0] === uid);
+    const r = (P.res || []).find(x => x[0] === uid || (x[5] || []).includes(uid));
     if (!r || r[1] == null) return `<div class="mpbig">⌛</div><p>Kein Tipp abgegeben.</p><p class="mpmuted">Richtig: ${esc(fmtNum(P.a, P.u))} ${esc(P.u === 'Jahr' ? '' : P.u)}</p>`;
     return `<div class="mpbig">${r[2] === 1 ? '🏆' : r[3] ? '👍' : '🙈'}</div><p><b>Platz ${r[2]}</b> · +${r[3]} Punkte</p><p class="mpmuted">Richtig: ${esc(fmtNum(P.a, P.u))} ${esc(P.u === 'Jahr' ? '' : P.u)} · ${esc(estDev(r[1], P.a, P.u))}</p>`;
   }
@@ -4755,11 +4761,49 @@ function mestPhone(P, mine, timer){
 }
 document.addEventListener('click', e => {
   if (e.target.id !== 'mpEstSend') return;
-  const v = parseNum(($('#mpEst') || {}).value), er = $('#mpErr');
+  const v = parseNum(($('#mpEst') || {}).value), er = $('#mpEstHint');
   if (!isFinite(v)) { if (er) er.textContent = 'Bitte eine Zahl eingeben.'; return; }
   e.target.disabled = true; mpSend(v);
+  if (MP.pub && mestMates(MP.pub).length) MPR('tele/' + MP.pub.rk + '/' + uid).set({rk: MP.pub.rk, d: String(($('#mpEst') || {}).value || ''), f: v}).catch(() => {});
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'mpEst') { const b = $('#mpEstSend'); if (b) b.click(); } });
+
+/* Teams beim Schätzen mit Handys */
+var MEST = {d: {}, watch: ''};
+function mestRoot(u){ let r = u; for (let k = 0; k < 6; k++) { const t = (MP.players[r] || {}).tm; if (!t || t === r || !MP.players[t]) break; r = t; } return r; }
+function mestTeams(P){
+  const out = [], seen = new Set();
+  if (P && P.teams) for (const [id, us] of Object.entries(P.teams)) { const live = (us || []).filter(u => MP.players[u]); if (live.length) { out.push({id, us: live}); live.forEach(u => seen.add(u)); } }
+  else { const g = {}; for (const p of plist()) { const r = mestRoot(p.u); (g[r] = g[r] || []).push(p.u); seen.add(p.u); } for (const [id, us] of Object.entries(g)) out.push({id, us}); }
+  for (const p of plist()) if (!seen.has(p.u)) out.push({id: p.u, us: [p.u]});
+  return out;
+}
+const mestName = us => us.map(pname).join(' & ');
+function mestMates(P){ const t = mestTeams(P).find(x => x.us.includes(uid)); return t ? t.us.filter(u => u !== uid) : []; }
+function mestLobbyList(){ return mestTeams(MP.pub).map(t => ({u: t.us[0], n: mestName(t.us)})); }
+function mestLobbyPhone(){
+  const mates = mestMates(MP.pub), others = (MP.players[uid] || {}).tm || mates.length ? [] : mestTeams(MP.pub).filter(t => !t.us.includes(uid));
+  return `<div class="mestteam"><p><b>${mates.length ? 'Du spielst im Team mit ' + esc(mates.map(pname).join(' & ')) : 'Du spielst allein.'}</b></p>${mates.length ? ((MP.players[uid] || {}).tm ? '<button data-mleave>Team verlassen – allein spielen</button>' : '<p class="mpmuted">Wer zu dir ins Team gekommen ist, kann es auf seinem Handy wieder verlassen.</p>') : ''}${others.length ? `<p class="mpmuted">Lieber zu zweit? Tippe auf einen Namen, um mit ihm/ihr ein Team zu bilden. Jeder nutzt sein eigenes Handy, ihr seht gegenseitig, was ihr tippt, und gebt einen gemeinsamen Tipp ab.</p><div class="mpbtns one">${others.map(t => `<button data-mteam="${esc(t.id)}">Mit ${esc(mestName(t.us))} zusammen</button>`).join('')}</div>` : ''}</div>`;
+}
+function mestDraftTxt(u, rk){ const d = MEST.d[u]; return d && d.rk === rk && d.d ? d.d : '…'; }
+function mestWatch(rk, mates){
+  const key = rk + '|' + mates.join(','); if (MEST.watch === key) return;
+  if (MEST.off) MEST.off(); MEST.watch = key;
+  const refs = mates.map(u => { const r = MPR('tele/' + rk + '/' + u); r.on('value', s => { const old = MEST.d[u]; MEST.d[u] = s.val() || {}; const el = document.querySelector(`[data-mate="${u}"]`); if (el) el.textContent = mestDraftTxt(u, rk); if ((MEST.d[u].f != null) !== (old && old.f != null)) mpRender(); }); return r; });
+  MEST.off = () => refs.forEach(r => r.off());
+}
+var mestT = null;
+document.addEventListener('input', e => {
+  if (e.target.id !== 'mpEst' || !MP.pub || MP.pub.ty !== 'mest' || !mestMates(MP.pub).length) return;
+  clearTimeout(mestT); const rk = MP.pub.rk, v = e.target.value;
+  mestT = setTimeout(() => MPR('tele/' + rk + '/' + uid).set({rk, d: String(v).slice(0, 30)}).catch(() => {}), 250);
+});
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-mteam]'), l = e.target.closest('[data-mleave]'), tk = e.target.closest('[data-mtake]');
+  if (t && MP.code) { e.target.disabled = true; MPR('players/' + uid).update({tm: mestRoot(t.dataset.mteam)}).catch(x => alert('Hat nicht geklappt: ' + (x.message || x))); }
+  if (l && MP.code) MPR('players/' + uid).update({tm: null});
+  if (tk) { const inp = $('#mpEst'); if (inp) { inp.value = mestDraftTxt(tk.dataset.mtake, MP.pub.rk).replace(/^…$/, ''); inp.focus(); } }
+});
 renderCatalog();
 }
 </script>
